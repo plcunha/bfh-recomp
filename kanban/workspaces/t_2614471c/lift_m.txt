@@ -1,0 +1,31 @@
+======================================================================
+FUNC 0x008b5e63
+======================================================================
+/* ===== sub_008b5e63  (11 insns, 1 blocks) ===== */
+void sub_008b5e63(CPU *restrict c) {
+    goto L_008b5e63;
+L_008b5e63:; /* --- block --- */
+    /* 008b5e63  mov eax, dword ptr [esp + 4] */
+    c->eax = (uint32_t)(MR32(c->esp+0x4u));
+    /* 008b5e67  push esi */
+    PUSH32(c->esi);
+    /* 008b5e68  mov esi, ecx */
+    c->esi = (uint32_t)(c->ecx);
+    /* 008b5e6a  mov dword ptr [esi + 4], 0xe8bdbc */
+    MR32(c->esi+0x4u) = (0xe8bdbcu);
+    /* 008b5e71  mov dword ptr [esi + 8], eax */
+    MR32(c->esi+0x8u) = (c->eax);
+    /* 008b5e74  mov dword ptr [esi], 0xe8bfd8 */
+    MR32(c->esi) = (0xe8bfd8u);
+    /* 008b5e7a  mov dword ptr [esi + 4], 0xe8bfc4 */
+    MR32(c->esi+0x4u) = (0xe8bfc4u);
+    /* 008b5e81  call 0x8b4aab */
+    PUSH32(0x8b5e86u); sub_008b4aab(c);
+    /* 008b5e86  mov eax, esi */
+    c->eax = (uint32_t)(c->esi);
+    /* 008b5e88  pop esi */
+    { uint32_t _t; POP32(_t); c->esi = (uint32_t)(_t); }
+    /* 008b5e89  ret 4 */
+    POP32(c->eip); c->esp += 4u; return;
+}
+/* targets: 0x8b4aab */

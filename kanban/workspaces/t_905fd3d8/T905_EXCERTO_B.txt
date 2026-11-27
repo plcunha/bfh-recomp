@@ -1,0 +1,46 @@
+=== TER27 — o DECL do draw do mundo e os VERTICES CRUS (elements=0) ===
+  [decl] 0x3000f340 stride=24 vs=1 prog=yes ninstr=0 nel=0 p_off=0 p_type=4 t_off=16 t_type=1
+  [decl]   stream=0 off= 0 type=4 usage=0/0 -> v-1
+  [decl]   stream=0 off= 4 type=0 usage=0/1 -> v-1
+  [decl]   stream=0 off= 8 type=2 usage=0/2 -> v-1
+  [decl]   stream=0 off=20 type=4 usage=3/0 -> v-1
+  [decl] 0x30001b80 stride=32 vs=1 prog=yes ninstr=0 nel=0 p_off=0 p_type=2 t_off=24 t_type=1
+  [decl]   stream=0 off= 0 type=2 usage=0/0 -> v-1
+  [decl]   stream=0 off=12 type=1 usage=3/0 -> v-1
+  [decl]   stream=0 off=24 type=1 usage=5/0 -> v-1
+  [decl]   stream=1 off= 0 type=1 usage=5/1 -> v-1
+  [decl] 0x30002340 stride=24 vs=1 prog=yes ninstr=0 nel=0 p_off=0 p_type=3 t_off=16 t_type=1
+  [decl]   stream=0 off= 0 type=3 usage=0/0 -> v-1
+  [decl]   stream=0 off=16 type=1 usage=5/0 -> v-1
+  [decl] 0x3000f340 stride=24 vs=1 prog=yes ninstr=0 nel=0 p_off=0 p_type=4 t_off=16 t_type=1
+
+=== TER27 — vertices TRANSFORMADOS (pos) = canto do clip space ===
+        -> pos=(-0.999995 0.999989 0.5 1) colour=(0 0 0 0) uv=(2.29779e-06 5.44662e-06)
+        -> pos=(-0.999994 0.999992 0.5 1) colour=(0 0 0 0) uv=(3.06373e-06 4.08497e-06)
+        -> pos=(-0.999994 0.999989 0.5 1) colour=(0 0 0 0) uv=(3.06373e-06 5.44662e-06)
+        -> pos=(-0.999998 0.999918 0.5 1) colour=(0 0 0 0) uv=(7.65931e-07 4.08497e-05)
+        -> pos=(-0.999997 0.999918 0.5 1) colour=(0 0 0 0) uv=(1.53186e-06 4.08497e-05)
+        -> pos=(-0.999998 0.999916 0.5 1) colour=(0 0 0 0) uv=(7.65931e-07 4.22113e-05)
+
+=== TER27/25 — frame 402: composicao e o que sobra ===
+  [drawlog] BeginScene rt=0 eip=0x7001e4ce
+  [drawlog] SetRenderTarget idx=0 surf=0x30007ac0 tid=27 type=2 1280x720 rt=0 eip=0x70049580
+  [drawlog] Clear count=0 flags=0x7 color=0x00000000 rt=27 zid=1 1280x720 eip=0x7001e3af
+  [drawlog] #1 rt=27 tex=0 pt=4 nv=1500 tris=500 stride=32 vs=1 decl=0x30001b80 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [drawlog] #2 rt=27 tex=0 pt=4 nv=6 tris=2 stride=32 vs=1 decl=0x30001bc0 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [drawlog] Clear count=0 flags=0x2 color=0x00000000 rt=27 zid=1 1280x720 eip=0x7001e3af
+  [drawlog] SetRenderTarget idx=0 surf=0x30002470 tid=0 type=1 1280x720 rt=27 eip=0x70049580
+  [drawlog] #3 rt=0 tex=0 pt=5 nv=3 tris=1 stride=24 vs=1 decl=0x30002340 nel=0 fvf=0x00000000 eip=0x7001e428
+  [drawlog] #4 rt=0 tex=0 pt=4 nv=6 tris=2 stride=32 vs=1 decl=0x30001bc0 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [drawlog] EndScene rt=0 eip=0x7001e273
+
+=== TER27 — GUESTBT no 402 (quem submete) ===
+  [guestbt] drawT#1 eip=0x7001e3e9 esp=0x05fee99c chain: +24:0x70173bc5 +90:0x1004b6dc +98:0x7017e9f3 +f0:0x7029df50 +14c:0x70053470 +1ac:0x00529500 +1e4:0x009fed0d +240:0x008cee6e +248:0x008d2740 +254:0x008f7d8d +26c:0x008bb4ee +2c4:0x00726567 +2c8:0x009fbced +2e0:0x008f9866
+  [guestbt] drawT#2 eip=0x7001e3e9 esp=0x05fee980 chain: +24:0x70174480 +10c:0x7029dfac +168:0x7005354a +1c8:0x00529500 +200:0x009fed0d +25c:0x008cee6e +264:0x008d2740 +270:0x008f7d8d +288:0x008bb4ee +2e0:0x00726567 +2e4:0x009fbced +2fc:0x008f9866
+  [guestbt] drawB#3 eip=0x7001e428 esp=0x05feea80 chain: +18:0x701eb389 +38:0x701eb40d +5c:0x7005377a +c8:0x00529500 +100:0x009fed0d +15c:0x008cee6e +164:0x008d2740 +170:0x008f7d8d +188:0x008bb4ee +1e0:0x00726567 +1e4:0x009fbced +1fc:0x008f9866 +208:0x70278d48 +234:0x008a0001
+
+=== TER25 — SetTexture congela em 8896 ===
+  [stats] present=360 draws=4265 settex ok=8896 null=1844 zero=5567 stage!=0=14 tex0=0x00000000 metal0=0 vs=1 ps=1 stage=0,0,0 fxtex=4 loop peek=0 hit=12 getmsg=2555 dispatch=12 msgs=12
+  [stats] present=420 draws=5735 settex ok=8896 null=1846 zero=5567 stage!=0=28 tex0=0x00000000 metal0=0 vs=1 ps=1 stage=0,0,0 fxtex=4 loop peek=0 hit=12 getmsg=2615 dispatch=12 msgs=12
+  [stats] present=3000 draws=16055 settex ok=8896 null=1846 zero=5567 stage!=0=28 tex0=0x00000000 metal0=0 vs=1 ps=1 stage=0,0,0 fxtex=4 loop peek=0 hit=12 getmsg=5195 dispatch=12 msgs=12
+  [stats] present=19980 draws=83975 settex ok=8896 null=1846 zero=5567 stage!=0=28 tex0=0x00000000 metal0=0 vs=1 ps=1 stage=0,0,0 fxtex=4 loop peek=0 hit=12 getmsg=22175 dispatch=12 msgs=12

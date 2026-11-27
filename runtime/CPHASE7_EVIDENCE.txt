@@ -1,0 +1,129 @@
+FASE C — RODADA 7 (2026-11-21 09:25–10:40)
+==========================================
+Alvo do card: o boot do jogo carrega o RendDX9 sozinho e chega no renderer.
+Gate: NÃO fechado. Mas o muro que matava o boot desde a rodada 3 está morto, com
+causa raiz medida — e é uma classe de bug que afetava TODO o runtime.
+
+0. O que o card pedia (recap)
+   - interceptar LoadLibraryA/GetProcAddress de RendDX9.dll no HLE: JÁ FEITO (t_bec716a5);
+     medido nesta rodada no boot: "[module] renddx9.dll preloaded at 0x70000000" e
+     "[boot] ... LoadLibraryA will be served from the registry".
+   - o exe chamar initDll com o locator que ele mesmo monta: não alcançado ainda
+     (o boot morre antes, dentro de App::init -> init de console/ModInfo).
+   - matar s14/m14: o SIGSEGV original não acontece mais (rodadas 5 e 6 já o mataram).
+
+1. BASELINE desta rodada (medido, /tmp/C52_FINAL.log, /tmp/C53..C77)
+   timeout 100 /tmp/bfh-d3d bfheroes.exe -> exit 124, 983 linhas, 0 SIGSEGV,
+   e para em std::bad_alloc: [heap] BIG alloc 1650552696 (0x62616f78).
+
+2. CADEIA REAL DO CRASH (host backtrace de verdade, não stack scan)
+   Instrumento novo: gheap_alloc imprime backtrace_symbols_fd() quando o pedido
+   passa de 16 MB. Com nm -n em cima dos offsets, a cadeia é (frames C reais):
+
+     main -> sub_008ae4ff (CRT) -> 0x4010a5 -> 0x401041 -> 0x401091 -> 0x4010b9
+       -> sub_00410ad7 (App::init) -> sub_00407cf3
+       -> sub_004af573   (varredura de mods: monta "@ROOT@/" + "mods/" e push_back)
+       -> sub_004b281b   (vector::push_back)
+       -> sub_004b27af   (vector::insert)
+       -> sub_004b2455   (_Insert_n)
+       -> sub_004afcf6   (_Buy: count * 0x138)
+       -> operator new -> gheap_alloc
+
+   O vetor de ModEntry (elemento de 0x138 bytes) recebeu `this = 0x00d52dc8`,
+   que é .rdata, dentro do cluster de strings do ModInfo.cpp:
+     0xd52d90 "MainBranch\Code\BF2\Game\ModInfo.cpp"
+     0xd52db8 "@ROOT@/", 0xd52dc0 "/", 0xd52dc4 "mod.desc",
+     0xd52dd0 "unable to parse xml: "
+   Logo [this+8] = 0x62616e75 ("unab") -> n = 0x62616e75/0x138 -> newcap 5290233
+   -> _Buy(1.65 GB) -> arena NULL -> std::bad_alloc -> _CxxThrowException sem
+   unwinder -> o motor gira.
+
+3. LOCALIZAÇÃO EXATA (shard instrumentado, 2 pontos de sonda)
+   Instrumento: shard_0019.c e shard_0040.c recompilados à parte para /tmp/obj19 e
+   /tmp/obj40, chamando bfh_dbg_tag()/bfh_dbg_vec()/bfh_dbg_pb() (bfh_stubs.c).
+   Mesma execução (PUSHBDBG=1):
+
+     [tag] after-7a4b5  edi=1004b510 esi=ffffffff ebx=00000000
+     [tag] after-ae3b6  edi=1004b510 esi=101f7f00 ebx=00000000
+     [tag] after-ae8fd  edi=00d52dc0 esi=a8fd736c ebx=1004b510   <-- aqui
+     [pb]  #1 edi=00d52dc0 ecx=00d52dc8 edi+8=63736564 ("desc") edi+0x10=62616e75
+
+   `sub_004ae8fd` (chamada DIRETA em 0x4af66d, a montagem de "@ROOT@/<mod>/mod.desc")
+   devolve com edi/esi/ebx restaurados de slots ERRADOS: edi passa a apontar para o
+   literal "/", ebx recebe o edi antigo.
+
+4. CAUSA RAIZ (medida, do próprio msvcp90.dll)
+   `sub_004ae8fd` faz, entre outras coisas:
+     0x4ae976  PUSH32(0xd52dc0)  "/"        ; argumento
+     0x4ae97d  call [0x12b95b0]             ; basic_string<char>::operator+=(const char*)
+     0x4ae981  PUSH32(0xd52dc4)  "mod.desc"
+     0x4ae98b  call [0x12b95b0]             ; idem
+   `operator+=` é __thiscall com UM argumento na pilha e epílogo `ret 4` no
+   msvcp90.dll real (medido: RVA 0x9189 -> rets 4,4,8; o overload wchar_t em RVA
+   0x17fbf -> ret 4; o de cópia -> ret 4 três vezes).
+   A tabela de imports (impargs.c) traz 0 para esses símbolos, msvcp_args.h NÃO os
+   tem ("ambiguous" na geração por tools/gen_import_args.py), e nada os corrigia.
+   Com nargs=0 o HLE não popava nada: cada `s += "..."` DEIXAVA 4 bytes na pilha do
+   guest. Duas chamadas = 8 bytes de deriva; o epilogue de sub_004ae8fd (POP ecx,
+   POP edi, POP esi, POP ebx) leu os slots deslocados -> edi := 0xd52dc0.
+   Depois disso, sub_004af573 faz `ecx = edi+8` para o push_back e o "vetor" passa a
+   ser o texto ".rdata" -- exatamente o 0x00d52dc8 medido.
+
+5. CORREÇÃO (win32.c, junto das outras correções de nargs)
+   else if (nm && strstr(nm,"??Y?$basic_string@")
+            && (strstr(nm,"@QAEAAV01@PBD@Z") || strstr(nm,"@QAEAAV01@PBG@Z")
+                || strstr(nm,"@QAEAAV01@ABV01@@Z")))
+       g_imps[i].nargs = 1;
+   (aplicado DEPOIS do msvcp_args.h, que não tem esses nomes)
+   PROVA: mesma execução com a correção:
+     [pb] #1 edi=1004b510 ecx=1004b518 edi+8=00000000 ... (vetor correto, vazio)
+   Nenhum bad_alloc, nenhum _CxxThrowException, nenhum SIGSEGV no mod scan.
+
+   Bônus da mesma rodada (fileio.c): _getcwd/_wgetcwd escrevem "C:\NFSU2" e devolvem
+   o buffer; _mkdir devolve -1/EEXIST (root é read-only). Antes eram stubs que
+   devolviam 0 sem escrever o buffer.
+
+6. ONDE O BOOT ESTÁ AGORA (medido: /tmp/C76.log, /tmp/C77.log, /tmp/bfh-c74)
+   exit 139, 2489 linhas, e o boot passou de ~1000 para ~2489 linhas:
+     - varredura de mods completa (ModInfo), registros de mod, .con de Menu,
+       Objects/Items/Weapons (CANNOT OPEN é legítimo: os arquivos não existem),
+     - novo muro: SIGSEGV com PILHA MORTA
+         eip=0x008a7a45 esp=0xfffff808 ebp=0x00000028 eax=0xfffff833
+       imediatamente depois de:
+         [hle] UNIMPLEMENTED MSVCR90.dll!fopen (first call, from 0x008a768c)
+       ou seja: o CRT do próprio exe (recompilado) entra no caminho de erro do
+       "cannot open <path>" quando fopen devolve NULL, e ali um std::string chega
+       com this=0x4c (garbage) em `??$?M`:
+         [msvcp] ??$?M right operand 0x0000004c is not a string
+   esp=0xfffff808 (negativo pequeno) + ebp=0x28 é a assinatura de epílogo que
+   restaurou de slot errado OUTRA VEZ -- mesma família do item 4, agora em outro
+   import do caminho de arquivo do CRT (fopen/_sopen/_access/_stat ainda são stubs).
+
+7. INSTRUMENTOS NOVOS (todos off por padrão; ficam para a próxima rodada)
+   - gheap_alloc: HOST backtrace real (backtrace_symbols_fd) em alloc > 16 MB.
+     É o que derrubou o "ebp chain" que vinha mentindo havia 3 rodadas.
+   - BFHSITE=<ret addr>: this/vtbl/target/args de toda chamada indireta feita
+     daquele call site.
+   - BFHREG=edi,<lo>,<hi>: mudança de registrador callee-saved por call site.
+   - icall_note agora imprime this/vtbl (e o vetor em this+8 para 0x4af573).
+   - VECDBG + shards instrumentados (/tmp/obj19, /tmp/obj40) com bfh_dbg_vec/
+     bfh_dbg_pb/bfh_dbg_tag: estado exato dentro de uma função dobrada.
+   - CSTRDBG=1: call site que devolve ponteiro para dentro da imagem em ?c_str@.
+   - HLEGUARD=1 + msvcp_guarded(): restaura ebx/esi/edi depois de TODO import
+     MSVCP e nomeia o handler que os mudou (medido: nenhum muda; a corrupção é de
+     nargs, não de registrador).
+
+8. PRÓXIMO PASSO NOMEADO
+   O caminho de arquivo do CRT do exe (sub_008a7644 -> sub_008a7497 -> sub_008a787e)
+   roda sobre stubs de fopen/_sopen/_access/_stat. Duas frentes:
+   (a) achar qual import desse caminho tem nargs errado (a assinatura é a mesma do
+       item 4: epílogo restaurando de slot errado) com BFHREG=esp e MSARGS=1;
+   (b) implementar fopen/_sopen sobre a camada de arquivo que já existe
+       (fh_new/fh_get, fileio.c) devolvendo um FILE* sintético, porque o jogo VAI
+       abrir arquivos por esse caminho adiante.
+
+9. BINÁRIOS
+   /tmp/bfh-c73 (correção ??Y, antes do fileio) -> /tmp/C76.log
+   /tmp/bfh-c74 (correção ??Y + _getcwd/_mkdir) -> /tmp/C77.log  (atual)
+   /tmp/bfh-c73i, /tmp/bfh-c72i, /tmp/bfh-c71i: variantes com shards instrumentados
+   Shards instrumentados: /tmp/obj19/shard_0019.o, /tmp/obj40/shard_0040.o

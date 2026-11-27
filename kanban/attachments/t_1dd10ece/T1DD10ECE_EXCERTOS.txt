@@ -1,0 +1,48 @@
+=== TER7 (CSREG=1 AA4NULL=1 PRESSTOP=1; bin /tmp/bfh-ter6 ca9ef6d3b526db5972b3549d39e34ab0) ===
+--- [pp] HB (primeiro e ultimo)
+[pp] HB t=32.0s presents=1 swap=1 frames=0 begin=0(ok=0 ret0=0) end=0 eip=0x70568c85 | tid2386551 sw=1 dev=0
+[pp] HB t=34.0s presents=1 swap=1 frames=0 begin=0(ok=0 ret0=0) end=0 eip=0x7056a18b | tid2386551 sw=1 dev=0
+[pp] HB t=186.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x009422b6 | tid2386551 sw=351 dev=0
+[pp] HB t=188.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x00933804 | tid2386551 sw=351 dev=0
+--- [census] present
+  [census] present 300: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 320: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 340: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+--- [cs] (sub_701c00bd perde esi; CSREG devolve)
+[cs] CSREG=1
+[cs] sub_701c00bd #0 ret=0x701239cf esp 0x05feea98->0x05feeaa0 (delta +8, esperado +8) esi 2a54c920->3fff0000 edi 2a588460->701c0175 ebx 00000000->5f116ad1
+[cs] sub_701c00bd #1 ret=0x701239cf esp 0x05feea98->0x05feeaa0 (delta +8, esperado +8) esi 2a54c920->3fff0000 edi 2a5a9fc0->701c0175 ebx 00000000->5f116ad1
+[cs] sub_701c00bd #2 ret=0x701239cf esp 0x05feea98->0x05feeaa0 (delta +8, esperado +8) esi 2a54c920->3fff0000 edi 2a638ff0->701c0175 ebx 00000000->5f116ad1
+[cs] sub_701c00bd #3 ret=0x701239cf esp 0x05feea98->0x05feeaa0 (delta +8, esperado +8) esi 2a54c920->3fff0000 edi 2a6631a0->701c0175 ebx 00000000->5f116ad1
+[cs] sub_701c00bd #4 ret=0x701239cf esp 0x05feea98->0x05feeaa0 (delta +8, esperado +8) esi 2a54c920->3fff0000 edi 2a5d4170->701c0175 ebx 00000000->5f116ad1
+--- [terr] Terrain (campo valido na entrada e na saida)
+[terr] sub_70126b50 #0 ret=0x70053417 this=0x2a54c920 [this]=0x703738c4 (Terrain) [this+0x1b0]=0x2a5653d0
+[terr] sub_701238c9 #0 this=0x2a54c920 [this]=0x703738c4 (Terrain) [this+0x1b0] in=0x2a5653d0 out=0x2a5653d0  esi 2a54c920->2a54c920
+--- [bal] AA4NULL
+[bal] MAPBAL=0 BALDBG=0
+[bal] AA4NULL=1 (sub_7000aa4c com this invalido vira no-op com log)
+[bal] AA4NULL #1 ret=0x7012ca50 this=0x00000000 esi=0x3b480009 -> no-op (esp=0x05fee950)
+--- faults
+376
+--- fatal
+[fatal] SIGSEGV addr=0x97ffbe00000  g_mem=0x97efbe00000 GSZ=0x100000000
+[fatal] guest eip=0x00000000 esp=0xfffffffd ebp=0x00000000
+[fatal] eax=ffffffe4 ebx=00000000 ecx=53078bf8 edx=00000000 esi=701f6cf6 edi=00000001
+    guest stack trace (esp=0xfffffffd):
+
+=== TER6 (SEHFIX2=1 AA4NULL=1 PRESSTOP=1, SEM CSREG) ===
+--- [pp] HB
+[pp] HB t=32.0s presents=1 swap=1 frames=0 begin=0(ok=0 ret0=0) end=0 eip=0x70568c85 | tid2383272 sw=1 dev=0
+[pp] HB t=202.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x00499374 | tid2383272 sw=351 dev=0
+--- [terr2] sondas no corpo liftado de sub_701238c9 (TER2, bin ter2) 
+[terr2] sub_70003521 esi=0x2a556c60 [esi]=0x703738c4 [esi+0x1b0]=0x2a56f710 esp=0x05feeaa0
+[terr2] sub_70003521 esi=0x2a556c60 [esi]=0x703738c4 [esi+0x1b0]=0x2a56f710 esp=0x05feeaa0
+[terr2] sub_701c00bd esi=0x3fff0000 [esi]=0x00000000 [esi+0x1b0]=0x00000000 esp=0x05feeaa0  <<< ESI MUDOU
+[terr2] sub_70003521 esi=0x3fff0000 [esi]=0x00000000 [esi+0x1b0]=0x00000000 esp=0x05feeaa0  <<< ESI MUDOU
+--- faults
+390
+--- fatal
+[fatal] SIGSEGV addr=0xa20f7800000  g_mem=0xa1ff7800000 GSZ=0x100000000
+[fatal] guest eip=0x00000000 esp=0xfffffffd ebp=0x00000000
+[fatal] eax=ffffffe4 ebx=00000000 ecx=53078bf8 edx=00000000 esi=701f6cf6 edi=00000001
+    guest stack trace (esp=0xfffffffd):

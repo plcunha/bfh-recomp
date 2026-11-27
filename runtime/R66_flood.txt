@@ -1,0 +1,17 @@
+[flood-run] listener em ~27900 ms
+[flood] cliente 42485, enviando 200 datagramas de 16 B
+[flood] enviados em 2 ms; fila: ('00000000:0002EE00', '58043283')
+[flood] fila zerada em 2275 ms; fila final: ('00000000:00000000', '58043283')
+[flood] ecos distintos recebidos: 200/200
+[netpump] t=146363891ms rx #29 17 B de 127.0.0.1:42485 hex 464c2d30303030303032382d7878787878
+[netpump] tx echo 17 B -> 127.0.0.1:42485 send=1 contador+0x5c 28->29
+[netpump] t=146363891ms rx #30 17 B de 127.0.0.1:42485 hex 464c2d30303030303032392d7878787878
+[netpump] tx echo 17 B -> 127.0.0.1:42485 send=1 contador+0x5c 29->30
+[netpump] t=146363891ms rx #31 17 B de 127.0.0.1:42485 hex 464c2d30303030303033302d7878787878
+[netpump] tx echo 17 B -> 127.0.0.1:42485 send=1 contador+0x5c 30->31
+[netpump] t=146363891ms rx #32 17 B de 127.0.0.1:42485 hex 464c2d30303030303033312d7878787878
+[netpump] tx echo 17 B -> 127.0.0.1:42485 send=1 contador+0x5c 31->32
+[netpump] t=146364159ms rx #100 17 B de 127.0.0.1:42485 hex 464c2d30303030303039392d7878787878
+[netpump] tx echo 17 B -> 127.0.0.1:42485 send=1 contador+0x5c 99->100
+[netpump] t=146365582ms rx #200 17 B de 127.0.0.1:42485 hex 464c2d30303030303139392d7878787878
+[netpump] tx echo 17 B -> 127.0.0.1:42485 send=1 contador+0x5c 199->200

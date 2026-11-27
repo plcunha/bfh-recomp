@@ -1,0 +1,217 @@
+--- ../t_2d4474e4/pool_swfnat.c	2026-11-27 05:07:37.071237282 -0300
++++ /root/bfh-work/bfh-runtime/pool_swfnat.c	2026-11-27 05:46:38.572828138 -0300
+@@ -375,6 +375,178 @@
+     if (orig_mml) orig_mml(c);
+ }
+ 
++/* ==================================================================== */
++/* card t_7b321ef6 -- quem mata o servico de timer do ActionScript       */
++/* depois de adv=4 (o setInterval do login para de rodar)                */
++/*                                                                       */
++/* ESTATICO (SwiffPlayer.dll; runtime = RVA + 0x60500000):               */
++/*  0x7059887a = O SERVICO de intervalos.  Chamado em TODO frame por     */
++/*      movie::advance 0x70598ae0, nos dois call sites 0x70598d3a e      */
++/*      0x70598d4b.  Itera o registro GLOBAL 0x7064b76c (= RVA           */
++/*      0x1014b76c) com begin 0x705985ef / deref 0x705980bd / incr       */
++/*      0x7059807d / cmp 0x705980e8, e dispara quando                    */
++/*      movie_time[this+0x24] - ent[0x38] > ent[0x34]/1000.0 (ou quando  */
++/*      ent[0x38]==0, o primeiro disparo).                               */
++/*      O [obj+0x2810] NAO e' o registro: e' ponteiro para o objeto vivo */
++/*      do filme (vt 0x70605e2c); o registro de intervalos e' global.    */
++/*  0x705980bd = deref do iterador: so' e' chamado de dentro de          */
++/*      0x7059887a (2 call sites) -> cada chamada = 1 entrada visitada.  */
++/*  0x70569008 = "valor -> funcao AS"; o caminho de DISPARO chama com    */
++/*      retorno 0x7059898b (qualquer outro retorno e' outro uso).        */
++/*  0x70587526 / 0x70587559 = os dois formatadores do log do player      */
++/*      (tail-call para o callback do host em [0x7064b444]).  Todo       */
++/*      diagnostico/erro do AVM1 passa por aqui.                         */
++/*                                                                       */
++/* SWFIVX=1 liga os 5 wrappers (symbol rename no shard + corpo _lifted). */
++/* ==================================================================== */
++extern void sub_7059887a_lifted(CPU *c);   /* servico de intervalos     */
++extern void sub_705980bd_lifted(CPU *c);   /* deref do iterador         */
++extern void sub_70569008_lifted(CPU *c);   /* valor -> funcao AS        */
++extern void sub_70587526_lifted(CPU *c);   /* log printf-like do player */
++extern void sub_70587559_lifted(CPU *c);   /* log string do player      */
++
++static int  g_ivx_on = -1;
++static long g_ivx_svc, g_ivx_vis, g_ivx_fire, g_ivx_fire0, g_ivx_aslog;
++static long g_ivx_ascall;
++static long g_ivx_lines;
++static uint32_t g_ivx_movie;
++static int  g_ivx_det;              /* frame detalhado (setado no servico) */
++
++static float ivx_f32(uint32_t a, uint32_t o) {
++    return (a && mem_is_committed(a + o)) ? *(float *)(g_mem + a + o) : 0.0f;
++}
++static int ivx_want(long a) {
++    if (a <= 10) return 1;
++    if (a == 12 || a == 16 || a == 20 || a == 24 || a == 32 || a == 40 ||
++        a == 60 || a == 80 || a == 100) return 1;
++    return (a % 400) == 0;
++}
++
++/* 0x705980bd -- visitou uma entrada do registro */
++void sub_705980bd(CPU *c) {
++    uint32_t e;
++    sub_705980bd_lifted(c);
++    e = c->eax;
++    g_ivx_vis++;
++    if (!g_ivx_det || g_ivx_lines > 3000) return;
++    {
++        float mt = ivx_f32(g_ivx_movie, 0x24u);
++        float iv = ivx_f32(e, 0x34u), last = ivx_f32(e, 0x38u);
++        int due = (last == 0.0f) || ((mt - last) > iv / 1000.0f);
++        uint32_t cb = sn_dw(e, 0x10u);
++        g_ivx_lines++;
++        fprintf(stderr, "[ivd] adv=%ld ent=0x%08x id=%u f4=0x%08x f8=0x%08x "
++                        "tgt=0x%08x tvt=0x%08x t8vt=0x%08x t2810=0x%08x "
++                        "cb=0x%08x cbvt=0x%08x argc=%d iv=%.4f "
++                        "last=%.6f mt=%.6f elapsed=%.6f due=%d\n",
++                g_adv_n, e, sn_dw(e, 0), sn_dw(e, 4u), sn_dw(e, 8u),
++                sn_dw(e, 0xcu), sn_dw(sn_dw(e, 0xcu), 0), sn_dw(sn_dw(e, 0xcu), 8u),
++                sn_dw(sn_dw(e, 0xcu), 0x2810u),
++                cb, (cb && mem_is_committed(cb)) ? sn_dw(cb, 0) : 0,
++                (int)sn_dw(e, 0x20u), (double)iv, (double)last, (double)mt,
++                (double)(mt - last), due);
++        fflush(stderr);
++    }
++}
++
++/* 0x7059887a -- o servico em si */
++void sub_7059887a(CPU *c) {
++    long d0 = g_ivx_vis, f0 = g_ivx_fire;
++    uint32_t mv = c->ecx;
++    g_ivx_svc++;
++    g_ivx_movie = mv;
++    g_ivx_det = ivx_want(g_adv_n) && g_ivx_lines <= 3000;
++    if (g_ivx_det) {
++        uint32_t t = sn_dw(mv, 0x2810u);
++        g_ivx_lines++;
++        fprintf(stderr, "[ivsvc] #%ld adv=%ld movie=0x%08x mvt=0x%08x mt=%.6f sub2810=0x%08x "
++                        "s[0]=0x%08x s[4]=0x%08x s[8]=0x%08x s[c]=0x%08x "
++                        "m2800=0x%08x m2814=0x%08x m2818=0x%08x\n",
++                g_ivx_svc, g_adv_n, mv, sn_dw(mv, 0), (double)ivx_f32(mv, 0x24u), t,
++                sn_dw(t, 0), sn_dw(t, 4u), sn_dw(t, 8u), sn_dw(t, 0xcu),
++                sn_dw(mv, 0x2800u), sn_dw(mv, 0x2814u), sn_dw(mv, 0x2818u));
++        fflush(stderr);
++    }
++    sub_7059887a_lifted(c);
++    if (g_ivx_det) {
++        g_ivx_lines++;
++        fprintf(stderr, "[ivsvc]   -> visitas=%ld disparos=%ld%s\n",
++                g_ivx_vis - d0, g_ivx_fire - f0,
++                (g_ivx_fire - f0) > 0 ? " (FOGO)" : "");
++        fflush(stderr);
++    }
++    if ((g_adv_n % 200) == 0) {
++        fprintf(stderr, "[ivsvc] resumo adv=%ld svc=%ld vis=%ld fire=%ld "
++                        "fire_sem_fn=%ld ascall=%ld | setint=%ld clrint=%ld "
++                        "upd=%ld state=%ld err=%ld complete=%ld aslog=%ld\n",
++                g_adv_n, g_ivx_svc, g_ivx_vis, g_ivx_fire, g_ivx_fire0, g_ivx_ascall,
++                g_setint_n, g_clrint_n,
++                g_nat4[0], g_nat4[1], g_nat4[2], g_nat4[3], g_ivx_aslog);
++        fflush(stderr);
++    }
++}
++
++/* 0x70569008 -- valor -> funcao AS; ret==0x7059898b = caminho de disparo */
++static mod_fn orig_ivx_call;
++static uint32_t g_ivx_fn;
++static void sn_ivx_call(CPU *c) {
++    if (g_ivx_fn && c->ecx == g_ivx_fn) {
++        g_ivx_ascall++;
++        if (g_ivx_ascall <= 60 || (g_ivx_ascall % 500) == 0) {
++            fprintf(stderr, "[ivd]   AS-CALL #%ld adv=%ld fn=0x%08x\n",
++                    g_ivx_ascall, g_adv_n, g_ivx_fn);
++            fflush(stderr);
++        }
++    }
++    if (orig_ivx_call) orig_ivx_call(c);
++}
++static void ivx_watch_call(uint32_t fnobj) {
++    uint32_t vt, tgt;
++    if (orig_ivx_call || !fnobj || !mem_is_committed(fnobj)) return;
++    vt = MR32(fnobj);
++    if (!vt || !mem_is_committed(vt + 0xcu)) return;
++    tgt = MR32(vt + 0xcu);
++    if (!tgt) return;
++    orig_ivx_call = module_fn_at(tgt);
++    if (!orig_ivx_call) {
++        fprintf(stderr, "[ivd]   invoke vt[0xc]=0x%08x SEM corpo liftado\n", tgt);
++        return;
++    }
++    module_watch(tgt, sn_ivx_call);
++    fprintf(stderr, "[ivd]   watch da invocacao AS: fnobj=0x%08x vt=0x%08x vt[0xc]=0x%08x\n",
++            fnobj, vt, tgt);
++    fflush(stderr);
++}
++void sub_70569008(CPU *c) {
++    uint32_t ret = mem_is_committed(c->esp) ? MR32(c->esp) : 0;
++    sub_70569008_lifted(c);
++    if (ret == 0x7059898bu) {
++        g_ivx_fire++;
++        if (!c->eax) g_ivx_fire0++;
++        else { g_ivx_fn = c->eax; ivx_watch_call(c->eax); }
++        if (g_ivx_det && g_ivx_lines <= 3000) {
++            g_ivx_lines++;
++            fprintf(stderr, "[ivd]   DISPARO adv=%ld fn=0x%08x%s\n",
++                    g_adv_n, c->eax, c->eax ? "" : " (SEM FUNCAO AS)");
++            fflush(stderr);
++        }
++    }
++}
++
++/* 0x70587526 / 0x70587559 -- funil do log do player (todo erro do AVM1) */
++static void ivx_aslog(CPU *c, const char *tag) {
++    uint32_t f = sn_dw(c->esp, 4u);
++    const char *s = (f && mem_is_committed(f)) ? (const char *)(g_mem + f) : "";
++    g_ivx_aslog++;
++    if (g_ivx_aslog <= 200) {
++        fprintf(stderr, "[aslog] %s adv=%ld ret=0x%08x fmt=\"%s\"\n",
++                tag, g_adv_n, sn_dw(c->esp, 0), s);
++        fflush(stderr);
++    }
++}
++void sub_70587526(CPU *c) { sub_70587526_lifted(c); ivx_aslog(c, "fmt"); }
++void sub_70587559(CPU *c) { sub_70587559_lifted(c); ivx_aslog(c, "str"); }
++
+ void lp_swfnat_init(void) {
+     int want_tick = 0, want_nat = 0;
+     want_tick = sn_on(&g_tick_on, "SWFTICK");
+@@ -383,6 +555,7 @@
+         && !sn_on(&g_int_on, "SWFINT") && !sn_on(&g_spr_on, "SWFSPR")
+         && !sn_on(&g_nat4_on, "SWFNAT4") && !sn_on(&g_adv2_on, "SWFADV2")
+         && !sn_on(&g_dt_on, "DTTRACE")
++        && !sn_on(&g_ivx_on, "SWFIVX")
+         && !sn_on(&g_clk_on, "DTCLOCK") && !sn_on(&g_gate_on, "SWFGATE")
+         && !sn_on(&g_vclk_on, "VCLKTICK")) return;
+     /* os knobs novos precisam do tick (instalam no mesmo ponto tardio) */
+@@ -392,6 +565,12 @@
+     if (sn_on(&g_nat4_on, "SWFNAT4")) want_tick = 1;
+     if (sn_on(&g_adv2_on, "SWFADV2")) want_tick = 1;
+     if (sn_on(&g_dt_on, "DTTRACE")) want_tick = 1;
++    if (sn_on(&g_ivx_on, "SWFIVX")) {
++        want_tick = 1;
++        fprintf(stderr, "[ivx] wrappers: servico 0x7059887a, deref 0x705980bd, "
++                        "fn-as 0x70569008, log 0x70587526/0x70587559\n");
++        fflush(stderr);
++    }
+     { const char *e = getenv("DTFIX");
+       if (e && *e) { g_dtfix_on = 1; g_dtfix_val = strtod(e, 0);
+           fprintf(stderr, "[dtfix] dt forcado para %.9f s em 0x4c570c\n", g_dtfix_val);
+@@ -561,10 +740,12 @@
+     if (orig_spr) orig_spr(c);
+ }
+ 
+-/* 4 nativos do bloco de login, contagem por assinatura (card t_8cfebf32) */
++/* 4 nativos do bloco de login, contagem por assinatura (card t_8cfebf32)
++ * (card t_7b321ef6: o cap de impressao era 3 -> "o poll so chama 3x" era
++ *  artefato do probe, nao medicao.  Agora imprime ate 400 e depois 1 a cada 500.) */
+ static void sn_nat4_hit(int i, CPU *c) {
+     g_nat4[i]++;
+-    if (g_nat4[i] <= 3)
++    if (g_nat4[i] <= 400 || (g_nat4[i] % 500) == 0)
+         fprintf(stderr, "[swfnat4] HIT %d #%ld adv=%ld\n", i, g_nat4[i], g_adv_n);
+     if (g_nat4_orig[i]) g_nat4_orig[i](c);
+ }

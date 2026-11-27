@@ -1,0 +1,23 @@
+[netlisten] NETLISTEN=2: 0x826ee5 (vt+0x10 do network server, stub push9/ret0xc) substituido pelo bind UDP real
+[netpump] NETPUMP=1: pump no gameserver vt+0xc (0x4f0345) -- recv do engine (0x831734, vt+0x0c) -> peer -> send do engine (0x831671, vt+0x08)
+[netlisten] vt+0x10 (0x826ee5) self=0x122a99b0 portPtr=0x01174b4c port=18567 (cfg 18567) dedicated=1 -> udp 0.0.0.0:18567 (host fd 8, guest handle 0x5a0c0014)
+[netlisten] transporte do engine: vtable=0x00e6e060 socket=0x5a0c0014 local=+0x38 porta(ntohs)=18567 objeto=0x122aa070 em netserver+0x45c
+[netpump] buffer de datagrama no heap do engine: 0x122aa420 (0x800 B)
+[netpump] hb t=146132480ms chamadas=200 busy=0 datagramas=0 respostas=0 peers=0 fila=0
+[netpump] t=146134927ms rx #1 5 B de 127.0.0.1:38444 (peer novo) hex 5236362d30
+[netpump] tx echo 5 B -> 127.0.0.1:38444 send=1 contador+0x5c 0->1
+[netpump] t=146135439ms rx #2 5 B de 127.0.0.1:38444 hex 5236362d31
+[netpump] tx echo 5 B -> 127.0.0.1:38444 send=1 contador+0x5c 1->2
+[netpump] t=146135697ms rx #3 5 B de 127.0.0.1:38444 hex 5236362d32
+[netpump] tx echo 5 B -> 127.0.0.1:38444 send=1 contador+0x5c 2->3
+[netpump] t=146136251ms rx #4 5 B de 127.0.0.1:38444 hex 5236362d33
+[netpump] tx echo 5 B -> 127.0.0.1:38444 send=1 contador+0x5c 3->4
+[netpump] t=146136751ms rx #5 5 B de 127.0.0.1:38444 hex 5236362d34
+[netpump] tx echo 5 B -> 127.0.0.1:38444 send=1 contador+0x5c 4->5
+[netpump] hb t=146151088ms chamadas=400 busy=0 datagramas=5 respostas=5 peers=1 fila=0
+[netpump] hb t=146157476ms chamadas=600 busy=0 datagramas=5 respostas=5 peers=1 fila=0
+[netpump] hb t=146163745ms chamadas=800 busy=0 datagramas=5 respostas=5 peers=1 fila=0
+[netpump] hb t=146170146ms chamadas=1000 busy=0 datagramas=5 respostas=5 peers=1 fila=0
+[netpump] hb t=146176574ms chamadas=1200 busy=0 datagramas=5 respostas=5 peers=1 fila=0
+[netpump] hb t=146182865ms chamadas=1400 busy=0 datagramas=5 respostas=5 peers=1 fila=0
+[netpump] hb t=146189256ms chamadas=1600 busy=0 datagramas=5 respostas=5 peers=1 fila=0

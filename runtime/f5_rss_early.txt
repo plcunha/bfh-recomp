@@ -1,0 +1,17 @@
+t=14s rss=479512 
+t=15s rss=496752 
+t=16s rss=505936 
+t=17s rss=510936 
+t=18s rss=514676 
+t=19s rss=518348 
+t=20s rss=522152 
+t=21s rss=556588 
+t=22s rss=560796 
+t=23s rss=561680 
+t=24s rss=562296 present=60
+t=25s rss=562916 present=60
+t=26s rss=563528 present=60
+t=27s rss=564232 present=120
+t=28s rss=564816 present=120
+t=29s rss=565388 present=180
+t=30s rss=565960 present=180

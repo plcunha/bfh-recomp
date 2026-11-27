@@ -1,0 +1,57 @@
+# Rodadas do card t_f0fe5666 (1 writer, flock /tmp/bfh_run.lock)
+
+Script: `/root/bfh-work/bfh-runtime/R_21E7315F_pair.sh` (TAG, BIN, CLIT, SRVT, MATCH, EXTRA,
+BFH_CMDLINE, GLDUMP, FORCEJOIN/FJAT/FJSRV). Servidor fake: `R100_server.py` (UDP 18567) com o SCRIPT
+padrão do script (ACCEPT, +0.5 s type=3, +1.0 s type=5, +1.5 s type=9).
+
+Binário desta série: **`/tmp/bfh-presstop`** (`OUT=/tmp/bfh-presstop RT=/tmp/bfhrt4 ./build_f3d.sh`,
+incremental; `strings` mostra os marcadores `[pp] LOAD entry`). Referência: **`/tmp/bfh-gate65`**.
+`python/bf2/__init__.py` md5 **`612c22961dcc64fd13ed129175d6c4f7`** (intacto, verificado antes e depois).
+
+## PP0 — fumaça do instrumento (30 s, descartada)
+`TAG=PP0 BIN=/tmp/bfh-presstop EXTRA="PRESSTOP=1" CLIT=30 SRVT=45` — 1ª versão do heartbeat usava
+`nanosleep` relativo e imprimiu 5,7 M linhas (o runtime interrompe o sleep com sinais). Corrigido para
+`clock_nanosleep(..., TIMER_ABSTIME)` + teto de 600 linhas + só depois do 1º frame/present.
+
+## PP2 — 600 s, PRESSTOP (com SRVDBG, que só imprime)
+`TAG=PP2 BIN=/tmp/bfh-presstop CLIT=600 SRVT=640 MATCH=/tmp/match_pp2 EXTRA="FLOWEV=1 NOTIFY=1
+FLOWDRIVE=1 SLOGIN=POCHero PRESSTOP=1 SRVDBG=1" GLDUMP=700,800,1200,1600`
+presents 12 340 · **sem** level zip · faults 3 874 · HB: frames==begin==end, ret0=0, tid único sw=dev0.
+PNGs 700/800/1200/1600 = `1cfe5fedfdc973ec464a528e0207898d`.
+
+## PP3 — 600 s, PRESSTOP + CIGATE/CICLI/WRFIELD/ARCHDBG
+`TAG=PP3 ... EXTRA="FLOWEV=1 NOTIFY=1 FLOWDRIVE=1 SLOGIN=POCHero PRESSTOP=1 SRVDBG=1 CIGATE=1 CICLI=1
+WRFIELD=1 ARCHDBG=1" GLDUMP=700,800,1400,2000`
+presents 15 000 · sem level zip · faults 3 556 · 249 batidas com t>100 s, 1 única "violação"
+(`ok=9577` vs `begin=9578`, leitura no meio da contagem): beginRender/endRender acompanham o Present.
+PNG 700/800/1400 = `1cfe5fed…`; **2000 = `2693ba3230745f5fc41b39f79d815d4e`** (598 px de texto em
+(532,297)-(592,310), resto idêntico).
+
+## PP4 — 600 s, BINÁRIO ORIGINAL /tmp/bfh-gate65, extras idênticos ao GATE3
+`TAG=PP4 BIN=/tmp/bfh-gate65 CLIT=600 SRVT=640 MATCH=/tmp/match_pp4 EXTRA="FLOWEV=1 NOTIFY=1
+FLOWDRIVE=1 SLOGIN=POCHero" GLDUMP=700,800,1400,2000`
+presents **15 120**, sem level zip, faults 3 555. Reproduz o "não para" — o congelamento natural do
+GATE3 é raro (1 em 4 rodadas desta config).
+
+## PP7 — MEDIDA principal: FORCEJOIN determinístico + PRESSTOP + LOADDBG
+`TAG=PP7 BIN=/tmp/bfh-presstop CLIT=900 SRVT=940 MATCH=/tmp/match_pp7 FORCEJOIN=1 FJAT=400 FJSRV=350
+FORCEJOIN_QUIT=0 EXTRA="FLOWEV=1 NOTIFY=1 FLOWDRIVE=1 SLOGIN=POCHero PRESSTOP=1 LOADDBG=1"
+GLDUMP=380,400,500,700,1000,1400`
+`[forcejoin] fase SERVIDOR: 0x408d3b this=0x1003ed50 (dispatch 350)` → `LOAD entry Game::loadLevel
+level="seaside_skirmish"` → `LOAD entry LevelManager::startLevel level="Levels/seaside_skirmish/"` →
+`LOAD exit startLevel al=1` → `LOAD exit loadLevel al=1` → **presents congela em 351** (52 batidas,
+104 s, `frames=349 begin=348 end=348`, tid único sw=351 dev=0) → 1 164 `.con` distintos na janela →
+**SIGSEGV addr=g_mem+0x100000000 eip=0x009252e1** (rc=139). faults **27 000** (`[faulttotal]`; o log imprime 7 374 linhas de `[fatal] host fault` e depois
+agrega) — **> 5 000 ⇒ rodada NÃO vale como rodada de gate**, só como medida do mecanismo.
+
+## PP8 — CONTROLE do PP7: binário ORIGINAL, sem instrumentação
+`TAG=PP8 BIN=/tmp/bfh-gate65 CLIT=600 SRVT=640 MATCH=/tmp/match_pp8 FORCEJOIN=1 FJAT=400 FJSRV=350
+FORCEJOIN_QUIT=0 EXTRA="FLOWEV=1 NOTIFY=1 FLOWDRIVE=1 SLOGIN=POCHero" GLDUMP=380,400,500`
+presents param em **340** (último `[census]`) e não voltam em 600 s · **42 000 host faults**
+(`[faulttotal]`, 2 rips concentram a maior parte; o log imprime 8 702 linhas de fault e depois só
+agrega) · `setLocalPlayer(0x4f5290)` chamado com `arg=0x009252e1/0x00925348/0xffffffff` · rc=124.
+⇒ a tempestade e o alvo bogado **não são da instrumentação**.
+
+## Não usadas
+PP1 (40 s, fumaça) e PP5/PP6 (canceladas antes de rodar: PP5 seria redundante com PP7; PP6 usava o
+binário antes dos prints `LOAD entry`).

@@ -1,0 +1,121 @@
+# t_66480621 — evidencia bruta (rodadas CT1..CT7)
+
+## binarios
+9added552322b1441ec353c9afcd682a  /tmp/bfh-cicli2
+ad4023cc48ba32f36a724236ac63ac1c  /tmp/bfh-cicli3
+d7ebf06a65163891e20a123cbde44c30  /tmp/bfh-cicli4
+612c22961dcc64fd13ed129175d6c4f7  /root/bfh-work/poc/game/python/bf2/__init__.py
+
+## fontes
+1de4893b5a1074a51059dd078f3f93d3  pool_local_probe.c
+0fc9050226c848adc61b9b11bbdb3c61  build_f3d.sh
+ab203b2aeb1c07cbbc2080570a0d3f54  R_66480621_pair.sh
+
+## CT2 (/tmp/bfh-cicli2, CICLI=1) — [ci] completo
+[ci] CICLI armed: simbolos diretos 0x66fe36/0x66ff61/0x66fc9f/0x66fba4/0x670bdc ocupados | cb=1 s23=1 s2=1
+[ci] ctor 0x66fe36 #1 parent=0x1004b870 -> obj=0x1bd300b0 vt=0x00dd3c1c vec=0 [+0x38]=0xffffffff ret=0x004b5538
+
+## CT2 [wf]
+[wf] WRFIELD armed: 0x6b7179=0x5ad05ade2d9c 0x4e3d86=0x5ad05636d5d6 0x6b4751=0x5ad0529adb7b
+[wf] spawn-deserializer 0x4e3d86 #1 this=0x1caa9a38 a1=0x10040378("POCHero") a2=0x00000000 ret=0x004e59ca
+[wf] spawn-deserializer 0x4e3d86 #1 -> eax=0x000000ff (255) | applySpawnData #0 | [+0x164]=0xffffffff
+
+## CT2 census
+  [census] present 760: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 780: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 800: draws=46 shader=0 ff=46 ui=45 lines=1 rt=0 tris=1106 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+
+## CT2 host faults
+99543
+[faulttotal] 174000 host faults ate agora, 32 rip(s) distintos: 0x5ad06bb609f2 x1 0x5ad05e46fa8d x430 0x5ad04fb9d3b4 x1 0x5ad05f0cdc77 x1
+
+## CT4 (/tmp/bfh-cicli3, CIFORCE=1) — gate medido no 0x4e3d86 natural
+[wf] WRFIELD armed: 0x6b7179=0x61862bd40d9c 0x4e3d86=0x6186272cb5d6 0x6b4751=0x61862390bb7b
+[ci] CICLI armed: simbolos diretos 0x66fe36/0x66ff61/0x66fc9f/0x66fba4/0x670bdc ocupados | cb=1 s23=1 s2=1
+[forcejoin] FORCEJOIN=1: getter de bool 0x8570dc interceptado (GSIsServer -> 0); 0x408d3b sera' chamado em FORCEJOIN_AT
+[ci] ctor 0x66fe36 #1 parent=0x1004b870 -> obj=0x1bd300b0 vt=0x00dd3c1c vec=0 [+0x38]=0xffffffff ret=0x004b5538
+[forcejoin] fase SERVIDOR: 0x408d3b this=0x1003ed50 (dispatch 800)
+[wf] spawn-deserializer 0x4e3d86 #1 this=0x1caa9a38 a1=0x10040378("POCHero") a2=0x00000000 ret=0x004e59ca
+[ci] force: EABackend=0x1004b870 ci=0x1bd300b0 vec=0 [+0x38]=0xffffffff | eb.state+0x180=0x00000000 +0x184=0 +0x19c=0x00000000 +0x1b8=0x00000000 +0x1d4=0x00000000
+[ci] force: fonte eb+0x188 sem vtable valida (vt=0x00000000)
+[ci] force: fonte eb+0x1a4 sem vtable valida (vt=0x00000000)
+[ci] force: final vec=0 [+0x38]=0xffffffff
+[wf] spawn-deserializer 0x4e3d86 #1 -> eax=0x000000ff (255) | applySpawnData #0 | [+0x164]=0xffffffff
+[forcejoin] fase SERVIDOR -> eax=0x45da0101 al=1 [0x116e390]=0x1caa9990
+
+## CT6 (/tmp/bfh-cicli4, CISTATE) — handler do EABackend
+[ci] CICLI armed: simbolos diretos 0x66fe36/0x66ff61/0x66fc9f/0x66fba4/0x670bdc ocupados | cb=1 s23=1 s2=1
+[ci] EABackend-hook 0x4b4077 #1 eb=0x1004b870 evt.a=0x464f5742 evt.b=0x526c6c75 | state+0x180=0x00000000 +0x184=0 +0x19c=0x00000000 +0x1b8=0x00000000 +0x1d4=0x00000000 | ci.vec=4294967295
+[ci] EABackend-hook 0x4b4077 #2 eb=0x1004b870 evt.a=0x711d2800 evt.b=0x00000000 | state+0x180=0x00000000 +0x184=0 +0x19c=0x00000000 +0x1b8=0x00000000 +0x1d4=0x00000000 | ci.vec=4294967295
+[ci] EABackend-hook 0x4b4077 #3 eb=0x1004b870 evt.a=0x71201f10 evt.b=0x00000000 | state+0x180=0x00000000 +0x184=0 +0x19c=0x00000000 +0x1b8=0x00000000 +0x1d4=0x00000000 | ci.vec=4294967295
+[ci] EABackend-hook 0x4b4077 #4 eb=0x1004b870 evt.a=0x71201f90 evt.b=0x00000000 | state+0x180=0x00000000 +0x184=0 +0x19c=0x00000000 +0x1b8=0x00000000 +0x1d4=0x00000000 | ci.vec=4294967295
+[ci] EABackend-hook 0x4b4077 #5 eb=0x1004b870 evt.a=0x71201fd0 evt.b=0x00000000 | state+0x180=0x00000000 +0x184=0 +0x19c=0x00000000 +0x1b8=0x00000000 +0x1d4=0x00000000 | ci.vec=4294967295
+[ci] EABackend-hook 0x4b4077 #6 eb=0x1004b870 evt.a=0x71202010 evt.b=0x00000000 | state+0x180=0x00000000 +0x184=0 +0x19c=0x00000000 +0x1b8=0x00000000 +0x1d4=0x00000000 | ci.vec=4294967295
+[ci] EABackend-hook 0x4b4077 #7 eb=0x1004b870 evt.a=0x71202050 evt.b=0x00000000 | state+0x180=0x00000000 +0x184=0 +0x19c=0x00000000 +0x1b8=0x00000000 +0x1d4=0x00000000 | ci.vec=4294967295
+[ci] EABackend-hook 0x4b4077 #8 eb=0x1004b870 evt.a=0x71202080 evt.b=0x00000000 | state+0x180=0x00000000 +0x184=0 +0x19c=0x00000000 +0x1b8=0x00000000 +0x1d4=0x00000000 | ci.vec=4294967295
+[ci] ctor 0x66fe36 #1 parent=0x1004b870 -> obj=0x1bd300b0 vt=0x00dd3c1c vec=0 [+0x38]=0xffffffff ret=0x004b5538
+[ci] EABackend-hook 0x4b4077 #1200 eb=0x1004b870 evt.a=0x00000000 evt.b=0x008ae01d | state+0x180=0x00000000 +0x184=0 +0x19c=0x00000000 +0x1b8=0x00000000 +0x1d4=0x00000000 | ci.vec=0
+[ci] force: EABackend=0x1004b870 ci=0x1bd300b0 vec=0 [+0x38]=0xffffffff | eb.state+0x180=0x00000000 +0x184=0 +0x19c=0x00000000 +0x1b8=0x00000000 +0x1d4=0x00000000
+[ci] force: fonte eb+0x188 sem vtable valida (vt=0x00000000)
+[ci] force: fonte eb+0x1a4 sem vtable valida (vt=0x00000000)
+[ci] force: final vec=0 [+0x38]=0xffffffff
+
+## CT6 [wf] + census + faults
+[wf] WRFIELD armed: 0x6b7179=0x57185c902d9c 0x4e3d86=0x571857e8d5d6 0x6b4751=0x5718544cdb7b
+[wf] spawn-deserializer 0x4e3d86 #1 this=0x1caa9a38 a1=0x10040378("POCHero") a2=0x00000000 ret=0x004e59ca
+[wf] spawn-deserializer 0x4e3d86 #1 -> eax=0x000000ff (255) | applySpawnData #0 | [+0x164]=0xffffffff
+  [census] present 760: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 780: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 800: draws=46 shader=0 ff=46 ui=45 lines=1 rt=0 tris=1062 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+121842
+[faulttotal] 196000 host faults ate agora, 32 rip(s) distintos: 0x57186d681060 x1 0x57185ff8fa8d x429 0x5718516bd3b4 x1 0x571860bee2e5 x1
+
+## CT7 FAULTSTOP (atribuicao dos host faults)
+[faultstop] same host rip 0x568b9d16ffb4 faulted 1500 times (fault addr=0x7454240e5000) -- guest is spinning on a bad pointer
+    guest stack trace (esp=0x05fee874):
+      [ 0] +0x0004  return 0x701bf2e5   (renddx9.dll sub_701bf22d + 0xb8)
+      [ 1] +0x0010  return 0x701bf2e5   (renddx9.dll sub_701bf22d + 0xb8)
+      [ 2] +0x018c  return 0x702a2e7f   (renddx9.dll sub_702a2e7f + 0x0)
+      [ 3] +0x020c  return 0x701262bb   (renddx9.dll sub_70125f2e + 0x38d)
+      [ 4] +0x0230  return 0x006e6961   (sub_006e6943 + 0x1e)
+      [ 5] +0x025c  return 0x00800000   (sub_007fff75 + 0x8b)
+      [ 6] +0x0264  return 0x70297790   (renddx9.dll sub_70297790 + 0x0)
+      [ 7] +0x0270  return 0x701269ec   (renddx9.dll sub_701269c0 + 0x2c)
+      [ 8] +0x0278  return 0x70053252   (renddx9.dll sub_70047846 + 0xba0c)
+      [ 9] +0x036c  return 0x006b8987   (sub_006b8844 + 0x143)
+      [10] +0x03ec  return 0x00726567   (sub_007264e2 + 0x85)
+      [11] +0x0414  return 0x70278d48   (renddx9.dll sub_70278d48 + 0x0)
+      [12] +0x048c  return 0x00472f05   (sub_00472c98 + 0x26d)
+      [13] +0x0514  return 0x00bbefb6   (sub_00bbefad + 0x9)
+      [14] +0x0520  return 0x00410082   (sub_0040ffe6 + 0x9c)
+      [15] +0x0558  return 0x00810c75   (sub_00810c5b + 0x1a)
+      [16] +0x0564  return 0x00b00020   (sub_00a1982a + 0xe67f6)
+      [17] +0x0568  return 0x00811027   (sub_00811003 + 0x24)
+      [18] +0x0590  return 0x00ba266b   (sub_00ba2662 + 0x9)
+      [19] +0x05fc  return 0x00ba0150   (sub_00ba0147 + 0x9)
+      [20] +0x0604  return 0x00401445   (sub_004012ca + 0x17b)
+      [21] +0x0610  return 0x00402488   (sub_00402359 + 0x12f)
+      [22] +0x0630  return 0x0044e420   (sub_0044e3fb + 0x25)
+      [23] +0x0634  return 0x0044e4bb   (sub_0044e475 + 0x46)
+[faultstop] guest eip=0x701bfb8a esp=0x05fee874 ebp=0x05feea08 eax=46ce5000 ebx=00000000 ecx=46ce5000 edx=00000038 esi=0007306b edi=00000000
+[faultstop] host backtrace:
+/tmp/bfh-cicli4(+0x14e44c65)[0x568b92d2bc65]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x7454dd445330]
+/tmp/bfh-cicli4(+0x1f288fb4)[0x568b9d16ffb4]
+/tmp/bfh-cicli4(+0x14e76109)[0x568b92d5d109]
+/tmp/bfh-cicli4(+0x1e6c6053)[0x568b9c5ad053]
+/tmp/bfh-cicli4(+0x15928a05)[0x568b9380fa05]
+/tmp/bfh-cicli4(+0x14e240a6)[0x568b92d0b0a6]
+/tmp/bfh-cicli4(+0x1e9398c1)[0x568b9c8208c1]
+/tmp/bfh-cicli4(+0x14e240a6)[0x568b92d0b0a6]
+/tmp/bfh-cicli4(+0x65e00a5)[0x568b844c70a5]
+/tmp/bfh-cicli4(+0x14e93b82)[0x568b92d7ab82]
+/tmp/bfh-cicli4(+0x43f4e40)[0x568b822dbe40]
+/tmp/bfh-cicli4(+0x1ce0071)[0x568b7fbc7071]
+/tmp/bfh-cicli4(+0x489f570)[0x568b82786570]
+/tmp/bfh-cicli4(+0x396257e)[0x568b8184957e]
+/tmp/bfh-cicli4(+0x14e46797)[0x568b92d2d797]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca)[0x7454dd42a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x7454dd42a28b]
+/tmp/bfh-cicli4(+0x471515)[0x568b7e358515]
+[t47] epilogue ring dump (faultstop): 0 suspicious entries (of 0 calls), 0 total suspicious

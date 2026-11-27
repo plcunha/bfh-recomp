@@ -1,0 +1,17 @@
+[lat] listener em ~28800 ms
+[lat] cliente 127.0.0.1:55357
+[lat] /proc/net/udp antes: ('07', '00000000:00000000', '58013393')
+[lat] envio 0: fila zerou em 252.3 ms
+[lat]   resposta de ('127.0.0.1', 18567): b'LAT-0'
+[lat] envio 1: fila zerou em 218.0 ms
+[lat]   resposta de ('127.0.0.1', 18567): b'LAT-1'
+[lat] envio 2: fila zerou em 168.9 ms
+[lat]   resposta de ('127.0.0.1', 18567): b'LAT-2'
+[lat] envio 3: fila zerou em 286.7 ms
+[lat]   resposta de ('127.0.0.1', 18567): b'LAT-3'
+[lat] envio 4: fila zerou em 17.2 ms
+[lat]   resposta de ('127.0.0.1', 18567): b'LAT-4'
+[lat] envio 5: fila zerou em 244.3 ms
+[lat]   resposta de ('127.0.0.1', 18567): b'LAT-5'
+[lat] drenos medidos: 6/6  min=17.2 ms  max=286.7 ms
+[lat] fim

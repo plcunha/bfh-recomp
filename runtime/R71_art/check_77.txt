@@ -1,0 +1,25 @@
+log R71_art/sid77_ncmsg.log / dgram R71_art/sid77_dgram_1.bin (78 B)
+  chamadas do handler: 3
+    idx=341 site=0x0082b869 dst=0x05feea9c dstsz=32 src=0x05feec90 count=32 -> 0 dst: 00 ea fe 05 b0 56 b8 10
+    idx=341 site=0x0082b888 dst=0x05feea94 dstsz=4 src=0x05feebac count=4 -> 0 dst: 00 00 48 87
+    idx=341 site=0x0082b8df dst=0x05feeabc dstsz=32 src=0x1003f38c count=32 -> 0 dst: 6d 6f 64 73 2f 62 66 68
+  [OK] dispatcher: MSVCR90.dll!strncpy_s idx=341 nargs=0  [strncpy_s] import MSVCR90.dll!strncpy_s idx=341 nargs=0
+  [OK] as tres chamadas vem do import idx=341  ids=341,341,341
+  [OK] tres copias do montador 0x82b82f passam pelo handler
+  [OK] sites das tres copias dentro do montador 0x82b82f..0x82b9ad e distintos  0082b869,0082b888,0082b8df
+  [OK] as tres retornam 0
+  [OK] framing tipo 1 / hdr 1 / magic 0x1002 (12..43)  tipo=1 hdr=1 magic=0x00001002
+  [OK] campo #1 (4 B) comeca em 00  00 00 48 87
+  [OK] campo #2 (32 B) comeca em 00  00 ea fe 05 b0 56 b8 10 ...
+  [OK] campo #3 (32 B) = "mods/bfheroes"  6d 6f 64 73 2f 62 66 68 65 72 6f 65 73 00 00 01
+  [OK] campo #1 nao e' mais o 02 do lixo  00 00 48 87
+  [OK] campo #2 nao tem mais cabecalho de pilha e0 ea fe 05  00 ea fe 05
+  [OK] campo #3 nao e' mais lixo 8c ec fe 05  6d 6f 64 73
+  [OK] bloco1(frame ebp-0x50) == campo #2 do pacote
+  [OK] bloco2(frame ebp-0x30) == campo #3 do pacote
+  [OK] arg3dword(frame ebp-0x58) == campo #1 do pacote
+  [OK] ebp-0x50 copiado com dst[0]=00
+  [OK] ebp-0x58 copiado com dst[0]=00
+  [OK] ebp-0x30 copiado comecando em 6d 6f ("mo")
+
+RESULTADO: PASS (0 falhas)

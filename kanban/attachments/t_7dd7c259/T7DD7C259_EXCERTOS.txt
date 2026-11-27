@@ -1,0 +1,47 @@
+=== MAP2: primeira medicao do mapa quebrado (map=texto) ===
+[map] call #0 map=0x105f4158 hdr=0x105f41a0 size=0 root=0x105f41a0 hdr[0]=0x105f41a0 hdr[4]=0x105f41a0 hdr[8]=0x105f41a0 hdr+38=01 hdr+39=01 root+38=01 root+39=01 key=0x05fee58c "" sim=0 ok
+[map] summary calls=0 bad=0 forced=0 mapas=1
+[map] call #1 map=0x105f4158 hdr=0x105f41a0 size=1 root=0x105f4240 hdr[0]=0x105f4240 hdr[4]=0x105f4240 hdr[8]=0x105f4240 hdr+38=01 hdr+39=01 root+38=01 root+39=00 key=0x105f424c "" sim=1 ok
+[map] call #2 map=0x105f4158 hdr=0x105f41a0 size=1 root=0x105f4240 hdr[0]=0x105f4240 hdr[4]=0x105f4240 hdr[8]=0x105f4240 hdr+38=01 hdr+39=01 root+38=01 root+39=00 key=0x05fee6b8 "DrawShadowMapNV" sim=1 ok
+[map] summary calls=2000 bad=0 forced=0 mapas=20
+[map] summary calls=4000 bad=0 forced=0 mapas=23
+[map] call #4041 map=0x6562209c hdr=0xdeadbeef size=3735928559 root=0xdeadbeef hdr[0]=0xdeadbeef hdr[4]=0xdeadbeef hdr[8]=0xdeadbeef hdr+38=ee hdr+39=ee root+38=ee root+39=ee key=0x05feeab4 "Shared_SurroundingTerrain" sim=0 BAD=map+4 (_Myhead) fora de memoria
+[map]   parada: esi=0xdeadbeef edi=0xdeadbeef sim=0 why=map+4 (_Myhead) fora de memoria
+[map]   ultima linha .con: ""
+[map] TRANSICAO mapa=0x6562209c: saudavel ate call #-1, primeira descida quebrada em #4041
+
+=== MAP4: this de sub_70126b50 (heap) x this de sub_70126a0b (.rdata) ===
+[this2] THIS2DBG on
+[this2] sub_70126b50 #0 ret=0x70053417 this=0x2a554b90 HEAP/STACK [this]=0x703738c4 esp=0x05feeaec ebp=0x05feec90
+[this] sub_70126a0b #0 this=0x7036eaa8 [this]=0x7010543f [this+0x1b0]=0x65622074 (NAO COMMITADO) [this+0x25c]=0x70632e72
+
+=== MAP8: ENTRY + layout do __SEH_epilog + perda de callee-saved (sem MAPBAL) ===
+[reg] sub_701238c9 #0 ENTRY this=0x2a54ea90 esp=0x05feeae4 esi=0x2a54ea90 edi=0x7036eaa8 ebx=0x00000000
+[esp] __SEH_epilog ret=0x701239ea esp=0x05feea98 slots: 701239ea 701239e5 7d7d820d 7036eaa8 2a54ea90 00000000 00000000 00000000  (ebx=0x7d7d82c1 esi=0x00000000 edi=0x701c0175 ebp=0x05feeae0)
+[reg] sub_701238c9 #0 this=0x2a54ea90 esi 2a54ea90->7036eaa8 edi 7036eaa8->7d7d820d ebx 00000000->2a54ea90  <<< CALLEE-SAVED PERDIDO
+
+=== MAP9: com MAPBAL (=1) a perda de registrador DESAPARECE ===
+[reg] sub_701238c9 #0 ENTRY this=0x2a5593f0 esp=0x05feeae4 esi=0x2a5593f0 edi=0x7036eaa8 ebx=0x00000000
+[reg] sub_701238c9 #0 this=0x2a5593f0 esi 2a5593f0->2a5593f0 edi 7036eaa8->7036eaa8 ebx 00000000->00000000
+
+=== MAP10: this=NULL e delta +0 no ultimo call antes do epilogo ===
+[bal] MAPBAL=1 BALDBG=1
+[bal] sub_7000aa4c #3835 ret=0x701239e5 ecx(this)=0x00000000 esp 0x05feea9c->0x05feea9c (delta +0, esperado +4) obj(esi+8)=0x00000000 vt=0x00000000 m108=0x00000000 m10c=0x00000000
+[bal] sub_7000aa4c #3837 ret=0x7012ca50 ecx(this)=0x00000000 esp 0x05fee950->0x05fee950 (delta +0, esperado +4) obj(esi+8)=0x00000000 vt=0x00000000 m108=0x00000000 m10c=0x00000000
+
+=== MAP10: fatal ===
+[fatal] SIGSEGV addr=0x1494cc000000  g_mem=0x1493cc000000 GSZ=0x100000000
+[fatal] guest eip=0x00000000 esp=0xfffffffd ebp=0x00000000
+[fatal] eax=ffffffe4 ebx=00000000 ecx=53078bf8 edx=00000000 esi=701f6cf6 edi=00000001
+    guest stack trace (esp=0xfffffffd):
+[fatal] host backtrace:
+
+=== host faults por rodada ===
+MAP1 faults=368 png340=f3a177d8cddae706bdef22ede7c9df42
+MAP2 faults=376 png340=f3a177d8cddae706bdef22ede7c9df42
+MAP5 faults=379 png340=f3a177d8cddae706bdef22ede7c9df42
+MAP6 faults=376 png340=f3a177d8cddae706bdef22ede7c9df42
+MAP7 faults=378 png340=f3a177d8cddae706bdef22ede7c9df42
+MAP8 faults=373 png340=f3a177d8cddae706bdef22ede7c9df42
+MAP9 faults=376 png340=f3a177d8cddae706bdef22ede7c9df42
+MAP10 faults=385 png340=f3a177d8cddae706bdef22ede7c9df42

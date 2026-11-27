@@ -1,0 +1,20 @@
+[gate] knobs: NETLISTEN=2 NETPUMP=1  log: /tmp/R66_gate.log  timeout: 110s
+[gate] listener no 18567 em ~29200 ms
+[probe] t=1795442464341 cliente 127.0.0.1:38444
+[probe] ss -tlnp | grep 18567 -> 0 linhas (a porta e UDP, por construcao)
+[probe] ss -uanp antes: ['UNCONN 0      0            0.0.0.0:18567      0.0.0.0:*    users:(("exe",pid=3645856,fd=8))'] Recv-Q=0
+[probe] t=1795442464422 enviado 5 B b'R66-0'
+[probe] t=1795442464922 enviado 5 B b'R66-1'
+[probe] t=1795442465423 enviado 5 B b'R66-2'
+[probe] t=1795442465923 enviado 5 B b'R66-3'
+[probe] t=1795442466423 enviado 5 B b'R66-4'
+[probe] t=1795442466986 Recv-Q logo apos os envios: 0
+[probe] t=1795442466986 RESPOSTA de 127.0.0.1:18567 b'R66-0' latencia=2564 ms
+[probe] t=1795442466986 RESPOSTA de 127.0.0.1:18567 b'R66-1' latencia=2064 ms
+[probe] t=1795442466986 RESPOSTA de 127.0.0.1:18567 b'R66-2' latencia=1563 ms
+[probe] t=1795442466986 RESPOSTA de 127.0.0.1:18567 b'R66-3' latencia=1063 ms
+[probe] t=1795442466986 RESPOSTA de 127.0.0.1:18567 b'R66-4' latencia=563 ms
+[probe] t=1795442467050 ss -uanp depois (10.0s): ['UNCONN 0      0            0.0.0.0:18567      0.0.0.0:*    users:(("exe",pid=3645856,fd=8))'] Recv-Q=0
+[probe] respostas: 5/5  latencias: [563, 1063, 1563, 2064, 2564]
+[probe] VEREDITO: PUMP OK -- drenou a fila (Recv-Q 0) e respondeu por todos
+[gate] exit do jogo: 124

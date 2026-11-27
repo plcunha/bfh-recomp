@@ -1,0 +1,80 @@
+=== G2B (card t_60081e67, rodada de gate) — excertos ===
+bin=/tmp/bfh-ter17  md5 36bfef3e96640f58114785a8e2d88d2c
+EXTRA="WALSNAP=1 WALK=1 RDXFIXREG=1 MAPSUMMARY=1 PRESSTOP=1 AA4NULL=1 CSREG=1 TER9=1 T9P=1 T9FIX=1"
+FORCEJOIN=1 FJAT=400 FJSRV=350  CLIT=260 SRVT=380  GLDUMP=200,340,400
+
+--- LOAD ---
+[pp] LOAD entry: Game::loadLevel(0x4e8f5f) this=0x1cb88150 level="seaside_skirmish"
+[pp] LOAD entry: LevelManager::startLevel(0x51415e) this=0x1e077d80 level="Levels/seaside_skirmish/" -- a partir daqui o frame nao e' re-entrado. Pilha:
+[pp] LOAD exit: startLevel -> eax=0x40d21c01 al=1
+[pp] LOAD exit: Game::loadLevel -> al=1
+
+--- walk do ObjectManager (fecha) ---
+[wk] #1 this=0x1008e4b0 vt=0x00e9cf24(dice::hfe::world::ObjectManager) lo=0x2b5fd420 hi=0x2b603660 cap=0x2b605cd0 n=6288 BAD! esp=0x05fee8d4 ret=0x007c1494
+[wk] #1 SNAP: 6288 elementos 0x2b5fd420..0x2b603660 (cap velho 0x2b605cd0) -> 0x45ed4b20..0x45edad60 (cap novo 0x45fd4b1c)
+[wk] #1 SNAP fim: first=0x45ed4b20 last=0x45ed4b20
+[wk] #2 this=0x1008e4b0 vt=0x00e9cf24(dice::hfe::world::ObjectManager) lo=0x45ed4b20 hi=0x45ed4b68 cap=0x45fd4b1c n=18 esp=0x05feed44 ret=0x004665c9
+[wk] #2 ESP DRIFT entre invocacoes: 0x05fee8d4 -> 0x05feed44 (+1136)
+[wk] #2 SNAP: 18 elementos 0x45ed4b20..0x45ed4b68 (cap velho 0x45fd4b1c) -> 0x45ed4b20..0x45ed4b68 (cap novo 0x45fd4b1c)
+[wk] #2 SNAP fim: first=0x45ed4b20 last=0x45ed4b20
+[wk] #3 this=0x1008e4b0 vt=0x00e9cf24(dice::hfe::world::ObjectManager) lo=0x45ed4b20 hi=0x45ed4b20 cap=0x45fd4b1c n=0 esp=0x05feed44 ret=0x004665c9
+[wk] #3 END (vector intacto: 0x45ed4b20..0x45ed4b20)
+[wk] #4 this=0x1008e4b0 vt=0x00e9cf24(dice::hfe::world::ObjectManager) lo=0x45ed4b20 hi=0x45ed4b78 cap=0x45fd4b1c n=22 esp=0x05feed44 ret=0x004665c9
+
+--- forcejoin ---
+[forcejoin] fase SERVIDOR -> eax=0x46074401 al=1 [0x116e390]=0x1cb88150
+[forcejoin] fase CLIENTE: 0x408d3b this=0x1003ed60 (dispatch 400)
+[forcejoin] join self=0x4651a7d8 conn=0x00000000 vt=0x00000000 mgr=0x1008e4b0 mvt=0x00e9cf24 mgr+a0=0x0092538e addrptr=0x0f030100 raw=000000003132372e302e302e310000000000000009000000 addr="127.0.0.1" port=18567 pass=""
+[forcejoin] NetClient::connect ret=0x004f2773 self=0x4651c5c0 vt=0x00e6c434 addr="127.0.0.1" port=18567 a3=1 a4=0x05feec8c a5=0x00001388 ENTRADA: +=0xbc 0x4651c740 adapter+0xa0=0 +0xb8=0
+[forcejoin] connect stack: 0f030100 00004887 00000001 05feec8c 00001388 05feeba8 00000001 1c241879
+[forcejoin] netmgr [0x11d99ec]=0x194dcc00 vt=0x00dd2004 vt+0x10=0x0066d731
+[forcejoin] netmgr::createAddr self=0x194dcc00 addr="127.0.0.1:18567" flag=1
+[forcejoin] netmgr::createAddr -> eax=0x465868f0
+[forcejoin] NetClient::connect -> eax=0x00000004  estado: +0xbc(adapter)=0x4651c740 adapter+0xa0=0 +0xd8(addr)=0x00000000 +0xb8=0 +0xb4=1
+[forcejoin] join -> eax=0x00000000 (+0x1c agora=0x00000000)
+
+--- congelamento em presents=401 ---
+[pp] HB t=202.1s presents=401 swap=401 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x00826d56 | tid2514868 sw=401 dev=0
+[pp] HB t=208.1s presents=401 swap=401 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x006d5f09 | tid2514868 sw=401 dev=0
+[pp] HB FROZEN 1 beats (presents=401): amostra da pilha guest:
+    guest stack trace (esp=0x05feeb00):
+      [ 0] +0x0018  return 0x00811027   (sub_00811003 + 0x24)
+      [ 1] +0x0040  return 0x00c5c310   (sub_00c5c307 + 0x9)
+      [ 2] +0x004c  return 0x0082c504   (sub_0082c4db + 0x29)
+      [ 3] +0x0078  return 0x004f2773   (sub_004f2678 + 0xfb)
+      [ 4] +0x00b8  return 0x0045284c   (sub_004526ad + 0x19f)
+      [ 5] +0x00c4  return 0x00810c75   (sub_00810c5b + 0x1a)
+      [ 6] +0x00d4  return 0x00811027   (sub_00811003 + 0x24)
+      [ 7] +0x00e8  return 0x00bd1411   (sub_00bd1407 + 0xa)
+      [ 8] +0x00f4  return 0x00409350   (sub_00409316 + 0x3a)
+      [ 9] +0x0130  return 0x009fba37   (sub_009fb757 + 0x2e0)
+      [10] +0x0154  return 0x009fba37   (sub_009fb757 + 0x2e0)
+      [11] +0x0164  return 0x009fbced   (sub_009fbcb5 + 0x38)
+      [12] +0x01b4  return 0x008a0000   (sub_0089fff7 + 0x9)
+      [13] +0x01b8  return 0x008ab932   (sub_008ab8f9 + 0x39)
+      [14] +0x01c8  return 0x0073676e   (sub_00736646 + 0x128)
+      [15] +0x01dc  return 0x00ba1324   (sub_00ba1318 + 0xc)
+[ter9] hb n9cd=50 ultimo={fn=0x009cd7a7 esp=0x05feeaec ebp=0x05feec90 this=0x10a38b10} agora esp=0x05feeae8 ebp=0x05feeaf8 eip=0x00826d56
+
+--- census (antes/depois) ---
+[census] present 260: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+[census] present 280: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+[census] present 300: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+[census] present 320: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+[census] present 340: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+[census] present 360: draws=66 shader=0 ff=66 ui=66 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+[census] present 380: draws=66 shader=0 ff=66 ui=66 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+[census] present 400: draws=66 shader=0 ff=66 ui=66 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+
+--- faulttotal (primeiro e ultimo) ---
+linha_do_primeiro_faulttotal=55738 (presents=401 na linha 55043)
+[faulttotal] 1000 host faults ate agora, 12 rip(s) distintos: 0x6363630481aa x1 0x636355940ff7 x370 0x63634706d414 x1 0x6363565b4fa5 x1
+[faulttotal] 740000 host faults ate agora, 12 rip(s) distintos: 0x6363630481aa x1 0x636355940ff7 x370 0x63634706d414 x1 0x6363565b4fa5 x1
+
+--- ausencias (criterio a) ---
+setLocalPlayer(0x4f5290) CALLED = 0
+SIGSEGV = 0
+guest eip=0x009252 = 0
+
+--- ultimo HB ---
+[pp] HB t=256.1s presents=401 swap=401 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x006d5f09 | tid2514868 sw=401 dev=0

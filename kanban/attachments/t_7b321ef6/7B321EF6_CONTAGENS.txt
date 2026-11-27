@@ -1,0 +1,80 @@
+==============================================================================
+LOG /tmp/IVX3_client.log   (435263216dce7c935ee28d2025d36543, 2261982 bytes)
+==============================================================================
+resumo_ultimo              [ivsvc] resumo adv=4800 svc=4800 vis=4800 fire=5 fire_sem_fn=0 ascall=5 | setint=1 clrint=0 upd=4 state=4 err=4 complete=8 aslog=57
+ivsvc_chamadas_impressas   31
+ivd_entradas               31
+disparo_impressos          3
+ascall_impressos           5
+nat0_ultimo                [swfnat4] HIT 0 #4 adv=3202
+nat1_ultimo                [swfnat4] HIT 1 #4 adv=3202
+nat2_ultimo                [swfnat4] HIT 2 #4 adv=3202
+nat3_ultimo                [swfnat4] HIT 3 #8 adv=3202
+aslog_fmt                  57
+aslog_str_ERRO             0
+aslog_advs                 1, 2, 20, 901, 3202
+flowstate                  (4 linhas)
+     "flowstate: 1"
+     "flowstate: 2"
+     "flowstate: 3"
+     "flowstate: 3"
+faulttotal                 [faulttotal] 1000 host faults ate agora, 4 rip(s) distintos: 0x59455897f46a x1 0x59454b27f94a x997 0x59453c9ac414 x1 0x59454beec6ef x1
+present                    [census] present 4920: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+linhas                     37154
+
+==============================================================================
+LOG /tmp/IVX5_client.log   (acedcd7b9337cad57dc50a82b6c0f1bf, 2069063 bytes)
+==============================================================================
+resumo_ultimo              [ivsvc] resumo adv=1200 svc=1200 vis=1200 fire=1200 fire_sem_fn=0 ascall=1200 | setint=1 clrint=0 upd=22 state=22 err=22 complete=43 aslog=160
+ivsvc_chamadas_impressas   22
+ivd_entradas               22
+disparo_impressos          22
+ascall_impressos           62
+nat0_ultimo                [swfnat4] HIT 0 #22 adv=23
+nat1_ultimo                [swfnat4] HIT 1 #22 adv=23
+nat2_ultimo                [swfnat4] HIT 2 #22 adv=23
+nat3_ultimo                [swfnat4] HIT 3 #43 adv=23
+aslog_fmt                  160
+aslog_str_ERRO             0
+aslog_advs                 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 434, 499, 510
+flowstate                  (22 linhas)
+     "flowstate: 1"
+     "flowstate: 2"
+     "flowstate: 2"
+     "flowstate: 2"
+     "flowstate: 2"
+     "flowstate: 2"
+     "flowstate: 2"
+     "flowstate: 2"
+     "flowstate: 2"
+     "flowstate: 3"
+     "flowstate: 3"
+     "flowstate: 3"
+     "flowstate: 3"
+     "flowstate: 3"
+     "flowstate: 4"
+     "flowstate: 4"
+     "flowstate: 4"
+     "flowstate: 5"
+     "flowstate: 6"
+     "flowstate: 6"
+     "flowstate: 100"
+     "flowstate: 100"
+faulttotal                 (nenhum >=1000)
+present                    [census] present 1360: draws=37 shader=0 ff=37 ui=28 lines=4 rt=0 tris=656 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+linhas                     35252
+
+Assinaturas (o que cada contador significa):
+  ivsvc #N          = chamada do SERVICO 0x7059887a (1 por frame, de movie::advance 0x70598ae0)
+  ivd adv=... ent=  = visita de ENTRADA do registro (deref 0x705980bd, so chamado de dentro do servico)
+  DISPARO           = caminho de disparo (0x70569008 com ret 0x7059898b)
+  AS-CALL #N        = invocacao do callback AS (vt[0xc] do fnobj 0x1a293910)
+  HIT i #N          = nativo i do bloco de login (0 upd, 1 state, 2 err, 3 complete)
+  aslog fmt/str     = log do player (0x70587526 / 0x70587559 = caminho de ERRO do VM)
+
+==============================================================================
+LOG /tmp/IVX6_client.log  (evidencia de [obj+0x2810], 100 frames)
+==============================================================================
+[ivsvc] #1 adv=1 movie=0x19f80470 mvt=0x7060985c mt=0.000000 sub2810=0x00000000 s[0]=0x00000000 s[4]=0x00000000 s[8]=0x00000000 s[c]=0x00000000 m2800=0x00000000 m2814=0x00000000 m2818=0x00000000
+[ivd] adv=100 ent=0x1ba8f454 id=4294967295 f4=0xb768f005 f8=0x00000000 tgt=0x1ba88dd8 tvt=0x00000000 t8vt=0x00000000 t2810=0x1ba88cb0 cb=0x1ba8e5b0 cbvt=0x705ec3dc argc=0 iv=30.0000 last=3.919997 mt=3.959997 elapsed=0.040000 due=1
+resumo: ['[ivsvc] resumo adv=200 svc=200 vis=200 fire=200 fire_sem_fn=0 ascall=200 | setint=1 clrint=0 upd=23 state=23 err=23 complete=45 aslog=91']

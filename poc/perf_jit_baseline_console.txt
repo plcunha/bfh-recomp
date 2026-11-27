@@ -1,0 +1,543 @@
+[5s] LOG: running initial setup
+[5s] LOG: setting root fs storage mode to: INDEXED_DB
+[5s] LOG: setting auto run to: true
+[5s] LOG: setting load Desktop to: false
+[5s] LOG: setting root zip file to: boxedwine.zip
+[5s] LOG: setting app zip file to: bfheroes-game2.zip
+[5s] LOG: not setting cdrom ISO file
+[5s] LOG: setting program to execute to: bfheroes.exe
+[5s] LOG: setting program arguments to: +sessionId 1 +autoLogin 1 +soldierName POCHero
+[5s] LOG: setting wine-override preset nomono to: mscoree,mshtml=
+[5s] LOG: setting working directory to: /home/username/.wine/dosdevices/c:/files
+[5s] LOG: setting sound to: true
+[5s] LOG: setting audioFreq to: 11025
+[5s] LOG: setting BPP to: 32
+[5s] LOG: setting skipFrameFPS to: 0
+[5s] LOG: setting Resolution to: 800x600
+[5s] LOG: networking enabled through gateway: ws://127.0.0.1:8001/boxedwine-network
+[5s] LOG: setting storage key to: key/bfh6
+[5s] LOG: Use Storage mode: INDEXED_DB
+[5s] LOG: Use Root FS storage mode: INDEXED_DB
+[5s] LOG: File created://bfheroes-game2.zip
+[10s] LOG: File created://boxedwine.zip
+[10s] LOG: Emulator params:-root,/root/key/bfh6,-zip,boxedwine.zip,-mount,bfheroes-game2.zip,/home/username/.wine/dosdevices/c:/files,-mount_drive,/d_drive/key/bfh6,d,-resolution,800x600,-disableHideCursor,-env,WINEDLLOVERRIDES=mscoree,mshtml=,-w,/home/username/.wine/dosdevices/c:/files,/bin/wine,bfheroes.exe,+sessionId,1,+autoLogin,1,+soldierName,POCHero
+[10s] LOG: Starting ...
+[10s] LOG: Command line arguments: "./boxedwine" "-root" "/root/key/bfh6" "-zip" "boxedwine.zip" "-mount" "bfheroes-game2.zip" "/home/username/.wine/dosdevices/c:/files" "-mount_drive" "/d_drive/key/bfh6" "d" "-resolution" "800x600" "-disableHideCursor" "-env" "WINEDLLOVERRIDES=mscoree,mshtml=" "-w" "/home/username/.wine/dosdevices/c:/files" "/bin/wine" "bfheroes.exe" "+sessionId" "1" "+autoLogin" "1" "+soldierName" "POCHero"
+[10s] LOG: BoxedWine build timestamp: Nov 14 2026 07:27:32
+[10s] LOG: Using root directory: /root/key/bfh6
+[10s] LOG: Using zip file system: boxedwine.zip
+[10s] LOG: Resolution set to: 800x600
+[10s] LOG: Loaded boxedwine.zip in 160 ms
+[10s] LOG: Mounted bfheroes-game2.zip in 7 ms
+[10s] LOG: Launching "/bin/wine" "bfheroes.exe" "+sessionId" "1" "+autoLogin" "1" "+soldierName" "POCHero" 
+[10s] LOG: [WASM JIT] first JIT block executed, tableIdx: 13504
+[10s] LOG: ran main loop in 108ms
+[10s] LOG: [WASM JIT batching] compiledBlocks=1000 browserModules=169 functionsPerGroup=14.4 mapped=882 anonymous=118 rawBytes=11539179 mergedBytes=5412981 flushes[count=1 bytes=2 urgent=57 processCap=0] groups[live=60 created=60 released=0] cancelled=13 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[15s] LOG: [WASM JIT batching] compiledBlocks=2000 browserModules=272 functionsPerGroup=11.2 mapped=1880 anonymous=120 rawBytes=22645791 mergedBytes=14602420 flushes[count=1 bytes=10 urgent=150 processCap=0] groups[live=160 created=161 released=1] cancelled=21 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[15s] LOG: [WASM JIT batching] compiledBlocks=3000 browserModules=376 functionsPerGroup=10.3 mapped=2877 anonymous=123 rawBytes=40471647 mergedBytes=29191683 flushes[count=1 bytes=28 urgent=233 processCap=0] groups[live=261 created=262 released=1] cancelled=65 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[15s] LOG: [WASM JIT batching] compiledBlocks=4000 browserModules=486 functionsPerGroup=9.8 mapped=3876 anonymous=124 rawBytes=53146524 mergedBytes=40096734 flushes[count=1 bytes=37 urgent=333 processCap=0] groups[live=370 created=371 released=1] cancelled=65 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[15s] LOG: [WASM JIT batching] compiledBlocks=5000 browserModules=573 functionsPerGroup=10.0 mapped=4876 anonymous=124 rawBytes=62982182 mergedBytes=47804940 flushes[count=2 bytes=41 urgent=415 processCap=0] groups[live=457 created=458 released=1] cancelled=73 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[20s] LOG: [WASM JIT batching] compiledBlocks=6000 browserModules=679 functionsPerGroup=9.8 mapped=5875 anonymous=125 rawBytes=76651608 mergedBytes=59458719 flushes[count=2 bytes=51 urgent=510 processCap=0] groups[live=561 created=563 released=2] cancelled=83 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[20s] LOG: [MIPS] count=10 raw=73 avg=136 min=16 max=1005 warmAvg=136 warmSamples=0
+[20s] LOG: [WASM JIT batching] compiledBlocks=7000 browserModules=750 functionsPerGroup=10.2 mapped=6875 anonymous=125 rawBytes=81719581 mergedBytes=63266767 flushes[count=3 bytes=52 urgent=579 processCap=0] groups[live=632 created=634 released=2] cancelled=83 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[20s] LOG: [WASM JIT batching] compiledBlocks=8000 browserModules=861 functionsPerGroup=10.0 mapped=7873 anonymous=127 rawBytes=95629214 mergedBytes=74603066 flushes[count=3 bytes=64 urgent=676 processCap=0] groups[live=741 created=743 released=2] cancelled=91 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[20s] LOG: [WASM JIT batching] compiledBlocks=9000 browserModules=934 functionsPerGroup=10.4 mapped=8872 anonymous=128 rawBytes=110529441 mergedBytes=87894340 flushes[count=5 bytes=81 urgent=729 processCap=0] groups[live=813 created=815 released=2] cancelled=91 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[25s] LOG: [WASM JIT batching] compiledBlocks=10000 browserModules=1027 functionsPerGroup=10.4 mapped=9872 anonymous=128 rawBytes=122183095 mergedBytes=97909928 flushes[count=6 bytes=91 urgent=811 processCap=0] groups[live=906 created=908 released=2] cancelled=99 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[25s] LOG: [WASM JIT batching] compiledBlocks=11000 browserModules=1093 functionsPerGroup=10.6 mapped=10872 anonymous=128 rawBytes=130067276 mergedBytes=103926047 flushes[count=7 bytes=94 urgent=873 processCap=0] groups[live=972 created=974 released=2] cancelled=99 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[25s] LOG: 00a8:err:ntoskrnl:ZwLoadDriver failed to create driver L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\winebth": c00000e5
+[25s] LOG: 003c:fixme:service:scmdatabase_autostart_services Auto-start service L"winebth" failed to start: 1359
+[25s] LOG: [WASM JIT batching] compiledBlocks=12000 browserModules=1169 functionsPerGroup=10.8 mapped=11872 anonymous=128 rawBytes=136050438 mergedBytes=108595038 flushes[count=9 bytes=94 urgent=947 processCap=0] groups[live=1048 created=1050 released=2] cancelled=99 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[25s] LOG: [WASM JIT batching] compiledBlocks=13000 browserModules=1232 functionsPerGroup=11.0 mapped=12872 anonymous=128 rawBytes=143987824 mergedBytes=115337335 flushes[count=11 bytes=98 urgent=1004 processCap=0] groups[live=1111 created=1113 released=2] cancelled=99 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[25s] LOG: [WASM JIT batching] compiledBlocks=14000 browserModules=1314 functionsPerGroup=11.1 mapped=13872 anonymous=128 rawBytes=150331655 mergedBytes=120671214 flushes[count=11 bytes=99 urgent=1085 processCap=0] groups[live=1193 created=1195 released=2] cancelled=99 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[30s] LOG: [MIPS] count=20 raw=35 avg=98 min=16 max=1005 warmAvg=35 warmSamples=1
+[30s] LOG: ran main loop in 106ms
+[30s] LOG: [WASM JIT batching] compiledBlocks=15000 browserModules=1464 functionsPerGroup=11.1 mapped=14791 anonymous=209 rawBytes=160785924 mergedBytes=127530723 flushes[count=11 bytes=107 urgent=1151 processCap=0] groups[live=1267 created=1269 released=2] cancelled=243 failed=0 tiny[deferred=18 promoted=4] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[30s] LOG: [WASM JIT batching] compiledBlocks=16000 browserModules=1567 functionsPerGroup=11.3 mapped=15769 anonymous=231 rawBytes=166561743 mergedBytes=132617528 flushes[count=13 bytes=108 urgent=1226 processCap=0] groups[live=1345 created=1347 released=2] cancelled=243 failed=0 tiny[deferred=20 promoted=9] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[30s] LOG: [WASM JIT batching] compiledBlocks=17000 browserModules=1697 functionsPerGroup=11.0 mapped=16746 anonymous=254 rawBytes=177709020 mergedBytes=140959875 flushes[count=13 bytes=116 urgent=1324 processCap=0] groups[live=1451 created=1453 released=2] cancelled=251 failed=0 tiny[deferred=20 promoted=10] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[36s] LOG: [WASM JIT batching] compiledBlocks=18000 browserModules=1786 functionsPerGroup=11.0 mapped=17746 anonymous=254 rawBytes=186880200 mergedBytes=148657240 flushes[count=14 bytes=123 urgent=1405 processCap=0] groups[live=1540 created=1542 released=2] cancelled=251 failed=0 tiny[deferred=20 promoted=10] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[36s] LOG: Showing Window
+[36s] LOG: [WASM JIT batching] compiledBlocks=19000 browserModules=1871 functionsPerGroup=11.1 mapped=18746 anonymous=254 rawBytes=193239350 mergedBytes=153908809 flushes[count=14 bytes=123 urgent=1490 processCap=0] groups[live=1624 created=1627 released=3] cancelled=251 failed=0 tiny[deferred=20 promoted=10] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[36s] LOG: 00dc:err:vulkan:vulkan_init_once Wine was built without Vulkan support.
+[36s] LOG: [WASM JIT batching] compiledBlocks=20000 browserModules=1966 functionsPerGroup=11.0 mapped=19746 anonymous=254 rawBytes=201686862 mergedBytes=160792698 flushes[count=15 bytes=127 urgent=1580 processCap=0] groups[live=1719 created=1722 released=3] cancelled=251 failed=0 tiny[deferred=20 promoted=10] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[36s] LOG: WASM JIT simd enabled
+[36s] LOG: [WASM JIT batching] compiledBlocks=21000 browserModules=2046 functionsPerGroup=11.1 mapped=20745 anonymous=255 rawBytes=214975388 mergedBytes=171845402 flushes[count=15 bytes=139 urgent=1647 processCap=0] groups[live=1798 created=1801 released=3] cancelled=251 failed=0 tiny[deferred=20 promoted=10] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[41s] LOG: [MIPS] count=30 raw=48 avg=68 min=30 max=161 warmAvg=71 warmSamples=11
+[41s] LOG: [WASM JIT batching] compiledBlocks=22000 browserModules=2190 functionsPerGroup=11.0 mapped=21697 anonymous=303 rawBytes=225269939 mergedBytes=180258749 flushes[count=15 bytes=147 urgent=1739 processCap=0] groups[live=1898 created=1901 released=3] cancelled=259 failed=0 tiny[deferred=24 promoted=10] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[41s] LOG: [WASM JIT batching] compiledBlocks=23000 browserModules=2280 functionsPerGroup=11.0 mapped=22697 anonymous=303 rawBytes=234535680 mergedBytes=188276012 flushes[count=15 bytes=152 urgent=1824 processCap=0] groups[live=1986 created=1991 released=5] cancelled=259 failed=0 tiny[deferred=24 promoted=10] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[41s] LOG: 0024:err:kerberos:kerberos_LsaApInitializePackage no Kerberos support, expect problems
+[46s] LOG: 0024:fixme:system:NtUserSystemParametersInfo Unimplemented action: 59 (SPI_SETSTICKYKEYS)
+[46s] LOG: 0024:fixme:system:NtUserSystemParametersInfo Unimplemented action: 53 (SPI_SETTOGGLEKEYS)
+[46s] LOG: 0024:fixme:system:NtUserSystemParametersInfo Unimplemented action: 51 (SPI_SETFILTERKEYS)
+[46s] LOG: 0024:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+[46s] LOG: [WASM JIT batching] compiledBlocks=24000 browserModules=2748 functionsPerGroup=10.9 mapped=23237 anonymous=763 rawBytes=239469400 mergedBytes=190672435 flushes[count=16 bytes=152 urgent=1888 processCap=0] groups[live=2051 created=2056 released=5] cancelled=259 failed=0 tiny[deferred=103 promoted=32] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[46s] LOG: [WASM JIT] freshCompiled=1000 latestSlot=37182 tableLen=37183
+[46s] LOG: [WASM JIT batching] compiledBlocks=25000 browserModules=3152 functionsPerGroup=11.0 mapped=23823 anonymous=1177 rawBytes=246417243 mergedBytes=193577952 flushes[count=17 bytes=152 urgent=1923 processCap=0] groups[live=2087 created=2092 released=5] cancelled=259 failed=0 tiny[deferred=166 promoted=49] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[46s] LOG: ran main loop in 135ms
+[46s] LOG: ran main loop in 148ms
+[51s] LOG: [MIPS] count=40 raw=14 avg=162 min=4 max=619 warmAvg=156 warmSamples=21
+[61s] LOG: [MIPS] count=50 raw=36 avg=136 min=4 max=619 warmAvg=113 warmSamples=31
+[71s] LOG: [MIPS] count=60 raw=12 avg=25 min=9 max=89 warmAvg=92 warmSamples=41
+[81s] LOG: [MIPS] count=70 raw=13 avg=20 min=9 max=89 warmAvg=77 warmSamples=51
+[91s] LOG: [MIPS] count=80 raw=17 avg=15 min=10 max=21 warmAvg=67 warmSamples=61
+[101s] LOG: [MIPS] count=90 raw=12 avg=16 min=10 max=21 warmAvg=59 warmSamples=71
+[106s] LOG: ran main loop in 404ms
+[112s] LOG: [MIPS] count=100 raw=8 avg=15 min=8 max=33 warmAvg=54 warmSamples=81
+[117s] LOG: ran main loop in 999ms
+[122s] LOG: [MIPS] count=110 raw=49 avg=22 min=8 max=72 warmAvg=51 warmSamples=91
+[122s] LOG: ran main loop in 110ms
+[132s] LOG: [MIPS] count=120 raw=60 avg=46 min=9 max=113 warmAvg=52 warmSamples=101
+[132s] LOG: ran main loop in 183ms
+[137s] LOG: [WASM JIT batching] compiledBlocks=26000 browserModules=3411 functionsPerGroup=11.1 mapped=24616 anonymous=1384 rawBytes=256192026 mergedBytes=200034904 flushes[count=18 bytes=160 urgent=1971 processCap=0] groups[live=2144 created=2149 released=5] cancelled=259 failed=0 tiny[deferred=191 promoted=69] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[137s] LOG: ran main loop in 104ms
+[142s] LOG: [WASM JIT batching] compiledBlocks=27000 browserModules=3611 functionsPerGroup=11.0 mapped=25495 anonymous=1505 rawBytes=263274097 mergedBytes=205724749 flushes[count=18 bytes=162 urgent=2053 processCap=0] groups[live=2228 created=2233 released=5] cancelled=259 failed=0 tiny[deferred=208 promoted=81] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[142s] LOG: [MIPS] count=130 raw=90 avg=129 min=17 max=681 warmAvg=65 warmSamples=111
+[142s] LOG: [WASM JIT batching] compiledBlocks=28000 browserModules=3675 functionsPerGroup=11.2 mapped=26495 anonymous=1505 rawBytes=273723494 mergedBytes=215146299 flushes[count=21 bytes=173 urgent=2103 processCap=0] groups[live=2292 created=2297 released=5] cancelled=259 failed=0 tiny[deferred=208 promoted=81] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[142s] LOG: BoxedWine WebGL WineD3D build timestamp: Jan 13 2026 15:56:07
+[142s] LOG: 0024:err:winediag:wined3d_dll_init BoxedWine WebGL WineD3D loaded as wined3d.dll.
+[142s] LOG: 0024:err:winediag:wined3d_dll_init Using the WebGL-compatible profile.
+[142s] LOG: 0024:err:winediag:wined3d_dll_init Using GLSL ES output for the WebGL-compatible profile.
+[147s] LOG: 0024:err:vulkan:vulkan_init_once Wine was built without Vulkan support.
+[147s] LOG: ran main loop in 127ms
+[147s] LOG: ran main loop in 152ms
+[147s] LOG: ran main loop in 136ms
+[147s] LOG: 0024:err:d3d:wined3d_adapter_find_polyoffset_scale PolygonOffset scale factor detection failed, using fallback value 2^23.
+[147s] LOG: ran main loop in 189ms
+[147s] LOG: 0024:err:d3d:wined3d_adapter_find_polyoffset_scale PolygonOffset scale factor detection failed, using fallback value 2^23.
+[147s] LOG: 0024:err:d3d:wined3d_adapter_find_polyoffset_scale PolygonOffset scale factor detection failed, using fallback value 2^23.
+[147s] LOG: 0024:err:d3d:wined3d_adapter_find_polyoffset_scale PolygonOffset scale factor detection failed, using fallback value 2^23.
+[147s] LOG: 0024:err:d3d:wined3d_adapter_find_polyoffset_scale PolygonOffset scale factor detection failed, using fallback value 2^23.
+[147s] LOG: [WASM JIT batching] compiledBlocks=29000 browserModules=3792 functionsPerGroup=11.2 mapped=27429 anonymous=1571 rawBytes=284764024 mergedBytes=224247476 flushes[count=22 bytes=183 urgent=2159 processCap=0] groups[live=2359 created=2364 released=5] cancelled=259 failed=0 tiny[deferred=224 promoted=81] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[147s] LOG: 0024:fixme:wbemprox:wbem_services_CreateInstanceEnum unsupported flags 0x30
+[147s] LOG: 0024:fixme:wbemprox:enum_class_object_Next timeout not supported
+[147s] LOG: ran main loop in 183ms
+[147s] LOG: ran main loop in 153ms
+[147s] LOG: ran main loop in 108ms
+[147s] LOG: 0024:err:d3d:wined3d_adapter_find_polyoffset_scale PolygonOffset scale factor detection failed, using fallback value 2^23.
+[147s] LOG: 0024:err:d3d:wined3d_adapter_find_polyoffset_scale PolygonOffset scale factor detection failed, using fallback value 2^23.
+[147s] LOG: 0024:err:d3d:wined3d_adapter_find_polyoffset_scale PolygonOffset scale factor detection failed, using fallback value 2^23.
+[147s] LOG: 0024:err:d3d:wined3d_adapter_find_polyoffset_scale PolygonOffset scale factor detection failed, using fallback value 2^23.
+[147s] LOG: 0024:err:d3d:wined3d_adapter_find_polyoffset_scale PolygonOffset scale factor detection failed, using fallback value 2^23.
+[152s] LOG: ran main loop in 131ms
+[152s] LOG: ran main loop in 126ms
+[152s] LOG: [MIPS] count=140 raw=39 avg=134 min=17 max=681 warmAvg=66 warmSamples=121
+[152s] LOG: 0024:err:d3d:wined3d_adapter_find_polyoffset_scale PolygonOffset scale factor detection failed, using fallback value 2^23.
+[152s] LOG: 0024:err:d3d:wined3d_adapter_find_polyoffset_scale PolygonOffset scale factor detection failed, using fallback value 2^23.
+[152s] LOG: ran main loop in 104ms
+[152s] LOG: 0024:err:d3d:wined3d_adapter_find_polyoffset_scale PolygonOffset scale factor detection failed, using fallback value 2^23.
+[152s] LOG: ran main loop in 110ms
+[152s] LOG: ran main loop in 161ms
+[152s] LOG: ran main loop in 210ms
+[152s] LOG: ran main loop in 210ms
+[152s] LOG: 0024:err:d3d:wined3d_adapter_find_polyoffset_scale PolygonOffset scale factor detection failed, using fallback value 2^23.
+[152s] LOG: ran main loop in 166ms
+[152s] LOG: ran main loop in 198ms
+[152s] LOG: ran main loop in 129ms
+[152s] LOG: 0024:err:d3d:wined3d_adapter_find_polyoffset_scale PolygonOffset scale factor detection failed, using fallback value 2^23.
+[157s] LOG: [WASM JIT batching] compiledBlocks=30000 browserModules=3900 functionsPerGroup=11.2 mapped=28410 anonymous=1590 rawBytes=292395833 mergedBytes=230048805 flushes[count=22 bytes=184 urgent=2249 processCap=0] groups[live=2450 created=2455 released=5] cancelled=259 failed=0 tiny[deferred=226 promoted=81] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[157s] LOG: 
+[157s] LOG: (wine:10): GStreamer-[1;33mWARNING[0m **: [34m10:21:53.319[0m: Failed to load plugin '/usr/local/lib/gstreamer-1.0/libgstxvimagesink.so': libXv.so.1: cannot open shared object file: No such file or directory
+[157s] LOG: 
+[157s] LOG: (wine:10): GStreamer-[1;33mWARNING[0m **: [34m10:21:53.367[0m: Failed to load plugin '/usr/local/lib/gstreamer-1.0/libgstpango.so': libpangocairo-1.0.so.0: cannot open shared object file: No such file or directory
+[157s] LOG: 
+[157s] LOG: (wine:10): GStreamer-[1;33mWARNING[0m **: [34m10:21:53.389[0m: Failed to load plugin '/usr/local/lib/gstreamer-1.0/libgstalsa.so': libasound.so.2: cannot open shared object file: No such file or directory
+[157s] LOG: 
+[157s] LOG: (wine:10): GStreamer-[1;33mWARNING[0m **: [34m10:21:53.440[0m: Failed to load plugin '/usr/local/lib/gstreamer-1.0/libgstopengl.so': libX11-xcb.so.1: cannot open shared object file: No such file or directory
+[157s] LOG: 
+[157s] LOG: (wine:10): GStreamer-[1;33mWARNING[0m **: [34m10:21:53.456[0m: Failed to load plugin '/usr/local/lib/gstreamer-1.0/libgstcdparanoia.so': libcdda_paranoia.so.0: cannot open shared object file: No such file or directory
+[157s] LOG: 
+[157s] LOG: (wine:10): GStreamer-[1;33mWARNING[0m **: [34m10:21:53.471[0m: Failed to load plugin '/usr/local/lib/gstreamer-1.0/libgstximagesink.so': /usr/local/lib/gstreamer-1.0/libgstximagesink.so: undefined symbol: XCreateSimpleWindow
+[162s] LOG: [WASM JIT batching] compiledBlocks=31000 browserModules=3949 functionsPerGroup=11.4 mapped=29407 anonymous=1593 rawBytes=301797811 mergedBytes=237474006 flushes[count=24 bytes=194 urgent=2283 processCap=0] groups[live=2496 created=2501 released=5] cancelled=259 failed=0 tiny[deferred=226 promoted=81] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[162s] LOG: [MIPS] count=150 raw=944 avg=123 min=3 max=944 warmAvg=74 warmSamples=131
+[167s] LOG: [WASM JIT] freshCompiled=2000 latestSlot=44086 tableLen=44087
+[167s] LOG: [WASM JIT batching] compiledBlocks=32000 browserModules=4617 functionsPerGroup=11.3 mapped=29710 anonymous=2290 rawBytes=316597330 mergedBytes=240551236 flushes[count=24 bytes=196 urgent=2325 processCap=0] groups[live=2540 created=2545 released=5] cancelled=259 failed=0 tiny[deferred=324 promoted=106] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[172s] LOG: [MIPS] count=160 raw=485 avg=218 min=3 max=944 warmAvg=87 warmSamples=141
+[172s] LOG: ran main loop in 103ms
+[172s] LOG: [WASM JIT] freshCompiled=3000 latestSlot=45156 tableLen=45157
+[172s] LOG: [WASM JIT batching] compiledBlocks=33000 browserModules=5569 functionsPerGroup=11.3 mapped=29761 anonymous=3239 rawBytes=341304825 mergedBytes=241488818 flushes[count=24 bytes=198 urgent=2335 processCap=0] groups[live=2552 created=2557 released=5] cancelled=259 failed=0 tiny[deferred=378 promoted=151] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[177s] LOG: ran main loop in 106ms
+[182s] LOG: [MIPS] count=170 raw=318 avg=208 min=71 max=708 warmAvg=92 warmSamples=151
+[182s] LOG: [WASM JIT batching] compiledBlocks=34000 browserModules=6482 functionsPerGroup=11.3 mapped=29843 anonymous=4157 rawBytes=374812742 mergedBytes=242196016 flushes[count=24 bytes=199 urgent=2340 processCap=0] groups[live=2558 created=2563 released=5] cancelled=259 failed=0 tiny[deferred=411 promoted=173] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[182s] LOG: [WASM JIT] freshCompiled=4000 latestSlot=46225 tableLen=46226
+[192s] LOG: [WASM JIT batching] compiledBlocks=35000 browserModules=7301 functionsPerGroup=11.3 mapped=30029 anonymous=4971 rawBytes=408953136 mergedBytes=243280798 flushes[count=26 bytes=199 urgent=2347 processCap=0] groups[live=2567 created=2572 released=5] cancelled=259 failed=0 tiny[deferred=431 promoted=189] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[192s] LOG: [MIPS] count=180 raw=459 avg=271 min=71 max=516 warmAvg=110 warmSamples=161
+[192s] LOG: [WASM JIT] freshCompiled=5000 latestSlot=47796 tableLen=47797
+[197s] LOG: [WASM JIT batching] compiledBlocks=36000 browserModules=7676 functionsPerGroup=11.3 mapped=30685 anonymous=5315 rawBytes=419796001 mergedBytes=247030488 flushes[count=26 bytes=199 urgent=2394 processCap=0] groups[live=2614 created=2619 released=5] cancelled=259 failed=0 tiny[deferred=456 promoted=198] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[202s] LOG: [MIPS] count=190 raw=493 avg=373 min=126 max=646 warmAvg=125 warmSamples=171
+[202s] LOG: [WASM JIT batching] compiledBlocks=37000 browserModules=8426 functionsPerGroup=11.4 mapped=30944 anonymous=6056 rawBytes=443827126 mergedBytes=249368702 flushes[count=26 bytes=202 urgent=2403 processCap=0] groups[live=2626 created=2631 released=5] cancelled=259 failed=0 tiny[deferred=484 promoted=223] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[202s] LOG: [WASM JIT] freshCompiled=6000 latestSlot=49329 tableLen=49330
+[212s] LOG: [WASM JIT batching] compiledBlocks=38000 browserModules=9097 functionsPerGroup=11.4 mapped=31248 anonymous=6752 rawBytes=467167275 mergedBytes=251185455 flushes[count=26 bytes=203 urgent=2419 processCap=0] groups[live=2643 created=2648 released=5] cancelled=259 failed=0 tiny[deferred=546 promoted=243] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[212s] LOG: [MIPS] count=200 raw=282 avg=383 min=126 max=646 warmAvg=140 warmSamples=181
+[217s] LOG: ran main loop in 161ms
+[222s] LOG: [WASM JIT] freshCompiled=7000 latestSlot=50786 tableLen=50787
+[222s] LOG: [MIPS] count=210 raw=624 avg=403 min=169 max=624 warmAvg=154 warmSamples=191
+[222s] LOG: [WASM JIT batching] compiledBlocks=39000 browserModules=9863 functionsPerGroup=11.5 mapped=31429 anonymous=7571 rawBytes=490556689 mergedBytes=253639856 flushes[count=27 bytes=204 urgent=2430 processCap=0] groups[live=2656 created=2661 released=5] cancelled=259 failed=0 tiny[deferred=630 promoted=261] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[227s] LOG: ran main loop in 143ms
+[227s] LOG: ran main loop in 102ms
+[227s] LOG: 0024:err:d3d:wined3d_swapchain_resize_buffers Something's still holding back buffer 0 (028FF750).
+[227s] LOG: 0024:err:d3d:state_undefined Undefined state UNKNOWN_STATE(0) (0).
+[227s] LOG: ran main loop in 220ms
+[232s] LOG: [MIPS] count=220 raw=126 avg=356 min=67 max=684 warmAvg=162 warmSamples=201
+[232s] LOG: [WASM JIT batching] compiledBlocks=40000 browserModules=10181 functionsPerGroup=11.4 mapped=32171 anonymous=7829 rawBytes=502591683 mergedBytes=259872776 flushes[count=27 bytes=209 urgent=2499 processCap=0] groups[live=2730 created=2735 released=5] cancelled=259 failed=0 tiny[deferred=656 promoted=273] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[237s] LOG: [WASM JIT batching] compiledBlocks=41000 browserModules=10685 functionsPerGroup=11.5 mapped=32610 anonymous=8390 rawBytes=510108975 mergedBytes=262235464 flushes[count=27 bytes=210 urgent=2524 processCap=0] groups[live=2756 created=2761 released=5] cancelled=259 failed=0 tiny[deferred=758 promoted=292] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[237s] LOG: [WASM JIT] freshCompiled=8000 latestSlot=52961 tableLen=52962
+[242s] LOG: [MIPS] count=230 raw=405 avg=347 min=67 max=684 warmAvg=172 warmSamples=211
+[247s] LOG: [WASM JIT batching] compiledBlocks=42000 browserModules=11285 functionsPerGroup=11.5 mapped=32935 anonymous=9065 rawBytes=522081139 mergedBytes=264136610 flushes[count=27 bytes=212 urgent=2538 processCap=0] groups[live=2772 created=2777 released=5] cancelled=259 failed=0 tiny[deferred=877 promoted=320] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[253s] LOG: [MIPS] count=240 raw=177 avg=350 min=147 max=647 warmAvg=179 warmSamples=221
+[258s] LOG: [WASM JIT] freshCompiled=9000 latestSlot=54285 tableLen=54286
+[258s] LOG: [WASM JIT batching] compiledBlocks=43000 browserModules=12081 functionsPerGroup=11.5 mapped=33031 anonymous=9969 rawBytes=533972306 mergedBytes=264588375 flushes[count=27 bytes=212 urgent=2545 processCap=0] groups[live=2779 created=2784 released=5] cancelled=259 failed=0 tiny[deferred=1028 promoted=356] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[263s] LOG: [MIPS] count=250 raw=216 avg=256 min=137 max=516 warmAvg=179 warmSamples=231
+[273s] LOG: [MIPS] count=260 raw=175 avg=189 min=137 max=251 warmAvg=180 warmSamples=241
+[283s] LOG: [MIPS] count=270 raw=164 avg=188 min=162 max=288 warmAvg=180 warmSamples=251
+[288s] LOG: ran main loop in 127ms
+[293s] LOG: [MIPS] count=280 raw=56 avg=154 min=56 max=288 warmAvg=178 warmSamples=261
+[303s] LOG: [MIPS] count=290 raw=205 avg=122 min=56 max=205 warmAvg=176 warmSamples=271
+[313s] LOG: [MIPS] count=300 raw=437 avg=161 min=72 max=437 warmAvg=176 warmSamples=281
+[324s] LOG: [MIPS] count=310 raw=300 avg=313 min=109 max=533 warmAvg=185 warmSamples=291
+[324s] LOG: [WASM JIT] freshCompiled=10000 latestSlot=55354 tableLen=55355
+[329s] LOG: ran main loop in 118ms
+[329s] LOG: [WASM JIT batching] compiledBlocks=44000 browserModules=13064 functionsPerGroup=11.5 mapped=33098 anonymous=10902 rawBytes=546888472 mergedBytes=264875146 flushes[count=27 bytes=212 urgent=2549 processCap=0] groups[live=2783 created=2788 released=5] cancelled=259 failed=0 tiny[deferred=1207 promoted=581] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[334s] LOG: [MIPS] count=320 raw=183 avg=366 min=61 max=533 warmAvg=189 warmSamples=301
+[339s] LOG: [WASM JIT] freshCompiled=11000 latestSlot=56375 tableLen=56376
+[344s] LOG: [MIPS] count=330 raw=199 avg=303 min=61 max=451 warmAvg=193 warmSamples=311
+[344s] LOG: [WASM JIT batching] compiledBlocks=45000 browserModules=13958 functionsPerGroup=11.5 mapped=33189 anonymous=11811 rawBytes=559687190 mergedBytes=265202974 flushes[count=27 bytes=212 urgent=2557 processCap=0] groups[live=2790 created=2796 released=6] cancelled=259 failed=0 tiny[deferred=1313 promoted=664] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[344s] LOG: 10:24:59 : [10:24:59 AM] 
+[344s] LOG: Logging TitleParameters.
+[344s] LOG: 10:24:59 : [10:24:59 AM] ---------------------------------------
+[344s] LOG: 10:24:59 : [10:24:59 AM]   ServerInfo:
+[344s] LOG: 10:24:59 : [10:24:59 AM] 	clientString: "bfwest-pc"
+[344s] LOG: 10:24:59 : [10:24:59 AM] 	feslPort: 18270
+[344s] LOG: 10:24:59 : [10:24:59 AM] 	environment: ""
+[344s] LOG: 10:24:59 : [10:24:59 AM] 	360FeslServiceId: 1161887748 (0x45410004)
+[344s] LOG: 10:24:59 : [10:24:59 AM] 	FeslHostOverride: "127.0.0.1"
+[344s] LOG: 10:24:59 : [10:24:59 AM] 	MessengerHostOverride: ""
+[344s] LOG: 10:24:59 : [10:24:59 AM] 	MessengerPortOverride: NONE
+[344s] LOG: 10:24:59 : [10:24:59 AM] 	TheaterHostOverride: ""
+[344s] LOG: 10:24:59 : [10:24:59 AM] 	TheaterPortOverride: NONE
+[344s] LOG: 10:24:59 : [10:24:59 AM] 	SSL: Enabled
+[344s] LOG: 10:24:59 : [10:24:59 AM] 
+[344s] LOG: 10:24:59 : [10:24:59 AM]   TitleInfo:
+[344s] LOG: 10:24:59 : [10:24:59 AM] 	clientVersion: "1.42.217478.0 "
+[344s] LOG: 10:24:59 : [10:24:59 AM] 	SKU: "125170"
+[344s] LOG: 10:24:59 : [10:24:59 AM] 	platformOverride: "PC"  (Actual Platform: "PC")
+[344s] LOG: 10:24:59 : [10:24:59 AM] 	360TitleId: 0 (0x0)
+[344s] LOG: 10:24:59 : [10:24:59 AM] 	PS3TitleId: ""
+[344s] LOG: 10:24:59 : [10:24:59 AM] 	PS3CommunicationId: ""
+[344s] LOG: 10:24:59 : [10:24:59 AM] 	PS3SPID: ""
+[344s] LOG: 10:24:59 : [10:24:59 AM] 	PS3ContentMinimumAge: 0
+[344s] LOG: 10:24:59 : [10:24:59 AM] 	Xb360MultiSessionsCheck: YES
+[344s] LOG: 10:24:59 : [10:24:59 AM] 
+[344s] LOG: 10:24:59 : [10:24:59 AM]   FrameworkParameters:
+[344s] LOG: 10:24:59 : [10:24:59 AM] 	Options: 0  (0x0):
+[344s] LOG: 10:24:59 : [10:24:59 AM] 		OPTION_DIRTYSOCK_NO_AUTO_INIT: NO
+[344s] LOG: 10:24:59 : [10:24:59 AM] 		OPTION_DIRTYSOCK_NO_AUTO_IDLE: NO
+[344s] LOG: 10:24:59 : [10:24:59 AM] 		OPTION_XB360_NETWORK_BYPASS_SECURITY: NO
+[344s] LOG: 10:24:59 : [10:24:59 AM] 		OPTION_XB360_NETWORK_USE_SYSTEM_LINK: NO
+[344s] LOG: 10:24:59 : [10:24:59 AM] 		OPTION_DIRTYSOCK_NO_CAPTURE_DEBUG_OUTPUT: NO
+[344s] LOG: 10:25:00 : [10:24:59 AM] 	 PS3AutoRegisterSystuilCB: YES
+[344s] LOG: 10:25:00 : [10:25:00 AM] 	   PS3SysutilCallbackSlot: 3
+[344s] LOG: 10:25:00 : [10:25:00 AM] 	PacketFragmentationSize: 8096 bytes
+[344s] LOG: 10:25:00 : [10:25:00 AM] 	MaxTelemetryEvents: 1024 events
+[344s] LOG: 10:25:00 : [10:25:00 AM] 	MaxDefaultSimultaneousTxnCount: 128
+[344s] LOG: 10:25:00 : [10:25:00 AM] 	MaxActiveNpIdLookups: [10:25:00 AM] 	NpIdLookupThreadPrio: [10:25:00 AM] 
+[344s] LOG: 10:25:00 : [10:25:00 AM]   ServiceRegistrar's Registered Services/Managers:
+[344s] LOG: 10:25:00 : [10:25:00 AM] 	Services Registered for Init-time:
+[344s] LOG: 10:25:00 : [10:25:00 AM] 		NONE
+[344s] LOG: 10:25:00 : [10:25:00 AM] 	Services Registered for Connect-time:
+[344s] LOG: 10:25:00 : [10:25:00 AM] 		Core Services (Chunk, Account, UserManager)
+[344s] LOG: 10:25:00 : [10:25:00 AM] 		GameManager
+[344s] LOG: 10:25:00 : [10:25:00 AM] 		RankingService
+[344s] LOG: 10:25:00 : [10:25:00 AM] 		GameSummaryService
+[344s] LOG: 10:25:00 : [10:25:00 AM] 		HttpFileService
+[344s] LOG: 10:25:00 : [10:25:00 AM] 
+[344s] LOG: 10:25:00 : [10:25:00 AM]   AssociationManagerParameters:
+[344s] LOG: 10:25:00 : [10:25:00 AM] 	RECENT_PLAYERS_LIST:
+[344s] LOG: 		Presence: NO
+[349s] LOG: 10:25:00 : [10:25:00 AM] 
+[349s] LOG: 10:25:00 : [10:25:00 AM]   GameManagerParameters:
+[349s] LOG: 10:25:00 : [10:25:00 AM] 	gameListenPort 0
+[349s] LOG: 10:25:00 : [10:25:00 AM] 	LanBroadcastPort 9999
+[349s] LOG: 10:25:00 : [10:25:00 AM] 	GameNetworkTimeoutMS 10000
+[349s] LOG: 10:25:00 : [10:25:00 AM] 	GameReservationTimeoutSecs 60
+[349s] LOG: 10:25:00 : [10:25:00 AM] 	MaxGamePlayers 32
+[349s] LOG: 10:25:00 : [10:25:00 AM] 	Tunneling Disabled: NO
+[349s] LOG: 10:25:00 : [10:25:00 AM] 	Unsafe GamePacket Delivery Enabled: NO
+[349s] LOG: 10:25:00 : [10:25:00 AM] 	P2P Relay Traffic Enabled: NO
+[349s] LOG: 10:25:00 : [10:25:00 AM] 	Unsecure Channel Enabled: NO
+[349s] LOG: 10:25:00 : [10:25:00 AM] 	DemanglerType: GAMEMANAGER_DEMANGLER_TYPE_SIMPLE
+[349s] LOG: 10:25:00 : [10:25:00 AM] 	360DedicatedServerType: XBOX_360_DEDICATED_SERVER_TYPE_NONE
+[349s] LOG: 10:25:00 : [10:25:00 AM] 	NetworkQueueIncomingLength 32
+[349s] LOG: 10:25:00 : [10:25:00 AM] 	NetworkQueueOutgoingLength 32
+[349s] LOG: 10:25:00 : [10:25:00 AM] 	GameBaseAttribs: maxAttribCount: 26,  maxKeyLen: 32,  maxValueLen: 128
+[349s] LOG: 10:25:00 : [10:25:00 AM] 	GameDetailedAttribs: maxAttribCount: 8,  maxKeyLen: 32,  maxValueLen: 128
+[349s] LOG: 10:25:01 : [10:25:01 AM] 	PlayerAttribs: maxAttribCount: 8,  maxKeyLen: 32,  maxValueLen: 128
+[349s] LOG: 10:25:01 : [10:25:01 AM] ---------------------------------------
+[349s] LOG: 0140:fixme:rawinput:NtUserRegisterRawInputDevices Unhandled flags 0x230 for device 0.
+[349s] LOG: ran main loop in 144ms
+[349s] LOG: 10:25:02 : [10:25:02 AM] name: ,port: 18270,address: 2130706433
+[349s] LOG: 10:25:03 : [10:25:03 AM] conn made
+[349s] LOG: 10:25:03 : [10:25:03 AM] ->N req fsys 0xc0000001 {TXN=Hello, clientString=bfwest-pc, sku=125170, locale=en_US, clientPlatform=PC, clientVersion="1.42.217478.0 ", SDKVersion=5.0.0.0.0, protocolVersion=2.0, fragmentSize=8096, clientType=client-noreg}
+[349s] LOG: 10:25:03 : [10:25:03 AM] <-N res fsys 0x80000001 {TXN=Hello, domainPartition.domain=eagames, domainPartition.subDomain=bfwest, curTime=Nov-15-2026}
+[349s] LOG: 10:25:04 : [10:25:04 AM] Current Time: Nov-15-2026
+[349s] LOG: 10:25:04 : [10:25:04 AM] Adjusted Local Time (Local Timezone): NOV-14-2026 16:00:00 UTC
+[349s] LOG: 10:25:04 : [10:25:04 AM] Adjusted Local Time (Server Timezone, UTC): NOV-15-2026 00:00:00 UTC
+[349s] LOG: 10:25:04 : [10:25:04 AM] Time Difference (Seconds): -66304
+[349s] LOG: 10:25:04 : [10:25:04 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1965414349}
+[349s] LOG: 10:25:04 : [10:25:04 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[349s] LOG: 10:25:04 : [10:25:04 AM] <-A gsum {TXN=GetSessionId}
+[354s] LOG: [WASM JIT batching] compiledBlocks=46000 browserModules=14236 functionsPerGroup=11.5 mapped=33991 anonymous=12009 rawBytes=571443980 mergedBytes=273718859 flushes[count=27 bytes=219 urgent=2635 processCap=0] groups[live=2875 created=2881 released=6] cancelled=259 failed=0 tiny[deferred=1338 promoted=684] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[354s] LOG: [MIPS] count=340 raw=70 avg=197 min=21 max=451 warmAvg=190 warmSamples=321
+[354s] LOG: ran main loop in 108ms
+[354s] LOG: ran main loop in 116ms
+[359s] LOG: 10:25:11 : [10:25:11 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=272002663}
+[359s] LOG: 10:25:11 : [10:25:11 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[364s] LOG: [MIPS] count=350 raw=58 avg=75 min=19 max=177 warmAvg=186 warmSamples=331
+[364s] LOG: ran main loop in 266ms
+[364s] LOG: [WASM JIT batching] compiledBlocks=47000 browserModules=14503 functionsPerGroup=11.5 mapped=34741 anonymous=12259 rawBytes=579942727 mergedBytes=278118822 flushes[count=28 bytes=220 urgent=2676 processCap=0] groups[live=2918 created=2924 released=6] cancelled=259 failed=0 tiny[deferred=1378 promoted=698] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[364s] LOG: ran main loop in 106ms
+[364s] LOG: 10:25:19 : [10:25:19 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1721741894}
+[364s] LOG: 10:25:20 : [10:25:20 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[374s] LOG: ran main loop in 119ms
+[374s] LOG: [MIPS] count=360 raw=19 avg=63 min=19 max=99 warmAvg=182 warmSamples=341
+[374s] LOG: ran main loop in 299ms
+[374s] LOG: ran main loop in 103ms
+[374s] LOG: ran main loop in 164ms
+[374s] LOG: ran main loop in 116ms
+[374s] LOG: 10:25:31 : [10:25:30 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1675872604}
+[374s] LOG: ran main loop in 213ms
+[383s] LOG: ran main loop in 358ms
+[383s] LOG: ran main loop in 435ms
+[383s] LOG: ran main loop in 270ms
+[383s] LOG: ran main loop in 181ms
+[383s] LOG: ran main loop in 314ms
+[383s] LOG: ran main loop in 362ms
+[397s] LOG: ran main loop in 325ms
+[397s] LOG: [MIPS] count=370 raw=5 avg=36 min=0 max=99 warmAvg=177 warmSamples=351
+[397s] LOG: ran main loop in 1116ms
+[397s] LOG: 10:25:48 : [10:25:36 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[397s] LOG: 10:25:48 : [10:25:48 AM] ServiceHubImpl::Idle starved - 20521 ms
+[397s] LOG: 10:25:49 : [10:25:49 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1241901211}
+[397s] LOG: 10:25:49 : [10:25:49 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[397s] LOG: 10:25:49 : [10:25:49 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1615924659}
+[397s] LOG: 10:25:49 : [10:25:49 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[397s] LOG: 10:25:51 : [10:25:51 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1660198047}
+[397s] LOG: 10:25:51 : [10:25:51 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[402s] LOG: [MIPS] count=380 raw=68 avg=67 min=0 max=210 warmAvg=176 warmSamples=361
+[407s] LOG: [WASM JIT batching] compiledBlocks=48000 browserModules=14626 functionsPerGroup=11.5 mapped=35733 anonymous=12267 rawBytes=587357407 mergedBytes=283486683 flushes[count=29 bytes=223 urgent=2759 processCap=0] groups[live=3005 created=3011 released=6] cancelled=259 failed=0 tiny[deferred=1381 promoted=729] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[412s] LOG: [MIPS] count=390 raw=627 avg=155 min=35 max=627 warmAvg=176 warmSamples=371
+[417s] LOG: [WASM JIT] freshCompiled=12000 latestSlot=60164 tableLen=60165
+[417s] LOG: [WASM JIT batching] compiledBlocks=49000 browserModules=15334 functionsPerGroup=11.5 mapped=35964 anonymous=13036 rawBytes=605855235 mergedBytes=285864838 flushes[count=29 bytes=224 urgent=2777 processCap=0] groups[live=3024 created=3030 released=6] cancelled=259 failed=0 tiny[deferred=1506 promoted=774] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[422s] LOG: [WASM JIT] freshCompiled=13000 latestSlot=61244 tableLen=61245
+[422s] LOG: [WASM JIT batching] compiledBlocks=50000 browserModules=16218 functionsPerGroup=11.5 mapped=36047 anonymous=13953 rawBytes=617665448 mergedBytes=286875718 flushes[count=29 bytes=224 urgent=2783 processCap=0] groups[live=3030 created=3036 released=6] cancelled=259 failed=0 tiny[deferred=1669 promoted=898] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[422s] LOG: ran main loop in 155ms
+[422s] LOG: [MIPS] count=400 raw=436 avg=227 min=77 max=627 warmAvg=178 warmSamples=381
+[432s] LOG: [WASM JIT batching] compiledBlocks=51000 browserModules=16929 functionsPerGroup=11.6 mapped=36347 anonymous=14653 rawBytes=638645187 mergedBytes=289439538 flushes[count=29 bytes=227 urgent=2792 processCap=0] groups[live=3042 created=3048 released=6] cancelled=259 failed=0 tiny[deferred=1720 promoted=948] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[432s] LOG: [WASM JIT] freshCompiled=14000 latestSlot=62587 tableLen=62588
+[432s] LOG: [MIPS] count=410 raw=567 avg=444 min=116 max=826 warmAvg=190 warmSamples=391
+[437s] LOG: [WASM JIT batching] compiledBlocks=52000 browserModules=17709 functionsPerGroup=11.6 mapped=36521 anonymous=15479 rawBytes=672787657 mergedBytes=292278430 flushes[count=29 bytes=230 urgent=2801 processCap=0] groups[live=3054 created=3060 released=6] cancelled=259 failed=0 tiny[deferred=1839 promoted=1009] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[442s] LOG: 10:26:35 : [10:26:35 AM] ServiceHubImpl::Idle starved - 35786 ms
+[442s] LOG: [WASM JIT] freshCompiled=15000 latestSlot=63702 tableLen=63703
+[442s] LOG: 10:26:35 : [10:26:35 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=466527079}
+[442s] LOG: 10:26:35 : [10:26:35 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[442s] LOG: ran main loop in 173ms
+[442s] LOG: ran main loop in 119ms
+[442s] LOG: ran main loop in 124ms
+[442s] LOG: ran main loop in 129ms
+[442s] LOG: ran main loop in 113ms
+[442s] LOG: ran main loop in 142ms
+[442s] LOG: ran main loop in 131ms
+[442s] LOG: ran main loop in 110ms
+[442s] LOG: ran main loop in 146ms
+[442s] LOG: [MIPS] count=420 raw=16 avg=431 min=7 max=826 warmAvg=191 warmSamples=401
+[442s] LOG: ran main loop in 253ms
+[447s] LOG: ran main loop in 143ms
+[447s] LOG: ran main loop in 116ms
+[447s] LOG: ran main loop in 106ms
+[447s] LOG: ran main loop in 101ms
+[447s] LOG: ran main loop in 292ms
+[447s] LOG: ran main loop in 116ms
+[447s] LOG: ran main loop in 128ms
+[447s] LOG: ran main loop in 116ms
+[447s] LOG: ran main loop in 102ms
+[452s] LOG: 10:26:44 : [10:26:44 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1857262414}
+[452s] LOG: 10:26:44 : [10:26:44 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[452s] LOG: 10:26:47 : [10:26:47 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1564475322}
+[452s] LOG: 10:26:47 : [10:26:47 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[458s] LOG: 10:26:50 : [10:26:50 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=508702758}
+[458s] LOG: 10:26:50 : [10:26:50 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[458s] LOG: [WASM JIT batching] compiledBlocks=53000 browserModules=18368 functionsPerGroup=11.6 mapped=36851 anonymous=16149 rawBytes=693224547 mergedBytes=294858700 flushes[count=29 bytes=231 urgent=2827 processCap=0] groups[live=3081 created=3087 released=6] cancelled=259 failed=0 tiny[deferred=1927 promoted=1059] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[458s] LOG: 10:26:53 : [10:26:53 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=59772416}
+[458s] LOG: 10:26:53 : [10:26:53 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[458s] LOG: ran main loop in 162ms
+[458s] LOG: ran main loop in 120ms
+[466s] LOG: [MIPS] count=430 raw=277 avg=169 min=7 max=640 warmAvg=189 warmSamples=411
+[466s] LOG: 10:26:57 : [10:26:57 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=290652461}
+[466s] LOG: 10:26:57 : [10:26:57 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[466s] LOG: 10:27:00 : [10:27:00 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=398826490}
+[466s] LOG: 10:27:01 : [10:27:01 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[473s] LOG: 10:27:04 : [10:27:04 AM] <-A fsys {TXN=Ping}
+[473s] LOG: 10:27:04 : [10:27:04 AM] ->R res fsys 0x80000000 {TXN=Ping}
+[473s] LOG: 10:27:07 : [10:27:07 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1407434891}
+[473s] LOG: 10:27:07 : [10:27:07 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[479s] LOG: 10:27:10 : [10:27:10 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=564973765}
+[479s] LOG: 10:27:10 : [10:27:10 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[479s] LOG: 10:27:13 : [10:27:13 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=489981695}
+[479s] LOG: 10:27:13 : [10:27:13 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[491s] LOG: 10:27:22 : [10:27:22 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=549068425}
+[491s] LOG: 10:27:22 : [10:27:22 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[491s] LOG: [WASM JIT batching] compiledBlocks=54000 browserModules=18711 functionsPerGroup=11.6 mapped=37513 anonymous=16487 rawBytes=714629662 mergedBytes=301384709 flushes[count=29 bytes=240 urgent=2854 processCap=0] groups[live=3117 created=3123 released=6] cancelled=259 failed=0 tiny[deferred=1979 promoted=1080] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[491s] LOG: [MIPS] count=440 raw=130 avg=126 min=12 max=277 warmAvg=188 warmSamples=421
+[497s] LOG: 10:27:31 : [10:27:31 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=799849810}
+[497s] LOG: 10:27:31 : [10:27:31 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[503s] LOG: 10:27:37 : [10:27:36 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=2068655059}
+[503s] LOG: 10:27:37 : [10:27:37 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[510s] LOG: 10:27:44 : [10:27:44 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=688092820}
+[510s] LOG: 10:27:44 : [10:27:44 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[515s] LOG: 10:27:51 : [10:27:51 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1791504888}
+[515s] LOG: 10:27:51 : [10:27:51 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[515s] LOG: [WASM JIT batching] compiledBlocks=55000 browserModules=18969 functionsPerGroup=11.8 mapped=38251 anonymous=16749 rawBytes=729423832 mergedBytes=310077702 flushes[count=31 bytes=256 urgent=2863 processCap=0] groups[live=3144 created=3150 released=6] cancelled=259 failed=0 tiny[deferred=2023 promoted=1093] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[515s] LOG: [MIPS] count=450 raw=125 avg=161 min=106 max=253 warmAvg=187 warmSamples=431
+[529s] LOG: 10:28:01 : [10:28:01 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=2098611541}
+[529s] LOG: 10:28:01 : [10:28:01 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[536s] LOG: 10:28:09 : [10:28:09 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1411368802}
+[536s] LOG: 10:28:09 : [10:28:09 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[536s] LOG: [WASM JIT] freshCompiled=16000 latestSlot=66482 tableLen=66483
+[543s] LOG: 10:28:17 : [10:28:17 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1035859908}
+[543s] LOG: 10:28:17 : [10:28:17 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[543s] LOG: [MIPS] count=460 raw=126 avg=154 min=95 max=253 warmAvg=186 warmSamples=441
+[543s] LOG: ran main loop in 121ms
+[551s] LOG: 10:28:25 : [10:28:25 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=2031397680}
+[551s] LOG: 10:28:25 : [10:28:25 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[557s] LOG: 10:28:33 : [10:28:33 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1484304018}
+[557s] LOG: ran main loop in 156ms
+[562s] LOG: 10:28:34 : [10:28:34 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[562s] LOG: ran main loop in 271ms
+[562s] LOG: 10:28:38 : [10:28:38 AM] <-A fsys {TXN=Ping}
+[562s] LOG: ran main loop in 399ms
+[562s] LOG: 10:28:38 : [10:28:38 AM] ->R res fsys 0x80000000 {TXN=Ping}
+[568s] LOG: [MIPS] count=470 raw=163 avg=118 min=10 max=190 warmAvg=184 warmSamples=451
+[568s] LOG: ran main loop in 320ms
+[568s] LOG: 10:28:40 : [10:28:40 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1638248692}
+[568s] LOG: ran main loop in 211ms
+[568s] LOG: 10:28:41 : [10:28:41 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[568s] LOG: ran main loop in 163ms
+[568s] LOG: ran main loop in 177ms
+[573s] LOG: ran main loop in 119ms
+[573s] LOG: 10:28:49 : [10:28:49 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=35346499}
+[573s] LOG: ran main loop in 185ms
+[573s] LOG: 10:28:49 : [10:28:49 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[578s] LOG: [MIPS] count=480 raw=112 avg=89 min=10 max=190 warmAvg=182 warmSamples=461
+[578s] LOG: ran main loop in 483ms
+[578s] LOG: ran main loop in 105ms
+[578s] LOG: ran main loop in 122ms
+[578s] LOG: ran main loop in 111ms
+[584s] LOG: 10:28:56 : [10:28:56 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1932129257}
+[584s] LOG: ran main loop in 499ms
+[584s] LOG: ran main loop in 228ms
+[584s] LOG: ran main loop in 194ms
+[584s] LOG: 10:29:00 : [10:29:00 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[584s] LOG: ran main loop in 475ms
+[601s] LOG: ran main loop in 119ms
+[601s] LOG: [MIPS] count=490 raw=71 avg=58 min=1 max=144 warmAvg=179 warmSamples=471
+[601s] LOG: ran main loop in 1204ms
+[601s] LOG: ran main loop in 735ms
+[601s] LOG: ran main loop in 3838ms
+[812s] LOG: ran main loop in 828ms
+[812s] LOG: ran main loop in 2627ms
+[812s] LOG: 10:32:46 : [10:32:46 AM] ServiceHubImpl::Idle starved - 230153 ms
+[812s] LOG: 10:32:46 : [10:32:46 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1870485362}
+[812s] LOG: 10:32:46 : [10:32:46 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[812s] LOG: 10:32:47 : [10:32:47 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1951152255}
+[812s] LOG: 10:32:48 : [10:32:48 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[817s] LOG: 10:32:49 : [10:32:49 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=567619693}
+[817s] LOG: 10:32:49 : [10:32:49 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[817s] LOG: 10:32:49 : [10:32:49 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1896066730}
+[817s] LOG: 10:32:49 : [10:32:49 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[817s] LOG: [MIPS] count=500 raw=139 avg=40 min=0 max=160 warmAvg=176 warmSamples=481
+[817s] LOG: 10:32:50 : [10:32:50 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1439109347}
+[817s] LOG: 10:32:50 : [10:32:50 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[817s] LOG: 10:32:51 : [10:32:51 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1584471378}
+[817s] LOG: 10:32:51 : [10:32:51 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[817s] LOG: 10:32:52 : [10:32:52 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=981179727}
+[817s] LOG: 10:32:52 : [10:32:52 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[817s] LOG: 10:32:52 : [10:32:52 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1187952544}
+[817s] LOG: 10:32:52 : [10:32:52 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[822s] LOG: 10:32:54 : [10:32:54 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1595327223}
+[822s] LOG: 10:32:54 : [10:32:54 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[822s] LOG: 10:32:55 : [10:32:55 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1321281373}
+[822s] LOG: 10:32:55 : [10:32:55 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[822s] LOG: 10:32:55 : [10:32:55 AM] <-A fsys {TXN=Ping}
+[822s] LOG: 10:32:55 : [10:32:55 AM] ->R res fsys 0x80000000 {TXN=Ping}
+[822s] LOG: 10:32:56 : [10:32:56 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=549327345}
+[822s] LOG: 10:32:56 : [10:32:56 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[822s] LOG: 10:32:57 : [10:32:57 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1226318571}
+[822s] LOG: 10:32:57 : [10:32:57 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[822s] LOG: 10:32:57 : [10:32:57 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1164889404}
+[822s] LOG: 10:32:57 : [10:32:57 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[822s] LOG: 10:32:58 : [10:32:58 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=405734257}
+[822s] LOG: 10:32:58 : [10:32:58 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[822s] LOG: 10:32:58 : [10:32:58 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1701197046}
+[822s] LOG: 10:32:59 : [10:32:59 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[828s] LOG: 10:33:00 : [10:33:00 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1588414534}
+[828s] LOG: 10:33:00 : [10:33:00 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[828s] LOG: 10:33:01 : [10:33:01 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=439378080}
+[828s] LOG: 10:33:01 : [10:33:01 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[828s] LOG: [MIPS] count=510 raw=93 avg=78 min=0 max=160 warmAvg=175 warmSamples=491
+[828s] LOG: 10:33:02 : [10:33:02 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=710715195}
+[828s] LOG: 10:33:02 : [10:33:02 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[828s] LOG: 10:33:03 : [10:33:03 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=340675477}
+[828s] LOG: 10:33:03 : [10:33:03 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[828s] LOG: 10:33:04 : [10:33:04 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1709742308}
+[828s] LOG: 10:33:04 : [10:33:04 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[833s] LOG: 10:33:06 : [10:33:06 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1636861278}
+[833s] LOG: 10:33:06 : [10:33:06 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[833s] LOG: 10:33:07 : [10:33:07 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1060953423}
+[833s] LOG: 10:33:07 : [10:33:07 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[833s] LOG: 10:33:08 : [10:33:08 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1747506872}
+[833s] LOG: 10:33:08 : [10:33:08 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[833s] LOG: 10:33:09 : [10:33:09 AM] <-A fsys {TXN=Ping}
+[833s] LOG: 10:33:09 : [10:33:09 AM] ->R res fsys 0x80000000 {TXN=Ping}
+[839s] LOG: 10:33:10 : [10:33:10 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=864015868}
+[839s] LOG: 10:33:10 : [10:33:10 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[839s] LOG: 10:33:12 : [10:33:11 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=598136887}
+[839s] LOG: [WASM JIT batching] compiledBlocks=56000 browserModules=19387 functionsPerGroup=11.9 mapped=38858 anonymous=17142 rawBytes=744194325 mergedBytes=314445698 flushes[count=33 bytes=259 urgent=2889 processCap=0] groups[live=3175 created=3181 released=6] cancelled=259 failed=0 tiny[deferred=2103 promoted=1167] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[839s] LOG: 10:33:12 : [10:33:12 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[839s] LOG: [MIPS] count=520 raw=125 avg=109 min=51 max=207 warmAvg=174 warmSamples=501
+[839s] LOG: 10:33:13 : [10:33:13 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1941734808}
+[839s] LOG: 10:33:13 : [10:33:13 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[844s] LOG: 10:33:16 : [10:33:16 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=624189636}
+[844s] LOG: 10:33:16 : [10:33:16 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[844s] LOG: 10:33:17 : [10:33:17 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1747994024}
+[844s] LOG: 10:33:17 : [10:33:17 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[844s] LOG: 10:33:19 : [10:33:19 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1500249829}
+[844s] LOG: 10:33:19 : [10:33:19 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[850s] LOG: 10:33:21 : [10:33:21 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1609591590}
+[850s] LOG: 10:33:21 : [10:33:21 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[850s] LOG: 10:33:22 : [10:33:22 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1295148493}
+[850s] LOG: 10:33:24 : [10:33:22 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[850s] LOG: 10:33:26 : [10:33:26 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1641042477}
+[850s] LOG: 10:33:26 : [10:33:26 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[860s] LOG: 10:33:32 : [10:33:32 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=245835509}
+[860s] LOG: 10:33:32 : [10:33:32 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[860s] LOG: [MIPS] count=530 raw=261 avg=151 min=51 max=261 warmAvg=174 warmSamples=511
+[867s] LOG: 10:33:39 : [10:33:39 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1627974999}
+[867s] LOG: 10:33:39 : [10:33:39 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[873s] LOG: 10:33:48 : [10:33:48 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=655547763}
+[873s] LOG: ran main loop in 127ms
+[873s] LOG: 10:33:48 : [10:33:48 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[881s] LOG: 10:33:52 : [10:33:52 AM] <-A fsys {TXN=Ping}
+[881s] LOG: 10:33:52 : [10:33:52 AM] ->R res fsys 0x80000000 {TXN=Ping}
+[881s] LOG: 10:33:55 : [10:33:55 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1276216670}
+[881s] LOG: 10:33:55 : [10:33:55 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[888s] LOG: [MIPS] count=540 raw=75 avg=143 min=49 max=261 warmAvg=172 warmSamples=521
+[888s] LOG: ran main loop in 404ms
+[894s] LOG: ran main loop in 116ms
+[894s] LOG: 10:34:07 : [10:34:07 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=374874628}
+[894s] LOG: ran main loop in 260ms
+[894s] LOG: 10:34:08 : [10:34:08 AM] ->R res fsys 0x80000000 {TXN=MemCheck, result=}
+[894s] LOG: ran main loop in 318ms
+[900s] LOG: ran main loop in 120ms
+[900s] LOG: ran main loop in 129ms
+[900s] LOG: 10:34:14 : [10:34:14 AM] <-A fsys {TXN=MemCheck, memcheck.[]=0, salt=1362627795}
+[900s] LOG: ran main loop in 345ms
+[900s] LOG: [MIPS] count=550 raw=2 avg=72 min=2 max=213 warmAvg=170 warmSamples=531
+[900s] LOG: ran main loop in 1543ms

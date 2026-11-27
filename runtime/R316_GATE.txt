@@ -1,0 +1,32 @@
+# R316 (card t_d4b723a2) -- gate do teardown do quit
+# bin=/tmp/bfh-quit3 (594721512 B)
+#
+## R316A: join em 900, quit ADIADO (FORCEJOIN_QUIT_AT=1400) -- a rodada que mostra frames depois do 900
+host faults (grep -c) = 525
+presents (23 linhas):
+60 120 180 240 300 360 420 480 540 600 660 720 780 840 900 960 1020 1080 1140 1200 1260 1320 1380 
+NO_CREATED_SOLDIERS = 0
+TXN=Goodbye recebido pelo servidor = 1 (RX #29, len=61)
+Usersettings.con escrito = 1
+threads 101/102 encerradas = 2
+FIM DO TEARDOWN (log):
+*** guest exit(0) - exiting (ret=0x008ae335)
+*** guest terminated the process: exit code 0x00000000 (38961780 import calls)
+
+## R316B: receita original (quit no dispatch do join, 900)
+host faults (grep -c) = 387
+presents:
+60 120 180 240 300 360 420 480 540 600 660 720 780 840 
+TXN=Goodbye recebido pelo servidor = 1
+FIM DO TEARDOWN (log):
+*** guest exit(0) - exiting (ret=0x008ae335)
+*** guest terminated the process: exit code 0x00000000 (29740871 import calls)
+
+md5 frames (R316A):
+f3a177d8cddae706bdef22ede7c9df42  /tmp/match36/frame_0400.png
+dc8d37e7958ed426bc3abdc4f47669ad  /tmp/match36/frame_0900.png
+dc8d37e7958ed426bc3abdc4f47669ad  /tmp/match36/frame_1200.png
+md5 binario:
+b3277d7e508c49bb9ed5f8e6c5c971d5  /tmp/bfh-quit3
+md5 python/bf2/__init__.py (imutavel):
+612c22961dcc64fd13ed129175d6c4f7  /root/bfh-work/poc/game/python/bf2/__init__.py

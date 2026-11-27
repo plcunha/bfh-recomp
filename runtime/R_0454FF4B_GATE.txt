@@ -1,0 +1,74 @@
+# t_0454ff4b — evidencia bruta
+
+## binarios e fontes
+3343ddf72d38ae937b3c3704f73122bf  /tmp/bfh-chain23
+6a3f000ebf7d1de84d95a68eeca02708  /tmp/bfh-chain24
+2eda18c60013ba3ef4b5f4cb9c17ddbc  /tmp/bfh-chain25
+612c22961dcc64fd13ed129175d6c4f7  /root/bfh-work/poc/game/python/bf2/__init__.py
+0d22eac108a27bc5530e69fcb69ab851  pool_local_probe.c
+29258f4487e2175574033e81eaf59958  bfh_easyweb.c
+03ec33d6e06e3dc99d7dbc25e2609616  win32_ext.c
+
+## BK1 — sem fase SERVIDOR (controle)
+[bk] == BACKEND level=3 ==
+[bk] ClassManager[0x11df160]=0x1003ef10 vt=0x00e78eb4 vt[0x40]=0x008606df vt[0x48]=0x008604bd
+[bk] registro this+0x24: begin=0x1005c6b0 end=0x1005f540 -> 298 entradas
+[bk] entrada "Backend" no registro: NAO
+[bk] vt[0x48]("Backend") -> classe=0x1004b870 vt=0x00d565b4
+[bk] EABackend: +0xac=0x1c453730 +0xb0(ClientInterface)=0x1c4537e0 +0xb4=0x1c453970 +0xb8=0x00000000
+[bk] EABackend.vt[0x20]=0x004b79b2() -> ClientInterface=0x1c4537e0
+[bk] ClientInterface=0x1c4537e0 vt=0x00dd3c1c | [+0x2c]=0x00000000 [+0x30]=0x00000000 -> 0 clientes | [+0x38](id)=0xffffffff | vt[0x18]=0x0066f1f5
+[bk] ClientInterface.vt[0x18]=0x0066f1f5() -> 0x00000000  (0 == MURO do 0x4e3eab)
+[bk] desc{name="Backend", dest=0x05fedee0, 0x0, 0x1d8aa, 2}: [+0x1c]=0x05fedee0 [+0x20]=0x00000000 [+0x24]=0x0001d8aa [+0x28]=0x00000002
+[bk] ClassManager.vt[0x40]=0x008606df(desc) [chamador 0x408f22 -> ret 0x788c13d3] -> eax=0x05feed01 | [dest=0x05fedee0]=0x00000000 vt=0x00000000
+[bk] GameServer objs=1 sub=0x1c781368 vt=0x00d6c084 slot20=0x004e3d86 | [+0x38] antes=0xffffffff
+-- vt[0x40] do jogo (call sites medidos):
+ret=0x004090d7 this=0x1003ef10 key=0x05feeca8 name="Game"
+-- vt[0x40] name=Backend:
+[arch] vt+0x40 ret=0x00860a91 this=0x1003ef10 key=0x10049d78 name="Backend" dest=0x0115cdc0 id1=0x0001d901 id2=0x0001d902 id3=0x00000002 flags=0x00000000
+[arch] vt+0x40 ret=0x004947c0 this=0x1003ef10 key=0x05fede20 name="Backend" dest=0x05fedee0 id1=0x00000000 id2=0x0001d8aa id3=0x00000002 flags=0x00000000
+
+## BK3 — FORCEJOIN_SRV_AT=800 (GSIsServer -> 1)
+[forcejoin] fase SERVIDOR: 0x408d3b this=0x1003ed50 (dispatch 800)
+[arch] vt+0x40 ret=0x00408f25 this=0x1003ef10 key=0x05feeca8 name="Game" dest=0x0116e390 id1=0x0001d4c0 id2=0x0001d8aa id3=0x00000002 flags=0x10042dec
+[wf] spawn-deserializer 0x4e3d86 #1 this=0x1c1dc768 a1=0x10040378("POCHero") a2=0x00000000 ret=0x004e59ca
+[forcejoin] fase SERVIDOR -> eax=0x41c17a01 al=1 [0x116e390]=0x1c1dc6c0
+
+## BK4 — idem + probe pos-startServer
+[bk] == BACKEND level=1 call=1 ==
+[bk] ClassManager[0x11df160]=0x1003ef10 vt=0x00e78eb4 vt[0x40]=0x008606df vt[0x48]=0x008604bd
+[bk] registro this+0x24: begin=0x1005c6b0 end=0x1005f540 -> 298 entradas
+[bk] entrada "Backend" no registro: SIM
+[bk] vt[0x48]("Backend") -> classe=0x1004b870 vt=0x00d565b4
+[bk] EABackend: +0xac=0x1b45dea0 +0xb0(ClientInterface)=0x1b45df50 +0xb4=0x1b45e0e0 +0xb8=0x00000000
+[bk] EABackend.vt[0x20]=0x004b79b2() -> ClientInterface=0x1b45df50
+[bk] ClientInterface=0x1b45df50 vt=0x00dd3c1c | [+0x2c]=0x00000000 [+0x30]=0x00000000 -> 0 clientes | [+0x38](id)=0xffffffff | vt[0x18]=0x0066f1f5
+[bk] ClientInterface.vt[0x18]=0x0066f1f5() -> 0x00000000  (0 == MURO do 0x4e3eab)
+[bk] desc{name="Backend", dest=0x05fedea0, 0x1d901, 0x1d902, 2}: [+0x1c]=0x05fedea0 [+0x20]=0x0001d901 [+0x24]=0x0001d902 [+0x28]=0x00000002
+[bk] ClassManager.vt[0x40]=0x008606df(desc) -> eax=0x05feec01 | [dest=0x05fedea0]=0x41c1a640 vt=0x00d565b4  (o jogo usa 0x860a8c/ret 0x860a91 com dest=0x115cdc0=0x1004b870)
+[forcejoin] fase SERVIDOR: 0x408d3b this=0x1003ed50 (dispatch 800)
+[wf] spawn-deserializer 0x4e3d86 #1 this=0x1c1dc768 a1=0x10040378("POCHero") a2=0x00000000 ret=0x004e59ca
+[wf] spawn-deserializer 0x4e3d86 #1 -> eax=0x000000ff (255) | applySpawnData #0 | [+0x164]=0xffffffff
+[forcejoin] fase SERVIDOR -> eax=0x41c17a01 al=1 [0x116e390]=0x1c1dc6c0
+-- census (ultimos):
+  [census] present 760: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 780: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 800: draws=46 shader=0 ff=46 ui=45 lines=1 rt=0 tris=1020 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+
+## faults / PNG
+BK1 host faults: 490
+BK3 host faults: 20730
+BK4 host faults: 48483
+faults por rip (BK4):
+  26946 host fault rip=0x565ca2061c4f
+   5000 host fault rip=0x565ca2066082
+   5000 host fault rip=0x565ca2061d9b
+   5000 host fault rip=0x565ca2061c71
+   3455 host fault rip=0x565ca149eb72
+-- PNG:
+
+## BK5 — rodada LIMPA (sem knobs de nivel/scan): 431 host faults
+[forcejoin] fase SERVIDOR: 0x408d3b this=0x1003ed50 (dispatch 800)
+[arch] vt+0x40 ret=0x00408f25 this=0x1003ef10 key=0x05feeca8 name="Game" dest=0x0116e390 id1=0x0001d4c0 id2=0x0001d8aa id3=0x00000002 flags=0x00000000
+BK5 host faults: 431
+BK5 census final:   [census] present 800: draws=46 shader=0 ff=46 ui=45 lines=1 rt=0 tris=1126 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0

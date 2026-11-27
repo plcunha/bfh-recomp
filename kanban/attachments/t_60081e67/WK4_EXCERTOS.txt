@@ -1,0 +1,184 @@
+=== WK4 (/tmp/bfh-walk5 = sonda + shim WALSNAP, FORCEJOIN=1 FJAT=400 FJSRV=350, CLIT=900) ===
+--- boot/dispatch/lp ---
+[t47] probe built in: TIDPROBE=0 EPIRING=0 CSGUARD=0 DDTOR=0 STRDUMP=0
+[boot] main stack raised to 4096 MB, re-executing
+[t47] probe built in: TIDPROBE=0 EPIRING=0 CSGUARD=0 DDTOR=0 STRDUMP=0
+  loaded .text     -> 0x00401000  9558447 bytes
+  loaded .rdata    -> 0x00d1f000  4004582 bytes
+  loaded .data     -> 0x010f1000  416256 bytes
+  loaded .idata    -> 0x012b8000  33890 bytes
+  loaded .rsrc     -> 0x012c1000  4892 bytes
+  image 0x00400000 .. 0x012c3000   resource directory 0x012c1000 (4892 bytes)
+file: game root folder = .
+[module] dice_py.dll mapped at 0x70800000-0x70983000 from ./dice_py.dll (sha256 ok, 19102 fixups, 203 imports bound)
+[module] dice_py.dll preloaded at 0x70800000-0x70983000: image + dispatch index in the registry, DllMain left to the game's own initDll
+dispatch: 129051 functions registered (0 duplicates, 0 out of range), table 73.0 MB
+[lp] TID9(0x8eb6d0) patched
+[lp] port_handler(0x8f94b0) patched
+[lp] GM_dispatch(0x8e66b8) patched
+[lp] getLocalPlayer(0x4f528c) patched
+[lp] TYPE3_roster(0x8ebcac) patched
+[lp] HOSTHELLO(0x8ec298) patched
+[lp] pool_init(0x8ea462) patched
+[lp] TYPE5(0x8eb82a) patched
+[lp] createPlayer(0x4f52e1) patched
+[lp] setLocalPlayer(0x4f5290) patched
+[lp] pool_local_probe_init CONCLUIDO
+[notify] simbolos ocupados por wrapper: vt58=1 vt3c=1 vt5c=1 (NOTIFY=0)
+[pp] PRESSTOP off
+[wk] ObjectManager::vt[0xac] (0x9252af) patched (WALK), skip=0
+[wk] ObjectManager::vt[0xa8] (0x92525a) addObject patched (WALKREG)
+[cmdline] "bfheroes.exe +sessionId=0 +autoLogin 1 +gameMode=1 +soldierName POCHero"
+win32: 621 imports bound to the IAT
+[module] renddx9.dll mapped at 0x70000000-0x704b8000 from ./RendDX9.dll (sha256 ok, 124510 fixups, 332 imports bound)
+[module] renddx9.dll preloaded at 0x70000000-0x704b8000: image + dispatch index in the registry, DllMain left to the game's own initDll
+[boot] renddx9.dll preloaded at 0x70000000 (LoadLibraryA will be served from the registry: base + exports, no file I/O)
+[rp] RPROBE off
+[forcejoin] FORCEJOIN=1: getter de bool 0x8570dc interceptado (GSIsServer -> 0); 0x408d3b sera' chamado em FORCEJOIN_AT
+[fatal] host fault rip=0x5fe589e8c2be rdi=0x0 rsi=0x5fe58a05bdf1 addr=0x717ff2000521
+[module] dice_py.dll: DllMain(PROCESS_ATTACH) -> 1 (load 1)
+[boot] dice_py.dll (CPython 2.3.4) at 0x70800000-0x70983000, DllMain ok (err 126)
+=== BFH boot: entry sub_008ae4ff  TEB=0x00c00000 esp=0x05fef000 ===
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717f02000068
+
+--- [wk] walker (agora FECHADO: 6288 -> SNAP -> volta; 18; 0) ---
+27:[wk] ObjectManager::vt[0xac] (0x9252af) patched (WALK), skip=0
+28:[wk] ObjectManager::vt[0xa8] (0x92525a) addObject patched (WALKREG)
+49774:[wk] #1 this=0x1008e4b0 vt=0x00e9cf24(dice::hfe::world::ObjectManager) lo=0x2ad6fc50 hi=0x2ad75e90 cap=0x2ad78500 n=6288 BAD! esp=0x05fee8d4 ret=0x007c1494
+49775:[wk] HOST bt:
+49800:[wk] SNAP: buffer 0x455f8490 (1048576 bytes) via operator new 0x40329c
+49801:[wk] #1 SNAP: 6288 elementos 0x2ad6fc50..0x2ad75e90 (cap velho 0x2ad78500) -> 0x455f8490..0x455fe6d0 (cap novo 0x456f848c)
+49802:[wk] #1 SNAP fim: first=0x455f8490 last=0x455f8490
+49870:[wk] #2 this=0x1008e4b0 vt=0x00e9cf24(dice::hfe::world::ObjectManager) lo=0x455f8490 hi=0x455f84d8 cap=0x456f848c n=18 esp=0x05feed44 ret=0x004665c9
+49871:[wk] #2 ESP DRIFT entre invocacoes: 0x05fee8d4 -> 0x05feed44 (+1136)
+49872:[wk]   [0] slot=0x4579a020 obj=0x45799c60 vt=0x00e1fe6c(dice::hfe::world::FreeCamera) vt38=0x0065b0c4 vt40=0x0065b073
+49873:[wk]   [1] slot=0x2a84e000 obj=0x2a84ddd0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49874:[wk]   [2] slot=0x2a858920 obj=0x2a8586f0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49875:[wk]   [3] slot=0x2a876670 obj=0x2a876440 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49876:[wk]   [4] slot=0x2a954770 obj=0x2a954540 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49877:[wk]   [5] slot=0x2a894400 obj=0x2a8941d0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49878:[wk]   [6] slot=0x2a8b21d0 obj=0x2a8b1fa0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49879:[wk]   [7] slot=0x2a8cffe0 obj=0x2a8cfdb0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49880:[wk]   [8] slot=0x2a8ede30 obj=0x2a8edc00 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49881:[wk]   [9] slot=0x2a90bcc0 obj=0x2a90ba90 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49882:[wk]   [10] slot=0x2a916530 obj=0x2a916300 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49883:[wk]   [11] slot=0x2a934440 obj=0x2a934210 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49884:[wk]   [12] slot=0x2a93ed30 obj=0x2a93eb00 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49885:[wk]   [13] slot=0x2a9495a0 obj=0x2a949370 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49886:[wk]   [14] slot=0x45839610 obj=0x45839160 vt=0x00e06444(dice::hfe::world::PlayerControlObject) vt38=0x0065b0c4 vt40=0x0065b073
+49887:[wk]   [15] slot=0x45839900 obj=0x458396c0 vt=0x00e214f4(dice::hfe::world::EffectBundle) vt38=0x0065b0c4 vt40=0x0065b073
+49888:[wk]   [16] slot=0x4583a040 obj=0x45839b90 vt=0x00e06444(dice::hfe::world::PlayerControlObject) vt38=0x0065b0c4 vt40=0x0065b073
+49889:[wk]   [17] slot=0x45861e00 obj=0x45861950 vt=0x00e06444(dice::hfe::world::PlayerControlObject) vt38=0x0065b0c4 vt40=0x0065b073
+49890:[wk] #2 SNAP: 18 elementos 0x455f8490..0x455f84d8 (cap velho 0x456f848c) -> 0x455f8490..0x455f84d8 (cap novo 0x456f848c)
+49891:[wk] #2 SNAP fim: first=0x455f8490 last=0x455f8490
+49907:[wk] #3 this=0x1008e4b0 vt=0x00e9cf24(dice::hfe::world::ObjectManager) lo=0x455f8490 hi=0x455f8490 cap=0x456f848c n=0 esp=0x05feeda0 ret=0x0040fea6
+49908:[wk] #3 END (vector intacto: 0x455f8490..0x455f8490)
+
+--- [reg] addObject (primeiros 40; nenhum DURANTE o walk) ---
+48755:[reg] #1 addObject(0x92525a) this=0x1008e4b0 obj=0x2a1a4ff0 vt=0x00e9e7c4(dice::hfe::world::UObject) flag[a1]=0 ret=0x0091cb46 | vec n=0 cap=0x100a3560
+48767:[reg] #2 addObject(0x92525a) this=0x1008e4b0 obj=0x2a1a4ff0 vt=0x00e4431c(dice::hfe::world::LightSource) flag[a1]=1 ret=0x0092b3d0 | vec n=1 cap=0x100a3560
+48779:[reg] #3 addObject(0x92525a) this=0x1008e4b0 obj=0x2a1a4ff0 vt=0x00e4431c(dice::hfe::world::LightSource) flag[a1]=1 ret=0x0091cb46 | vec n=1 cap=0x100a3560
+48852:[reg] #4 addObject(0x92525a) this=0x1008e4b0 obj=0x2a22f050 vt=0x00e9e7c4(dice::hfe::world::UObject) flag[a1]=0 ret=0x0091cb46 | vec n=1 cap=0x100a3560
+48864:[reg] #5 addObject(0x92525a) this=0x1008e4b0 obj=0x2a22f050 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0091cb46 | vec n=2 cap=0x100a3560
+48876:[reg] #6 addObject(0x92525a) this=0x1008e4b0 obj=0x2a22f050 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092b479 | vec n=2 cap=0x100a3560
+48888:[reg] #7 addObject(0x92525a) this=0x1008e4b0 obj=0x2a22f050 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092b479 | vec n=2 cap=0x100a3560
+48889:[reg] #8 addObject(0x92525a) this=0x1008e4b0 obj=0x2a22f050 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092c605 | vec n=2 cap=0x100a3560
+48890:[reg] #9 addObject(0x92525a) this=0x1008e4b0 obj=0x2a22f050 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092b479 | vec n=2 cap=0x100a3560
+48891:[reg] #10 addObject(0x92525a) this=0x1008e4b0 obj=0x2a244ee0 vt=0x00e9e7c4(dice::hfe::world::UObject) flag[a1]=0 ret=0x0091cb46 | vec n=2 cap=0x100a3560
+48892:[reg] #11 addObject(0x92525a) this=0x1008e4b0 obj=0x2a244ee0 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0091cb46 | vec n=3 cap=0x100a3560
+48893:[reg] #12 addObject(0x92525a) this=0x1008e4b0 obj=0x2a244ee0 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092b479 | vec n=3 cap=0x100a3560
+48894:[reg] #13 addObject(0x92525a) this=0x1008e4b0 obj=0x2a244ee0 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092b479 | vec n=3 cap=0x100a3560
+48895:[reg] #14 addObject(0x92525a) this=0x1008e4b0 obj=0x2a244ee0 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092c605 | vec n=3 cap=0x100a3560
+48896:[reg] #15 addObject(0x92525a) this=0x1008e4b0 obj=0x2a244ee0 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092b479 | vec n=3 cap=0x100a3560
+48897:[reg] #16 addObject(0x92525a) this=0x1008e4b0 obj=0x2a259f20 vt=0x00e9e7c4(dice::hfe::world::UObject) flag[a1]=0 ret=0x0091cb46 | vec n=3 cap=0x100a3560
+48898:[reg] #17 addObject(0x92525a) this=0x1008e4b0 obj=0x2a259f20 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0091cb46 | vec n=4 cap=0x100a3560
+48899:[reg] #18 addObject(0x92525a) this=0x1008e4b0 obj=0x2a259f20 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092b479 | vec n=4 cap=0x100a3560
+48900:[reg] #19 addObject(0x92525a) this=0x1008e4b0 obj=0x2a259f20 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092b479 | vec n=4 cap=0x100a3560
+48901:[reg] #20 addObject(0x92525a) this=0x1008e4b0 obj=0x2a259f20 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092c605 | vec n=4 cap=0x100a3560
+48902:[reg] #21 addObject(0x92525a) this=0x1008e4b0 obj=0x2a259f20 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092b479 | vec n=4 cap=0x100a3560
+48903:[reg] #22 addObject(0x92525a) this=0x1008e4b0 obj=0x2a26efb0 vt=0x00e9e7c4(dice::hfe::world::UObject) flag[a1]=0 ret=0x0091cb46 | vec n=4 cap=0x100a3560
+48904:[reg] #23 addObject(0x92525a) this=0x1008e4b0 obj=0x2a26efb0 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0091cb46 | vec n=5 cap=0x100a3560
+48905:[reg] #24 addObject(0x92525a) this=0x1008e4b0 obj=0x2a26efb0 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092b479 | vec n=5 cap=0x100a3560
+48906:[reg] #25 addObject(0x92525a) this=0x1008e4b0 obj=0x2a26efb0 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092b479 | vec n=5 cap=0x100a3560
+48907:[reg] #26 addObject(0x92525a) this=0x1008e4b0 obj=0x2a26efb0 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092c605 | vec n=5 cap=0x100a3560
+48908:[reg] #27 addObject(0x92525a) this=0x1008e4b0 obj=0x2a26efb0 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092b479 | vec n=5 cap=0x100a3560
+48909:[reg] #28 addObject(0x92525a) this=0x1008e4b0 obj=0x2a2842c0 vt=0x00e9e7c4(dice::hfe::world::UObject) flag[a1]=0 ret=0x0091cb46 | vec n=5 cap=0x100a3560
+48910:[reg] #29 addObject(0x92525a) this=0x1008e4b0 obj=0x2a2842c0 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0091cb46 | vec n=6 cap=0x100a3560
+48911:[reg] #30 addObject(0x92525a) this=0x1008e4b0 obj=0x2a2842c0 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092b479 | vec n=6 cap=0x100a3560
+48912:[reg] #31 addObject(0x92525a) this=0x1008e4b0 obj=0x2a2842c0 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092b479 | vec n=6 cap=0x100a3560
+48913:[reg] #32 addObject(0x92525a) this=0x1008e4b0 obj=0x2a2842c0 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092c605 | vec n=6 cap=0x100a3560
+48914:[reg] #33 addObject(0x92525a) this=0x1008e4b0 obj=0x2a2842c0 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092b479 | vec n=6 cap=0x100a3560
+48915:[reg] #34 addObject(0x92525a) this=0x1008e4b0 obj=0x2a299780 vt=0x00e9e7c4(dice::hfe::world::UObject) flag[a1]=0 ret=0x0091cb46 | vec n=6 cap=0x100a3560
+48916:[reg] #35 addObject(0x92525a) this=0x1008e4b0 obj=0x2a299780 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0091cb46 | vec n=7 cap=0x100a3560
+48917:[reg] #36 addObject(0x92525a) this=0x1008e4b0 obj=0x2a299780 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092b479 | vec n=7 cap=0x100a3560
+48918:[reg] #37 addObject(0x92525a) this=0x1008e4b0 obj=0x2a299780 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092b479 | vec n=7 cap=0x100a3560
+48919:[reg] #38 addObject(0x92525a) this=0x1008e4b0 obj=0x2a299780 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092c605 | vec n=7 cap=0x100a3560
+48920:[reg] #39 addObject(0x92525a) this=0x1008e4b0 obj=0x2a299780 vt=0x00e34154(dice::hfe::world::SimpleObject) flag[a1]=1 ret=0x0092b479 | vec n=7 cap=0x100a3560
+48921:[reg] #40 addObject(0x92525a) this=0x1008e4b0 obj=0x2a2ae670 vt=0x00e9e7c4(dice::hfe::world::UObject) flag[a1]=0 ret=0x0091cb46 | vec n=7 cap=0x100a3560
+
+--- [census] ---
+  [census] present 300: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 320: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 340: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+
+--- progresso depois do walk: D3DX + draw ---
+1027:[d3dx] D3DXCreateEffect(dev=0x30000980, 4 bytes, flags=0x900, pool=0x00000000) -> ID3DXEffect 0x30000cb0 ["...."]
+1044:[d3dx] D3DXCreateEffect(dev=0x30000980, 12385 bytes, flags=0x120, pool=0x00000000) -> ID3DXEffect 0x300015a0 ["/*#OBF#*/"]
+1046:[d3dx] D3DXCreateEffect(dev=0x30000980, 19601 bytes, flags=0x120, pool=0x00000000) -> ID3DXEffect 0x30001630 ["/*#OBF#*/"]
+1048:[d3dx] D3DXCreateEffect(dev=0x30000980, 11685 bytes, flags=0x120, pool=0x00000000) -> ID3DXEffect 0x30001700 ["/*#OBF#*/"]
+1050:[d3dx] D3DXCreateEffect(dev=0x30000980, 10188 bytes, flags=0x120, pool=0x00000000) -> ID3DXEffect 0x30001790 ["/*#OBF#*/"]
+1052:[d3dx] D3DXCreateEffect(dev=0x30000980, 11587 bytes, flags=0x120, pool=0x00000000) -> ID3DXEffect 0x300018a0 ["/*#OBF#*/"]
+1054:[d3dx] D3DXCreateEffect(dev=0x30000980, 6946 bytes, flags=0x120, pool=0x00000000) -> ID3DXEffect 0x30001930 ["/*#OBF#*/"]
+1061:[d3dx] D3DXCreateEffect(dev=0x30000980, 4513 bytes, flags=0x120, pool=0x00000000) -> ID3DXEffect 0x30001a60 ["/*#OBF#*/"]
+  (total D3DXCreateEffect: 94)
+
+--- primitivas de fault do NOVO bloqueio (RendDX9 sub_701bf22d) ---
+[fatal] host fault rip=0x5fe589e8c2be rdi=0x0 rsi=0x5fe58a05bdf1 addr=0x717ff2000521
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717f02000068
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032bf rsi=0x0 addr=0x717f02002f20
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717f618842ca
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717f020d6ec1
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717f02009c60
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717f0201d8eb
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717f0201ec46
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717f020cf866
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032bf rsi=0x0 addr=0x717f020049b0
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717f0200161c
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717f02003174
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717f0200c5c0
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717f4a5d1f12
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717f020caa44
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717f375fc313
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717f020cd154
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717fb3eec410
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717fce01470f
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717f020c8334
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717f56770212
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717fbdb870c3
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717f9029a311
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717fe340c30f
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717f92c81011
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717f52161212
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717fa683d810
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717fb9836110
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717fa6ee4810
+[fatal] host fault rip=0x5fe56debb414 rdi=0x5a76a8f2 rsi=0x5fe58a1528e5 addr=0x717f43206572
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x701e74c1 rsi=0x1 addr=0x717f4a3ae436
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x701e74c1 rsi=0x1 addr=0x717fba01dd0d
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x701e74c1 rsi=0x1 addr=0x717f0202aecc
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x701e74c1 rsi=0x1 addr=0x717faf9665d0
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x4032ac rsi=0x0 addr=0x717fa13ea010
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x701e74d4 rsi=0x1 addr=0x717f0203c014
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x701e74c1 rsi=0x1 addr=0x717f020138b3
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x701e74c1 rsi=0x1 addr=0x717f0201fbe4
+[fatal] host fault rip=0x5fe57d3f9543 rdi=0x1 rsi=0x5fe58a1528e5 addr=0x717f32c6e4b4
+[fatal] host fault rip=0x5fe57c78e94a rdi=0x701e74c1 rsi=0x1 addr=0x717f19702013
+
+--- faultsum / totais / fim ---
+225079:[faulttotal] 272000 host faults ate agora, 32 rip(s) distintos: 0x5fe589e8c2be x1 0x5fe57c78e94a x324 0x5fe56debb414 x1 0x5fe57d3f9543 x1
+225175:[faultsum] rip=0x5fe58600f135 bateu o teto de 5000 linhas: guest eip=0x701262c6 esp=0x05feea84 ebp=0x05feeae0 | addrs 0x717fd615ff9e..0x717f35b89d04 | este rip fica em silencio, o fault segue servido
+225189:[faultsum] host backtrace:
+225227:[faulttotal] 273000 host faults ate agora, 32 rip(s) distintos: 0x5fe589e8c2be x1 0x5fe57c78e94a x324 0x5fe56debb414 x1 0x5fe57d3f9543 x1
+225231:[faulttotal] 274000 host faults ate agora, 32 rip(s) distintos: 0x5fe589e8c2be x1 0x5fe57c78e94a x324 0x5fe56debb414 x1 0x5fe57d3f9543 x1
+225280:[faulttotal] 275000 host faults ate agora, 32 rip(s) distintos: 0x5fe589e8c2be x1 0x5fe57c78e94a x324 0x5fe56debb414 x1 0x5fe57d3f9543 x1
+225461:*** guest terminated the process: exit code 0xc0000409 (73554028 import calls)

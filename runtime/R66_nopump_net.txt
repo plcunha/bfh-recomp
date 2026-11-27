@@ -1,0 +1,3 @@
+[netlisten] NETLISTEN=2: 0x826ee5 (vt+0x10 do network server, stub push9/ret0xc) substituido pelo bind UDP real
+[netlisten] vt+0x10 (0x826ee5) self=0x122a99b0 portPtr=0x01174b4c port=18567 (cfg 18567) dedicated=1 -> udp 0.0.0.0:18567 (host fd 8, guest handle 0x5a0c0014)
+[netlisten] transporte do engine: vtable=0x00e6e060 socket=0x5a0c0014 local=+0x38 porta(ntohs)=18567 objeto=0x122aa070 em netserver+0x45c

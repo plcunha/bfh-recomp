@@ -1,0 +1,127 @@
+server pid=626057 tag=R8927F extra=FORCELEVEL=1 FORCELEVEL_GAME=1 FORCELEVEL_GAMENAME=seaside_skirmish FORCELEVEL_MODE=gpm_tdm PYINIT=1 PCOWIDE=1 PCOWIDE_LO=0x40000000 PCOWIDE_HI=0x6D000000 SKIPINC=AnimationSystem LEVELDONE=1 POSSESS=1 FPCAM=1 FPCTOR=1 NOASSERT=1
+client pid=626124 bin=/tmp/bfh-chain11
+client rc=124
+./PCO_gate.sh: line 47: 626057 Killed                  MAPA=4 MAPB=4 ACCEPT=hello ACCEPTROSTER=$ACCEPTROSTER SCRIPT="$SCRIPT" NPPAUTO=0 nice -n 19 python3 "$RT/R100_server.py" 18567 "$SRVT" 0x5A > "$LOGDIR/${TAG}_server.log" 2>&1
+=== [pco] arming/calls ===
+[pco] PCODBG armed at=900: new=1 ctor=1 wrap=1 tpl=1 tplctor=1 pa=1 gm=1
+[pco] == HEAPSCAN pco-armed (getLocalPlayer #900) ==
+[pco] calls: new=1809 tplCreator(0x51fe44)=0 tplCtor(0x6ffb9f)=0 ctorWrap(0x702130)=0 ctor(0x6ff2c6)=0 PAsetter(0x6b2ee5)=0 GMsetter(0x69f0e1)=0 factory(0x6fff30)=0 realctor(0x6ff4e9)=0
+[pco] == HEAPSCAN pco-periodic (getLocalPlayer #1000) ==
+[pco] calls: new=1809 tplCreator(0x51fe44)=0 tplCtor(0x6ffb9f)=0 ctorWrap(0x702130)=0 ctor(0x6ff2c6)=0 PAsetter(0x6b2ee5)=0 GMsetter(0x69f0e1)=0 factory(0x6fff30)=0 realctor(0x6ff4e9)=0
+[pco] == HEAPSCAN pco-periodic (getLocalPlayer #2000) ==
+[pco] calls: new=1869 tplCreator(0x51fe44)=0 tplCtor(0x6ffb9f)=0 ctorWrap(0x702130)=0 ctor(0x6ff2c6)=0 PAsetter(0x6b2ee5)=0 GMsetter(0x69f0e1)=0 factory(0x6fff30)=0 realctor(0x6ff4e9)=0
+[pco] TPL creator 0x51fe44 #1 ecx=0x0000c364 edx=0x00000000[pco]   tpl caller(ret)=0x008603bf <- f0:0x009371bf <- f1:0x00936dfd <- f2:0x00864920 <- f3:0x0080b513 <- f4:0x72130bb0
+[pco]   tpl -> eax=0x1e4a6af0 vt=0x00e06854 (esperado 0xe06854)
+[pco] TPL creator 0x51fe44 #2 ecx=0x0000c364 edx=0x00000000[pco]   tpl caller(ret)=0x008603bf <- f0:0x009371bf <- f1:0x00936dfd <- f2:0x00864920 <- f3:0x0080b513 <- f4:0x72051eb0
+[pco]   tpl -> eax=0x1e4f06a0 vt=0x00e06854 (esperado 0xe06854)
+[pco] TPL creator 0x51fe44 #3 ecx=0x0000c364 edx=0x00000000[pco]   tpl caller(ret)=0x008603bf <- f0:0x009371bf <- f1:0x00936dfd <- f2:0x00864920 <- f3:0x0080b513 <- f4:0x72117b60
+[pco]   tpl -> eax=0x1e5032c0 vt=0x00e06854 (esperado 0xe06854)
+[pco] TPL creator 0x51fe44 #4 ecx=0x0000c364 edx=0x00000000[pco]   tpl caller(ret)=0x008603bf <- f0:0x009371bf <- f1:0x00936dfd <- f2:0x00864920 <- f3:0x0080b513 <- f4:0x720d4190
+[pco]   tpl -> eax=0x1e5284f0 vt=0x00e06854 (esperado 0xe06854)
+[pco] TPL creator 0x51fe44 #5 ecx=0x0000c364 edx=0x00000000[pco]   tpl caller(ret)=0x008603bf <- f0:0x009371bf <- f1:0x00936dfd <- f2:0x00864920 <- f3:0x0080b513 <- f4:0x72070440
+[pco]   tpl -> eax=0x1e54d760 vt=0x00e06854 (esperado 0xe06854)
+[pco] TPL creator 0x51fe44 #6 ecx=0x0000c364 edx=0x00000000[pco]   tpl caller(ret)=0x008603bf <- f0:0x009371bf <- f1:0x00936dfd <- f2:0x00864920 <- f3:0x0080b513 <- f4:0x720dbf30
+[pco]   tpl -> eax=0x1e5729c0 vt=0x00e06854 (esperado 0xe06854)
+[pco] TPL creator 0x51fe44 #7 ecx=0x0000c364 edx=0x00000000[pco]   tpl caller(ret)=0x008603bf <- f0:0x009371bf <- f1:0x00936dfd <- f2:0x00864920 <- f3:0x0080b513 <- f4:0x7210c680
+[pco]   tpl -> eax=0x1e597c30 vt=0x00e06854 (esperado 0xe06854)
+[pco] TPL creator 0x51fe44 #8 ecx=0x0000c364 edx=0x00000000[pco]   tpl caller(ret)=0x008603bf <- f0:0x009371bf <- f1:0x00936dfd <- f2:0x00864920 <- f3:0x0080b513 <- f4:0x72045cd0
+[pco]   tpl -> eax=0x1e5bcea0 vt=0x00e06854 (esperado 0xe06854)
+[pco] TPL creator 0x51fe44 #9 ecx=0x0000c364 edx=0x00000000[pco]   tpl caller(ret)=0x008603bf <- f0:0x009371bf <- f1:0x00936dfd <- f2:0x00864920 <- f3:0x0080b513 <- f4:0x720e4dd0
+[pco]   tpl -> eax=0x1e5e2110 vt=0x00e06854 (esperado 0xe06854)
+[pco] TPL creator 0x51fe44 #10 ecx=0x0000c364 edx=0x00000000[pco]   tpl caller(ret)=0x008603bf <- f0:0x009371bf <- f1:0x00936dfd <- f2:0x00864920 <- f3:0x0080b513 <- f4:0x720d8290
+[pco]   tpl -> eax=0x1e607380 vt=0x00e06854 (esperado 0xe06854)
+[pco] TPL creator 0x51fe44 #11 ecx=0x0000c364 edx=0x00000000[pco]   tpl caller(ret)=0x008603bf <- f0:0x009371bf <- f1:0x00936dfd <- f2:0x00864920 <- f3:0x0080b513 <- f4:0x72138730
+[pco]   tpl -> eax=0x1e62c5f0 vt=0x00e06854 (esperado 0xe06854)
+[pco] TPL creator 0x51fe44 #12 ecx=0x0000c364 edx=0x00000000[pco]   tpl caller(ret)=0x008603bf <- f0:0x009371bf <- f1:0x00936dfd <- f2:0x00864920 <- f3:0x0080b513 <- f4:0x72128c40
+[pco]   tpl -> eax=0x1e651860 vt=0x00e06854 (esperado 0xe06854)
+[pco] TPL creator 0x51fe44 #13 ecx=0x0000c364 edx=0x00000000[pco]   tpl caller(ret)=0x008603bf <- f0:0x009371bf <- f1:0x00936dfd <- f2:0x00864920 <- f3:0x0080b513 <- f4:0x720ea7f0
+[pco]   tpl -> eax=0x1e676ad0 vt=0x00e06854 (esperado 0xe06854)
+[pco] TPL creator 0x51fe44 #14 ecx=0x0000c364 edx=0x00000000[pco]   tpl caller(ret)=0x008603bf <- f0:0x009371bf <- f1:0x00936dfd <- f2:0x00864920 <- f3:0x0080b513 <- f4:0x72b377b0
+[pco]   tpl -> eax=0x2412beb0 vt=0x00e06854 (esperado 0xe06854)
+[pco] TPL creator 0x51fe44 #15 ecx=0x0000c364 edx=0x00000000[pco]   tpl caller(ret)=0x008603bf <- f0:0x009371bf <- f1:0x00936dfd <- f2:0x00864920 <- f3:0x0080b513 <- f4:0x72b4a1a0
+[pco]   tpl -> eax=0x241516c0 vt=0x00e06854 (esperado 0xe06854)
+[pco] TPL creator 0x51fe44 #16 ecx=0x0000c364 edx=0x00000000[pco]   tpl caller(ret)=0x008603bf <- f0:0x009371bf <- f1:0x00936dfd <- f2:0x00864920 <- f3:0x0080b513 <- f4:0x72b4adb0
+[pco]   tpl -> eax=0x241523c0 vt=0x00e06854 (esperado 0xe06854)
+[pco] TPL creator 0x51fe44 #17 ecx=0x0000c364 edx=0x00000000[pco]   tpl caller(ret)=0x008603bf <- f0:0x009371bf <- f1:0x00936dfd <- f2:0x00864920 <- f3:0x0080b513 <- f4:0x72b4e0e0
+[pco]   tpl -> eax=0x2418b800 vt=0x00e06854 (esperado 0xe06854)
+[pco] TPL creator 0x51fe44 #18 ecx=0x0000c364 edx=0x00000000[pco]   tpl caller(ret)=0x008603bf <- f0:0x009371bf <- f1:0x00936dfd <- f2:0x00864920 <- f3:0x0080b513 <- f4:0x72b61490
+[pco]   tpl -> eax=0x241b1290 vt=0x00e06854 (esperado 0xe06854)
+[pco] TPL creator 0x51fe44 #19 ecx=0x0000c364 edx=0x00000000[pco]   tpl caller(ret)=0x008603bf <- f0:0x009371bf <- f1:0x00936dfd <- f2:0x00864920 <- f3:0x0080b513 <- f4:0x72b621f0
+[pco]   tpl -> eax=0x241b1f90 vt=0x00e06854 (esperado 0xe06854)
+[pco] TPL creator 0x51fe44 #20 ecx=0x0000c364 edx=0x00000000[pco]   tpl caller(ret)=0x008603bf <- f0:0x009371bf <- f1:0x00936dfd <- f2:0x00864920 <- f3:0x0080b513 <- f4:0x72b655a0
+[pco]   tpl -> eax=0x241c7190 vt=0x00e06854 (esperado 0xe06854)
+[pco] FACTORY 0x6fff30 #1 template=0x24564180 tplvt=0x00e06854 arg1=0x24564180[pco]   factory caller(ret)=0x00929768 <- f0:0x00936ea7 <- f1:0x05fedfa4
+[pco]   factory -> obj=0x29d04f00 vt=0x00e06444 +0xa8=0x00e06428 +0x194=0x00e06254 +0x198=0x00e06224 refc+0x19c=1 tpl+0x1a0=0x24564180
+[pco] == HEAPSCAN pco-first-instance (getLocalPlayer #2020) ==
+[pco] calls: new=13235 tplCreator(0x51fe44)=41 tplCtor(0x6ffb9f)=0 ctorWrap(0x702130)=0 ctor(0x6ff2c6)=0 PAsetter(0x6b2ee5)=0 GMsetter(0x69f0e1)=0 factory(0x6fff30)=1 realctor(0x6ff4e9)=0
+[pco] FACTORY 0x6fff30 #2 template=0x24566270 tplvt=0x00e06854 arg1=0x24566cb4[pco]   factory caller(ret)=0x007467fb <- f0:0x00781120 <- f1:0x00746884 <- f2:0x00781120 <- f3:0x00746884 <- f4:0x00781120 <- f5:0x00929775 <- f6:0x00936ea7 <- f7:0x05fedfa4
+[pco]   factory -> obj=0x29d11b60 vt=0x00e06444 +0xa8=0x00e06428 +0x194=0x00e06254 +0x198=0x00e06224 refc+0x19c=1 tpl+0x1a0=0x24566270
+[pco] FACTORY 0x6fff30 #3 template=0x24456be0 tplvt=0x00e06854 arg1=0x24456be0[pco]   factory caller(ret)=0x00929768 <- f0:0x00936ea7 <- f1:0x05fedfa4
+[pco]   factory -> obj=0x29d1ce10 vt=0x00e06444 +0xa8=0x00e06428 +0x194=0x00e06254 +0x198=0x00e06224 refc+0x19c=1 tpl+0x1a0=0x24456be0
+[pco] FACTORY 0x6fff30 #4 template=0x2447ca20 tplvt=0x00e06854 arg1=0x00d727c4[pco]   factory caller(ret)=0x007467fb <- f0:0x00781120 <- f1:0x00929775 <- f2:0x00936ea7 <- f3:0x05fedfa4
+[pco]   factory -> obj=0x29d29ad0 vt=0x00e06444 +0xa8=0x00e06428 +0x194=0x00e06254 +0x198=0x00e06224 refc+0x19c=1 tpl+0x1a0=0x2447ca20
+[pco] FACTORY 0x6fff30 #5 template=0x2447d720 tplvt=0x00e06854 arg1=0x00d727c4[pco]   factory caller(ret)=0x007467fb <- f0:0x00781120 <- f1:0x00929775 <- f2:0x00936ea7 <- f3:0x05fedfa4
+[pco]   factory -> obj=0x29d2a110 vt=0x00e06444 +0xa8=0x00e06428 +0x194=0x00e06254 +0x198=0x00e06224 refc+0x19c=1 tpl+0x1a0=0x2447d720
+[pco] FACTORY 0x6fff30 #6 template=0x242397d0 tplvt=0x00e06854 arg1=0x242397d0[pco]   factory caller(ret)=0x00929768 <- f0:0x00936ea7 <- f1:0x05fedfa4
+[pco]   factory -> obj=0x29d2c6c0 vt=0x00e06444 +0xa8=0x00e06428 +0x194=0x00e06254 +0x198=0x00e06224 refc+0x19c=1 tpl+0x1a0=0x242397d0
+[pco] FACTORY 0x6fff30 #7 template=0x2423b8c0 tplvt=0x00e06854 arg1=0x2423c304[pco]   factory caller(ret)=0x007467fb <- f0:0x00781120 <- f1:0x00746884 <- f2:0x00781120 <- f3:0x00746884 <- f4:0x00781120 <- f5:0x00929775 <- f6:0x00936ea7 <- f7:0x05fedfa4
+[pco]   factory -> obj=0x29d36e70 vt=0x00e06444 +0xa8=0x00e06428 +0x194=0x00e06254 +0x198=0x00e06224 refc+0x19c=1 tpl+0x1a0=0x2423b8c0
+[pco] FACTORY 0x6fff30 #8 template=0x2412beb0 tplvt=0x00e06854 arg1=0x2412beb0[pco]   factory caller(ret)=0x00929768 <- f0:0x00936ea7 <- f1:0x05fedfa4
+[pco]   factory -> obj=0x29d425b0 vt=0x00e06444 +0xa8=0x00e06428 +0x194=0x00e06254 +0x198=0x00e06224 refc+0x19c=1 tpl+0x1a0=0x2412beb0
+[pco] FACTORY 0x6fff30 #9 template=0x241516c0 tplvt=0x00e06854 arg1=0x00d727c4[pco]   factory caller(ret)=0x007467fb <- f0:0x00781120 <- f1:0x00929775 <- f2:0x00936ea7 <- f3:0x05fedfa4
+[pco]   factory -> obj=0x29d50c30 vt=0x00e06444 +0xa8=0x00e06428 +0x194=0x00e06254 +0x198=0x00e06224 refc+0x19c=1 tpl+0x1a0=0x241516c0
+[pco] FACTORY 0x6fff30 #10 template=0x241523c0 tplvt=0x00e06854 arg1=0x00d727c4[pco]   factory caller(ret)=0x007467fb <- f0:0x00781120 <- f1:0x00929775 <- f2:0x00936ea7 <- f3:0x05fedfa4
+[pco]   factory -> obj=0x29d51270 vt=0x00e06444 +0xa8=0x00e06428 +0x194=0x00e06254 +0x198=0x00e06224 refc+0x19c=1 tpl+0x1a0=0x241523c0
+[pco] FACTORY 0x6fff30 #11 template=0x241c7190 tplvt=0x00e06854 arg1=0x241c7190[pco]   factory caller(ret)=0x00929768 <- f0:0x00936ea7 <- f1:0x05fedfa4
+[pco]   factory -> obj=0x29d538f0 vt=0x00e06444 +0xa8=0x00e06428 +0x194=0x00e06254 +0x198=0x00e06224 refc+0x19c=1 tpl+0x1a0=0x241c7190
+[pco] FACTORY 0x6fff30 #12 template=0x241fb660 tplvt=0x00e06854 arg1=0x00d727c4[pco]   factory caller(ret)=0x007467fb <- f0:0x00781120 <- f1:0x00929775 <- f2:0x00936ea7 <- f3:0x05fedfa4
+[pco]   factory -> obj=0x29d64a80 vt=0x00e06444 +0xa8=0x00e06428 +0x194=0x00e06254 +0x198=0x00e06224 refc+0x19c=1 tpl+0x1a0=0x241fb660
+[pco] FACTORY 0x6fff30 #13 template=0x241fc360 tplvt=0x00e06854 arg1=0x00d727c4[pco]   factory caller(ret)=0x007467fb <- f0:0x00781120 <- f1:0x00929775 <- f2:0x00936ea7 <- f3:0x05fedfa4
+[pco]   factory -> obj=0x29d650c0 vt=0x00e06444 +0xa8=0x00e06428 +0x194=0x00e06254 +0x198=0x00e06224 refc+0x19c=1 tpl+0x1a0=0x241fc360
+[pco] FACTORY 0x6fff30 #14 template=0x244f26e0 tplvt=0x00e06854 arg1=0x244f26e0[pco]   factory caller(ret)=0x00929768 <- f0:0x00936ea7 <- f1:0x05fedfa4
+[pco]   factory -> obj=0x29d67eb0 vt=0x00e06444 +0xa8=0x00e06428 +0x194=0x00e06254 +0x198=0x00e06224 refc+0x19c=1 tpl+0x1a0=0x244f26e0
+[pco] FACTORY 0x6fff30 #15 template=0x24526510 tplvt=0x00e06854 arg1=0x00d727c4[pco]   factory caller(ret)=0x007467fb <- f0:0x00781120 <- f1:0x00929775 <- f2:0x00936ea7 <- f3:0x05fedfa4
+[pco]   factory -> obj=0x29d78180 vt=0x00e06444 +0xa8=0x00e06428 +0x194=0x00e06254 +0x198=0x00e06224 refc+0x19c=1 tpl+0x1a0=0x24526510
+[pco] FACTORY 0x6fff30 #16 template=0x24527210 tplvt=0x00e06854 arg1=0x00d727c4[pco]   factory caller(ret)=0x007467fb <- f0:0x00781120 <- f1:0x00929775 <- f2:0x00936ea7 <- f3:0x05fedfa4
+=== scan resumo ===
+[ch] scan Player         vt=0x00df363c = 0 (first=0x00000000) [pco-armed]
+[ch] scan PCO            vt=0x00e06254 = 0 (first=0x00000000) [pco-armed]
+[ch] scan CameraTemplate vt=0x00e1e91c = 0 (first=0x00000000) [pco-armed]
+[ch] scan Camera         vt=0x00e1eb3c = 0 (first=0x00000000) [pco-armed]
+[ch] scan PCOTemplate    vt=0x00e06854 = 0 (first=0x00000000) [pco-armed]
+[ch] scan SpawnPoint     vt=0x00dfa5b4 = 0 (first=0x00000000) [pco-armed]
+[ch] scan ObjectSpawner  vt=0x00df90a4 = 0 (first=0x00000000) [pco-armed]
+[ch] scan ControlPoint   vt=0x00dfb1f4 = 0 (first=0x00000000) [pco-armed]
+[ch] scan Player         vt=0x00df363c = 0 (first=0x00000000) [pco-periodic]
+[ch] scan PCO            vt=0x00e06254 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan CameraTemplate vt=0x00e1e91c = 0 (first=0x00000000) [pco-periodic]
+[ch] scan Camera         vt=0x00e1eb3c = 0 (first=0x00000000) [pco-periodic]
+[ch] scan PCOTemplate    vt=0x00e06854 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan SpawnPoint     vt=0x00dfa5b4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan ObjectSpawner  vt=0x00df90a4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan ControlPoint   vt=0x00dfb1f4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan Player         vt=0x00df363c = 1 (first=0x1c3905d0) [pco-periodic]
+[ch] scan PCO            vt=0x00e06254 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan CameraTemplate vt=0x00e1e91c = 0 (first=0x00000000) [pco-periodic]
+[ch] scan Camera         vt=0x00e1eb3c = 0 (first=0x00000000) [pco-periodic]
+[ch] scan PCOTemplate    vt=0x00e06854 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan SpawnPoint     vt=0x00dfa5b4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan ObjectSpawner  vt=0x00df90a4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan ControlPoint   vt=0x00dfb1f4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan Player         vt=0x00df363c = 1 (first=0x1c3905d0) [pco-first-instance]
+[ch] scan PCO            vt=0x00e06254 = 0 (first=0x00000000) [pco-first-instance]
+[ch] scan CameraTemplate vt=0x00e1e91c = 1 (first=0x1e19bb70) [pco-first-instance]
+[ch] scan Camera         vt=0x00e1eb3c = 0 (first=0x00000000) [pco-first-instance]
+[ch] scan PCOTemplate    vt=0x00e06854 = 13 (first=0x1e4a6af0) [pco-first-instance]
+[ch] scan SpawnPoint     vt=0x00dfa5b4 = 0 (first=0x00000000) [pco-first-instance]
+=== host faults ===
+179629
+=== presents ===
+17
+=== census tail ===
+  [census] present 1000: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 1020: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 1040: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+=== md5 frames ===
+1cfe5fedfdc973ec464a528e0207898d  /tmp/match_r8927f/frame_0900.png
+=== rc=124 ===

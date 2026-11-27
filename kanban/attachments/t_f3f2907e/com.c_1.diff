@@ -1,0 +1,29 @@
+--- a/com.c
++++ b/com.c
+@@ -5305,7 +5305,12 @@
+                           g_present_no); }
+               }
+             g_present++;
+-            { void vclock_tick(void); vclock_tick(); }
++            /* card t_f3f2907e: o tick do relogio virtual fecha o frame.  Aqui
++             * ele so' roda quando o jogo usa o Present do DEVICE; se quem
++             * apresenta e' o swap chain (o caso do BFH) o tick esta' no handler
++             * IF_SWAPCHAIN e este fica desligado para nao fechar o frame duas
++             * vezes. */
++            if (!g_swap_present_seen){ void vclock_tick(void); vclock_tick(); }
+             /* Game speed = real fps / 60, so throttle the frame to 60 Hz
+              * (DEFAULT: NO throttle; PACE60=1 locks it to 60 Hz). */
+             { void frame_pace(void); frame_pace(); }
+@@ -6716,6 +6721,12 @@
+              * FIXFRAMETIME) -- it only ever ran in the device's Present, which
+              * BFH never calls, so the front end's tick never advanced here. */
+             com_frame_tick();
++            /* card t_f3f2907e: e o relogio VIRTUAL do harness, que fecha o
++             * frame aqui (IDirect3DSwapChain9::Present e' o frame boundary real
++             * desta build -- medido 4.800/4.800 frames).  Sem isto ele so'
++             * existia no Present do DEVICE, que o BFH nunca chama: base=0,
++             * real_base=0 e o guest via 50 ms + 1 us por leitura de QPC. */
++            { void vclock_tick(void); vclock_tick(); }
+             { void watchdog_on_present(void); watchdog_on_present(); }
+             texrep_frame();
+             { extern void guest_cpu_mark(void); guest_cpu_mark(); }

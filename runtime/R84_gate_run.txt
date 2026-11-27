@@ -1,0 +1,69 @@
+proto server pid=466028 (log /tmp/R83_R84G_server.log)
+client pid=466087 (log /tmp/R83_R84G_client.log)
+client real pid=466089
+client rc=0
+== pcap 1024 B
+./R83_proto.sh: line 64: 466028 Killed                  TAG="$TAG" nice -n 19 python3 "$RT/R83_server.py" 18567 "$SRVT" 0x5A $PROBES > "$SRV_LOG" 2>&1
+23:59:17.601456 IP 127.0.0.1.37450 > 127.0.0.1.18567: UDP, length 78
+23:59:17.601705 IP 127.0.0.1.50231 > 127.0.0.1.18567: UDP, length 78
+23:59:17.602048 IP 127.0.0.1.18567 > 127.0.0.1.37450: UDP, length 7
+23:59:20.508174 IP 127.0.0.1.37450 > 127.0.0.1.18567: UDP, length 78
+23:59:20.508365 IP 127.0.0.1.50231 > 127.0.0.1.18567: UDP, length 78
+23:59:23.250609 IP 127.0.0.1.37450 > 127.0.0.1.18567: UDP, length 78
+23:59:23.250821 IP 127.0.0.1.50231 > 127.0.0.1.18567: UDP, length 78
+23:59:26.604595 IP 127.0.0.1.58718 > 127.0.0.1.18567: UDP, length 61
+== pngs
+total 3292
+drwxr-xr-x   2 root root    4096 Nov 23 23:59 .
+drwxrwxrwt 138 root root  221184 Nov 23 23:59 ..
+-rw-r--r--   1 root root 1828975 Nov 23 23:58 frame_0200.png
+-rw-r--r--   1 root root 1308719 Nov 23 23:59 frame_0600.png
+== servidor
+listening udp/18567 secs=340 sid=0x5a hdr=0x08 probes=0
+RX #1 from 127.0.0.1:37450 len=78 type=1 t=+58.6s | 11 20 00 01 00 00 60 18 a5 11 00 00 e9 10 40 dd bf 00 98 62 9f 82 63 dd bf a0 03 5c 11 00 f4 da ...
+  -> ACCEPT type=2 (wire 0x82) 7 bytes 82 a0 05 00 00 00 00
+RX #2 from 127.0.0.1:50231 len=78 type=1 t=+58.6s | 11 20 00 01 00 00 60 18 a5 11 00 00 e9 10 40 dd bf 00 98 62 9f 82 63 dd bf a0 03 5c 11 00 f4 da ...
+RX #3 from 127.0.0.1:37450 len=78 type=1 t=+61.5s | 11 20 00 01 00 00 60 18 a5 11 00 00 e9 10 40 dd bf 00 98 62 9f 82 63 dd bf a0 03 5c 11 00 f4 da ...
+RX #4 from 127.0.0.1:50231 len=78 type=1 t=+61.5s | 11 20 00 01 00 00 60 18 a5 11 00 00 e9 10 40 dd bf 00 98 62 9f 82 63 dd bf a0 03 5c 11 00 f4 da ...
+RX #5 from 127.0.0.1:37450 len=78 type=1 t=+64.2s | 11 20 00 01 00 00 60 18 a5 11 00 00 e9 10 40 dd bf 00 98 62 9f 82 63 dd bf a0 03 5c 11 00 f4 da ...
+RX #6 from 127.0.0.1:50231 len=78 type=1 t=+64.2s | 11 20 00 01 00 00 60 18 a5 11 00 00 e9 10 40 dd bf 00 98 62 9f 82 63 dd bf a0 03 5c 11 00 f4 da ...
+RX #7 from 127.0.0.1:58718 len=61 type=3 t=+67.6s | 73 79 73 66 08 00 00 c0 54 58 4e 3d 47 6f 6f 64 62 79 65 0a 72 65 61 73 6f 6e 3d 47 4f 4f 44 42 ...
+== cliente: marcos
+950:  [pack] open mods/bfheroes/Objects/Effects_client.zip  (mount mods/bfheroes/Objects/Effects)
+1605:  [pack] open mods/bfheroes/Menu_client.zip  (mount mods/bfheroes/Menu)
+6279:[gl] present=60 draws_avg=0.0 frame_ms_avg=245.33 (4.1 fps) readback_ms=5.11
+6301:[gl] present=120 draws_avg=0.0 frame_ms_avg=141.71 (7.1 fps) readback_ms=6.88
+6322:[gl] present=180 draws_avg=0.0 frame_ms_avg=107.61 (9.3 fps) readback_ms=5.44
+6329:[gl] present 200: 9 draws, 61516 tris, PNG written (1280x720)
+6343:[gl] present=240 draws_avg=0.0 frame_ms_avg=91.16 (11.0 fps) readback_ms=6.60
+6364:[gl] present=300 draws_avg=0.0 frame_ms_avg=81.14 (12.3 fps) readback_ms=9.18
+6382:[gl] present=360 draws_avg=0.0 frame_ms_avg=76.52 (13.1 fps) readback_ms=16.93
+6405:[gl] present=420 draws_avg=0.0 frame_ms_avg=73.93 (13.5 fps) readback_ms=6.81
+6429:[gl] present=480 draws_avg=0.0 frame_ms_avg=70.03 (14.3 fps) readback_ms=7.14
+6471:[gl] present=540 draws_avg=0.0 frame_ms_avg=67.24 (14.9 fps) readback_ms=8.32
+6487:[gl] present 600: 12 draws, 205320 tris, PNG written (1280x720)
+6490:[gl] present=600 draws_avg=0.0 frame_ms_avg=65.61 (15.2 fps) readback_ms=234.01
+6512:[gl] present=660 draws_avg=0.0 frame_ms_avg=63.62 (15.7 fps) readback_ms=7.72
+9495:[tx] TRANSPORTE instalado: conn8=0x14f91338 [+0x164]=0x14fb1160 obj=0x14fb1160 vt=0x14fb1120 scratch=0x14fb11a0 fd=14 destino=127.0.0.1:18567
+9496:[netop] POS-JOIN: gm=0x14f905c0 conn=0x14f91338 estado=1 [+0x208]=0 [+0xc4]=0x00000000 [+0xc0]=0x00000000 | GATE 0x8b988c(gm)=0x00000000 | port=0x139cba60 handler(cb)=0x139cfdc4
+9576:[nc] SEND target=0x007877d1 this=0x14fb14c0 vt=0x00e36c7c buf=0x14f35c30 len=78 singleton[0x11fcce0]=0x139abb90
+9577:[nc] SEND caminho: gm=0x14f905c0 conn8=0x14f91338 estado=7 [conn+0x18]=0 [+0xc4]=0x00000000 | GATE=0x14f91338 | raw(conn8-8)=0x14f91330 [+0x164](raw=base errada)=0x00000000 [+0x164](conn8, o CAMPO DO TRANSPORTE)=0x14fb1160 +0xcc=0x00000000 +0xd0=0x00000000 +0x169=0
+9584:[tx] SEND #1 buf=0x14f35c30 len=78 a3=0 a4=0 a5=1 -> sendto(127.0.0.1:18567)=78 ok
+9591:[nc] SEND -> eax=0x00000001 (ret=0xad7f7f37)
+10614:[nc] SEND target=0x007877d1 this=0x14fb14c0 vt=0x00e36c7c buf=0x14f35c30 len=78 singleton[0x11fcce0]=0x139abb90
+10615:[nc] SEND caminho: gm=0x14f905c0 conn8=0x14f91338 estado=7 [conn+0x18]=0 [+0xc4]=0x00000000 | GATE=0x14f91338 | raw(conn8-8)=0x14f91330 [+0x164](raw=base errada)=0x00000000 [+0x164](conn8, o CAMPO DO TRANSPORTE)=0x14fb1160 +0xcc=0x00000000 +0xd0=0x00000000 +0x169=0
+10622:[tx] RX 7 bytes de 127.0.0.1:18567 (via send) -> 0x8eaf51(conn8=0x14f91338) | estado=7
+10625:[tx]   0x8eaf51 -> 0x00000001 | estado=7 | fila+0x23c: +0=00e92494 +4=00000000 +8=00000001 +c=00000001 +10=00000002 +14=14f91d44 +18=14f91d44 +1c=14f92204
+10629:[tx]   TYPE lido pelo dispatch: 0x02 | reader=0x05fee9d7 data=0xadc0de05 bitpos=66136080
+10630:[tx]   DISPATCH 0x8e66b8 entry=0x14f915d0 [0]=0x008e6ee2 [8]=0x008ec298 type=2 msg=0x00000000 reader=0x05fee5ac
+10632:[tx]   TYPE lido pelo dispatch: 0x80 | reader=0x05fee563 data=0x8e6efb05 bitpos=0
+10633:[tx]   TYPE lido pelo dispatch: 0x80 | reader=0x05fee562 data=0x6efb05fe bitpos=142
+10634:[tx]   TYPE lido pelo dispatch: 0x80 | reader=0x05fee561 data=0xfb05fee5 bitpos=36543
+10635:[tx]   TYPE lido pelo dispatch: 0x80 | reader=0x05fee560 data=0x05fee58c bitpos=9355079
+10637:[tx]   0x8e9365(dispatch) -> 0x00000000 | estado=7 [+0x14]=7 [+0xc4]=0x00000000
+10638:[tx] SEND #2 buf=0x14f35c30 len=78 a3=0 a4=0 a5=1 -> sendto(127.0.0.1:18567)=78 ok
+10645:[nc] SEND -> eax=0x00000001 (ret=0xad7f7f37)
+11649:[nc] SEND target=0x007877d1 this=0x14fb14c0 vt=0x00e36c7c buf=0x14f35c30 len=78 singleton[0x11fcce0]=0x139abb90
+11650:[nc] SEND caminho: gm=0x14f905c0 conn8=0x14f91338 estado=7 [conn+0x18]=0 [+0xc4]=0x00000000 | GATE=0x14f91338 | raw(conn8-8)=0x14f91330 [+0x164](raw=base errada)=0x00000000 [+0x164](conn8, o CAMPO DO TRANSPORTE)=0x14fb1160 +0xcc=0x00000000 +0xd0=0x00000000 +0x169=0
+11657:[tx] SEND #3 buf=0x14f35c30 len=78 a3=0 a4=0 a5=1 -> sendto(127.0.0.1:18567)=78 ok
+11664:[nc] SEND -> eax=0x00000001 (ret=0xad7f7f37)

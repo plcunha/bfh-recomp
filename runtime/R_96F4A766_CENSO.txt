@@ -1,0 +1,42 @@
+CENSO — t_96f4a766 (CHAIN9: FORCEPLAYER+FPPOST+FPCTOR, Camera criada)
+
+== heap-scan (pos-ctor) ==
+[ch] scan Player         vt=0x00df363c = 1 (first=0x1ca86940) [pos-player]
+[ch] scan PlayerControlObject vt=0x00e06254 = 0 (first=0x00000000) [pos-player]
+[ch] scan CameraTemplate vt=0x00e1e91c = 0 (first=0x00000000) [pos-player]
+[ch] scan Camera         vt=0x00e1eb3c = 0 (first=0x00000000) [pos-player]
+[ch] scan CreatePlayerEvent vt=0x00d4224c = 0 (first=0x00000000) [pos-player]
+[ct] factory 0x74e45f(this=0, arg=0) -> 0x1ca88ac0 vt=0x00e1eb3c
+[ch] scan Player         vt=0x00df363c = 1 (first=0x1ca86940) [pos-ctor]
+[ch] scan PlayerControlObject vt=0x00e06254 = 0 (first=0x00000000) [pos-ctor]
+[ch] scan CameraTemplate vt=0x00e1e91c = 0 (first=0x00000000) [pos-ctor]
+[ch] scan Camera         vt=0x00e1eb3c = 1 (first=0x1ca88ac0) [pos-ctor]
+[ch] scan CreatePlayerEvent vt=0x00d4224c = 0 (first=0x00000000) [pos-ctor]
+
+== census (ultimas amostras) ==
+  [census] present 1160: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 1180: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 1200: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 1220: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 1240: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+
+== md5 dos frames ==
+1cfe5fedfdc973ec464a528e0207898d  /tmp/match47i/frame_0900.png
+
+== CHAIN7 (estavel, sem FPCTOR) ==
+  [census] present 6120: draws=15 shader=0 ff=15 ui=12 lines=0 rt=0 tris=458 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 6140: draws=15 shader=0 ff=15 ui=12 lines=0 rt=0 tris=458 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 6160: draws=15 shader=0 ff=15 ui=12 lines=0 rt=0 tris=458 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+1cfe5fedfdc973ec464a528e0207898d  /tmp/match47g/frame_0900.png
+d8b49a883e20600b8945e574142ccaae  /tmp/match47g/frame_1400.png
+d8b49a883e20600b8945e574142ccaae  /tmp/match47g/frame_2000.png
+
+== CHAIN2 (bloqueio: Game=0 / [0x116f62c]=0) ==
+[ch] Game[0x116e390]=0x00000000 vt=0x00000000 | reg[0x11df160]=0x1003ef10 | [0x11dc64c]=0x194d89f0 | PM[0x11fd0b4]=0x100a7990 [pm+0x6c]=0x1ca86940
+[ch] process(0x591a50) -> eax=0x00000000 (al=0)
+[cm] CameraManager[0x116f62c]=0x00000000 vt=0x00000000 vt[0x38]=0x00000000 | localPlayer=0x1ca86940
+[cm] creator 0x46667d(this=0, arg1=0) -> eax=0x00000000
+[cm] Player.vt[0x60](0x6c491a) #1 this=0x1ca86940 a1=0xa986d99c ret=0x0050fa43
+[cm]   -> eax=0x00000000
+[cm] Player.vt[0x60](0x6c491a) #2 this=0x1ca86940 a1=0x10af69f0 ret=0x009c5caa
+[cm]   -> eax=0x00000000

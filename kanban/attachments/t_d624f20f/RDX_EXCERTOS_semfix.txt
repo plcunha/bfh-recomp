@@ -1,0 +1,50 @@
+=== RDC (SEM fix) — o walk NAO termina: 16 chamadas * 16 elementos = 256,
+    e depois o cursor segue alem do fim da lista ===
+[rdxw] call #10 R=0x29f41810 vt=0x7038e66c iter=0x458670e0 cont=0x29ceb1e8 first=0x45866e60 last=0x45867260 cap=0x45867350 n=256 esp=0x05feea80 ebp=0x05feeae0 ret=0x701262bb
+[rdxw] exit #10 iter=0x45867120 adv=+64 cont=0x29ceb1e8 last=0x45867260 continua
+[rdxw] call #11 R=0x29f52910 vt=0x7038e66c iter=0x45867120 cont=0x29ceb1e8 first=0x45866e60 last=0x45867260 cap=0x45867350 n=256 esp=0x05feea80 ebp=0x05feeae0 ret=0x701262bb
+[rdxw] exit #11 iter=0x45867160 adv=+64 cont=0x29ceb1e8 last=0x45867260 continua
+[rdxw] call #12 R=0x29ef5a40 vt=0x7038e66c iter=0x45867160 cont=0x29ceb1e8 first=0x45866e60 last=0x45867260 cap=0x45867350 n=256 esp=0x05feea80 ebp=0x05feeae0 ret=0x701262bb
+[rdxw] exit #12 iter=0x458671a0 adv=+64 cont=0x29ceb1e8 last=0x45867260 continua
+[rdxw] call #13 R=0x29f1fbf0 vt=0x7038e66c iter=0x458671a0 cont=0x29ceb1e8 first=0x45866e60 last=0x45867260 cap=0x45867350 n=256 esp=0x05feea80 ebp=0x05feeae0 ret=0x701262bb
+[rdxw] exit #13 iter=0x458671e0 adv=+64 cont=0x29ceb1e8 last=0x45867260 continua
+[rdxw] call #14 R=0x29f6bfa0 vt=0x7038e66c iter=0x458671e0 cont=0x29ceb1e8 first=0x45866e60 last=0x45867260 cap=0x45867350 n=256 esp=0x05feea80 ebp=0x05feeae0 ret=0x701262bb
+[rdxw] exit #14 iter=0x45867220 adv=+64 cont=0x29ceb1e8 last=0x45867260 continua
+[rdxw] call #15 R=0x29f8dbc0 vt=0x7038e66c iter=0x45867220 cont=0x29ceb1e8 first=0x45866e60 last=0x45867260 cap=0x45867350 n=256 esp=0x05feea80 ebp=0x05feeae0 ret=0x701262bb
+[rdxw] exit #15 iter=0x45867260 adv=+64 cont=0x29ceb1e8 last=0x45867260 FIM
+[rdxw] call #16 R=0x0007306b vt=0x00000000 iter=0x45867260 cont=0x29ceb1e8 first=0x45866e60 last=0x45867260 cap=0x45867350 n=256 esp=0x05feea80 ebp=0x05feeae0 ret=0x701262bb
+[rdxw] exit #16 iter=0x45867350 adv=+240 cont=0x29ceb1e8 last=0x45867260 continua
+[rdxw] exit #17 iter=0x45867354 adv=+4 cont=0x29ceb1e8 last=0x45867260 continua
+[rdxw] exit #18 iter=0x4586735c adv=+8 cont=0x29ceb1e8 last=0x45867260 continua
+[rdxw] exit #19 iter=0x45867360 adv=+4 cont=0x29ceb1e8 last=0x45867260 continua
+
+--- MUT: o container NAO muda durante a caminhada ---
+[rdxw] MUT #0 cont=0x29ceb1e8  first 0x00000000->0x45866e60  last 0x00000000->0x45867260  cap 0x00000000->0x45867350  (R=0x29d0dda0 iter=0x45866e60 ok)
+
+--- elementos lidos DEPOIS de last=0x45867260: cabecalhos de chunk do heap ---
+[rdxw] BAD! #17 R=0x00000000 vt=0x00000000(?) &iter=0x05feeacc iter=0x45867350 cont=0x29ceb1e8 first=0x45866e60 last=0x45867260 cap=0x45867350 n=256
+[rdxw]   [0] E=0x00000090 E[0]=0x00000000 (R? SIM) E[4]=0x00000000 E[+f8]=0x00000000 E[+100]=0x00000000
+[rdxw]   [1] E=0x00000000 E[0]=0x00000000 (R? SIM) E[4]=0x00000000 E[+f8]=0x00000000 E[+100]=0x00000000
+[rdxw]   [2] E=0x00000000 E[0]=0x00000000 (R? SIM) E[4]=0x00000000 E[+f8]=0x00000000 E[+100]=0x00000000
+[rdxw]   [3] E=0x4586be3e E[0]=0x00000000 (R? SIM) E[4]=0x00000000 E[+f8]=0x00000000 E[+100]=0x00000000
+[rdxw]   [4] E=0x00000000 E[0]=0x00000000 (R? SIM) E[4]=0x00000000 E[+f8]=0x00000000 E[+100]=0x00000000
+[rdxw]   [5] E=0x00004a46 E[0]=0x00000000 (R? SIM) E[4]=0x00000000 E[+f8]=0x00000000 E[+100]=0x00000000
+--
+[rdxw] BAD! #18 R=0x0007306b vt=0x00000000(?) &iter=0x05feeacc iter=0x45867354 cont=0x29ceb1e8 first=0x45866e60 last=0x45867260 cap=0x45867350 n=256
+[rdxw]   [0] E=0x00000000 E[0]=0x00000000 (R? nao) E[4]=0x00000000 E[+f8]=0x00000000 E[+100]=0x00000000
+[rdxw]   [1] E=0x00000000 E[0]=0x00000000 (R? nao) E[4]=0x00000000 E[+f8]=0x00000000 E[+100]=0x00000000
+[rdxw]   [2] E=0x4586be3e E[0]=0x00000000 (R? nao) E[4]=0x00000000 E[+f8]=0x00000000 E[+100]=0x00000000
+[rdxw]   [3] E=0x00000000 E[0]=0x00000000 (R? nao) E[4]=0x00000000 E[+f8]=0x00000000 E[+100]=0x00000000
+[rdxw]   [4] E=0x00004a46 E[0]=0x00000000 (R? nao) E[4]=0x00000000 E[+f8]=0x00000000 E[+100]=0x00000000
+[rdxw]   [5] E=0x4587dc61 E[0]=0x00000000 (R? nao) E[4]=0x00000000 E[+f8]=0x78697274 E[+100]=0x20347834
+--
+[rdxw] BAD! #19 R=0x00000000 vt=0x00000000(?) &iter=0x05feeacc iter=0x4586735c cont=0x29ceb1e8 first=0x45866e60 last=0x45867260 cap=0x45867350 n=256
+[rdxw]   [0] E=0x4586be3e E[0]=0x00000000 (R? SIM) E[4]=0x00000000 E[+f8]=0x00000000 E[+100]=0x00000000
+[rdxw]   [1] E=0x00000000 E[0]=0x00000000 (R? SIM) E[4]=0x00000000 E[+f8]=0x00000000 E[+100]=0x00000000
+[rdxw]   [2] E=0x00004a46 E[0]=0x00000000 (R? SIM) E[4]=0x00000000 E[+f8]=0x00000000 E[+100]=0x00000000
+
+--- faults ---
+host fault lines: 142427
+[faulttotal] 217000 host faults ate agora, 32 rip(s) distintos: 0x5993d818d69c x1 0x5993caa8d94a x321 0x5993bc1ba414 x1 0x5993cb6fa921 x1
+[faultsum] rip=0x5993d4ed373c bateu o teto de 5000 linhas: guest eip=0x701bfb8a esp=0x05fee874 ebp=0x05feea08 | addrs 0x13f89c7840df..0x13f87c9cd0b6 | este rip fica em silencio, o fault segue servido
+[faultsum] host backtrace:

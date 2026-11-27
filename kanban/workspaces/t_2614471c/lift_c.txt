@@ -1,0 +1,362 @@
+======================================================================
+FUNC 0x008e9f2f
+======================================================================
+/* ===== sub_008e9f2f  (68 insns, 4 blocks) ===== */
+void sub_008e9f2f(CPU *restrict c) {
+    goto L_008e9f2f;
+L_008e9f2f:; /* --- block --- */
+    /* 008e9f2f  push ebp */
+    PUSH32(c->ebp);
+    /* 008e9f30  mov ebp, esp */
+    c->ebp = (uint32_t)(c->esp);
+    /* 008e9f32  mov eax, dword ptr [ebp + 8] */
+    c->eax = (uint32_t)(MR32(c->ebp+0x8u));
+    /* 008e9f35  push ebx */
+    PUSH32(c->ebx);
+    /* 008e9f36  push esi */
+    PUSH32(c->esi);
+    /* 008e9f37  mov esi, ecx */
+    c->esi = (uint32_t)(c->ecx);
+    /* 008e9f39  mov ecx, dword ptr [ebp + 0x18] */
+    c->ecx = (uint32_t)(MR32(c->ebp+0x18u));
+    /* 008e9f3c  mov dword ptr [esi + 0xc], eax */
+    MR32(c->esi+0xcu) = (c->eax);
+    /* 008e9f3f  mov eax, dword ptr [ebp + 0x10] */
+    c->eax = (uint32_t)(MR32(c->ebp+0x10u));
+    /* 008e9f42  mov dword ptr [esi + 0x10], ecx */
+    MR32(c->esi+0x10u) = (c->ecx);
+    /* 008e9f45  mov ecx, dword ptr [ebp + 0x14] */
+    c->ecx = (uint32_t)(MR32(c->ebp+0x14u));
+    /* 008e9f48  xor ebx, ebx */
+    { uint32_t _r=(c->ebx) ^ (c->ebx); FLAGS_LOG_M(_r,32,0x00u); c->ebx = (uint32_t)(_r); }
+    /* 008e9f4a  push edi */
+    PUSH32(c->edi);
+    /* 008e9f4b  mov dword ptr [esi + 0x9c], eax */
+    MR32(c->esi+0x9cu) = (c->eax);
+    /* 008e9f51  mov dword ptr [esi + 0x228], ecx */
+    MR32(c->esi+0x228u) = (c->ecx);
+    /* 008e9f57  cmp eax, ebx */
+    { uint32_t _a=c->eax,_b=c->ebx,_r=_a-_b; FLAGS_SUB_M(_a,_b,_r,32,0x3fu); }
+    /* 008e9f59  jne 0x8e9f75 */
+    if(CC_NE) goto L_008e9f75;
+    goto L_008e9f5b;
+L_008e9f5b:; /* --- block --- */
+    /* 008e9f5b  mov ecx, dword ptr [0x11fc834] */
+    c->ecx = (uint32_t)(MR32(0x11fc834u));
+    /* 008e9f61  mov eax, dword ptr [ecx] */
+    c->eax = (uint32_t)(MR32(c->ecx));
+    /* 008e9f63  call dword ptr [eax + 0x24] */
+    { uint32_t _ct = MR32(c->eax+0x24u); PUSH32(0x8e9f66u); DISPATCH_CALL(c, _ct); }
+    /* 008e9f66  mov edx, dword ptr [eax] */
+    c->edx = (uint32_t)(MR32(c->eax));
+    /* 008e9f68  mov ecx, eax */
+    c->ecx = (uint32_t)(c->eax);
+    /* 008e9f6a  call dword ptr [edx + 0x14] */
+    { uint32_t _ct = MR32(c->edx+0x14u); PUSH32(0x8e9f6du); DISPATCH_CALL(c, _ct); }
+    /* 008e9f6d  mov byte ptr [esi + 0x169], al */
+    MR8(c->esi+0x169u) = ((uint8_t)c->eax);
+    /* 008e9f73  jmp 0x8e9f7b */
+    goto L_008e9f7b;
+L_008e9f75:; /* --- block --- */
+    /* 008e9f75  mov byte ptr [esi + 0x169], bl */
+    MR8(c->esi+0x169u) = ((uint8_t)c->ebx);
+    /* 008e9f7b  mov dword ptr [esi + 0x14], 1 */
+    MR32(c->esi+0x14u) = (0x1u);
+    /* 008e9f82  mov ecx, dword ptr [0x11fcce0] */
+    c->ecx = (uint32_t)(MR32(0x11fcce0u));
+    /* 008e9f88  mov eax, dword ptr [ecx] */
+    c->eax = (uint32_t)(MR32(c->ecx));
+    /* 008e9f8a  mov edi, 0x8e9461 */
+    c->edi = (uint32_t)(0x8e9461u);
+    /* 008e9f8f  call dword ptr [eax + 0x6c] */
+    { uint32_t _ct = MR32(c->eax+0x6cu); PUSH32(0x8e9f92u); DISPATCH_CALL(c, _ct); }
+    /* 008e9f92  mov edx, dword ptr [eax] */
+    c->edx = (uint32_t)(MR32(c->eax));
+    /* 008e9f94  push 0x2710 */
+    PUSH32(0x2710u);
+    /* 008e9f99  push 0 */
+    PUSH32(0x0u);
+    /* 008e9f9b  push ebx */
+    PUSH32(c->ebx);
+    /* 008e9f9c  push edi */
+    PUSH32(c->edi);
+    /* 008e9f9d  push esi */
+    PUSH32(c->esi);
+    /* 008e9f9e  push dword ptr [ebp + 0xc] */
+    PUSH32(MR32(c->ebp+0xcu));
+    /* 008e9fa1  mov ecx, eax */
+    c->ecx = (uint32_t)(c->eax);
+    /* 008e9fa3  call dword ptr [edx] */
+    { uint32_t _ct = MR32(c->edx); PUSH32(0x8e9fa5u); DISPATCH_CALL(c, _ct); }
+    /* 008e9fa5  mov ecx, eax */
+    c->ecx = (uint32_t)(c->eax);
+    /* 008e9fa7  call 0x8e9a29 */
+    PUSH32(0x8e9facu); sub_008e9a29(c);
+    /* 008e9fac  pop edi */
+    { uint32_t _t; POP32(_t); c->edi = (uint32_t)(_t); }
+    /* 008e9fad  pop esi */
+    { uint32_t _t; POP32(_t); c->esi = (uint32_t)(_t); }
+    /* 008e9fae  pop ebx */
+    { uint32_t _t; POP32(_t); c->ebx = (uint32_t)(_t); }
+    /* 008e9faf  pop ebp */
+    { uint32_t _t; POP32(_t); c->ebp = (uint32_t)(_t); }
+    /* 008e9fb0  ret 0x14 */
+    POP32(c->eip); c->esp += 20u; return;
+L_008e9f7b:; /* --- block --- */
+    /* 008e9f7b  mov dword ptr [esi + 0x14], 1 */
+    MR32(c->esi+0x14u) = (0x1u);
+    /* 008e9f82  mov ecx, dword ptr [0x11fcce0] */
+    c->ecx = (uint32_t)(MR32(0x11fcce0u));
+    /* 008e9f88  mov eax, dword ptr [ecx] */
+    c->eax = (uint32_t)(MR32(c->ecx));
+    /* 008e9f8a  mov edi, 0x8e9461 */
+    c->edi = (uint32_t)(0x8e9461u);
+    /* 008e9f8f  call dword ptr [eax + 0x6c] */
+    { uint32_t _ct = MR32(c->eax+0x6cu); PUSH32(0x8e9f92u); DISPATCH_CALL(c, _ct); }
+    /* 008e9f92  mov edx, dword ptr [eax] */
+    c->edx = (uint32_t)(MR32(c->eax));
+    /* 008e9f94  push 0x2710 */
+    PUSH32(0x2710u);
+    /* 008e9f99  push 0 */
+    PUSH32(0x0u);
+    /* 008e9f9b  push ebx */
+    PUSH32(c->ebx);
+    /* 008e9f9c  push edi */
+    PUSH32(c->edi);
+    /* 008e9f9d  push esi */
+    PUSH32(c->esi);
+    /* 008e9f9e  push dword ptr [ebp + 0xc] */
+    PUSH32(MR32(c->ebp+0xcu));
+    /* 008e9fa1  mov ecx, eax */
+    c->ecx = (uint32_t)(c->eax);
+    /* 008e9fa3  call dword ptr [edx] */
+    { uint32_t _ct = MR32(c->edx); PUSH32(0x8e9fa5u); DISPATCH_CALL(c, _ct); }
+    /* 008e9fa5  mov ecx, eax */
+    c->ecx = (uint32_t)(c->eax);
+    /* 008e9fa7  call 0x8e9a29 */
+    PUSH32(0x8e9facu); sub_008e9a29(c);
+    /* 008e9fac  pop edi */
+    { uint32_t _t; POP32(_t); c->edi = (uint32_t)(_t); }
+    /* 008e9fad  pop esi */
+    { uint32_t _t; POP32(_t); c->esi = (uint32_t)(_t); }
+    /* 008e9fae  pop ebx */
+    { uint32_t _t; POP32(_t); c->ebx = (uint32_t)(_t); }
+    /* 008e9faf  pop ebp */
+    { uint32_t _t; POP32(_t); c->ebp = (uint32_t)(_t); }
+    /* 008e9fb0  ret 0x14 */
+    POP32(c->eip); c->esp += 20u; return;
+}
+/* targets: 0x8e9a29 */
+======================================================================
+FUNC 0x008ecf0c
+======================================================================
+/* ===== sub_008ecf0c  (97 insns, 7 blocks) ===== */
+void sub_008ecf0c(CPU *restrict c) {
+    goto L_008ecf0c;
+L_008ecf0c:; /* --- block --- */
+    /* 008ecf0c  push ebp */
+    PUSH32(c->ebp);
+    /* 008ecf0d  mov ebp, esp */
+    c->ebp = (uint32_t)(c->esp);
+    /* 008ecf0f  sub esp, 0x140 */
+    { uint32_t _a=c->esp,_b=0x140u,_r=_a-_b; FLAGS_SUB_M(_a,_b,_r,32,0x3fu); c->esp = (uint32_t)(_r); }
+    /* 008ecf15  push esi */
+    PUSH32(c->esi);
+    /* 008ecf16  mov esi, ecx */
+    c->esi = (uint32_t)(c->ecx);
+    /* 008ecf18  mov ecx, dword ptr [0x11fcce0] */
+    c->ecx = (uint32_t)(MR32(0x11fcce0u));
+    /* 008ecf1e  mov eax, dword ptr [ecx] */
+    c->eax = (uint32_t)(MR32(c->ecx));
+    /* 008ecf20  push edi */
+    PUSH32(c->edi);
+    /* 008ecf21  call dword ptr [eax + 0x6c] */
+    { uint32_t _ct = MR32(c->eax+0x6cu); PUSH32(0x8ecf24u); DISPATCH_CALL(c, _ct); }
+    /* 008ecf24  lea ecx, [esi + 8] */
+    c->ecx = (uint32_t)((c->esi+0x8u));
+    /* 008ecf27  mov edi, eax */
+    c->edi = (uint32_t)(c->eax);
+    /* 008ecf29  mov eax, dword ptr [ecx] */
+    c->eax = (uint32_t)(MR32(c->ecx));
+    /* 008ecf2b  call dword ptr [eax + 0x48] */
+    { uint32_t _ct = MR32(c->eax+0x48u); PUSH32(0x8ecf2eu); DISPATCH_CALL(c, _ct); }
+    /* 008ecf2e  test al, al */
+    { uint32_t _r=(uint8_t)c->eax & (uint8_t)c->eax; FLAGS_LOG_M(_r,8,0x3fu); }
+    /* 008ecf30  jne 0x8ecf54 */
+    if(CC_NE) goto L_008ecf54;
+    goto L_008ecf32;
+L_008ecf32:; /* --- block --- */
+    /* 008ecf32  mov eax, dword ptr [edi] */
+    c->eax = (uint32_t)(MR32(c->edi));
+    /* 008ecf34  mov ecx, edi */
+    c->ecx = (uint32_t)(c->edi);
+    /* 008ecf36  call dword ptr [eax] */
+    { uint32_t _ct = MR32(c->eax); PUSH32(0x8ecf38u); DISPATCH_CALL(c, _ct); }
+    /* 008ecf38  xor edx, edx */
+    { uint32_t _r=(c->edx) ^ (c->edx); FLAGS_LOG_M(_r,32,0x3fu); c->edx = (uint32_t)(_r); }
+    /* 008ecf3a  push edx */
+    PUSH32(c->edx);
+    /* 008ecf3b  push edx */
+    PUSH32(c->edx);
+    /* 008ecf3c  mov ecx, 0x8ebf47 */
+    c->ecx = (uint32_t)(0x8ebf47u);
+    /* 008ecf41  push ecx */
+    PUSH32(c->ecx);
+    /* 008ecf42  push esi */
+    PUSH32(c->esi);
+    /* 008ecf43  push 0xfffffd9a */
+    PUSH32(0xfffffd9au);
+    /* 008ecf48  mov ecx, eax */
+    c->ecx = (uint32_t)(c->eax);
+    /* 008ecf4a  call 0x8e9ad5 */
+    PUSH32(0x8ecf4fu); sub_008e9ad5(c);
+    /* 008ecf4f  jmp 0x8ecfe8 */
+    goto L_008ecfe8;
+L_008ecf48:; /* --- block --- */
+    /* 008ecf48  mov ecx, eax */
+    c->ecx = (uint32_t)(c->eax);
+    /* 008ecf4a  call 0x8e9ad5 */
+    PUSH32(0x8ecf4fu); sub_008e9ad5(c);
+    /* 008ecf4f  jmp 0x8ecfe8 */
+    goto L_008ecfe8;
+L_008ecf54:; /* --- block --- */
+    /* 008ecf54  mov ecx, dword ptr [ebp + 8] */
+    c->ecx = (uint32_t)(MR32(c->ebp+0x8u));
+    /* 008ecf57  mov eax, dword ptr [ecx] */
+    c->eax = (uint32_t)(MR32(c->ecx));
+    /* 008ecf59  call dword ptr [eax + 0x14] */
+    { uint32_t _ct = MR32(c->eax+0x14u); PUSH32(0x8ecf5cu); DISPATCH_CALL(c, _ct); }
+    /* 008ecf5c  test eax, eax */
+    { uint32_t _r=c->eax & c->eax; FLAGS_LOG_M(_r,32,0x3fu); }
+    /* 008ecf5e  je 0x8ecf78 */
+    if(CC_E) goto L_008ecf78;
+    goto L_008ecf60;
+L_008ecf60:; /* --- block --- */
+    /* 008ecf60  mov eax, dword ptr [edi] */
+    c->eax = (uint32_t)(MR32(c->edi));
+    /* 008ecf62  mov ecx, edi */
+    c->ecx = (uint32_t)(c->edi);
+    /* 008ecf64  call dword ptr [eax] */
+    { uint32_t _ct = MR32(c->eax); PUSH32(0x8ecf66u); DISPATCH_CALL(c, _ct); }
+    /* 008ecf66  xor edx, edx */
+    { uint32_t _r=(c->edx) ^ (c->edx); FLAGS_LOG_M(_r,32,0x3fu); c->edx = (uint32_t)(_r); }
+    /* 008ecf68  push edx */
+    PUSH32(c->edx);
+    /* 008ecf69  push edx */
+    PUSH32(c->edx);
+    /* 008ecf6a  mov ecx, 0x8ebf47 */
+    c->ecx = (uint32_t)(0x8ebf47u);
+    /* 008ecf6f  push ecx */
+    PUSH32(c->ecx);
+    /* 008ecf70  push esi */
+    PUSH32(c->esi);
+    /* 008ecf71  push 0xfffffd9b */
+    PUSH32(0xfffffd9bu);
+    /* 008ecf76  jmp 0x8ecf48 */
+    goto L_008ecf48;
+L_008ecf78:; /* --- block --- */
+    /* 008ecf78  push ebx */
+    PUSH32(c->ebx);
+    /* 008ecf79  push 0x100 */
+    PUSH32(0x100u);
+    /* 008ecf7e  lea eax, [ebp - 0x140] */
+    c->eax = (uint32_t)((c->ebp+0xfffffec0u));
+    /* 008ecf84  push eax */
+    PUSH32(c->eax);
+    /* 008ecf85  lea ecx, [ebp - 0x40] */
+    c->ecx = (uint32_t)((c->ebp+0xffffffc0u));
+    /* 008ecf88  mov dword ptr [esi + 0x1c], 7 */
+    MR32(c->esi+0x1cu) = (0x7u);
+    /* 008ecf8f  call 0x8bb174 */
+    PUSH32(0x8ecf94u); sub_008bb174(c);
+    /* 008ecf94  mov ecx, dword ptr [ebp + 8] */
+    c->ecx = (uint32_t)(MR32(c->ebp+0x8u));
+    /* 008ecf97  push dword ptr [ebp + 0xc] */
+    PUSH32(MR32(c->ebp+0xcu));
+    /* 008ecf9a  mov eax, dword ptr [ecx] */
+    c->eax = (uint32_t)(MR32(c->ecx));
+    /* 008ecf9c  mov ebx, dword ptr [edi] */
+    c->ebx = (uint32_t)(MR32(c->edi));
+    /* 008ecf9e  call dword ptr [eax + 0xc] */
+    { uint32_t _ct = MR32(c->eax+0xcu); PUSH32(0x8ecfa1u); DISPATCH_CALL(c, _ct); }
+    /* 008ecfa1  push eax */
+    PUSH32(c->eax);
+    /* 008ecfa2  mov eax, dword ptr [esi] */
+    c->eax = (uint32_t)(MR32(c->esi));
+    /* 008ecfa4  mov ecx, esi */
+    c->ecx = (uint32_t)(c->esi);
+    /* 008ecfa6  call dword ptr [eax + 0x74] */
+    { uint32_t _ct = MR32(c->eax+0x74u); PUSH32(0x8ecfa9u); DISPATCH_CALL(c, _ct); }
+    /* 008ecfa9  push eax */
+    PUSH32(c->eax);
+    /* 008ecfaa  mov eax, dword ptr [esi] */
+    c->eax = (uint32_t)(MR32(c->esi));
+    /* 008ecfac  mov ecx, esi */
+    c->ecx = (uint32_t)(c->esi);
+    /* 008ecfae  call dword ptr [eax + 0x70] */
+    { uint32_t _ct = MR32(c->eax+0x70u); PUSH32(0x8ecfb1u); DISPATCH_CALL(c, _ct); }
+    /* 008ecfb1  push eax */
+    PUSH32(c->eax);
+    /* 008ecfb2  lea eax, [ebp - 0x40] */
+    c->eax = (uint32_t)((c->ebp+0xffffffc0u));
+    /* 008ecfb5  push eax */
+    PUSH32(c->eax);
+    /* 008ecfb6  mov ecx, edi */
+    c->ecx = (uint32_t)(c->edi);
+    /* 008ecfb8  call dword ptr [ebx + 0x88] */
+    { uint32_t _ct = MR32(c->ebx+0x88u); PUSH32(0x8ecfbeu); DISPATCH_CALL(c, _ct); }
+    /* 008ecfbe  push 0x2710 */
+    PUSH32(0x2710u);
+    /* 008ecfc3  xor ecx, ecx */
+    { uint32_t _r=(c->ecx) ^ (c->ecx); FLAGS_LOG_M(_r,32,0x3fu); c->ecx = (uint32_t)(_r); }
+    /* 008ecfc5  push ecx */
+    PUSH32(c->ecx);
+    /* 008ecfc6  push ecx */
+    PUSH32(c->ecx);
+    /* 008ecfc7  mov eax, 0x8ebf47 */
+    c->eax = (uint32_t)(0x8ebf47u);
+    /* 008ecfcc  push eax */
+    PUSH32(c->eax);
+    /* 008ecfcd  push esi */
+    PUSH32(c->esi);
+    /* 008ecfce  lea eax, [ebp - 0x40] */
+    c->eax = (uint32_t)((c->ebp+0xffffffc0u));
+    /* 008ecfd1  push eax */
+    PUSH32(c->eax);
+    /* 008ecfd2  mov eax, dword ptr [edi] */
+    c->eax = (uint32_t)(MR32(c->edi));
+    /* 008ecfd4  mov ecx, edi */
+    c->ecx = (uint32_t)(c->edi);
+    /* 008ecfd6  call dword ptr [eax] */
+    { uint32_t _ct = MR32(c->eax); PUSH32(0x8ecfd8u); DISPATCH_CALL(c, _ct); }
+    /* 008ecfd8  mov ecx, eax */
+    c->ecx = (uint32_t)(c->eax);
+    /* 008ecfda  call 0x8e9aa3 */
+    PUSH32(0x8ecfdfu); sub_008e9aa3(c);
+    /* 008ecfdf  lea ecx, [ebp - 0x40] */
+    c->ecx = (uint32_t)((c->ebp+0xffffffc0u));
+    /* 008ecfe2  call 0x8bbea8 */
+    PUSH32(0x8ecfe7u); sub_008bbea8(c);
+    /* 008ecfe7  pop ebx */
+    { uint32_t _t; POP32(_t); c->ebx = (uint32_t)(_t); }
+    /* 008ecfe8  pop edi */
+    { uint32_t _t; POP32(_t); c->edi = (uint32_t)(_t); }
+    /* 008ecfe9  pop esi */
+    { uint32_t _t; POP32(_t); c->esi = (uint32_t)(_t); }
+    /* 008ecfea  leave  */
+    c->esp = c->ebp;
+    { uint32_t _t; POP32(_t); c->ebp=_t; }
+    /* 008ecfeb  ret 8 */
+    POP32(c->eip); c->esp += 8u; return;
+L_008ecfe8:; /* --- block --- */
+    /* 008ecfe8  pop edi */
+    { uint32_t _t; POP32(_t); c->edi = (uint32_t)(_t); }
+    /* 008ecfe9  pop esi */
+    { uint32_t _t; POP32(_t); c->esi = (uint32_t)(_t); }
+    /* 008ecfea  leave  */
+    c->esp = c->ebp;
+    { uint32_t _t; POP32(_t); c->ebp=_t; }
+    /* 008ecfeb  ret 8 */
+    POP32(c->eip); c->esp += 8u; return;
+}
+/* targets: 0x8bb174, 0x8bbea8, 0x8e9aa3, 0x8e9ad5 */

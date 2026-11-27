@@ -1,0 +1,23 @@
+--- /tmp/build_f3d_pre.sh	2026-11-27 05:46:23.226862270 -0300
++++ /root/bfh-work/bfh-runtime/build_f3d.sh	2026-11-27 05:16:45.900950612 -0300
+@@ -856,6 +856,20 @@
+     echo "  objcopy $sh: sub_00406eca -> sub_00406eca_lifted (presstop frame hook)"
+   fi
+ done
++# (card t_7b321ef6) O servico de intervalos do AVM1 e' chamado DIRETO de dentro
++# de movie::advance (PUSH32(ret); sub_7059887a(c) em two call sites) e o deref
++# do iterador e' chamado DIRETO so' de dentro dele -> module_watch nao ve nada.
++# Renomeia os 5 corpos no shard do SwiffPlayer; pool_swfnat.c ocupa os nomes.
++# Knob: SWFIVX.
++for pair in sub_7059887a:shard_0014 sub_705980bd:shard_0010 sub_70569008:shard_0006 \
++            sub_70587526:shard_0008 sub_70587559:shard_0009; do
++  sym=${pair%%:*}; shn=${pair##*:}; sh=$SWFOBJ/$shn.o
++  if [ -f "$sh" ] && nm "$sh" | grep -q " T $sym\$"; then
++    if [ ! -f "$sh.pristine" ]; then cp -p "$sh" "$sh.pristine"; fi
++    objcopy --redefine-sym "$sym=${sym}_lifted" "$sh"
++    echo "  objcopy $sh: $sym -> ${sym}_lifted (avm1 timer hook)"
++  fi
++done
+ nice -n 19 gcc -O0 $OBJ/*.o $RT/*.o $RDXOBJ/*.o /tmp/rdxrt/rdx_fntab.o /tmp/rdxrt/rdx_impargs.o /tmp/rdxrt/rdx_modinfo.o $SWFOBJ/*.o $DPOBJ/*.o \
+     -o "$OUT" -lm -lpthread -lcrypto -lssl -lz -lpcre2-8 -lEGL -lGLESv2 -lX11 -Wl,--unresolved-symbols=ignore-all
+ echo "built $OUT $(stat -c %s "$OUT") bytes"

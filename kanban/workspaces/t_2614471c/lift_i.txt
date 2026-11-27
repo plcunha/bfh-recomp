@@ -1,0 +1,50 @@
+======================================================================
+FUNC 0x008c9eba
+======================================================================
+/* ===== sub_008c9eba  (17 insns, 6 blocks) ===== */
+void sub_008c9eba(CPU *restrict c) {
+    goto L_008c9eba;
+L_008c9eba:; /* --- block --- */
+    /* 008c9eba  mov eax, dword ptr [0x11fcce0] */
+    c->eax = (uint32_t)(MR32(0x11fcce0u));
+    /* 008c9ebf  test eax, eax */
+    { uint32_t _r=c->eax & c->eax; FLAGS_LOG_M(_r,32,0x3fu); }
+    /* 008c9ec1  jne 0x8c9ee2 */
+    if(CC_NE) goto L_008c9ee2;
+    goto L_008c9ec3;
+L_008c9ec3:; /* --- block --- */
+    /* 008c9ec3  push 0x754 */
+    PUSH32(0x754u);
+    /* 008c9ec8  call 0x8cbd8e */
+    PUSH32(0x8c9ecdu); sub_008cbd8e(c);
+    /* 008c9ecd  pop ecx */
+    { uint32_t _t; POP32(_t); c->ecx = (uint32_t)(_t); }
+    /* 008c9ece  test eax, eax */
+    { uint32_t _r=c->eax & c->eax; FLAGS_LOG_M(_r,32,0x3fu); }
+    /* 008c9ed0  je 0x8c9edb */
+    if(CC_E) goto L_008c9edb;
+    goto L_008c9ed2;
+L_008c9ed2:; /* --- block --- */
+    /* 008c9ed2  mov ecx, eax */
+    c->ecx = (uint32_t)(c->eax);
+    /* 008c9ed4  call 0x8c9d46 */
+    PUSH32(0x8c9ed9u); sub_008c9d46(c);
+    /* 008c9ed9  jmp 0x8c9edd */
+    goto L_008c9edd;
+L_008c9edb:; /* --- block --- */
+    /* 008c9edb  xor eax, eax */
+    { uint32_t _r=(c->eax) ^ (c->eax); FLAGS_LOG_M(_r,32,0x3fu); c->eax = (uint32_t)(_r); }
+    /* 008c9edd  mov dword ptr [0x11fcce0], eax */
+    MR32(0x11fcce0u) = (c->eax);
+    /* 008c9ee2  ret  */
+    POP32(c->eip); return;
+L_008c9edd:; /* --- block --- */
+    /* 008c9edd  mov dword ptr [0x11fcce0], eax */
+    MR32(0x11fcce0u) = (c->eax);
+    /* 008c9ee2  ret  */
+    POP32(c->eip); return;
+L_008c9ee2:; /* --- block --- */
+    /* 008c9ee2  ret  */
+    POP32(c->eip); return;
+}
+/* targets: 0x8c9d46, 0x8cbd8e */

@@ -1,0 +1,45 @@
+GATE R380 — card t_33e73ec6 (BFH assets: `path=".dds"` vazio)
+data: 2026-11-25   receita: R290_pair.sh  MAPA=4 MAPB=4  FORCEJOIN_QUIT=0  flock  nice -n 19
+EXTRA="FORCELEVEL=1 FORCELEVEL_GAME=1 FORCELEVEL_GAMENAME=seaside_skirmish FORCELEVEL_MODE=gpm_tdm
+       PYINIT=1 CENSUS=1 SRVDBG=1 FILEDBG=1 SCRDBG=1 OPENBT=1 DCON=0
+       HEAPSCAN=df9354,dfb694,e9d6ec HEAPSCAN_AT=1400 HEAPSCAN_EVERY=200"
+
+BIN  R380A = /tmp/bfh-t33final  594983800 B  md5 50864a60b9b8c47e4effb34f71980b32   (este card)
+BIN  R380B = /tmp/bfh-l16       594945072 B  md5 2c5a35dbd8041e389888c71d779d433a   (controle = binario do card pai)
+
+== criterio 1: 14 caminhos .mesh completos (criterio herdado da t_97049c84)
+R380A: grep -c "compiled.mesh"                        = 14
+R380B: grep -c "compiled.mesh"                        = 14
+primeiro: [script] vt+0x18 this=0x10064b00
+          path="Levels\seaside_skirmish\Roads\dirtroad01_compiled.mesh" -> 0x1915dc40 ret=70191b52
+
+== criterio 2: carga de textura COM caminho completo e size/read > 0
+R380A: [file] open() path="objects/effects/decals/textures/atlas/decalatlas0.dds"
+       [file] open() -> al=112 outSize=67 out="mods/bfheroes/objects/effects/decals/textures/atlas/decalatlas0.dds"
+       [file] open() path="menu/atlas/memeatlas_010.dds"   -> outSize=28
+       [file] open() path="common/textures/conicalatt.dds" -> outSize=30
+       [file] open() path="fonts/bf1942.dds"               -> outSize=16
+       total de open() com outSize>0 na rodada              = 338
+
+== criterio 3 (o do card): o `.dds` vazio desaparecer do log
+R380A: ".dds" sem nome = 192   (e 192 ".tga")
+  -> NAO desaparece, e a causa medida NAO e' caminho perdido:
+     [tex] assign(dst=05fedfd8 n=54) "Objects/Effects/Decals/Textures/Atlas/DecalAtlas0.dds," ret@70034eff
+     [tex] op+(str,chr) L=05fedec0(sz=0)"" + R=702dcf80(sz=4)".dds" ret@700372b0
+     [tex] this=103520b0 [this+0x110]=0 [+0xfc] sz=0 cap=15 ""     (433 de 433 chamadas)
+     RendDX9 0x10038463: cmp [esi+0x110],0 / je 0x100384e6  -> com sufixo VAZIO o nome NAO e' montado
+     sufixo vazio porque: Levels/<nivel>/InitLogic.con -> texturemanager.customTextureSuffix ""
+     (16 InitLogic.con nos server.zip; string "customTextureSuffix" existe no RendDX9.dll)
+
+== nao-regressao (R380A vs R380B, mesma receita, binario diferente)
+                       R380A        R380B(controle)
+host faults            2856         2601
+census present 1040    draws=11 ff=11 ui=10 tris=332 mat=0 V=P=W=0   (IDENTICO)
+PNG 900/1200/1400/2000 1cfe5fed / dc8d37e7 / e4f663df / e4f663df     (IDENTICOS)
+[hle] UNIMPLEMENTED    1 (SystemTimeToTzSpecificLocalTime)           (idem)
+filetest               1 opens, 1 failed                             (gate)
+python/bf2/__init__.py 612c22961dcc64fd13ed129175d6c4f7              (intacto)
+
+OBS: a tabela do card pai (3480 presents / draws=46 / 805 faults) foi medida SEM `SCRDBG`;
+com `SCRDBG=1` cada `.con` aberto imprime cadeia de 10 frames (>5000/rodada) e a rodada fica
+lenta (17 presents). O controle R380B mostra que o meu instrumento NAO muda census/PNG/faults.

@@ -1,0 +1,31 @@
+=== TER25 (probes DRAWLOG/RTLOG/RTDUMP) — frame 340 (front end, visivel) ===
+  [drawlog] BeginScene rt=0 eip=0x7001e4ce
+  [drawlog] Clear count=0 flags=0x7 color=0x00999999 rt=0 zid=1 1280x720 eip=0x7001e3af
+  [drawlog] #1 rt=0 tex=83 pt=5 nv=64 tris=62 stride=16 vs=1 decl=0x30001e50 nel=0 fvf=0x00000000 eip=0x7001e428
+  [drawlog] #2 rt=0 tex=0 pt=5 nv=4 tris=2 stride=16 vs=1 decl=0x30001e50 nel=0 fvf=0x00000000 eip=0x7001e428
+  [drawlog] #3 rt=0 tex=0 pt=5 nv=32 tris=30 stride=16 vs=1 decl=0x30001e50 nel=0 fvf=0x00000000 eip=0x7001e428
+  [drawlog] SetRenderTarget idx=0 surf=0x3000a310 tid=119 type=2 853x480 rt=0 eip=0x70049580
+  [drawlog] Clear count=0 flags=0x7 color=0x002d2d2d rt=119 zid=5 1280x720 eip=0x7001e3af
+  [drawlog] SetRenderTarget idx=0 surf=0x30002470 tid=0 type=1 1280x720 rt=119 eip=0x70049580
+  [drawlog] #4 rt=0 tex=119 pt=5 nv=4 tris=2 stride=16 vs=1 decl=0x30001e50 nel=0 fvf=0x00000000 eip=0x7001e428
+  [drawlog] #5 rt=0 tex=98 pt=4 nv=126 tris=42 stride=24 vs=1 decl=0x30007dd0 nel=0 fvf=0x00000000 eip=0x7001e428
+  [drawlog] #6 rt=0 tex=0 pt=5 nv=4 tris=2 stride=16 vs=1 decl=0x30001e50 nel=0 fvf=0x00000000 eip=0x7001e428
+  [drawlog] #7 rt=0 tex=123 pt=5 nv=128 tris=126 stride=16 vs=1 decl=0x30001e50 nel=0 fvf=0x00000000 eip=0x7001e428
+  [drawlog] Clear count=0 flags=0x4 color=0x00000000 rt=0 zid=1 1280x720 eip=0x7001e3af
+  [drawlog] #8 rt=0 tex=0 pt=5 nv=4 tris=2 stride=16 vs=1 decl=0x30001e50 nel=0 fvf=0x00000000 eip=0x7001e428
+  [drawlog] #9 rt=0 tex=126 pt=5 nv=64 tris=62 stride=16 vs=1 decl=0x30001e50 nel=0 fvf=0x00000000 eip=0x7001e428
+  [drawlog] #10 rt=0 tex=125 pt=5 nv=16 tris=14 stride=16 vs=1 decl=0x30001e50 nel=0 fvf=0x00000000 eip=0x7001e428
+  [drawlog] #11 rt=0 tex=124 pt=5 nv=32 tris=30 stride=16 vs=1 decl=0x30001e50 nel=0 fvf=0x00000000 eip=0x7001e428
+  [drawlog] #12 rt=0 tex=0 pt=5 nv=4 tris=2 stride=16 vs=1 decl=0x30001e50 nel=0 fvf=0x00000000 eip=0x7001e428
+  [drawlog] EndScene rt=0 eip=0x7001e273
+
+=== TER25 — frame 400 (66 draws) rt-use + CONTEUDO ===
+  [census]   rtw: 2 offscreen target(s) written this frame: id26=32d/32768t id27=33d/33268t
+  [census]   rtw: 2 offscreen target(s) written this frame: id26=32d/32768t id27=33d/33268t
+  [census] present 400: draws=66 shader=0 ff=66 ui=66 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census]   rtw: 2 offscreen target(s) written this frame: id26=32d/32768t id27=33d/33268t
+  [rtdump] present 400: 2 offscreen target(s) written
+[gl] frame BACKBUF@400: 1280x720 sampled=57600 distinct=1 nonuniform_px=0/57600 (0.0%) mean=(0.0,0.0,0.0) bbox=[0,0..0,0]
+[gl] frame rt26@400(32d,32768t): 1280x720 sampled=57600 distinct=1 nonuniform_px=0/57600 (0.0%) mean=(0.0,0.0,0.0) bbox=[0,0..0,0]
+[gl] frame rt27@400(33d,33268t): 1280x720 sampled=57600 distinct=1 nonuniform_px=0/57600 (0.0%) mean=(0.0,0.0,0.0) bbox=[0,0..0,0]
+

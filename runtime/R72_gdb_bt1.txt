@@ -1,0 +1,261 @@
+[New LWP 4061807]
+[New LWP 4061557]
+[New LWP 4061555]
+[New LWP 4061554]
+[New LWP 4061553]
+[New LWP 4061552]
+[New LWP 4061551]
+[New LWP 4061550]
+[New LWP 4061549]
+[New LWP 4061548]
+[New LWP 4061547]
+[New LWP 4061546]
+[New LWP 4061545]
+[New LWP 4061544]
+[New LWP 4061543]
+[New LWP 4061542]
+[New LWP 4061541]
+[New LWP 4061540]
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+0x000072316acecb9f in __GI___clock_nanosleep (clock_id=clock_id@entry=0, flags=flags@entry=0, req=0x7ffdb4c50450, rem=0x0) at ../sysdeps/unix/sysv/linux/clock_nanosleep.c:78
+
+warning: 78	../sysdeps/unix/sysv/linux/clock_nanosleep.c: No such file or directory
+
+Thread 19 (Thread 0x72305cfff6c0 (LWP 4061540) "llvmpipe-0"):
+#0  0x000072316ac98e31 in __futex_abstimed_wait_common64 (private=-1074662872, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x60ef24f162ac) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=-1074662872, abstime=0x0, clockid=0, expected=0, futex_word=0x60ef24f162ac) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x60ef24f162ac, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072316ac9b8ad in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x60ef24f16258, cond=0x60ef24f16280) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x60ef24f16280, mutex=0x60ef24f16258) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000723068599edd in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#6  0x00007230688666d3 in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#7  0x0000723068599e0c in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#8  0x000072316ac9cb64 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072316ad29e8c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 18 (Thread 0x722f5cffe6c0 (LWP 4061541) "llvmpipe-1"):
+#0  0x000072316ac98e31 in __futex_abstimed_wait_common64 (private=29231, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x60ef24f1640c) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=29231, abstime=0x0, clockid=0, expected=0, futex_word=0x60ef24f1640c) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x60ef24f1640c, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072316ac9b8ad in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x60ef24f163b8, cond=0x60ef24f163e0) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x60ef24f163e0, mutex=0x60ef24f163b8) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000723068599edd in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#6  0x00007230688666d3 in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#7  0x0000723068599e0c in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#8  0x000072316ac9cb64 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072316ad29e8c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 17 (Thread 0x722e5cffd6c0 (LWP 4061542) "llvmpipe-2"):
+#0  0x000072316ac98e31 in __futex_abstimed_wait_common64 (private=29232, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x60ef24f1656c) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=29232, abstime=0x0, clockid=0, expected=0, futex_word=0x60ef24f1656c) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x60ef24f1656c, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072316ac9b8ad in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x60ef24f16518, cond=0x60ef24f16540) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x60ef24f16540, mutex=0x60ef24f16518) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000723068599edd in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#6  0x00007230688666d3 in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#7  0x0000723068599e0c in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#8  0x000072316ac9cb64 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072316ad29e8c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 16 (Thread 0x722d5cffc6c0 (LWP 4061543) "llvmpipe-3"):
+#0  0x000072316ac98e31 in __futex_abstimed_wait_common64 (private=29229, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x60ef24f166cc) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=29229, abstime=0x0, clockid=0, expected=0, futex_word=0x60ef24f166cc) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x60ef24f166cc, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072316ac9b8ad in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x60ef24f16678, cond=0x60ef24f166a0) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x60ef24f166a0, mutex=0x60ef24f16678) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000723068599edd in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#6  0x00007230688666d3 in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#7  0x0000723068599e0c in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#8  0x000072316ac9cb64 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072316ad29e8c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 15 (Thread 0x722c57fff6c0 (LWP 4061544) "llvmpipe-4"):
+#0  0x000072316ac98e31 in __futex_abstimed_wait_common64 (private=437918234, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x60ef24f1682c) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=437918234, abstime=0x0, clockid=0, expected=0, futex_word=0x60ef24f1682c) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x60ef24f1682c, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072316ac9b8ad in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x60ef24f167d8, cond=0x60ef24f16800) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x60ef24f16800, mutex=0x60ef24f167d8) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000723068599edd in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#6  0x00007230688666d3 in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#7  0x0000723068599e0c in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#8  0x000072316ac9cb64 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072316ad29e8c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 14 (Thread 0x722b57ffe6c0 (LWP 4061545) "llvmpipe-5"):
+#0  0x000072316ac98e31 in __futex_abstimed_wait_common64 (private=29227, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x60ef24f1698c) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=29227, abstime=0x0, clockid=0, expected=0, futex_word=0x60ef24f1698c) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x60ef24f1698c, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072316ac9b8ad in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x60ef24f16938, cond=0x60ef24f16960) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x60ef24f16960, mutex=0x60ef24f16938) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000723068599edd in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#6  0x00007230688666d3 in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#7  0x0000723068599e0c in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#8  0x000072316ac9cb64 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072316ad29e8c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 13 (Thread 0x722a57ffd6c0 (LWP 4061546) "llvmpipe-6"):
+#0  0x000072316ac98e31 in __futex_abstimed_wait_common64 (private=29232, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x60ef24f16aec) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=29232, abstime=0x0, clockid=0, expected=0, futex_word=0x60ef24f16aec) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x60ef24f16aec, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072316ac9b8ad in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x60ef24f16a98, cond=0x60ef24f16ac0) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x60ef24f16ac0, mutex=0x60ef24f16a98) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000723068599edd in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#6  0x00007230688666d3 in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#7  0x0000723068599e0c in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#8  0x000072316ac9cb64 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072316ad29e8c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 12 (Thread 0x722957ffc6c0 (LWP 4061547) "llvmpipe-7"):
+#0  0x000072316ac98e31 in __futex_abstimed_wait_common64 (private=29225, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x60ef24f16c4c) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=29225, abstime=0x0, clockid=0, expected=0, futex_word=0x60ef24f16c4c) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x60ef24f16c4c, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072316ac9b8ad in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x60ef24f16bf8, cond=0x60ef24f16c20) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x60ef24f16c20, mutex=0x60ef24f16bf8) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000723068599edd in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#6  0x00007230688666d3 in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#7  0x0000723068599e0c in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#8  0x000072316ac9cb64 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072316ad29e8c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 11 (Thread 0x722857ffb6c0 (LWP 4061548) "exe"):
+#0  0x000072316ac98e31 in __futex_abstimed_wait_common64 (private=29224, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x60ef24f2bf30) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=29224, abstime=0x0, clockid=0, expected=0, futex_word=0x60ef24f2bf30) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x60ef24f2bf30, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072316ac9b8ad in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x60ef24f2bee0, cond=0x60ef24f2bf08) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x60ef24f2bf08, mutex=0x60ef24f2bee0) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000723068599edd in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#6  0x000072306886253b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#7  0x0000723068599e0c in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#8  0x000072316ac9cb64 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072316ad29e8c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 10 (Thread 0x722757ffa6c0 (LWP 4061549) "exe"):
+#0  0x000072316ac98e31 in __futex_abstimed_wait_common64 (private=29223, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x60ef24f2bf30) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=29223, abstime=0x0, clockid=0, expected=0, futex_word=0x60ef24f2bf30) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x60ef24f2bf30, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072316ac9b8ad in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x60ef24f2bee0, cond=0x60ef24f2bf08) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x60ef24f2bf08, mutex=0x60ef24f2bee0) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000723068599edd in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#6  0x000072306886253b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#7  0x0000723068599e0c in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#8  0x000072316ac9cb64 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072316ad29e8c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 9 (Thread 0x722657ff96c0 (LWP 4061550) "exe"):
+#0  0x000072316ac98e31 in __futex_abstimed_wait_common64 (private=29222, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x60ef24f2bf30) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=29222, abstime=0x0, clockid=0, expected=0, futex_word=0x60ef24f2bf30) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x60ef24f2bf30, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072316ac9b8ad in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x60ef24f2bee0, cond=0x60ef24f2bf08) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x60ef24f2bf08, mutex=0x60ef24f2bee0) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000723068599edd in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#6  0x000072306886253b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#7  0x0000723068599e0c in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#8  0x000072316ac9cb64 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072316ad29e8c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 8 (Thread 0x72254ffff6c0 (LWP 4061551) "exe"):
+#0  0x000072316ac98e31 in __futex_abstimed_wait_common64 (private=29221, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x60ef24f2bf30) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=29221, abstime=0x0, clockid=0, expected=0, futex_word=0x60ef24f2bf30) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x60ef24f2bf30, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072316ac9b8ad in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x60ef24f2bee0, cond=0x60ef24f2bf08) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x60ef24f2bf08, mutex=0x60ef24f2bee0) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000723068599edd in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#6  0x000072306886253b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#7  0x0000723068599e0c in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#8  0x000072316ac9cb64 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072316ad29e8c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 7 (Thread 0x722447fff6c0 (LWP 4061552) "exe"):
+#0  0x000072316ac98e31 in __futex_abstimed_wait_common64 (private=29220, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x60ef24f2bf30) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=29220, abstime=0x0, clockid=0, expected=0, futex_word=0x60ef24f2bf30) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x60ef24f2bf30, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072316ac9b8ad in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x60ef24f2bee0, cond=0x60ef24f2bf08) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x60ef24f2bf08, mutex=0x60ef24f2bee0) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000723068599edd in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#6  0x000072306886253b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#7  0x0000723068599e0c in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#8  0x000072316ac9cb64 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072316ad29e8c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 6 (Thread 0x722347ffe6c0 (LWP 4061553) "exe"):
+#0  0x000072316ac98e31 in __futex_abstimed_wait_common64 (private=29219, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x60ef24f2bf30) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=29219, abstime=0x0, clockid=0, expected=0, futex_word=0x60ef24f2bf30) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x60ef24f2bf30, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072316ac9b8ad in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x60ef24f2bee0, cond=0x60ef24f2bf08) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x60ef24f2bf08, mutex=0x60ef24f2bee0) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000723068599edd in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#6  0x000072306886253b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#7  0x0000723068599e0c in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#8  0x000072316ac9cb64 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072316ad29e8c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 5 (Thread 0x722247ffd6c0 (LWP 4061554) "exe"):
+#0  0x000072316ac98e31 in __futex_abstimed_wait_common64 (private=29218, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x60ef24f2bf30) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=29218, abstime=0x0, clockid=0, expected=0, futex_word=0x60ef24f2bf30) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x60ef24f2bf30, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072316ac9b8ad in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x60ef24f2bee0, cond=0x60ef24f2bf08) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x60ef24f2bf08, mutex=0x60ef24f2bee0) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000723068599edd in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#6  0x000072306886253b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#7  0x0000723068599e0c in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#8  0x000072316ac9cb64 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072316ad29e8c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 4 (Thread 0x722147ffc6c0 (LWP 4061555) "exe"):
+#0  0x000072316ac98e31 in __futex_abstimed_wait_common64 (private=29217, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x60ef24f2bf30) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=29217, abstime=0x0, clockid=0, expected=0, futex_word=0x60ef24f2bf30) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x60ef24f2bf30, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072316ac9b8ad in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x60ef24f2bee0, cond=0x60ef24f2bf08) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x60ef24f2bf08, mutex=0x60ef24f2bee0) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000723068599edd in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#6  0x000072306886253b in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#7  0x0000723068599e0c in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#8  0x000072316ac9cb64 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072316ad29e8c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 3 (Thread 0x72200ffff6c0 (LWP 4061557) "bfh-crt:disk$0"):
+#0  0x000072316ac98e31 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x60ef24ee5378) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x60ef24ee5378) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x60ef24ee5378, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072316ac9b8ad in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x60ef24ee5320, cond=0x60ef24ee5350) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x60ef24ee5350, mutex=0x60ef24ee5320) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000723068599edd in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#6  0x0000723068565fbb in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#7  0x0000723068599e0c in ?? () from /lib/x86_64-linux-gnu/libgallium-25.2.8-0ubuntu0.24.04.2.so
+#8  0x000072316ac9cb64 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072316ad29e8c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 2 (Thread 0x721f07fff6c0 (LWP 4061807) "exe"):
+#0  0x000072316ac98e31 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x721f07ffd050, op=393, expected=0, futex_word=0x60eef99c2430 <g_obj+1456>) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x721f07ffd050, clockid=24814, expected=0, futex_word=0x60eef99c2430 <g_obj+1456>) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x60eef99c2430 <g_obj+1456>, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x721f07ffd050, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072316ac9bd4e in __pthread_cond_wait_common (abstime=0x721f07ffd050, clockid=0, mutex=0x60eef99c23e0 <g_obj+1376>, cond=0x60eef99c2408 <g_obj+1416>) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_timedwait64 (cond=0x60eef99c2408 <g_obj+1416>, mutex=0x60eef99c23e0 <g_obj+1376>, abstime=0x721f07ffd050) at ./nptl/pthread_cond_wait.c:652
+#5  0x000060eee6209112 in win32_ext_call ()
+#6  0x000060eee61f1869 in win32_call ()
+#7  0x000060eee60e2d2b in dispatch_indirect ()
+#8  0x000060eed1d1f2bb in sub_0066d7a3 ()
+#9  0x000060eee61cf2a3 in sub_0082c2b9 ()
+#10 0x000060eee60e2e8e in dispatch_indirect ()
+#11 0x000060eee61f7ed1 in guest_thread_main ()
+#12 0x000072316ac9cb64 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#13 0x000072316ad29e8c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 1 (Thread 0x72316aee1d00 (LWP 4061421) "exe"):
+#0  0x000072316acecb9f in __GI___clock_nanosleep (clock_id=clock_id@entry=0, flags=flags@entry=0, req=0x7ffdb4c50450, rem=0x0) at ../sysdeps/unix/sysv/linux/clock_nanosleep.c:78
+#1  0x000072316acf9ae7 in __GI___nanosleep (req=<optimized out>, rem=<optimized out>) at ../sysdeps/unix/sysv/linux/nanosleep.c:25
+#2  0x000060eee61fe004 in win32_engine_hook ()
+#3  0x000060eee6129935 in sub_00401078 ()
+#4  0x000060eed56bcc60 in sub_00401091 ()
+#5  0x000060eed2fa7e91 in sub_00401041 ()
+#6  0x000060eed5b67390 in sub_004010a5 ()
+#7  0x000060eed4c2a39e in sub_008ae4ff ()
+#8  0x000060eee61031b5 in main ()
+[Inferior 1 (process 4061421) detached]

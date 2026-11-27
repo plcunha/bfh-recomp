@@ -1,0 +1,40 @@
+=== RDE (controle, /tmp/bfh-walk8): o laço de mapa com esi=0 ===
+52058:[msvcp] ??$?M left operand 0x0000000c is not a string (size=0 res=0)
+52059:[msvcp] ??$?M bad-left call site: ret=0x70041cb3 b=0x05feeab4
+52127:[msvcp] ??$?M bad-left call site: ret=0x70041cb3 b=0x05feeab4
+-- HB: 64 amostras em 0x70041cb3
+64
+
+=== N2 (/tmp/bfh-walk9, NILFIX=1 + PRESSTOP): o laço sai, o load retorna, crash depois ===
+32950:[pp] LOAD entry: Game::loadLevel(0x4e8f5f) this=0x1cb87ff0 level="seaside_skirmish"
+33134:[pp] LOAD entry: LevelManager::startLevel(0x51415e) this=0x1e077c20 level="Levels/seaside_skirmish/" -- a partir daqui o frame nao e' re-entrado. Pilha:
+51869:[pp] LOAD exit: startLevel -> eax=0x40d21c01 al=1
+52464:[pp] LOAD exit: Game::loadLevel -> al=1
+2:[nilfix] BYTE [0x39] = 1 (era 0x00): filho NULL conta como _Isnil
+HB em 0x70041cb3: 0
+[pp] HB t=172.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x00497646 | tid2221414 sw=351 dev=0
+[pp] HB t=174.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x00501601 | tid2221414 sw=351 dev=0
+52813:[fatal] SIGSEGV addr=0x7c437e00000  g_mem=0x7c337e00000 GSZ=0x100000000
+52814:[fatal] guest eip=0x00000000 esp=0xfffffffd ebp=0x00000000
+52815:[fatal] eax=ffffffe4 ebx=00000000 ecx=53078bf8 edx=00000000 esi=701f6cf6 edi=00000001
+host faults: 380
+
+=== N3 (/tmp/bfh-walk10, + lift de 0x009d14bd): [missing] zerado, crash idêntico ===
+[missing]: 0
+52847:[fatal] SIGSEGV addr=0xb9c9ea00000  g_mem=0xb9b9ea00000 GSZ=0x100000000
+52848:[fatal] guest eip=0x00000000 esp=0xfffffffd ebp=0x00000000
+host faults: 370
+
+=== N4 (/tmp/bfh-walk11, + RDXFIXEBP=1): ebp NAO muda; crash idêntico ===
+[rdxw] cfg: RDXFIXEBP=1 (restore ebp no retorno)
+52893:[fatal] SIGSEGV addr=0x8a860600000  g_mem=0x8a760600000 GSZ=0x100000000
+52894:[fatal] guest eip=0x00000000 esp=0xfffffffd ebp=0x00000000
+  [census] present 340: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+
+=== census comparado ===
+  [census] present 340: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 340: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+
+=== frames ===
+f3a177d8cddae706bdef22ede7c9df42  /tmp/matchN60081d/frame_0200.png
+f3a177d8cddae706bdef22ede7c9df42  /tmp/matchN60081d/frame_0340.png

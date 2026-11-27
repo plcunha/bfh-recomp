@@ -1,0 +1,107 @@
+/* pool_render_probe.c — card t_e006e96e: quem chama
+ * IDirect3DDevice9::SetTransform(WORLD/VIEW/PROJECTION) e onde a cadeia do
+ * render do mundo para.
+ *
+ * Contexto medido nos cards anteriores: o frame do cliente termina com
+ * draws=11, todos fixed-function, ui=10, e xform V=P=W=0.  O exe NAO importa
+ * d3d9 (medido no PE: nenhuma string "d3d9"/"CreateDevice"/"Direct3DCreate9"),
+ * entao TODO SetTransform do produto sai do RendDX9.dll (lift 0x7xxxxxxx).  No
+ * lift do DLL existe UM unico caminho que chama o slot +0xb0 (indice 44 =
+ * SetTransform) do device ([0x1043d060]+0xc):
+ *
+ *   FUN_1020a501 = hfe::geom::LoadingScreen vt 0x103a2c14 slot +0x18
+ *     +0x3 at 0x1020a55b   +0x100 at 0x1020a575   +0x2 at 0x1020a58c
+ *     matriz em [ebp-0x50] montada por 0x100018c5 + 0x10004de5
+ *
+ * e o render do MUNDO nao usa SetTransform: usa parametros de efeito
+ * (matVIEWPROJ/CAMERAPOS, vistos em hfe::geom::Terrain vt 0x103738c4 slot
+ * +0x14 = 0x10121e06), que o HLE conta como "fx mat/vec" no census.
+ *
+ * Este probe arma watches de ENTRADA nesses corpos liftados (module_watch,
+ * module.c) e conta, por funcao, quantas vezes o JOGO as chama por rodada.
+ * RPROBE=1 arma.  Sem a env nada muda (module_fn_at so paga um branch).
+ */
+#include "cpu.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "module.h"
+
+#define RDX 0x60000000u          /* RendDX9 liftado em 0x70000000; VA+RDX */
+
+static int g_rp_on = -1;
+static void rp_cfg(void){ if (g_rp_on < 0){ const char *v = getenv("RPROBE"); g_rp_on = (v && *v && *v != '0'); } }
+
+typedef struct { const char *name; uint32_t va; mod_fn orig; long n; uint32_t last_ret; int dump; } rp_watch;
+static rp_watch g_w[12];
+static int g_wn;
+
+static void rp_hit(rp_watch *w, CPU *c){
+    uint32_t sp = c->esp;
+    uint32_t ret = mem_is_committed(sp) ? MR32(sp) : 0u;
+    uint32_t a1  = mem_is_committed(sp + 4u) ? MR32(sp + 4u) : 0u;
+    uint32_t a2  = mem_is_committed(sp + 8u) ? MR32(sp + 8u) : 0u;
+    w->n++; w->last_ret = ret;
+    if (w->dump && w->n <= 2 && a1 && mem_is_committed(a1 + 0x60u)){
+        fprintf(stderr, "[rp]   obj 0x%08x vt=0x%08x ::", a1, mem_is_committed(a1) ? MR32(a1) : 0u);
+        for (uint32_t o = 4; o < 0x60u; o += 4u) fprintf(stderr, " %08x", MR32(a1 + o));
+        fprintf(stderr, "\n");
+    }
+    if (w->n <= 6 || (w->n % 500) == 0)
+        fprintf(stderr, "[rp] %-22s #%ld ret=0x%08x this=0x%08x a1=0x%08x a2=0x%08x\n",
+                w->name, w->n, ret, c->ecx, a1, a2);
+}
+
+#define RP_WRAP(idx) \
+    static void rp_f##idx(CPU *c){ rp_hit(&g_w[idx], c); g_w[idx].orig(c); }
+
+RP_WRAP(0) RP_WRAP(1) RP_WRAP(2) RP_WRAP(3) RP_WRAP(4) RP_WRAP(5) RP_WRAP(6) RP_WRAP(7) RP_WRAP(8) RP_WRAP(9) RP_WRAP(10) RP_WRAP(11)
+
+static const mod_fn g_rp_fn[12] = { rp_f0, rp_f1, rp_f2, rp_f3, rp_f4, rp_f5, rp_f6, rp_f7, rp_f8, rp_f9, rp_f10, rp_f11 };
+
+static void rp_add(const char *name, uint32_t va){
+    if (g_wn >= 12) return;
+    mod_fn orig = module_fn_at(va);
+    if (!orig){ fprintf(stderr, "[rp] %s 0x%08x: sem corpo liftado\n", name, va); return; }
+    g_w[g_wn].name = name; g_w[g_wn].va = va; g_w[g_wn].orig = orig; g_w[g_wn].n = 0;
+    module_watch(va, g_rp_fn[g_wn]);
+    fprintf(stderr, "[rp] armed %-22s guest=0x%08x\n", name, va);
+    g_wn++;
+}
+
+/* Um relatorio final e' pedido pelo proprio gate (fim do cliente): imprime os
+ * contadores uma vez quando o processo termina. */
+void pool_render_probe_report(void){
+    if (!g_wn) return;
+    fprintf(stderr, "[rp] ==== contagem por rodada ====\n");
+    for (int i = 0; i < g_wn; i++)
+        fprintf(stderr, "[rp] %-22s calls=%ld last_ret=0x%08x\n", g_w[i].name, g_w[i].n, g_w[i].last_ret);
+    fflush(stderr);
+}
+
+void pool_render_probe_init(void){
+    if (g_rp_on < 0) rp_cfg();
+    if (!g_rp_on){ fprintf(stderr, "[rp] RPROBE off\n"); return; }
+    atexit(pool_render_probe_report);
+    fprintf(stderr, "[rp] RPROBE on: watches de entrada nos corpos do RendDX9\n");
+    /* unico SetTransform do produto (LoadingScreen, vt 0x103a2c14 +0x18) */
+    rp_add("LoadingScreen::render", RDX + 0x1020a501u);
+    /* render do mundo por efeito: hfe::geom::Terrain (vt 0x103738c4) */
+    rp_add("Terrain vt+0x00",      RDX + 0x10128ee1u);
+    rp_add("Terrain::init vt+0x14", RDX + 0x10121e06u);
+    rp_add("Terrain vt+0xdc",      RDX + 0x10122f41u);
+    rp_add("Terrain vt+0xec",      RDX + 0x10122c00u);
+    /* a view do renderer */
+    rp_add("RenderView vt+0x00",   RDX + 0x100c1760u);
+    rp_add("BF2Render vt+0x00",    RDX + 0x10009afcu);
+    /* card t_e006e96e (2a rodada): os SETTERS de [Renderer+0xf8] (o objeto cujas
+     * matrizes o Terrain usa).  Watch nos THUNKS da vtable (0x1000342c/0x1000b7c1
+     * -> 0x1001e156/0x1001e165), porque o call do jogo entra pelo slot; o retorno
+     * medido aqui e' o chamador no EXE. */
+    rp_add("Renderer vt+0x50 set", RDX + 0x1000342cu);
+    rp_add("Renderer vt+0x58 set", RDX + 0x1000b7c1u);
+    g_w[g_wn-2].dump = 1; g_w[g_wn-1].dump = 1;
+    /* o contexto de render do DLL: quem no EXE chama esta funcao por frame? */
+    rp_add("RendDX9 ctx f_1007c1f3", RDX + 0x1007c1f3u);
+    fflush(stderr);
+}

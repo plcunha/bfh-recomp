@@ -1,0 +1,32 @@
+# t_8cfebf32 -- contagem por assinatura, rodada SWF10 (200 s, /tmp/bfh-swffrm)
+# gate: update=4000 advance=3999, present 654, host faults 1000 (baseline ~1508), rc=124
+
+[swfnat4] watch updateAccountLoginFlow 0x70502798 (body=0x58c0209f9db5)
+[swfnat4] watch getAccountLoginFlowState 0x7050157d (body=0x58c0206f02a3)
+[swfnat4] watch getAccountLoginFlowError 0x7050346d (body=0x58c01f88209b)
+[swfnat4] watch isAccountLoginFlowComplete 0x70503616 (body=0x58c01fcd885d)
+[swfint] watch setInterval 0x7058b6bd (body=0x58c0203ab33a)
+[swfint] watch clearInterval 0x7058b803 (body=0x58c0204f6a07)
+[swfiv] call #1 gate[0x7064ac01]=0 vec=0x19f83a80 cnt=1 cap=0x00000001 tick=0 | [0x7064b770]=0x19f804e0 vt=0x70605e2c vt[0x14]=0x7058f988
+[swfint] setInterval #1 adv=1 esp=05fecbe0 args: [1ba88dd8] [00000003] [0000000b] [62b42af1] | argv[]= 00000000 00000000 00000000 00000000
+[swfint]   obj=0x1ba88dd8 [+0x2810]=0x1ba88cb0 box8: 70605e2c 70605f40 70605dec 70605f38 00000000 00000000 00000000 00000000
+[swfnat4] HIT 0 #1 adv=2
+[swfnat4] HIT 1 #1 adv=2
+[swfnat4] HIT 2 #1 adv=2
+[swfnat4] HIT 3 #1 adv=2
+[swfnat4] HIT 3 #2 adv=2
+[swfnat4] HIT 0 #2 adv=20
+[swfnat4] HIT 1 #2 adv=20
+[swfnat4] HIT 2 #2 adv=20
+[swfnat4] HIT 3 #3 adv=20
+[swfint] adv=200 obj=0x1ba88dd8 [+0x2810]=0x1ba88cb0 box8: 70605e2c 70605f40 70605dec 70605f38 00000000 00000000 00000001 00000000
+[swfnat4] HIT 0 #3 adv=901
+[swfnat4] HIT 1 #3 adv=901
+[swfnat4] HIT 2 #3 adv=901
+[swfnat4] contagem: upd=3 state=3 err=3 complete=6 | setint=1 clrint=0 spriteadv=0 iv=1999
+[swfint] adv=3000 obj=0x1ba88dd8 [+0x2810]=0x1ba88cb0 box8: 70605e2c 70605f40 70605dec 70605f38 00000000 00000000 00000001 00000000
+[swfiv] call #3000 gate[0x7064ac01]=0 vec=0x1a8573f0 cnt=5 cap=0x00000005 tick=2999 | [0x7064b770]=0x19f804e0 vt=0x70605e2c vt[0x14]=0x7058f988
+[swftick] advance #3600 this=0x195a88f0 root=0x19f80470 accum=1.195 root[7060985c 706098cc 195fd290 00000000 00000000 00000400 00000300 3f800000 ff999999 3f98fbdc 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 3f800000 3f800000 00000000 00000000 00000001 70609854]
+[faulttotal] 1000 host faults ate agora, 4 rip(s) distintos: 0x58c02253f9ad x1 0x58c014e46410 x997 0x58c0065733d4 x1 0x58c015aacc32 x1
+[swftick] update=4000 advance=3999
+[swfnat4] contagem: upd=4 state=4 err=4 complete=8 | setint=1 clrint=0 spriteadv=0 iv=3999

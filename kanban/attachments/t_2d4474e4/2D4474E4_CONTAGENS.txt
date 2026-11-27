@@ -1,0 +1,66 @@
+# t_2d4474e4 -- contagens por assinatura (grep dos logs anexos)
+
+== DT1
+   upd=2 state=2 err=2 complete=3 setint=1 clrint=0 spriteadv=0
+   faults=245 present=11
+   ultimo advance: [swftick] advance #600 this=0x195a88f0 root=0x19f80470 accum=1.043 root[7060985c
+   dt: [swftick] update #1 dt=1.000000 acum=1.000 [swftick] update #2 dt=0.020910 acum=1.021 [swftick] update #3 dt=0.000661 acum=1.022 
+   vclock/estado: 
+   dt sum: 
+
+== DT3
+   upd=2 state=2 err=2 complete=3 setint=1 clrint=0 spriteadv=0
+   faults=281 present=14
+   ultimo advance: [swftick] advance #600 this=0x195a88f0 root=0x19f80470 accum=1.043 root[7060985c
+   dt: [swftick] update #1 dt=1.000000 acum=1.000 [swftick] update #2 dt=0.020911 acum=1.021 [swftick] update #3 dt=0.000662 acum=1.022 
+   vclock/estado: 
+   dt sum: 
+
+== DTFIX2
+   upd=3 state=3 err=3 complete=3 setint=1 clrint=0 spriteadv=0
+   faults=761 present=49
+   ultimo advance: [swftick] advance #2700 this=0x195a88f0 root=0x19f80470 accum=6.152 root[7060985
+   dt: [swftick] update #1 dt=1.000000 acum=1.000 [swftick] update #2 dt=0.020910 acum=1.021 [swftick] update #3 dt=0.000661 acum=1.022 
+   vclock/estado: 
+   dt sum: 
+
+== GATE1
+   upd=3 state=3 err=3 complete=3 setint=1 clrint=0 spriteadv=0
+   faults=487 present=25
+   ultimo advance: [swftick] advance #1500 this=0x195a88f0 root=0x19f80470 accum=59.961 root[706098
+   dt: [swftick] update #1 dt=0.040000 acum=0.040 [swftick] update #2 dt=0.040000 acum=0.080 [swftick] update #3 dt=0.040000 acum=0.120 
+   vclock/estado: 
+   dt sum: 
+
+== MAXD1
+   upd=3 state=3 err=3 complete=3 setint=1 clrint=0 spriteadv=0
+   faults=858 present=56
+   ultimo advance: [swftick] advance #3300 this=0x195a88f0 root=0x19f80470 accum=1.187 root[7060985
+   dt: [swftick] update #1 dt=1.000000 acum=1.000 [swftick] update #2 dt=0.020911 acum=1.021 [swftick] update #3 dt=0.000662 acum=1.022 
+   vclock/estado: 
+   dt sum: [dttrace] sum: n=3000 sum=1.1832 avg=0.000394385 min=0.000010000 max=1.000000000
+
+== VCLK1
+   upd=3 state=3 err=3 complete=3 setint=1 clrint=0 spriteadv=0
+   faults=151 present=2
+   ultimo advance: [swftick] advance #5 this=0x195a88f0 root=0x19f80470 accum=1.521
+   dt: [swftick] update #1 dt=1.000000 acum=1.000 [swftick] update #2 dt=0.236746 acum=1.237 [swftick] update #3 dt=0.050001 acum=1.287 
+   vclock/estado: 
+   dt sum: 
+
+== REAL1
+   upd=3 state=3 err=3 complete=3 setint=1 clrint=0 spriteadv=0
+   faults=338 present=13
+   ultimo advance: [swftick] advance #600 this=0x195a88f0 root=0x19f80470 accum=71.784 root[7060985
+   dt: [swftick] update #1 dt=1.000000 acum=1.000 [swftick] update #2 dt=14.913758 acum=15.914 [swftick] update #3 dt=0.092888 acum=16.007 
+   vclock/estado: [dttrace] vclock: base=0 real_base=0 creep=0 [dttrace] vclock: base=0 real_base=0 creep=0 
+   dt sum: 
+
+== VCST1
+   upd=2 state=2 err=2 complete=3 setint=1 clrint=0 spriteadv=0
+   faults=208 present=7
+   ultimo advance: [swftick] advance #300 this=0x195a88f0 root=0x19f80470 accum=1.040 root[7060985c
+   dt: [swftick] update #1 dt=1.000000 acum=1.000 [swftick] update #2 dt=0.020911 acum=1.021 [swftick] update #3 dt=0.000662 acum=1.022 
+   vclock/estado: [dttrace] vclock: base=0 real_base=0 creep=1010026 [dttrace] vclock: base=0 real_base=0 creep=1030915 
+   dt sum: 
+

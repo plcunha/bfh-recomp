@@ -1,0 +1,10 @@
+# R67 burst (200 HELLO numa socket)
+   --- rajada
+rajada: 200 HELLO (010001) -> 200 respostas (200 distintas) em 3.87 s
+
+# R67 fuzz
+fuzz: 600 datagramas aleatorios em 1.01 s
+fuzz: 3 respostas (algumas classes aleatorias batem em HELLO/RESPONSE)
+pos-fuzz HELLO #1 -> timeout
+pos-fuzz HELLO #2 -> 11000019abc6c8b8a1 cls=1 flags=1
+VEREDITO: VIVO E RESPONDENDO

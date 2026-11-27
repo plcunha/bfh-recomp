@@ -1,0 +1,12 @@
+PASS 1 HELLO -> CHALLENGE  reply=110000955560bcfb11 cls=1 flags=1 challenge=0x955560bc sess=64273
+PASS 2 RESPONSE -> ACK(sess)  reply=400001fb11 cls=4 val=0xfb11 (sess 0xfb11)
+PASS 3 DATA -> ACK(seq)  reply=4000020042 val=0x0042
+PASS 4 HELLO repetido (peer novo) = mesma sessao/challenge  challenge b4221f56/b4221f56 sess 15723/15723
+PASS 5 challenge errado -> sem resposta  timeout (silencio)
+PASS 6 datagrama curto -> sem resposta  timeout (silencio)
+PASS 7 classe desconhecida -> sem resposta  timeout (silencio)
+PASS 8 tres peers, sessoes distintas  sessoes=[26076, 35729, 45365]
+PASS 8b ACK na porta certa para cada peer
+PASS 9 BYE fecha o peer (DATA sem ACK)  timeout (silencio)
+RESUMO: 10/10 PASS em 11.83 s
+VEREDITO: PROTOCOLO OK

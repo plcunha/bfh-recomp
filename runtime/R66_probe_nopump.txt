@@ -1,0 +1,15 @@
+[gate] knobs: NETLISTEN=2  log: /tmp/R66_nopump.log  timeout: 70s
+[gate] listener no 18567 em ~27800 ms
+[probe] t=1795442376855 cliente 127.0.0.1:34889
+[probe] ss -tlnp | grep 18567 -> 0 linhas (a porta e UDP, por construcao)
+[probe] ss -uanp antes: ['UNCONN 0      0            0.0.0.0:18567      0.0.0.0:*    users:(("exe",pid=3643165,fd=8))'] Recv-Q=0
+[probe] t=1795442376923 enviado 5 B b'R66-0'
+[probe] t=1795442377423 enviado 5 B b'R66-1'
+[probe] t=1795442377923 enviado 5 B b'R66-2'
+[probe] t=1795442378423 enviado 5 B b'R66-3'
+[probe] t=1795442378924 enviado 5 B b'R66-4'
+[probe] t=1795442379483 Recv-Q logo apos os envios: 4800
+[probe] t=1795442389596 ss -uanp depois (10.0s): ['UNCONN 4800   0            0.0.0.0:18567      0.0.0.0:*    users:(("exe",pid=3643165,fd=8))'] Recv-Q=4800
+[probe] respostas: 0/5  latencias: []
+[probe] VEREDITO: NAO DRENOU (transporte inerte)
+[gate] exit do jogo: 124

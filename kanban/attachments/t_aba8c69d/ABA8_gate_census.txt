@@ -1,0 +1,32 @@
+=== t_aba8c69d GATE — ABA8C (FORCEPLAYER=1) ===
+binary: /tmp/bfh-aba8c md5 24e7534036d758890ed8ee74405e625b
+python/bf2/__init__.py md5 612c22961dcc64fd13ed129175d6c4f7 (INTACTO)
+
+--- [fp]/[lp] bloco real ---
+[lp] FORCEPLAYER armed (FPAT=1600), bloco real createPlayer+setLocalPlayer
+[fp] createPlayer(0x4f5493, world=0x0000c3ea, name="POCHero", team=0) -> player=0x1ca86940 vt=0x00df363c (hfe::Player!) | HEAPSCAN hfe::Player before=0 cam before=0
+[lp] **setLocalPlayer(0x4f5290) CALLED** #1 this=0x100a7990 arg=0x1ca86940 ret=0x004947c0
+[fp] setLocalPlayer(0x4f5290, 0x1ca86940) -> eax=0x1ca86940 | [pm+0x6c]=0x1ca86940 (== player, OK!)
+[fp] HEAPSCAN after: hfe::Player vt=0xdf363c = 1 (first=0x1ca86940) | Camera vt=0xe1eb3c = 0 (first=0x00000000)
+
+--- getLocalPlayer amostra (pre e pos) ---
+[lp] getLocalPlayer #1 this=0x100a7990 ret=0x45318f59 -> eax=0x00000000 | pm[0x11fd0b4]=0x100a7990 [pm+0x6c]=0x00000000
+[lp] getLocalPlayer #1000 this=0x100a7990 ret=0x45318bc9 -> eax=0x00000000 | pm[0x11fd0b4]=0x100a7990 [pm+0x6c]=0x00000000
+[lp] getLocalPlayer #2000 this=0x100a7990 ret=0x453188b1 -> eax=0x1ca86940 | pm[0x11fd0b4]=0x100a7990 [pm+0x6c]=0x1ca86940
+[lp] getLocalPlayer #5000 this=0x100a7990 ret=0x453188b1 -> eax=0x1ca86940 | pm[0x11fd0b4]=0x100a7990 [pm+0x6c]=0x1ca86940
+
+--- census (ultimos presents) ---
+  [census] present 5140: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 5160: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 5180: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+
+--- host faults / rc ---
+[faulttotal] 1000 host faults ate agora, 4 rip(s) distintos: 0x583f62feffd5 x1 0x583f5590c486 x997 0x583f4703a394 x1 0x583f5655d25a x1
+client rc=124 (timeout normal, sem SIGSEGV)
+
+=== BASELINE ABA8OFF (FORCEPLAYER=0) ===
+[lp] getLocalPlayer #1 this=0x100a7990 ret=0xd61cac98 -> eax=0x00000000 | pm[0x11fd0b4]=0x100a7990 [pm+0x6c]=0x00000000
+[lp] getLocalPlayer #5000 this=0x100a7990 ret=0xd61ca808 -> eax=0x00000000 | pm[0x11fd0b4]=0x100a7990 [pm+0x6c]=0x00000000
+[faulttotal] 1000 host faults ate agora, 4 rip(s) distintos: 0x5cf02d737fd5 x1 0x5cf020054486 x997 0x5cf011782394 x1 0x5cf020ca525a x1
+--- census baseline ---
+  [census] present 4660: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0

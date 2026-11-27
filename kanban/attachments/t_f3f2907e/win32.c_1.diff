@@ -1,0 +1,65 @@
+--- a/win32.c
++++ b/win32.c
+@@ -135,6 +135,13 @@
+ static _Atomic uint32_t g_vclock_polls = 0;
+ static _Atomic int      g_vclock_fast  = 0;   /* NFSU2_FAST: track the highest reading */
+ static _Atomic uint64_t g_vclock_hw    = 0;   /* ... of this frame (vclock_tick)       */
++/* card t_f3f2907e: ja' houve algum vclock_tick()?  Enquanto for 0 o relogio
++ * anda em TEMPO REAL a partir da primeira leitura (ver host_us); depois vale
++ * o passo por frame.  Era 0 durante a rodada inteira do front end: o tick so'
++ * existia no handler de Present do DEVICE e o BFH apresenta pelo swap chain,
++ * entao base=0/real_base=0 e todo o tempo do guest era "50 ms + 1 us por
++ * leitura de QPC". */
++static _Atomic int      g_vclock_ticked = 0;
+ 
+ #ifdef __wasm__
+ #include "web/host_abi.h"
+@@ -213,7 +220,7 @@
+            * aqui faria o relogio VOLTAR (e o dt de um frame poderia sair
+            * negativo).  Sem tick anterior o passo e' o tempo real inteiro; do
+            * segundo tick em diante vale o teto de sempre. */
+-          if (step > 50000ull) step = 50000ull;   /* huge dt -> catch-up loop */
++          if (step > 50000ull && atomic_load(&g_vclock_ticked)) step = 50000ull;
+       }
+       atomic_fetch_add(&g_vclock_base, step + cr);
+       /* card t_2d4474e4: VCLKDBG=1 -- de quanto em quanto o relogio VIRTUAL
+@@ -228,6 +235,7 @@
+                     (unsigned long long)now, (unsigned long long)rb); } }
+     atomic_store(&g_real_base, now);
+     atomic_store(&g_vclock_polls, 0);
++    atomic_store(&g_vclock_ticked, 1);
+     { uint64_t v = atomic_load(&g_vclock_base);
+       if (!atomic_load(&g_rt_start)){ atomic_store(&g_rt_start, real_us());
+                                       atomic_store(&g_vt_start, v); }
+@@ -258,6 +266,31 @@
+     uint64_t base = atomic_load(&g_vclock_base);
+     uint64_t rb   = atomic_load(&g_real_base);
+     uint64_t now  = real_us();
++    /* card t_f3f2907e -- o relogio do guest tem de ANDAR mesmo sem tick.
++     *
++     * MEDIDO (t_2d4474e4/t_7b321ef6): vclock_tick() so' era chamado no handler
++     * de Present do DEVICE (com.c:5308) e o BFH apresenta por
++     * IDirect3DSwapChain9::Present -> base=0 e real_base=0 a rodada inteira.
++     * Com real_base=0 o termo `now - rb` fica preso no teto de 50 ms e o unico
++     * componente que anda e' o creep (1 us por leitura de QPC): o filme faz
++     * 0,042 s em 27,6 s reais e o setInterval de 30 ms do login nunca vence.
++     *
++     * Conserto em duas partes (o tick no swap chain esta' em com.c):
++     *  (1) ancora: a primeira leitura fixa real_base (CAS) em vez de deixar 0;
++     *  (2) sem NENHUM tick ainda nao ha' frame para o qual limitar o passo:
++     *      devolve tempo real desde a ancora, sem teto.  O primeiro tick dobra
++     *      esse tempo inteiro em g_vclock_base (sem teto na primeira vez), logo
++     *      a continuidade e' exata e o relogio nunca anda para trás.
++     */
++    if (__builtin_expect(rb == 0, 0)){
++        uint64_t z = 0;
++        atomic_compare_exchange_strong(&g_real_base, &z, now);
++        rb = atomic_load(&g_real_base);
++    }
++    if (__builtin_expect(!atomic_load(&g_vclock_ticked), 0)){
++        uint64_t d0 = (now > rb) ? (now - rb) : 0ull;
++        return base + d0 + atomic_load(&g_vclock_creep);
++    }
+     uint64_t d    = (now > rb) ? (now - rb) : 0ull;
+     /* Cap on the advance WITHIN a frame.  16 ms was FAR TOO TIGHT: code that
+      * waits more than 16 ms of GAME time in one frame (the pre-race cut

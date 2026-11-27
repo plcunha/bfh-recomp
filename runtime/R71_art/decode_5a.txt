@@ -1,0 +1,9 @@
+datagrama: 78 bytes (624 bits)
+tipo = 1   hdr_id = 1
+magic                  bits  12.. 43  = 0x00001002 (4098)
+[NetClient+0xa8]       bits  44.. 75  = 0x1a518600 (441550336)
+arg1 bit               bits  76.. 76  = 0x1 (1)
+strncpy_s #1 (4 B)     bits  77..108  = 0x87480000 (2269642752)
+strncpy_s #2 (32 B)    bits 109..364  = 00 ea fe 05 b0 56 b8 10 1c eb fe 05 1d e0 8a 00 a0 d7 66 00 e7 f8 f7 34 04 01 03 0f 80 b3 b1 10
+strncpy_s #3 (32 B)    bits 365..620  = 6d 6f 64 73 2f 62 66 68 65 72 6f 65 73 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 6f 12 83 3a
+bits usados = 621 -> 78 bytes

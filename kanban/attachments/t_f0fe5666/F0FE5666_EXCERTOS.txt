@@ -1,0 +1,86 @@
+# t_f0fe5666 — excertos crus (linhas copiadas dos logs, sem edicao)
+
+## PP7 — FORCEJOIN=1 FJAT=400 FJSRV=350 + PRESSTOP=1 (binario /tmp/bfh-presstop)
+### congelamento do Present: 52 heartbeats seguidos com presents=351
+  [pp] HB t=70.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x00809596 | tid1944716 sw=351 dev=0
+  [pp] HB t=72.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x0080b1de | tid1944716 sw=351 dev=0
+  [pp] HB FROZEN 1 beats (presents=351): amostra da pilha guest:
+  ... (52 batidas iguais; ultima abaixo)
+  [pp] HB t=172.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x00925348 | tid1944716 sw=351 dev=0
+
+### pilha guest no instante do congelamento (12 amostras; a 1a)
+  [pp] HB FROZEN 1 beats (presents=351): amostra da pilha guest:
+      guest stack trace (esp=0x05feb904):
+        [ 0] +0x0020  return 0x005e13f4   (sub_005e1392 + 0x62)
+        [ 1] +0x003c  return 0x0092ae5f   (sub_0092ae43 + 0x1c)
+        [ 2] +0x0044  return 0x005d082f   (sub_005d0824 + 0xb)
+        [ 3] +0x0058  return 0x705b9c03   (swiffplayer.dll sub_705b9c03 + 0x0)
+        [ 4] +0x0068  return 0x7050b6b7   (swiffplayer.dll sub_70506064 + 0x5653)
+        [ 5] +0x0074  return 0x7050b6b7   (swiffplayer.dll sub_70506064 + 0x5653)
+        [ 6] +0x0078  return 0x00762f52   (sub_00762f1b + 0x37)
+        [ 7] +0x007c  return 0x7056dbff   (swiffplayer.dll sub_7056db16 + 0xe9)
+        [ 8] +0x0084  return 0x7057e585   (swiffplayer.dll sub_7057e547 + 0x3e)
+        [ 9] +0x0088  return 0x7050bc21   (swiffplayer.dll sub_7050b8d4 + 0x34d)
+        [10] +0x0094  return 0x70571fa4   (swiffplayer.dll sub_70571f67 + 0x3d)
+        [11] +0x00a8  return 0x7056dbe7   (swiffplayer.dll sub_7056db16 + 0xd1)
+        [12] +0x00bc  return 0x7056dbff   (swiffplayer.dll sub_7056db16 + 0xe9)
+        [13] +0x00c8  return 0x7057e585   (swiffplayer.dll sub_7057e547 + 0x3e)
+        [14] +0x00d0  return 0x7057e61a   (swiffplayer.dll sub_7057e547 + 0xd3)
+        [15] +0x00e4  return 0x7057e809   (swiffplayer.dll sub_7057e704 + 0x105)
+
+### quem entrou no carregamento (PRESSTOP em bfh_easyweb.c)
+  [pp] LOAD entry: Game::loadLevel(0x4e8f5f) this=0x1c329c10 level="seaside_skirmish"
+  [pp] LOAD entry: LevelManager::startLevel(0x51415e) this=0x1d819870 level="Levels/seaside_skirmish/" -- a partir daqui o frame nao e' re-entrado. Pilha:
+  [pp] LOAD exit: startLevel -> eax=0x40445501 al=1
+  [pp] LOAD exit: Game::loadLevel -> al=1
+
+### o crash (fim da rodada): SIGSEGV em guest 0x100000000 (4 GB), eip 0x009252e1
+  [fatal] SIGSEGV addr=0x79c4b3800000  g_mem=0x79c3b3800000 GSZ=0x100000000
+  [fatal] guest eip=0x009252e1 esp=0x05feea6c ebp=0x2adf6cd8
+  [fatal] eax=30000790 ebx=00000000 ecx=30000980 edx=00000000 esi=30000980 edi=6a624f30
+      guest stack trace (esp=0x05feea6c):
+        [ 0] +0x0000  return 0x009252e1   (sub_009252af + 0x32)
+        [ 1] +0x0004  return 0x00925348   (sub_009252af + 0x99)
+        [ 2] +0x000c  return 0x00925348   (sub_009252af + 0x99)
+        [ 3] +0x0014  return 0x00925348   (sub_009252af + 0x99)
+        [ 4] +0x0020  return 0x00925348   (sub_009252af + 0x99)
+        [ 5] +0x0028  return 0x00925348   (sub_009252af + 0x99)
+        [ 6] +0x0030  return 0x009252e1   (sub_009252af + 0x32)
+        [ 7] +0x003c  return 0x00925348   (sub_009252af + 0x99)
+        [ 8] +0x0044  return 0x00925348   (sub_009252af + 0x99)
+        [ 9] +0x0054  return 0x00925348   (sub_009252af + 0x99)
+        [10] +0x005c  return 0x00925348   (sub_009252af + 0x99)
+        [11] +0x0064  return 0x00925348   (sub_009252af + 0x99)
+        [12] +0x006c  return 0x009252e1   (sub_009252af + 0x32)
+        [13] +0x0070  return 0x00925348   (sub_009252af + 0x99)
+        [14] +0x0078  return 0x00925348   (sub_009252af + 0x99)
+        [15] +0x0080  return 0x00925348   (sub_009252af + 0x99)
+  [fatal] host backtrace:
+  /tmp/bfh-presstop(+0x14e44ff5)[0x579765d7cff5]
+
+## PP8 — CONTROLE: binario ORIGINAL /tmp/bfh-gate65, MESMO FORCEJOIN, sem instrumentacao
+### o alvo de chamada bogado aparece tambem sem PRESSTOP
+  [lp] **setLocalPlayer(0x4f5290) CALLED** #1 this=0x100a7990 arg=0x00925348 ret=0x009252e1
+  [lp] **setLocalPlayer(0x4f5290) CALLED** #2 this=0x100a7990 arg=0xffffffff ret=0x009252e1
+  [lp] **setLocalPlayer(0x4f5290) CALLED** #3 this=0x100a7990 arg=0x00925348 ret=0x009252e1
+  [lp] **setLocalPlayer(0x4f5290) CALLED** #4 this=0x100a7990 arg=0xffffffff ret=0x009252e1
+### a tempestade de faults pagina a pagina (o 'fault silencioso' da thread)
+  [faulttotal] 1000 host faults ate agora, 17 rip(s) distintos: 0x652397cccf7e x1 0x65238a5d6410 x338 0x65237bd033d4 x1 0x65238b23a203 x1
+  [faulttotal] 2000 host faults ate agora, 17 rip(s) distintos: 0x652397cccf7e x1 0x65238a5d6410 x338 0x65237bd033d4 x1 0x65238b23a203 x1
+  [faulttotal] 3000 host faults ate agora, 17 rip(s) distintos: 0x652397cccf7e x1 0x65238a5d6410 x338 0x65237bd033d4 x1 0x65238b23a203 x1
+### presents param em 340 e nao voltam em 600 s
+    [census] present 340: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  (nenhuma linha [census] depois; rodada terminou em timeout 600 s, rc=124)
+
+## PP3/PP4 — CONTROLE negativo: mesmo login completo SEM entrar no carregamento
+### PP3 (600 s): o laco de frame, o beginRender e o endRender acompanham o Present o tempo todo
+  [pp] HB t=592.2s presents=14851 swap=14851 frames=14851 begin=14850(ok=14850 ret0=0) end=14850 eip=0x0040facb | tid1923201 sw=14851 dev=0
+  [pp] HB t=594.2s presents=14912 swap=14912 frames=14912 begin=14911(ok=14911 ret0=0) end=14911 eip=0x0040facb | tid1923201 sw=14912 dev=0
+  ... (600 s; 249 batidas com t>100 s, 1 unica leitura no meio da contagem)
+### PP4 (binario original, 600 s): presents ate 15120 sem parar
+    [census] present 15120: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+
+## GATE3 (rodada do card pai, /tmp/bfh-gate65, 280 s) — ocorrencia NATURAL do congelamento
+    [census] present 800: draws=46 shader=0 ff=46 ui=45 lines=1 rt=0 tris=1240 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  (ultimo [census] da rodada; nenhum frame depois; GLDUMP=900,1400,2000 nunca disparou)
+    [pack] level zip na RAIZ: mods/bfheroes/Levels/seaside_skirmish/server.zip (moddir="mods/bfheroes")

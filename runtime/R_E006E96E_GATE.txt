@@ -1,0 +1,80 @@
+# R_E006E96E GATE (card t_e006e96e) — binario /tmp/bfh-e006e96e md5 1f9b889fe55afaf562a8d0e4ea0f9eeb
+# run_gate_e006.sh: MAPA=4 MAPB=4 ACCEPT=hello ACCEPTROSTER=2 SCRIPT=0.5:3/1.0:5/1.5:9
+# cliente: FORCEJOIN=1 FORCEJOIN_AT=900 FORCEJOIN_QUIT=0 CGLSRV=1 CENSUS=1 RPROBE=1 PCODBG=1 PCODBG_AT=1200 GLDUMP=900,1400,2000
+
+client rc=124
+./run_gate_e006.sh: line 43: 968056 Killed                  MAPA=4 MAPB=4 ACCEPT=hello ACCEPTROSTER=$ACCEPTROSTER SCRIPT="$SCRIPT" NPPAUTO=0 nice -n 19 python3 "$RT/R100_server.py" 18567 "$SRVT" 0x5A > "$SRV_LOG" 2>&1
+=== [rp] ===
+[rp] RPROBE on: watches de entrada nos corpos do RendDX9
+[rp] watch 0x7020a501 -> body 0x654c071566ec
+[rp] armed LoadingScreen::render  guest=0x7020a501
+[rp] watch 0x70128ee1 -> body 0x654c07a17bcf
+[rp] armed Terrain vt+0x00        guest=0x70128ee1
+[rp] watch 0x70121e06 -> body 0x654c032ac349
+[rp] armed Terrain::init vt+0x14  guest=0x70121e06
+[rp] watch 0x70122f41 -> body 0x654c06f9bf2b
+[rp] armed Terrain vt+0xdc        guest=0x70122f41
+[rp] watch 0x70122c00 -> body 0x654c05b8cc47
+[rp] armed Terrain vt+0xec        guest=0x70122c00
+[rp] watch 0x700c1760 -> body 0x654c064d92aa
+[rp] armed RenderView vt+0x00     guest=0x700c1760
+[rp] watch 0x70009afc -> body 0x654c01772b25
+[rp] armed BF2Render vt+0x00      guest=0x70009afc
+=== [ch] ===
+[ch] scan ObjectSpawner  vt=0x00df90a4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan ControlPoint   vt=0x00dfb1f4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan Terrain        vt=0x703738c4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan RenderView     vt=0x7035c304 = 6 (first=0x105ad620) [pco-periodic]
+[ch] scan BF2Render      vt=0x702ea0ec = 1 (first=0x1059dcd0) [pco-periodic]
+[ch] scan LoadingScreen  vt=0x703a2c14 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan Player         vt=0x00df363c = 1 (first=0x1cc62730) [pco-periodic]
+[ch] scan PCO            vt=0x00e06254 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan CameraTemplate vt=0x00e1e91c = 0 (first=0x00000000) [pco-periodic]
+[ch] scan Camera         vt=0x00e1eb3c = 0 (first=0x00000000) [pco-periodic]
+[ch] scan PCOTemplate    vt=0x00e06854 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan SpawnPoint     vt=0x00dfa5b4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan ObjectSpawner  vt=0x00df90a4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan ControlPoint   vt=0x00dfb1f4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan Terrain        vt=0x703738c4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan RenderView     vt=0x7035c304 = 6 (first=0x105ad620) [pco-periodic]
+[ch] scan BF2Render      vt=0x702ea0ec = 1 (first=0x1059dcd0) [pco-periodic]
+[ch] scan LoadingScreen  vt=0x703a2c14 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan Player         vt=0x00df363c = 1 (first=0x1cc62730) [pco-periodic]
+[ch] scan PCO            vt=0x00e06254 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan CameraTemplate vt=0x00e1e91c = 0 (first=0x00000000) [pco-periodic]
+[ch] scan Camera         vt=0x00e1eb3c = 0 (first=0x00000000) [pco-periodic]
+[ch] scan PCOTemplate    vt=0x00e06854 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan SpawnPoint     vt=0x00dfa5b4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan ObjectSpawner  vt=0x00df90a4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan ControlPoint   vt=0x00dfb1f4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan Terrain        vt=0x703738c4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan RenderView     vt=0x7035c304 = 6 (first=0x105ad620) [pco-periodic]
+[ch] scan BF2Render      vt=0x702ea0ec = 1 (first=0x1059dcd0) [pco-periodic]
+[ch] scan LoadingScreen  vt=0x703a2c14 = 0 (first=0x00000000) [pco-periodic]
+=== census ===
+  [census] present 4720: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 4740: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 4760: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 4780: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+=== host faults ===
+[faulttotal] 1000 host faults ate agora, 4 rip(s) distintos: 0x654c0ae1f356 x1 0x654bfd731a3a x997 0x654beee5f3b4 x1 0x654bfe38c5db x1
+=== md5 frames ===
+1cfe5fedfdc973ec464a528e0207898d  /tmp/match49/frame_0900.png
+d8b49a883e20600b8945e574142ccaae  /tmp/match49/frame_1400.png
+d8b49a883e20600b8945e574142ccaae  /tmp/match49/frame_2000.png
+=== rc=124 ===
+
+=== census completo (frames 900/1400/2000/4780) ===
+  [census] present 900: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x30001e50 ps=1 site=0x7001e428
+  [ui-space] present 900: 9 draws in ui space, raw x=[-0.5 20479.5] y=[-1.0 15359.5] -> |x|max/1280=16.000 |y|max/720=21.333
+  [census] present 1400: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x30001e50 ps=1 site=0x7001e428
+  [ui-space] present 1400: 10 draws in ui space, raw x=[-0.5 20479.5] y=[-1.0 15359.5] -> |x|max/1280=16.000 |y|max/720=21.333
+  [census] present 2000: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x30001e50 ps=1 site=0x7001e428
+  [ui-space] present 2000: 10 draws in ui space, raw x=[-0.5 20479.5] y=[-1.0 15359.5] -> |x|max/1280=16.000 |y|max/720=21.333
+  [census] present 4780: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x30001e50 ps=1 site=0x7001e428
+  [ui-space] present 4780: 10 draws in ui space, raw x=[-0.5 20479.5] y=[-1.0 15359.5] -> |x|max/1280=16.000 |y|max/720=21.333
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0

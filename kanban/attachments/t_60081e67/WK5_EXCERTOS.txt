@@ -1,0 +1,60 @@
+=== WK5 (/tmp/bfh-walk5, PRESSTOP=1 + WALSNAP=1, FORCEJOIN=1 FJAT=400 FJSRV=350, CLIT=900) ===
+--- [pp] HB (presents 340 -> 351 e congela no RendDX9) ---
+138350:[pp] HB t=202.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb78 | tid2092116 sw=351 dev=0
+142308:[pp] HB t=204.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb8a | tid2092116 sw=351 dev=0
+146105:[pp] HB t=206.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb78 | tid2092116 sw=351 dev=0
+150099:[pp] HB t=208.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb6d | tid2092116 sw=351 dev=0
+154016:[pp] HB t=210.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb8a | tid2092116 sw=351 dev=0
+157915:[pp] HB t=212.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb8a | tid2092116 sw=351 dev=0
+161921:[pp] HB t=214.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb8a | tid2092116 sw=351 dev=0
+165581:[pp] HB t=216.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb8a | tid2092116 sw=351 dev=0
+166538:[pp] HB t=218.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb8a | tid2092116 sw=351 dev=0
+167500:[pp] HB t=220.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb6d | tid2092116 sw=351 dev=0
+170138:[pp] HB t=222.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb6d | tid2092116 sw=351 dev=0
+173450:[pp] HB t=224.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb8a | tid2092116 sw=351 dev=0
+177118:[pp] HB t=226.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb8a | tid2092116 sw=351 dev=0
+180862:[pp] HB t=228.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb78 | tid2092116 sw=351 dev=0
+184827:[pp] HB t=230.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb8a | tid2092116 sw=351 dev=0
+188482:[pp] HB t=232.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb6d | tid2092116 sw=351 dev=0
+192394:[pp] HB t=234.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb8a | tid2092116 sw=351 dev=0
+196157:[pp] HB t=236.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb6d | tid2092116 sw=351 dev=0
+199753:[pp] HB t=238.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb8a | tid2092116 sw=351 dev=0
+203606:[pp] HB t=240.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb78 | tid2092116 sw=351 dev=0
+207500:[pp] HB t=242.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb6d | tid2092116 sw=351 dev=0
+211247:[pp] HB t=244.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb6d | tid2092116 sw=351 dev=0
+215143:[pp] HB t=246.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb8a | tid2092116 sw=351 dev=0
+219022:[pp] HB t=248.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb8a | tid2092116 sw=351 dev=0
+222610:[pp] HB t=250.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701bfb78 | tid2092116 sw=351 dev=0
+
+--- [wk] ---
+28:[wk] ObjectManager::vt[0xac] (0x9252af) patched (WALK), skip=0
+29:[wk] ObjectManager::vt[0xa8] (0x92525a) addObject patched (WALKREG)
+50354:[wk] #1 this=0x1008e4b0 vt=0x00e9cf24(dice::hfe::world::ObjectManager) lo=0x2ad722a0 hi=0x2ad784e0 cap=0x2ad7ab50 n=6288 BAD! esp=0x05fee8d4 ret=0x007c1494
+50355:[wk] HOST bt:
+50380:[wk] SNAP: buffer 0x455f85f0 (1048576 bytes) via operator new 0x40329c
+50381:[wk] #1 SNAP: 6288 elementos 0x2ad722a0..0x2ad784e0 (cap velho 0x2ad7ab50) -> 0x455f85f0..0x455fe830 (cap novo 0x456f85ec)
+50383:[wk] #1 SNAP fim: first=0x455f85f0 last=0x455f85f0
+50450:[wk] #2 this=0x1008e4b0 vt=0x00e9cf24(dice::hfe::world::ObjectManager) lo=0x455f85f0 hi=0x455f8638 cap=0x456f85ec n=18 esp=0x05feed44 ret=0x004665c9
+50451:[wk] #2 ESP DRIFT entre invocacoes: 0x05fee8d4 -> 0x05feed44 (+1136)
+50452:[wk]   [0] slot=0x4579a180 obj=0x45799dc0 vt=0x00e1fe6c(dice::hfe::world::FreeCamera) vt38=0x0065b0c4 vt40=0x0065b073
+50453:[wk]   [1] slot=0x2a850650 obj=0x2a850420 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+50454:[wk]   [2] slot=0x2a85af70 obj=0x2a85ad40 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+
+--- [census] ---
+  [census] present 300: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 320: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 340: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+
+--- D3DX/draw (o load chegou a desenhar) ---
+50510:[d3dx] D3DXCreateEffect(dev=0x30000980, 5338 bytes, flags=0x120, pool=0x00000000) -> ID3DXEffect 0x3002bdf0 ["/*#OBF#*/"]
+50511:[d3dx] D3DXCreateEffect(dev=0x30000980, 5771 bytes, flags=0x120, pool=0x00000000) -> ID3DXEffect 0x3002be80 ["/*#OBF#*/"]
+50512:[d3dx] D3DXCreateEffect(dev=0x30000980, 10188 bytes, flags=0x120, pool=0x00000000) -> ID3DXEffect 0x3002bf10 ["/*#OBF#*/"]
+50513:[d3dx] D3DXCreateEffect(dev=0x30000980, 20210 bytes, flags=0x120, pool=0x00000000) -> ID3DXEffect 0x3002bfa0 ["/*#OBF#*/"]
+50514:[d3dx] D3DXGetImageInfoFromFileInMemory(698496 bytes) -> 512x512 depth=0 mips=5 fmt=0x17 [dds]
+50515:  [draw-name] "DrawIndexedPrimitive"
+
+--- faultsum/totais/fim ---
+56891:[faultsum] rip=0x641188bb4234 bateu o teto de 5000 linhas: guest eip=0x701bfb8a esp=0x05fee874 ebp=0x05feea08 | addrs 0x750f3f1c8440..0x750ed8e5c7cd | este rip fica em silencio, o fault segue servido
+56905:[faultsum] host backtrace:
+[faulttotal] 275000 host faults ate agora, 32 rip(s) distintos: 0x64118be6e2be x1 0x64117e77094a x324 0x64116fe9d414 x1 0x64117f3db543 x1
+226120:*** guest terminated the process: exit code 0xc0000409 (73571186 import calls)

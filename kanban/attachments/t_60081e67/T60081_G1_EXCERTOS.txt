@@ -1,0 +1,154 @@
+=== KNOBS ===
+26:[wk] ObjectManager::vt[0xac] (0x9252af) patched (WALK), skip=0
+27:[wk] cfg: WALK=1 WALSNAP=1 WALKSKIP=0 WALKREG=0 CB=0 WALKMAX=6 WALKLIST=24
+28:[wk] ObjectManager::vt[0xa8] (0x92525a) addObject patched (WALKREG)
+29896:[bal] MAPBAL=1 BALDBG=1
+52775:[rdxw] cfg: RDXFIXREG=1 (restore edi/esi/ebx no retorno)
+
+=== [pp] HB — primeiro, cada 20o, ultimos 3 ===
+30026:[pp] HB t=28.0s presents=1 swap=1 frames=0 begin=0(ok=0 ret0=0) end=0 eip=0x7050b10f | tid2326064 sw=1 dev=0
+30026:[pp] HB t=28.0s presents=1 swap=1 frames=0 begin=0(ok=0 ret0=0) end=0 eip=0x7050b10f | tid2326064 sw=1 dev=0
+32199:[pp] HB t=58.0s presents=295 swap=295 frames=296 begin=294(ok=294 ret0=0) end=294 eip=0x70517750 | tid2326064 sw=295 dev=0
+35986:[pp] HB t=82.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x008095e6 | tid2326064 sw=351 dev=0
+44204:[pp] HB t=102.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x0085947e | tid2326064 sw=351 dev=0
+51794:[pp] HB t=142.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x70141af7 | tid2326064 sw=351 dev=0
+52322:[pp] HB t=170.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x008095e6 | tid2326064 sw=351 dev=0
+52339:[pp] HB t=172.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x007f29cb | tid2326064 sw=351 dev=0
+52419:[pp] HB t=174.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x00931e26 | tid2326064 sw=351 dev=0
+
+=== [pp] LOAD ===
+32943:[pp] LOAD entry: Game::loadLevel(0x4e8f5f) this=0x1cb88150 level="seaside_skirmish"
+33108:[pp] LOAD entry: LevelManager::startLevel(0x51415e) this=0x1e077d80 level="Levels/seaside_skirmish/" -- a partir daqui o frame nao e' re-entrado. Pilha:
+51847:[pp] LOAD exit: startLevel -> eax=0x40d21c01 al=1
+52442:[pp] LOAD exit: Game::loadLevel -> al=1
+
+=== [census] todos (20) ===
+29905:  [census] present 1: draws=2 shader=0 ff=2 ui=1 lines=0 rt=0 tris=2 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+30426:  [census] present 2: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=264 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+30446:  [census] present 3: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+30588:  [census] present 20: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+30715:  [census] present 40: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+30852:  [census] present 60: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+30963:  [census] present 80: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+31092:  [census] present 100: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+31209:  [census] present 120: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+31320:  [census] present 140: draws=10 shader=0 ff=10 ui=10 lines=0 rt=0 tris=312 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+31427:  [census] present 160: draws=10 shader=0 ff=10 ui=10 lines=0 rt=0 tris=312 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+31543:  [census] present 180: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+31653:  [census] present 200: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+31768:  [census] present 220: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+31880:  [census] present 240: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+31991:  [census] present 260: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+32106:  [census] present 280: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+32225:  [census] present 300: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+32337:  [census] present 320: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+32449:  [census] present 340: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+
+=== [wk] walks ===
+52390:[wk] #1 this=0x1008e4b0 vt=0x00e9cf24(dice::hfe::world::ObjectManager) lo=0x2b5edef0 hi=0x2b5f4130 cap=0x2b5f67a0 n=6288 BAD! esp=0x05fee8d4 ret=0x007c1494
+52416:[wk] SNAP: buffer 0x45ed4c80 (1048576 bytes) via operator new 0x40329c
+52417:[wk] #1 SNAP: 6288 elementos 0x2b5edef0..0x2b5f4130 (cap velho 0x2b5f67a0) -> 0x45ed4c80..0x45edaec0 (cap novo 0x45fd4c7c)
+52418:[wk] #1 SNAP fim: first=0x45ed4c80 last=0x45ed4c80
+52485:[wk] #2 this=0x1008e4b0 vt=0x00e9cf24(dice::hfe::world::ObjectManager) lo=0x45ed4c80 hi=0x45ed4cc8 cap=0x45fd4c7c n=18 esp=0x05feed44 ret=0x004665c9
+52486:[wk] #2 ESP DRIFT entre invocacoes: 0x05fee8d4 -> 0x05feed44 (+1136)
+52487:[wk]   [0] slot=0x46076810 obj=0x46076450 vt=0x00e1fe6c(dice::hfe::world::FreeCamera) vt38=0x0065b0c4 vt40=0x0065b073
+52488:[wk]   [1] slot=0x2b0cc2a0 obj=0x2b0cc070 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52489:[wk]   [2] slot=0x2b0d6bc0 obj=0x2b0d6990 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52490:[wk]   [3] slot=0x2b0f4910 obj=0x2b0f46e0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52491:[wk]   [4] slot=0x2b1d2a10 obj=0x2b1d27e0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52492:[wk]   [5] slot=0x2b1126a0 obj=0x2b112470 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52493:[wk]   [6] slot=0x2b130470 obj=0x2b130240 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52494:[wk]   [7] slot=0x2b14e280 obj=0x2b14e050 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52495:[wk]   [8] slot=0x2b16c0d0 obj=0x2b16bea0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52496:[wk]   [9] slot=0x2b189f60 obj=0x2b189d30 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52497:[wk]   [10] slot=0x2b1947d0 obj=0x2b1945a0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52498:[wk]   [11] slot=0x2b1b26e0 obj=0x2b1b24b0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52499:[wk]   [12] slot=0x2b1bcfd0 obj=0x2b1bcda0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52500:[wk]   [13] slot=0x2b1c7840 obj=0x2b1c7610 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52501:[wk]   [14] slot=0x461169d0 obj=0x46116520 vt=0x00e06444(dice::hfe::world::PlayerControlObject) vt38=0x0065b0c4 vt40=0x0065b073
+52502:[wk]   [15] slot=0x46116cc0 obj=0x46116a80 vt=0x00e214f4(dice::hfe::world::EffectBundle) vt38=0x0065b0c4 vt40=0x0065b073
+52503:[wk]   [16] slot=0x46117400 obj=0x46116f50 vt=0x00e06444(dice::hfe::world::PlayerControlObject) vt38=0x0065b0c4 vt40=0x0065b073
+52504:[wk]   [17] slot=0x4613f160 obj=0x4613ecb0 vt=0x00e06444(dice::hfe::world::PlayerControlObject) vt38=0x0065b0c4 vt40=0x0065b073
+52505:[wk] #2 SNAP: 18 elementos 0x45ed4c80..0x45ed4cc8 (cap velho 0x45fd4c7c) -> 0x45ed4c80..0x45ed4cc8 (cap novo 0x45fd4c7c)
+52506:[wk] #2 SNAP fim: first=0x45ed4c80 last=0x45ed4c80
+52516:[wk] #3 this=0x1008e4b0 vt=0x00e9cf24(dice::hfe::world::ObjectManager) lo=0x45ed4c80 hi=0x45ed4c80 cap=0x45fd4c7c n=0 esp=0x05feed44 ret=0x004665c9
+52517:[wk] #3 END (vector intacto: 0x45ed4c80..0x45ed4c80)
+52627:[wk] #4 this=0x1008e4b0 vt=0x00e9cf24(dice::hfe::world::ObjectManager) lo=0x45ed4c80 hi=0x45ed4cd8 cap=0x45fd4c7c n=22 esp=0x05feed44 ret=0x004665c9
+52628:[wk]   [0] slot=0x2b0cc2a0 obj=0x2b0cc070 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52629:[wk]   [1] slot=0x2b0d6bc0 obj=0x2b0d6990 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52630:[wk]   [2] slot=0x2b0f4910 obj=0x2b0f46e0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52631:[wk]   [3] slot=0x2b1d2a10 obj=0x2b1d27e0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52632:[wk]   [4] slot=0x2b1126a0 obj=0x2b112470 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52633:[wk]   [5] slot=0x2b130470 obj=0x2b130240 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52634:[wk]   [6] slot=0x2b14e280 obj=0x2b14e050 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52635:[wk]   [7] slot=0x2b16c0d0 obj=0x2b16bea0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52636:[wk]   [8] slot=0x2b189f60 obj=0x2b189d30 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52637:[wk]   [9] slot=0x2b1947d0 obj=0x2b1945a0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52638:[wk]   [10] slot=0x2b1b26e0 obj=0x2b1b24b0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52639:[wk]   [11] slot=0x2b1bcfd0 obj=0x2b1bcda0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52640:[wk]   [12] slot=0x2b1c7840 obj=0x2b1c7610 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+52641:[wk]   [13] slot=0x46116cc0 obj=0x00000000 vt=0x00000000(?) vt38=0x00000000 vt40=0x00000000
+52642:[wk]   [14] slot=0x461169d0 obj=0x00000000 vt=0x00000000(?) vt38=0x00000000 vt40=0x00000000
+52643:[wk]   [15] slot=0x46117400 obj=0x00000000 vt=0x00000000(?) vt38=0x00000000 vt40=0x00000000
+52644:[wk]   [16] slot=0x4613f160 obj=0x00000000 vt=0x00000000(?) vt38=0x00000000 vt40=0x00000000
+52645:[wk]   [17] slot=0x46076810 obj=0x46076450 vt=0x00e1fe6c(dice::hfe::world::FreeCamera) vt38=0x0065b0c4 vt40=0x0065b073
+52646:[wk]   [18] slot=0x4628c8c0 obj=0x4628c410 vt=0x00e06444(dice::hfe::world::PlayerControlObject) vt38=0x0065b0c4 vt40=0x0065b073
+52647:[wk]   [19] slot=0x4628cbb0 obj=0x4628c970 vt=0x00e214f4(dice::hfe::world::EffectBundle) vt38=0x0065b0c4 vt40=0x0065b073
+52648:[wk]   [20] slot=0x4628d2f0 obj=0x4628ce40 vt=0x00e06444(dice::hfe::world::PlayerControlObject) vt38=0x0065b0c4 vt40=0x0065b073
+52649:[wk]   [21] slot=0x4628e090 obj=0x4628dbe0 vt=0x00e06444(dice::hfe::world::PlayerControlObject) vt38=0x0065b0c4 vt40=0x0065b073
+52650:[wk] #4 SNAP: 22 elementos 0x45ed4c80..0x45ed4cd8 (cap velho 0x45fd4c7c) -> 0x45ed4c80..0x45ed4cd8 (cap novo 0x45fd4c7c)
+52651:[wk] #4 SNAP fim: first=0x45ed4c80 last=0x45ed4c80
+52663:[wk] #5 this=0x1008e4b0 vt=0x00e9cf24(dice::hfe::world::ObjectManager) lo=0x45ed4c80 hi=0x45ed4c80 cap=0x45fd4c7c n=0 esp=0x05feed44 ret=0x004665c9
+52664:[wk] #5 END (vector intacto: 0x45ed4c80..0x45ed4c80)
+52676:[wk] #6 this=0x1008e4b0 vt=0x00e9cf24(dice::hfe::world::ObjectManager) lo=0x45ed4c80 hi=0x45ed4c80 cap=0x45fd4c7c n=0 esp=0x05feed44 ret=0x004665c9
+52677:[wk] #6 END (vector intacto: 0x45ed4c80..0x45ed4c80)
+
+=== [rdxw] regfix / [bal] ===
+52776:[rdxw] regfix #0 edi 0x2a5630e8 -> 0x701bf2e5  esi 0x2a54a160 -> 0x3fff0000
+52777:[rdxw] regfix #1 edi 0x2a5630e8 -> 0x701bf2e5  esi 0x2a54a160 -> 0x3fff0000
+52778:[rdxw] regfix #2 edi 0x2a5630e8 -> 0x701bf2e5  esi 0x2a54a160 -> 0x3fff0000
+52779:[rdxw] regfix #3 edi 0x2a5630e8 -> 0x701bf2e5  esi 0x2a54a160 -> 0x3fff0000
+52780:[rdxw] regfix #4 edi 0x2a5630e8 -> 0x701bf2e5  esi 0x2a54a160 -> 0x3fff0000
+52781:[rdxw] regfix #5 edi 0x2a5630e8 -> 0x701bf2e5  esi 0x2a54a160 -> 0x3fff0000
+52783:[bal] sub_7000aa4c #3835 ret=0x701239e5 ecx(this)=0x00000000 esp 0x05feea9c->0x05feea9c (delta +0, esperado +4) obj(esi+8)=0x00000000 vt=0x00000000 m108=0x00000000 m10c=0x00000000
+52784:[bal] sub_7000aa4c #3837 ret=0x7012ca50 ecx(this)=0x00000000 esp 0x05fee950->0x05fee950 (delta +0, esperado +4) obj(esi+8)=0x00000000 vt=0x00000000 m108=0x00000000 m10c=0x00000000
+
+=== UNRESOLVED INDIRECT / nullobj ===
+1079:  [UNRESOLVED INDIRECT CALL] target=0x00000000  return=0x701ec676
+1083:      [nullobj] virtual call on a NULL object: this=00000000 (vtable read from guest address 0) -- the callee's argument words are unknown, so this call CANNOT be balanced
+1098:  [UNRESOLVED INDIRECT CALL] target=0x00000000  return=0x701ec676
+1102:      [nullobj] virtual call on a NULL object: this=00000000 (vtable read from guest address 0) -- the callee's argument words are unknown, so this call CANNOT be balanced
+1129:  [UNRESOLVED INDIRECT CALL] target=0x00000000  return=0x701ec676
+1133:      [nullobj] virtual call on a NULL object: this=00000000 (vtable read from guest address 0) -- the callee's argument words are unknown, so this call CANNOT be balanced
+1189:  [UNRESOLVED INDIRECT CALL] target=0x00000000  return=0x701d8618
+1193:      [nullobj] virtual call on a NULL object: this=00000000 (vtable read from guest address 0) -- the callee's argument words are unknown, so this call CANNOT be balanced
+1208:  [UNRESOLVED INDIRECT CALL] target=0x00000000  return=0x701d8622
+1212:      [nullobj] virtual call on a NULL object: this=00000000 (vtable read from guest address 0) -- the callee's argument words are unknown, so this call CANNOT be balanced
+
+=== JANELA FINAL (crash) ===
+52778:[rdxw] regfix #2 edi 0x2a5630e8 -> 0x701bf2e5  esi 0x2a54a160 -> 0x3fff0000
+52779:[rdxw] regfix #3 edi 0x2a5630e8 -> 0x701bf2e5  esi 0x2a54a160 -> 0x3fff0000
+52780:[rdxw] regfix #4 edi 0x2a5630e8 -> 0x701bf2e5  esi 0x2a54a160 -> 0x3fff0000
+52781:[rdxw] regfix #5 edi 0x2a5630e8 -> 0x701bf2e5  esi 0x2a54a160 -> 0x3fff0000
+52782:[reg] REGDBG=0 MAPFIXREG=0
+52783:[bal] sub_7000aa4c #3835 ret=0x701239e5 ecx(this)=0x00000000 esp 0x05feea9c->0x05feea9c (delta +0, esperado +4) obj(esi+8)=0x00000000 vt=0x00000000 m108=0x00000000 m10c=0x00000000
+52784:[bal] sub_7000aa4c #3837 ret=0x7012ca50 ecx(this)=0x00000000 esp 0x05fee950->0x05fee950 (delta +0, esperado +4) obj(esi+8)=0x00000000 vt=0x00000000 m108=0x00000000 m10c=0x00000000
+52785:[fatal] host fault rip=0x628145d07865 rdi=0x1 rsi=0x0 addr=0x11a124308070
+52786:[fatal] host fault rip=0x62813cb34af8 rdi=0x6281509b86e0 rsi=0x62814b0fad25 addr=0x11a2241ffff5
+52787:[fatal] host fault rip=0x628135aa8512 rdi=0x1 rsi=0x62814b0fad25 addr=0x11a224200000
+52788:!
+52789:
+52790:[fatal] SIGSEGV addr=0x11a224200000  g_mem=0x11a124200000 GSZ=0x100000000
+52791:[fatal] guest eip=0x00000000 esp=0xfffffffd ebp=0x00000000
+52792:[fatal] eax=ffffffe4 ebx=00000000 ecx=53078bf8 edx=00000000 esi=701f6cf6 edi=00000001
+52793:    guest stack trace (esp=0xfffffffd):
+52794:[fatal] host backtrace:
+52795:/tmp/bfh-map1(+0x14e63004)[0x62813d722004]
+52796:/tmp/bfh-map1(+0x14e64141)[0x62813d723141]
+52797:/lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x11a224245330]
+52798:/tmp/bfh-map1(+0xd1e9512)[0x628135aa8512]
+52799:/tmp/bfh-map1(+0x14e42cbd)[0x62813d701cbd]
+52800:/tmp/bfh-map1(+0x14f76a7e)[0x62813d835a7e]
+52801:/tmp/bfh-map1(+0x14e42cbd)[0x62813d701cbd]
+
+# host fault lines = 371   |   linhas = 52817

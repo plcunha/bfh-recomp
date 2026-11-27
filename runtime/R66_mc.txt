@@ -1,0 +1,18 @@
+[mc-run] listener em ~27900 ms
+[mc] clientes: [51374, 46014, 34217]
+[mc] C0 (51374) enviou b'MC-C0'
+[mc] C1 (46014) enviou b'MC-C1'
+[mc] C2 (34217) enviou b'MC-C2'
+[mc] C0 recebeu b'MC-C0' de ('127.0.0.1', 18567)  OK
+[mc] C1 recebeu b'MC-C1' de ('127.0.0.1', 18567)  OK
+[mc] C2 recebeu b'MC-C2' de ('127.0.0.1', 18567)  OK
+[mc] ecos corretos: 3/3
+[netpump] NETPUMP=1: pump no gameserver vt+0xc (0x4f0345) -- recv do engine (0x831734, vt+0x0c) -> peer -> send do engine (0x831671, vt+0x08)
+[netpump] buffer de datagrama no heap do engine: 0x122aa420 (0x800 B)
+[netpump] hb t=146303668ms chamadas=200 busy=0 datagramas=0 respostas=0 peers=0 fila=0
+[netpump] t=146305955ms rx #1 5 B de 127.0.0.1:51374 (peer novo) hex 4d432d4330
+[netpump] tx echo 5 B -> 127.0.0.1:51374 send=1 contador+0x5c 0->1
+[netpump] t=146305955ms rx #2 5 B de 127.0.0.1:46014 (peer novo) hex 4d432d4331
+[netpump] tx echo 5 B -> 127.0.0.1:46014 send=1 contador+0x5c 1->2
+[netpump] t=146305955ms rx #3 5 B de 127.0.0.1:34217 (peer novo) hex 4d432d4332
+[netpump] tx echo 5 B -> 127.0.0.1:34217 send=1 contador+0x5c 2->3

@@ -1,0 +1,57 @@
+--- win32.c.bak-t_2d4474e4	2026-11-25 14:45:29.639967656 -0300
++++ win32.c	2026-11-27 05:02:47.427146454 -0300
+@@ -209,7 +209,17 @@
+             if (step < fl) step = fl; }
+           if (step > 50000ull) step = 50000ull;   /* huge dt -> catch-up loop */
+       }
+-      atomic_fetch_add(&g_vclock_base, step + cr); }
++      atomic_fetch_add(&g_vclock_base, step + cr);
++      /* card t_2d4474e4: VCLKDBG=1 -- de quanto em quanto o relogio VIRTUAL
++       * (QPC/GetTickCount) anda por tick, e quantas vezes por segundo ele e'
++       * chamado.  Explica por que o dt do front end e' ~1e-5 s. */
++      { static int dbg = -1; static long n;
++        if (dbg < 0){ const char *e = ENVC("VCLKDBG"); dbg = (e && *e && *e != '0') ? 1 : 0; }
++        if (dbg && (n++ % 200) == 0)
++            fprintf(stderr, "[vclktick] #%ld mode=%d step=%llu cr=%llu base=%llu real=%llu rb=%llu\n",
++                    n, m, (unsigned long long)step, (unsigned long long)cr,
++                    (unsigned long long)atomic_load(&g_vclock_base),
++                    (unsigned long long)now, (unsigned long long)rb); } }
+     atomic_store(&g_real_base, now);
+     atomic_store(&g_vclock_polls, 0);
+     { uint64_t v = atomic_load(&g_vclock_base);
+@@ -223,6 +233,22 @@
+ _Atomic uint64_t g_vclock_freeze = 0;
+ uint64_t host_us(void){
+     { uint64_t fz = atomic_load(&g_vclock_freeze); if (__builtin_expect(fz != 0, 0)) return fz; }
++    /* card t_2d4474e4 -- VCLKREAL=1: relogio REAL para o guest.
++     *
++     * MEDIDO: neste build vclock_tick() (o unico escritor de g_vclock_base e
++     * g_real_base) NUNCA roda no front end (base=0 real_base=0 depois de 4000
++     * frames), entao host_us() = 0 + min(now-0, maxd) + creep = 50 ms + creep,
++     * e o creep so' anda 1 us por leitura de QPC: o app ve dt ~1e-5..6e-4 s por
++     * frame de ~50-70 ms reais.  Este knob devolve tempo REAL monotonico (com
++     * continuidade em relacao ao valor virtual corrente) para testar a
++     * consequencia: com o relogio no ritmo real, o filme e os timers do AS
++     * voltam?  Default OFF. */
++    { static int rl = -1; static _Atomic uint64_t t0, v0;
++      if (rl < 0){ const char *e = ENVC("VCLKREAL"); rl = (e && *e && *e != '0') ? 1 : 0; }
++      if (rl){ uint64_t now = real_us(), b0 = atomic_load(&t0);
++          if (!b0){ atomic_store(&v0, atomic_load(&g_vclock_base) + atomic_load(&g_vclock_creep) + 50000ull);
++                    atomic_store(&t0, now); b0 = now; }
++          return atomic_load(&v0) + (now - b0); } }
+     uint64_t base = atomic_load(&g_vclock_base);
+     uint64_t rb   = atomic_load(&g_real_base);
+     uint64_t now  = real_us();
+@@ -291,6 +317,12 @@
+     }
+     return v;
+ }
++/* card t_2d4474e4: leitura do estado do relogio virtual (so' diagnostico) */
++void vclock_state(uint64_t *base, uint64_t *rb, uint64_t *creep){
++    *base  = atomic_load(&g_vclock_base);
++    *rb    = atomic_load(&g_real_base);
++    *creep = atomic_load(&g_vclock_creep);
++}
+ uint32_t host_ms(void){ return (uint32_t)(host_us() / 1000ull) + 1000u; }
+ uint64_t host_qpc(void){ return host_us(); }
+ 

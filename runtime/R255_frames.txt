@@ -1,0 +1,27 @@
+# R255 — sequencia de md5 por frame (zxZ)
+# R252A gate (FORCEJOIN_AT=400) — /tmp/match25
+f3a177d8cddae706bdef22ede7c9df42  /tmp/match25/frame_0400.png
+b787881f5900e17fe7f7ae8518ff1d82  /tmp/match25/frame_0900.png
+b787881f5900e17fe7f7ae8518ff1d82  /tmp/match25/frame_1400.png
+
+# R254A (FORCEJOIN_AT=900) — /tmp/match27
+dc8d37e7958ed426bc3abdc4f47669ad  /tmp/match27/frame_0900.png
+dc8d37e7958ed426bc3abdc4f47669ad  /tmp/match27/frame_1000.png
+dc8d37e7958ed426bc3abdc4f47669ad  /tmp/match27/frame_1100.png
+dc8d37e7958ed426bc3abdc4f47669ad  /tmp/match27/frame_1200.png
+dc8d37e7958ed426bc3abdc4f47669ad  /tmp/match27/frame_1300.png
+dc8d37e7958ed426bc3abdc4f47669ad  /tmp/match27/frame_1400.png
+dc8d37e7958ed426bc3abdc4f47669ad  /tmp/match27/frame_1600.png
+
+# R210 (match23, ciclo completo com clique) — do card anterior
+f3a177d8cddae706bdef22ede7c9df42  /tmp/match23/frame_0400.png
+b787881f5900e17fe7f7ae8518ff1d82  /tmp/match23/frame_0900.png
+d9ec33d3186593f07857ed7bf8924e5e  /tmp/match23/frame_1000.png
+f3a177d8cddae706bdef22ede7c9df42  /tmp/match23/frame_1400.png
+b787881f5900e17fe7f7ae8518ff1d82  /tmp/match23/frame_2000.png
+b787881f5900e17fe7f7ae8518ff1d82  /tmp/match23/frame_2600.png
+
+# R256A (FORCEJOIN_AT=900 + clique em 900,228 no frame 1400) — /tmp/match28
+dc8d37e7958ed426bc3abdc4f47669ad  /tmp/match28/frame_0900.png
+dc8d37e7958ed426bc3abdc4f47669ad  /tmp/match28/frame_1200.png
+6d97c2a2734013f9b8492b4196e28d21  /tmp/match28/frame_1600.png

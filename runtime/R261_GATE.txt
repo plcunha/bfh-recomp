@@ -1,0 +1,116 @@
+# R261 GATE — saida crua (card t_7093e0b0)
+
+## binario
+-rwxr-xr-x 1 root root 594715392 Nov 24 16:36 /tmp/bfh-r257
+
+## md5 por frame (R264A, /tmp/match28 — rodada do gate)
+frame_0400.png f3a177d8cddae706bdef22ede7c9df42
+frame_0820.png 2d4d5f56cc1234f73bfb83b6cf8d546a
+frame_0900.png b787881f5900e17fe7f7ae8518ff1d82
+frame_1400.png b787881f5900e17fe7f7ae8518ff1d82
+
+## md5 dos frames vizinhos (R263A, mesma config; o diretorio foi reaproveitado depois)
+b787881f5900e17fe7f7ae8518ff1d82  /tmp/match28/frame_0900.png
+b787881f5900e17fe7f7ae8518ff1d82  /tmp/match28/frame_0901.png
+b787881f5900e17fe7f7ae8518ff1d82  /tmp/match28/frame_1400.png
+b787881f5900e17fe7f7ae8518ff1d82  /tmp/match28/frame_1401.png
+b787881f5900e17fe7f7ae8518ff1d82  /tmp/match28/frame_1402.png
+
+## census (R264A)
+  [census] present 400: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 820: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=234 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 900: draws=15 shader=0 ff=15 ui=13 lines=0 rt=0 tris=596 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 1400: draws=15 shader=0 ff=15 ui=13 lines=0 rt=0 tris=596 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+
+## popup em present 820 com os valores crus (R262A, TXTT=1 SWFAPI=1)
+  [txt] _vsnprintf site=0x7058754a len=78 "Use of DEPRECATED method: _root.showPopup. Use PopupHandler.showPopup instead."
+  [txt] _vsnprintf site=0x7058754a len=52 "PopupHandler:setCallbackFunction - m_object = _root."
+  [txt] _vsnprintf site=0x7058754a len=37 "PopupHandler::setupOkPopupLinkButton."
+[swfapi] 70505916 ecx=05fed744 a1=15519d88 a2=00000001
+[swfms] key obj=155275b0 sz=0 res=7 ptr=155275b4 ""
+[swfms] aux obj=15527570 sz=0 res=357726704 ptr=70604d90 ""
+[swfms] out obj=05fed40c sz=0 res=15 ptr=05fed410 ""
+  [txt] sprintf    site=0x7018bc85 len=17 "westLargeScore_16"
+  [txt] _vsnprintf site=0x7058754a len=14 "<<<<<<<<<<<< ."
+[swfapi] 70505916 ecx=05fedb7c a1=15519d88 a2=00000001
+[swfms] key obj=15536a40 sz=2 res=7 ptr=15536a44 "O."
+[swfms] aux obj=15536a00 sz=0 res=357789312 ptr=70604d90 ""
+[swfms] out obj=05fed844 sz=17 res=31 ptr=719cd9c0 "WEST_FE_Button_Ok"
+  [txt] _vsnprintf site=0x7058754a len=10 "text = ''."
+[swfapi] 70505916 ecx=05fed744 a1=15539be8 a2=00000001
+[swfms] key obj=15547230 sz=0 res=7 ptr=15547234 ""
+[swfms] aux obj=155471f0 sz=0 res=357856880 ptr=70604d90 ""
+[swfms] out obj=05fed40c sz=0 res=15 ptr=05fed410 ""
+  [txt] sprintf    site=0x7018bc85 len=17 "westLargeScore_16"
+  [txt] _vsnprintf site=0x7058754a len=14 "<<<<<<<<<<<< ."
+  [txt] mbstowcs   site=0x70583364 len=10 "LinkButton"
+  [txt] mbstowcs   site=0x70583364 len=10 "LinkButton"
+  [txt] sprintf    site=0x7018bc85 len=23 "ingameChatFontOutline_8"
+  [txt] sprintf    site=0x7018bc85 len=17 "westLargeScore_16"
+  [txt] sprintf    site=0x7018bc85 len=23 "ingameChatFontOutline_8"
+  [txt] sprintf    site=0x7018bc85 len=17 "westLargeScore_16"
+  [txt] _vsnprintf site=0x7058754a len=40 "-------------- popup_ok ---------------."
+[swfapi] 70505916 ecx=05fedcf4 a1=1290acc8 a2=00000001
+[swfms] key obj=1556f340 sz=15 res=15 ptr=1556f344 "p..q..........."
+[swfms] aux obj=1556f300 sz=0 res=358020992 ptr=70604d90 ""
+[swfms] out obj=05fed9bc sz=33 res=47 ptr=719cba60 "WEST_FE_NO_CREATED_SOLDIERS_TITLE"
+
+## A/B da condicao (mesmo binario, so FORCEJOIN muda)
+-- FORCEJOIN_AT=400 (R262A):
+  [txt] _vsnprintf site=0x7058754a len=40 "-------------- popup_ok ---------------."
+[swfc] asarg a=1556f140 "WEST_FE_NO_CREATED_SOLDIERS_TITLE..............................................."
+[swfms] out obj=05fed9bc sz=33 res=47 ptr=719cba60 "WEST_FE_NO_CREATED_SOLDIERS_TITLE"
+[swfc] asarg a=15572ca0 "WEST_FE_NO_CREATED_SOLDIERS_INFO................................................"
+[swfms] out obj=05fed9bc sz=32 res=47 ptr=719cdbc0 "WEST_FE_NO_CREATED_SOLDIERS_INFO"
+-- FORCEJOIN=0 (R261A):
+  [txt] _vsnprintf site=0x7058754a len=23 "PopupHandler.showPopup."
+  [txt] _vsnprintf site=0x7058754a len=22 "Number of soldiers: 1."
+-- FORCEJOIN_AT=900 (R260A):
+  [txt] _vsnprintf site=0x7058754a len=23 "PopupHandler.showPopup."
+  [txt] _vsnprintf site=0x7058754a len=22 "Number of soldiers: 1."
+  [txt] _vsnprintf site=0x7058754a len=29 "Adding soldier name: POCHero."
+  [txt] _vsnprintf site=0x7058754a len=39 "Soldier( mcSoldierEntry1 ) is selected."
+
+## histograma de host calls nomeados (R257A)
+    174 7057e3f9
+    144 70505916
+     48 7057e80c
+      5 705053d0
+      4 70504a52
+      4 7050420a
+      4 70502216
+      3 70501e97
+      2 7057d8fc
+      2 705050ba
+      2 70504057
+      2 70503cd3
+      2 70502bfd
+      2 7050128f
+      1 7057d95c
+      1 70504e0d
+      1 70503837
+      1 70502a04
+      1 70502973
+
+## localizacao por ID: 'Unknown ID' (R264A, boot)
+  [vsprintf_s] "Unknown ID 0"
+  [vsprintf_s] "Unknown ID 0"
+  [vsprintf_s] "Unknown ID 42454"
+  [vsprintf_s] "Unknown ID 0"
+  [vsprintf_s] "Unknown ID 0"
+  [vsprintf_s] "Unknown ID 0"
+  [vsprintf_s] "Unknown ID 0"
+  [vsprintf_s] "Unknown ID 0"
+  [vsprintf_s] "Unknown ID 0"
+  [vsprintf_s] "Unknown ID -1617644548"
+  [vsprintf_s] "Unknown ID 862549759"
+  [vsprintf_s] "Unknown ID -1416804868"
+  [vsprintf_s] "Unknown ID -1155546293"
+  [vsprintf_s] "Unknown ID 0"
+  [vsprintf_s] "Unknown ID 0"
+  [vsprintf_s] "Unknown ID 50012"
+  [vsprintf_s] "Unknown ID 50031"
+  [vsprintf_s] "Unknown ID 50013"
+  [vsprintf_s] "Unknown ID 9985002"
+  [vsprintf_s] "Unknown ID 0"
+  [vsprintf_s] "Unknown ID 0"

@@ -1,0 +1,8 @@
+9603:[tx]   TYPE lido pelo dispatch: 0x02 | reader=0x05feeadb data=0xadc0de05 bitpos=0
+9604:[tx]   DISPATCH 0x8e66b8 entry=0x14f93260 [0]=0x008e6ee2 [8]=0x008ec298 type=2 msg=0x00000000 reader=0x05fee6b0
+9605:[printf] 02:13:51 : [02:13:51 AM] GM: Received host hello.
+9606:[tx]   TYPE lido pelo dispatch: 0x00 | reader=0x05fee667 data=0x8e6efb05 bitpos=2305741056
+9607:[tx]   TYPE lido pelo dispatch: 0x00 | reader=0x05fee666 data=0x6efb05fe bitpos=1859190784
+9608:[tx]   TYPE lido pelo dispatch: 0x00 | reader=0x05fee665 data=0xfb05fee6 bitpos=3506438144
+9609:[tx]   TYPE lido pelo dispatch: 0x00 | reader=0x05fee664 data=0x05fee690 bitpos=15
+9637:[forcejoin] NetClient::connect -> eax=0x00000000  estado: +0xbc(adapter)=0x14ecdd40 adapter+0xa0=2 +0xd8(addr)=0x14fb3150 +0xb8=3 +0xb4=0

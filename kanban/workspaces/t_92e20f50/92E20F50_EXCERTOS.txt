@@ -1,0 +1,110 @@
+=== SWF2 (bfh-swfnat, SWFTICK=1 SWFNAT=1 TXTT=1, 200s) — excertos ===
+[swftick] armado: tick=0x4c570c nativos=30
+[swftick] MainMenuLogic::update #1 this=0x19630430 player=0x19630770 vt=0x705eb6c4 vt[0x24](advance)=0x70502ba3
+[swftick] advance watch instalado (body=0x59dcc0549a74)
+[swftick] update #1 dt=1.000000 acum=1.000
+[swfnat] watches instalados: 30/30 (try=1)
+[swftick] advance #1 this=0x19630770  frame0=1885255364 frame1=1885255172
+[swftick] update #2 dt=0.021107 acum=1.021
+[swftick] advance #2 this=0x19630770  frame0=1885255364 frame1=1885255172
+[swfnat] HIT updateAccountLoginFlow     #1
+[swfnat]   flow[0x7064a2cc]=0x1a040f60 state=0 err=0
+[swfnat] HIT getAccountLoginFlowState   #1
+[swfnat]   flow[0x7064a2cc]=0x1a040f60 state=1 err=0
+[swfnat] HIT getAccountLoginFlowError   #1
+[swfnat]   flow[0x7064a2cc]=0x1a040f60 state=1 err=0
+[swfnat] HIT isAccountLoginFlowComplete #1
+[swfnat]   flow[0x7064a2cc]=0x1a040f60 state=1 err=0
+[swfnat] HIT isAccountLoginFlowComplete #2
+[swftick] update #3 dt=0.000668 acum=1.022
+[swftick] advance #3 this=0x19630770  frame0=1885255364 frame1=1885255172
+[swftick] update #4 dt=0.000685 acum=1.022
+[swftick] advance #4 this=0x19630770  frame0=1885255364 frame1=1885255172
+[swftick] update #5 dt=0.000527 acum=1.023
+[swftick] advance #5 this=0x19630770  frame0=1885255364 frame1=1885255172
+[swfnat] HIT updateAccountLoginFlow     #2
+[swfnat] HIT getAccountLoginFlowState   #2
+[swfnat] HIT getAccountLoginFlowError   #2
+[swfnat] HIT isAccountLoginFlowComplete #3
+[swfnat] HIT isAccountLoginFlowComplete #4
+[swftick] advance #300 this=0x19630770  frame0=1885255364 frame1=1885255172
+[swftick] advance #600 this=0x19630770  frame0=1885255364 frame1=1885255172
+[swftick] advance #900 this=0x19630770  frame0=1885255364 frame1=1885255172
+[swftick] advance #1200 this=0x19630770  frame0=1885255364 frame1=1885255172
+[swftick] advance #1500 this=0x19630770  frame0=1885255364 frame1=1885255172
+[swftick] advance #1800 this=0x19630770  frame0=1885255364 frame1=1885255172
+[swftick] update=2000 advance=1999
+[swfnat] historico: 4/30 nativos chamados
+[swfnat] updateAccountLoginFlow             2  addr=0x70502798
+[swfnat] getAccountLoginFlowState           2  addr=0x7050157d
+[swfnat] getAccountLoginFlowError           2  addr=0x7050346d
+[swfnat] isAccountLoginFlowComplete         4  addr=0x70503616
+[swftick] advance #2100 this=0x19630770  frame0=1885255364 frame1=1885255172
+[swfnat] HIT updateAccountLoginFlow     #3
+[swfnat] HIT getAccountLoginFlowState   #3
+[swfnat] HIT getAccountLoginFlowError   #3
+[swfnat] HIT isAccountLoginFlowComplete #5
+[swftick] advance #2400 this=0x19630770  frame0=1885255364 frame1=1885255172
+[swftick] advance #2700 this=0x19630770  frame0=1885255364 frame1=1885255172
+[swftick] advance #3000 this=0x19630770  frame0=1885255364 frame1=1885255172
+[swftick] advance #3300 this=0x19630770  frame0=1885255364 frame1=1885255172
+[swftick] advance #3600 this=0x19630770  frame0=1885255364 frame1=1885255172
+[swftick] advance #3900 this=0x19630770  frame0=1885255364 frame1=1885255172
+[swftick] update=4000 advance=3999
+[swfnat] historico: 4/30 nativos chamados
+[swfnat] updateAccountLoginFlow             3  addr=0x70502798
+[swfnat] getAccountLoginFlowState           3  addr=0x7050157d
+[swfnat] getAccountLoginFlowError           3  addr=0x7050346d
+[swfnat] isAccountLoginFlowComplete         6  addr=0x70503616
+--- ultimas linhas swfnat:
+[swfnat] HIT getAccountLoginFlowState   #3
+[swfnat] HIT getAccountLoginFlowError   #3
+[swfnat] HIT isAccountLoginFlowComplete #5
+[swfnat] historico: 4/30 nativos chamados
+[swfnat] updateAccountLoginFlow             3  addr=0x70502798
+[swfnat] getAccountLoginFlowState           3  addr=0x7050157d
+[swfnat] getAccountLoginFlowError           3  addr=0x7050346d
+[swfnat] isAccountLoginFlowComplete         6  addr=0x70503616
+--- traces do filme (site 0x7058754a), unicos:
+[txt] _vsnprintf site=0x7058754a len=34 "okPopupLinkButton.visible = false."
+[txt] _vsnprintf site=0x7058754a len=20 "PopuHandler - Login."
+[txt] _vsnprintf site=0x7058754a len=21 "PopuHandler - Frame1."
+[txt] _vsnprintf site=0x7058754a len=13 "flowstate: 1."
+[txt] _vsnprintf site=0x7058754a len=29 "-- not the same as the last!."
+[txt] _vsnprintf site=0x7058754a len=39 "### TEXT IS Initializing... count is 0."
+[txt] _vsnprintf site=0x7058754a len=13 "flowstate: 2."
+[txt] _vsnprintf site=0x7058754a len=29 "-- not the same as the last!."
+[txt] _vsnprintf site=0x7058754a len=37 "### TEXT IS Connecting... count is 1."
+[txt] _vsnprintf site=0x7058754a len=13 "flowstate: 3."
+[txt] _vsnprintf site=0x7058754a len=29 "-- not the same as the last!."
+[txt] _vsnprintf site=0x7058754a len=45 "### TEXT IS Logging in account... count is 2."
+--- census/gl final:
+  [census] present 4100: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 4120: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 4140: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+--- host faults:
+1047
+
+=== SWF1 (bfh-gate65, FLOWEV=1) — o artefato do watch nao instalado ===
+[flowev] watch: sem corpo ainda (upd=(nil) flow=(nil)) try=1
+[flowev] watch: sem corpo ainda (upd=(nil) flow=(nil)) try=2
+[flowev] watch: sem corpo ainda (upd=(nil) flow=(nil)) try=3
+[flowev] watch: sem corpo ainda (upd=(nil) flow=(nil)) try=100
+[flowev] watch: sem corpo ainda (upd=(nil) flow=(nil)) try=200
+[flowev] watch: sem corpo ainda (upd=(nil) flow=(nil)) try=300
+[flowev] watch: sem corpo ainda (upd=(nil) flow=(nil)) try=400
+[flowev] hist vt54=2000 chamadores(ret:n): 004b4961:1997 004b3dbc:1 004b441c:1 004b3e10:1
+[flowev] hist vt54=4000 chamadores(ret:n): 004b4961:3997 004b3dbc:1 004b441c:1 004b3e10:1
+[flowev] hist vt54=6000 chamadores(ret:n): 004b4961:5997 004b3dbc:1 004b441c:1 004b3e10:1
+[module] swiffplayer.dll mapped at 0x70500000-0x70663000 from ./SwiffPlayer.dll (sha256 ok, 31790 fixups, 209 imports bound)
+[flowev] hist vt54=8000 chamadores(ret:n): 004b4961:7997 004b3dbc:1 004b441c:1 004b3e10:1
+
+=== SWF3 (SWFTICK=1) — root dwords ===
+[swftick] MainMenuLogic::update #1 this=0x19630430 player=0x19630770 vt=0x705eb6c4 vt[0x24](advance)=0x70502ba3
+[swftick] advance #300 this=0x19630770 root=0x1a008b00 accum=1.041 root[7060985c 706098cc 19685110 00000000 00000000 00000400 00000300 3f800000 ff999999 3f853163 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 3f800000 3f800000 00000000 00000000 00000001 70609854]
+[swftick] advance #600 this=0x19630770 root=0x1a008b00 accum=1.044 root[7060985c 706098cc 19685110 00000000 00000000 00000400 00000300 3f800000 ff999999 3f85993b 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 3f800000 3f800000 00000000 00000000 00000001 70609854]
+[swftick] advance #900 this=0x19630770 root=0x1a008b00 accum=1.047 root[7060985c 706098cc 19685110 00000000 00000000 00000400 00000300 3f800000 ff999999 3f86010c 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 3f800000 3f800000 00000000 00000000 00000001 70609854]
+[swftick] advance #1200 this=0x19630770 root=0x1a008b00 accum=1.051 root[7060985c 706098cc 19685110 00000000 00000000 00000400 00000300 3f800000 ff999999 3f867a44 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 3f800000 3f800000 00000000 00000000 00000001 70609854]
+[swftick] advance #1500 this=0x19630770 root=0x1a008b00 accum=1.054 root[7060985c 706098cc 19685110 00000000 00000000 00000400 00000300 3f800000 ff999999 3f86e31d 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 3f800000 3f800000 00000000 00000000 00000001 70609854]
+[swftick] advance #1800 this=0x19630770 root=0x1a008b00 accum=1.057 root[7060985c 706098cc 19685110 00000000 00000000 00000400 00000300 3f800000 ff999999 3f874dc9 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 3f800000 3f800000 00000000 00000000 00000001 70609854]
+[swftick] update=2000 advance=1999

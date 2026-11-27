@@ -1,0 +1,49 @@
+======================================================================
+FUNC 0x008f9717
+======================================================================
+/* ===== sub_008f9717  (20 insns, 1 blocks) ===== */
+void sub_008f9717(CPU *restrict c) {
+    goto L_008f9717;
+L_008f9717:; /* --- block --- */
+    /* 008f9717  mov eax, dword ptr [esp + 4] */
+    c->eax = (uint32_t)(MR32(c->esp+0x4u));
+    /* 008f971b  push esi */
+    PUSH32(c->esi);
+    /* 008f971c  sub eax, -0x80 */
+    { uint32_t _a=c->eax,_b=0xffffff80u,_r=_a-_b; FLAGS_SUB_M(_a,_b,_r,32,0x3fu); c->eax = (uint32_t)(_r); }
+    /* 008f971f  mov esi, ecx */
+    c->esi = (uint32_t)(c->ecx);
+    /* 008f9721  push eax */
+    PUSH32(c->eax);
+    /* 008f9722  mov dword ptr [esi], 0xe95238 */
+    MR32(c->esi) = (0xe95238u);
+    /* 008f9728  call 0x9fb46f */
+    PUSH32(0x8f972du); sub_009fb46f(c);
+    /* 008f972d  mov dword ptr [esi + 8], eax */
+    MR32(c->esi+0x8u) = (c->eax);
+    /* 008f9730  xor eax, eax */
+    { uint32_t _r=(c->eax) ^ (c->eax); FLAGS_LOG_M(_r,32,0x3fu); c->eax = (uint32_t)(_r); }
+    /* 008f9732  mov dword ptr [esi + 4], eax */
+    MR32(c->esi+0x4u) = (c->eax);
+    /* 008f9735  mov dword ptr [esi + 0xc], eax */
+    MR32(c->esi+0xcu) = (c->eax);
+    /* 008f9738  mov dword ptr [esi + 0x14], eax */
+    MR32(c->esi+0x14u) = (c->eax);
+    /* 008f973b  mov byte ptr [esi + 0x18], al */
+    MR8(c->esi+0x18u) = ((uint8_t)c->eax);
+    /* 008f973e  mov byte ptr [esi + 0x19], al */
+    MR8(c->esi+0x19u) = ((uint8_t)c->eax);
+    /* 008f9741  mov byte ptr [esi + 0x1a], al */
+    MR8(c->esi+0x1au) = ((uint8_t)c->eax);
+    /* 008f9744  pop ecx */
+    { uint32_t _t; POP32(_t); c->ecx = (uint32_t)(_t); }
+    /* 008f9745  mov dword ptr [esi + 0x10], 0x3a980 */
+    MR32(c->esi+0x10u) = (0x3a980u);
+    /* 008f974c  mov eax, esi */
+    c->eax = (uint32_t)(c->esi);
+    /* 008f974e  pop esi */
+    { uint32_t _t; POP32(_t); c->esi = (uint32_t)(_t); }
+    /* 008f974f  ret 4 */
+    POP32(c->eip); c->esp += 4u; return;
+}
+/* targets: 0x9fb46f */

@@ -1,0 +1,35 @@
+GATE t_b6bef311 — medido em /tmp/bfh-chain2 (e25b29db7069816ad366a5ac572cbcc5) e /tmp/bfh-chain3 (e5bfa32addc8c39d30bda27303b552c8)
+Rodadas: PCOX2 (FORCEHOST+FORCELEVEL, /tmp/PCOX2_client.log), PCOX3 (controle sem FORCEHOST, /tmp/PCOX3_client.log),
+         PCOX4 (PCODUMP, /tmp/PCOX4_client.log). Comando: PCO_gate.sh (flock 1 writer).
+
+(a) HEAPSCAN PCO vt=0xe06254 >= 1 ................................................ PASS
+    [ch] scan PCO            vt=0x00e06254 = 1 (first=0x2a5d8ca4) [pco-first-instance]
+    (janela larga PCOWIDE=1 0x2a000000..0x2b000000; a janela antiga 0x10000000..0x20000000 nao cobre o heap do mundo)
+
+(b) fabrica de instancia MEDIDA ................................................... PASS
+    [pco] FACTORY 0x6fff30 #1 template=0x24e37d90 tplvt=0x00e06854
+    [pco]   factory caller(ret)=0x00929768 <- f0:0x00936ea7 <- f1:0x05fedfa4
+    [pco]   factory -> obj=0x2a5d8b10 vt=0x00e06444 +0xa8=0x00e06428 +0x194=0x00e06254 +0x198=0x00e06224 refc+0x19c=1 tpl+0x1a0=0x24e37d90
+    17 chamadas; call sites 0x929768 (7x, dentro de 0x929755) e 0x7467fb (10x, caminho de spawn)
+    0x6fff30 = vt[+0x50] de 0xe06854 (0xe068a4): push 0x470; call 0x40329c (operator new); push template; call 0x6ff4e9 (ctor real)
+    PREMISSA CORRIGIDA: 0x702130 = scalar deleting destructor (release 0x701dbd -> [vt+0x14](1)); 0x6ff2c6 = DESTRUTOR
+    Candidato do card 0x72fdb5 REFUTADO: new(0x2b0) + ctor 0x72f8a3 = outra classe
+
+(c) CameraTemplate >= 1 ........................................................... PASS
+    [ch] scan CameraTemplate vt=0x00e1e91c = 1 (first=0x1ea73720)
+    extra: [ch] scan Camera vt=0x00e1eb3c = 1 (first=0x2a28c880)  (PCOX4: 0x2a284260, [+0x24]=CameraTemplate)
+           PCOTemplate=13 SpawnPoint=63 ObjectSpawner=42 ControlPoint=6 Player=1
+
+BONUS PNG novo ................................................................... NAO
+    frame_0400/0900 = 1cfe5fedfdc973ec464a528e0207898d
+    frame_1400/2000 = e4f663df9122903e8215596b3693e8da  (ambos na lista de exclusao)
+
+CAUSA RAIZ do muro: startLevel escolhe v_arg1 "client"/"host" por byte[ClientGameLogic+0x51]
+(0x50edbe, slot vt+0x158); com "client" o bloco `if v_arg1 == host` do GamePlayObjects.con e' pulado.
+CGLSRV=1 (default do PCO_gate.sh) forca "host" -> 17 Object.create executam. FORCEHOST e' dispensavel (controle PCOX3).
+
+AINDA FALTA: xform V=P=W=0 (nenhum frame do mundo; Camera criada nao e' a view do jogador) e o stack overflow
+do interpretador (eip=0x0080907b, recursao 0x839d22->0x81f001/0x81f2bb) depois das 17 criacoes.
+
+python/bf2/__init__.py = 612c22961dcc64fd13ed129175d6c4f7 (intacto). 0x86012c NAO patchado.
+host faults: 489 (PCOX4) / 34684 (PCOX3) / 37573 (PCOX2); baseline 1520.

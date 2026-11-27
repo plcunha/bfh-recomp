@@ -1,0 +1,58 @@
+GATE — card t_8d23372f (R8927)
+=====================================================================
+
+(a) FRAME COM MUNDO: NAO
+    [census] present 1040: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332
+              | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+    draws=11 (< 100) e xform V=P=W=0 -> nenhuma matriz de mundo/view/projection
+    md5 frame_0900.png = 1cfe5fedfdc973ec464a528e0207898d  (lista de exclusao)
+    frames de 1400/2000 nao existem (cliente vivo mas travado em ~present 1040)
+
+(b) FALLBACK "proximo endereco exato": SIM
+    - a "recursao" 0x839d22 esta REFUTADA por medicao: profundidade 1..2,
+      spdelta constante 0x2a90 (wrapper de simbolo renomeado, knob SCOPEWRAP)
+    - muro real 1: comprimento de linha corrompido em 0x80c549 -> new(0x10268270)
+      (270 959 218 B) dentro de sub_0080c4fd, durante loadScript de um .inc
+    - muro real 2: heap bump arena esgotada em 0x2eff18b0 (495 MB) ->
+      corrigido com segunda arena 0x40000000..0x6D000000 (chain10);
+      com isso Game::loadLevel RETORNA
+    - proximo elo do render: 0x46667d (Game::vt[0xc4]) falha porque
+      Player+0x140 = 0 (getter 0x6c491a) e Player+0x164 = 0xffffffff
+      (getter 0x6c49ff); CameraManager existe ([0x116f62c]=0x1cc14a50 vt=0xd73b3c)
+      e CameraManager->vt[0x38]=0x508e36 e' quem registra a camera.
+      CameraTemplate::vt[0x50]=0x74e45f CRIA Camera real (0x40aaf7c0 vt=0xe1eb3c)
+      que nunca e' registrada.
+
+(c) TAREFAS DO CARD
+    1. medir a recursao ................... FEITO, hipotese REFUTADA (medido)
+    2. possess depois do nivel ............ FEITO e EXECUTADO
+       [fp] LEVELDONE createPlayer 0x4f5493 -> 0x40aaccf0 hfe::Player
+       [fp] setLocalPlayer -> [pm+0x6c]==player
+       [ps] possess 0x699253(this=0x1c4d5e30, player=0x40aaccf0) -> eax=player
+    3. world correto no createPlayer ...... REFUTADO: [ebp+8] nunca e' lido em 0x4f5493
+
+(d) COMPLIANCE
+    1 writer (flock /tmp/bfh_run.lock) .... SIM (PCO_gate.sh)
+    NETOPIMPL_TXN=9 / MAPA=4 MAPB=4 ....... SIM
+    SCRIPT do servidor .................... SIM
+    mkdir -p do GLDUMPDIR / md5 por frame . SIM
+    python/bf2/__init__.py ................ 612c22961dcc64fd13ed129175d6c4f7 (intacto)
+    0x86012c .............................. NAO patchado
+    knobs novos ........................... SCOPEWRAP, SKIPINC, NOASSERT, LEVELDONE,
+                                            FPCAM/FPCTOR: todos default OFF
+
+BINARIOS MEDIDOS
+    /tmp/bfh-chain6  2fbaf13ec9b2a6362cf2dc64e253368f (partida)
+    /tmp/bfh-chain7  335f72c950ba4ae59d8db7df655be471 (scope wrappers)
+    /tmp/bfh-chain8  488ed43bc43cbf4b89d8d5b611d0a7f1 (SKIPINC + LEVELDONE)
+    /tmp/bfh-chain9  64337a856a1c5e6b8c0f24fdd82b73c1 (assert hook 0x485053)
+    /tmp/bfh-chain10 e76f4153dfd81e860d1232c78ad11ec3 (2a arena de heap)
+    /tmp/bfh-chain11 eefc914cc9b3ba54079072011592b30e (camera probe no LEVELDONE)
+
+RODADAS
+    R8927A chain7  SCOPEWRAP+LINEDBG+SCRIPTDBG        rc=124  520 host faults
+    R8927B chain7  +LINEDBG_MAX=400000                 rc=139  35921 host faults (BIG alloc 270 MB)
+    R8927C chain8  SKIPINC=AnimationSystem (86 skips)  rc=0    exit(42) assert Physics
+    R8927D chain9  +NOASSERT                           rc=139  arena exhausted
+    R8927E chain10 +2a arena                           (sem epilogo: shell matou o gate)
+    R8927F chain11 +FPCAM/FPCTOR                       rc=124  179629 host faults, LEVELDONE OK

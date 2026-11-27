@@ -1,0 +1,18 @@
+======================================================================
+FUNC 0x008b68a0
+======================================================================
+/* ===== sub_008b68a0  (5 insns, 1 blocks) ===== */
+void sub_008b68a0(CPU *restrict c) {
+    goto L_008b68a0;
+L_008b68a0:; /* --- block --- */
+    /* 008b68a0  add ecx, 4 */
+    { uint32_t _a=c->ecx,_b=0x4u,_r=_a+_b; FLAGS_ADD_M(_a,_b,_r,32,0x3fu); c->ecx = (uint32_t)(_r); }
+    /* 008b68a3  mov eax, dword ptr [ecx] */
+    c->eax = (uint32_t)(MR32(c->ecx));
+    /* 008b68a5  call dword ptr [eax + 0xc] */
+    { uint32_t _ct = MR32(c->eax+0xcu); PUSH32(0x8b68a8u); DISPATCH_CALL(c, _ct); }
+    /* 008b68a8  mov eax, dword ptr [eax + 0xe4] */
+    c->eax = (uint32_t)(MR32(c->eax+0xe4u));
+    /* 008b68ae  ret  */
+    POP32(c->eip); return;
+}

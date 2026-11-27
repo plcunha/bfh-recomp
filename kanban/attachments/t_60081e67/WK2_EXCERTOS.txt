@@ -1,0 +1,220 @@
+=== WK2 (/tmp/bfh-walk3, sonda WALK sem shim, FORCEJOIN=1 FJAT=400 FJSRV=350, CLIT=900) ===
+--- boot ---
+[t47] probe built in: TIDPROBE=0 EPIRING=0 CSGUARD=0 DDTOR=0 STRDUMP=0
+[boot] main stack raised to 4096 MB, re-executing
+[t47] probe built in: TIDPROBE=0 EPIRING=0 CSGUARD=0 DDTOR=0 STRDUMP=0
+  loaded .text     -> 0x00401000  9558447 bytes
+  loaded .rdata    -> 0x00d1f000  4004582 bytes
+  loaded .data     -> 0x010f1000  416256 bytes
+  loaded .idata    -> 0x012b8000  33890 bytes
+  loaded .rsrc     -> 0x012c1000  4892 bytes
+  image 0x00400000 .. 0x012c3000   resource directory 0x012c1000 (4892 bytes)
+file: game root folder = .
+[module] dice_py.dll mapped at 0x70800000-0x70983000 from ./dice_py.dll (sha256 ok, 19102 fixups, 203 imports bound)
+[module] dice_py.dll preloaded at 0x70800000-0x70983000: image + dispatch index in the registry, DllMain left to the game's own initDll
+dispatch: 129051 functions registered (0 duplicates, 0 out of range), table 73.0 MB
+[lp] TID9(0x8eb6d0) patched
+[lp] port_handler(0x8f94b0) patched
+[lp] GM_dispatch(0x8e66b8) patched
+[lp] getLocalPlayer(0x4f528c) patched
+[lp] TYPE3_roster(0x8ebcac) patched
+[lp] HOSTHELLO(0x8ec298) patched
+[lp] pool_init(0x8ea462) patched
+[lp] TYPE5(0x8eb82a) patched
+[lp] createPlayer(0x4f52e1) patched
+[lp] setLocalPlayer(0x4f5290) patched
+[lp] pool_local_probe_init CONCLUIDO
+[notify] simbolos ocupados por wrapper: vt58=1 vt3c=1 vt5c=1 (NOTIFY=0)
+[pp] PRESSTOP off
+[wk] ObjectManager::vt[0xac] (0x9252af) patched (WALK), skip=0
+[wk] ObjectManager::vt[0xa8] (0x92525a) addObject patched (WALKREG)
+[cmdline] "bfheroes.exe +sessionId=0 +autoLogin 1 +gameMode=1 +soldierName POCHero"
+win32: 621 imports bound to the IAT
+[module] renddx9.dll mapped at 0x70000000-0x704b8000 from ./RendDX9.dll (sha256 ok, 124510 fixups, 332 imports bound)
+[module] renddx9.dll preloaded at 0x70000000-0x704b8000: image + dispatch index in the registry, DllMain left to the game's own initDll
+[boot] renddx9.dll preloaded at 0x70000000 (LoadLibraryA will be served from the registry: base + exports, no file I/O)
+[rp] RPROBE off
+[forcejoin] FORCEJOIN=1: getter de bool 0x8570dc interceptado (GSIsServer -> 0); 0x408d3b sera' chamado em FORCEJOIN_AT
+[csc] watch ebx/esi/edi para sites em 0x009252e0..0x00925360 (max 40)
+[fatal] host fault rip=0x591f7a521c5d rdi=0x0 rsi=0x591f7a6f1df1 addr=0x75c453800521
+[module] dice_py.dll: DllMain(PROCESS_ATTACH) -> 1 (load 1)
+[boot] dice_py.dll (CPython 2.3.4) at 0x70800000-0x70983000, DllMain ok (err 126)
+=== BFH boot: entry sub_008ae4ff  TEB=0x00c00000 esp=0x05fef000 ===
+
+--- [wk] (walker: vetor, iterador) ---
+27:[wk] ObjectManager::vt[0xac] (0x9252af) patched (WALK), skip=0
+28:[wk] ObjectManager::vt[0xa8] (0x92525a) addObject patched (WALKREG)
+49777:[wk] #1 this=0x1008e4b0 vt=0x00e9cf24(dice::hfe::world::ObjectManager) lo=0x2ad6c920 hi=0x2ad72b60 n=6288 BAD! esp=0x05fee8d4 ret=0x007c1494
+49778:[wk] HOST bt:
+49868:[wk] #2 this=0x1008e4b0 vt=0x00e9cf24(dice::hfe::world::ObjectManager) lo=0x2ad6c920 hi=0x2ad6c968 n=18 esp=0x05feed44 ret=0x004665c9
+49869:[wk] #2 ESP DRIFT entre invocacoes: 0x05fee8d4 -> 0x05feed44 (+1136)
+49870:[wk]   [0] slot=0x4569a180 obj=0x45699dc0 vt=0x00e1fe6c(dice::hfe::world::FreeCamera) vt38=0x0065b0c4 vt40=0x0065b073
+49871:[wk]   [1] slot=0x2a84acd0 obj=0x2a84aaa0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49872:[wk]   [2] slot=0x2a8555f0 obj=0x2a8553c0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49873:[wk]   [3] slot=0x2a873340 obj=0x2a873110 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49874:[wk]   [4] slot=0x2a951440 obj=0x2a951210 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49875:[wk]   [5] slot=0x2a8910d0 obj=0x2a890ea0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49876:[wk]   [6] slot=0x2a8aeea0 obj=0x2a8aec70 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49877:[wk]   [7] slot=0x2a8cccb0 obj=0x2a8cca80 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49878:[wk]   [8] slot=0x2a8eab00 obj=0x2a8ea8d0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49879:[wk]   [9] slot=0x2a908990 obj=0x2a908760 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49880:[wk]   [10] slot=0x2a913200 obj=0x2a912fd0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49881:[wk]   [11] slot=0x2a931110 obj=0x2a930ee0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49882:[wk]   [12] slot=0x2a93ba00 obj=0x2a93b7d0 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49883:[wk]   [13] slot=0x2a946270 obj=0x2a946040 vt=0x00dfb1f4(dice::hfe::world::ControlPoint) vt38=0x0065b0c4 vt40=0x0065b073
+49884:[wk]   [14] slot=0x45739770 obj=0x457392c0 vt=0x00e06444(dice::hfe::world::PlayerControlObject) vt38=0x0065b0c4 vt40=0x0065b073
+49885:[wk]   [15] slot=0x45739a60 obj=0x45739820 vt=0x00e214f4(dice::hfe::world::EffectBundle) vt38=0x0065b0c4 vt40=0x0065b073
+49886:[wk]   [16] slot=0x4573a1a0 obj=0x45739cf0 vt=0x00e06444(dice::hfe::world::PlayerControlObject) vt38=0x0065b0c4 vt40=0x0065b073
+49887:[wk]   [17] slot=0x45761f60 obj=0x45761ab0 vt=0x00e06444(dice::hfe::world::PlayerControlObject) vt38=0x0065b0c4 vt40=0x0065b073
+
+--- [espt] (esp constante, ebp = iterador) ---
+50007:[espt] indirect call                  eip=00925348 ret=009252e1 esp=05feed2c ebp=2ad751d0
+50008:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad751d4
+50009:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad751d8
+50010:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad751f0
+50011:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad751f4
+50034:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad751f8
+50057:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75210
+50080:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75214
+50103:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75218
+50126:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75230
+50149:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75234
+50172:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75238
+50195:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75250
+50218:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75254
+50241:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75258
+50264:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75270
+50287:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75274
+50310:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75278
+50333:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75290
+50356:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75294
+50379:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75298
+50402:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad752b0
+50425:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad752b4
+50448:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad752b8
+50471:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad752d0
+50494:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad752d4
+50517:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad752d8
+50540:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad752f0
+50563:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad752f4
+50586:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad752f8
+50609:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75310
+50632:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75314
+50655:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75318
+50678:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75330
+50701:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75334
+50724:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75338
+50747:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75350
+50770:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75354
+50793:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75358
+50816:[espt] indirect call                  eip=009252e1 ret=009252e1 esp=05feed2c ebp=2ad75370
+
+--- [csc] (callee-saved / backtrace do callee) ---
+36:[csc] watch ebx/esi/edi para sites em 0x009252e0..0x00925360 (max 40)
+50013:[csc] callee-saved PERDIDO por call de site=0x009252e1 (visto na chamada site=0x009252e1 target=0x00000000)
+50014:[csc]   ebx 30341601 -> 30341601   esi 2ad751d0 -> 2ad75270   edi 3ffef6f9 -> 3ffef6f9   esp 05feed2c -> 05feed2c ebp=2ad751f4
+50015:[csc] HOST backtrace (quem estava rodando):
+50036:[csc] callee-saved PERDIDO por call de site=0x009252e1 (visto na chamada site=0x009252e1 target=0x00000000)
+50037:[csc]   ebx 30341601 -> 30341601   esi 2ad75270 -> 2ad751d0   edi 3ffef6f9 -> 3ffef6f9   esp 05feed2c -> 05feed2c ebp=2ad751f8
+50038:[csc] HOST backtrace (quem estava rodando):
+50059:[csc] callee-saved PERDIDO por call de site=0x009252e1 (visto na chamada site=0x009252e1 target=0x00000000)
+50060:[csc]   ebx 30341601 -> 30341601   esi 2ad751d0 -> 1d7f1e10   edi 3ffef6f9 -> 3ffef6f9   esp 05feed2c -> 05feed2c ebp=2ad75210
+50061:[csc] HOST backtrace (quem estava rodando):
+50082:[csc] callee-saved PERDIDO por call de site=0x009252e1 (visto na chamada site=0x009252e1 target=0x00000000)
+50083:[csc]   ebx 30341601 -> 30341601   esi 1d7f1e10 -> 2ad64460   edi 3ffef6f9 -> 3ffef6f9   esp 05feed2c -> 05feed2c ebp=2ad75214
+50084:[csc] HOST backtrace (quem estava rodando):
+50105:[csc] callee-saved PERDIDO por call de site=0x009252e1 (visto na chamada site=0x009252e1 target=0x00000000)
+50106:[csc]   ebx 30341601 -> 30341601   esi 2ad64460 -> 1d7f1e10   edi 3ffef6f9 -> 3ffef6f9   esp 05feed2c -> 05feed2c ebp=2ad75218
+50107:[csc] HOST backtrace (quem estava rodando):
+50128:[csc] callee-saved PERDIDO por call de site=0x009252e1 (visto na chamada site=0x009252e1 target=0x00000000)
+50129:[csc]   ebx 30341601 -> 30341601   esi 1d7f1e10 -> 2ad751d0   edi 3ffef6f9 -> 3ffef6f9   esp 05feed2c -> 05feed2c ebp=2ad75230
+50130:[csc] HOST backtrace (quem estava rodando):
+50151:[csc] callee-saved PERDIDO por call de site=0x009252e1 (visto na chamada site=0x009252e1 target=0x00000000)
+50152:[csc]   ebx 30341601 -> 30341601   esi 2ad751d0 -> 2ad75370   edi 3ffef6f9 -> 3ffef6f9   esp 05feed2c -> 05feed2c ebp=2ad75234
+50153:[csc] HOST backtrace (quem estava rodando):
+50174:[csc] callee-saved PERDIDO por call de site=0x009252e1 (visto na chamada site=0x009252e1 target=0x00000000)
+50175:[csc]   ebx 30341601 -> 30341601   esi 2ad75370 -> 2ad751d0   edi 3ffef6f9 -> 3ffef6f9   esp 05feed2c -> 05feed2c ebp=2ad75238
+50176:[csc] HOST backtrace (quem estava rodando):
+50197:[csc] callee-saved PERDIDO por call de site=0x009252e1 (visto na chamada site=0x009252e1 target=0x00000000)
+50198:[csc]   ebx 30341601 -> 30341601   esi 2ad751d0 -> 1d7f1e10   edi 3ffef6f9 -> 3ffef6f9   esp 05feed2c -> 05feed2c ebp=2ad75250
+50199:[csc] HOST backtrace (quem estava rodando):
+50220:[csc] callee-saved PERDIDO por call de site=0x009252e1 (visto na chamada site=0x009252e1 target=0x00000000)
+50221:[csc]   ebx 30341601 -> 30341601   esi 1d7f1e10 -> 2ad75390   edi 3ffef6f9 -> 3ffef6f9   esp 05feed2c -> 05feed2c ebp=2ad75254
+50222:[csc] HOST backtrace (quem estava rodando):
+50243:[csc] callee-saved PERDIDO por call de site=0x009252e1 (visto na chamada site=0x009252e1 target=0x00000000)
+50244:[csc]   ebx 30341601 -> 30341601   esi 2ad75390 -> 1d7f1e10   edi 3ffef6f9 -> 3ffef6f9   esp 05feed2c -> 05feed2c ebp=2ad75258
+50245:[csc] HOST backtrace (quem estava rodando):
+50266:[csc] callee-saved PERDIDO por call de site=0x009252e1 (visto na chamada site=0x009252e1 target=0x00000000)
+50267:[csc]   ebx 30341601 -> 30341601   esi 1d7f1e10 -> 2ad75270   edi 3ffef6f9 -> 3ffef6f9   esp 05feed2c -> 05feed2c ebp=2ad75270
+50268:[csc] HOST backtrace (quem estava rodando):
+50289:[csc] callee-saved PERDIDO por call de site=0x009252e1 (visto na chamada site=0x009252e1 target=0x00000000)
+50290:[csc]   ebx 30341601 -> 30341601   esi 2ad75270 -> 2ad751d0   edi 3ffef6f9 -> 3ffef6f9   esp 05feed2c -> 05feed2c ebp=2ad75274
+50291:[csc] HOST backtrace (quem estava rodando):
+50312:[csc] callee-saved PERDIDO por call de site=0x009252e1 (visto na chamada site=0x009252e1 target=0x00000000)
+50313:[csc]   ebx 30341601 -> 30341601   esi 2ad751d0 -> 2ad75270   edi 3ffef6f9 -> 3ffef6f9   esp 05feed2c -> 05feed2c ebp=2ad75278
+50314:[csc] HOST backtrace (quem estava rodando):
+50335:[csc] callee-saved PERDIDO por call de site=0x009252e1 (visto na chamada site=0x009252e1 target=0x00000000)
+50336:[csc]   ebx 30341601 -> 30341601   esi 2ad75270 -> 2ad75290   edi 3ffef6f9 -> 3ffef6f9   esp 05feed2c -> 05feed2c ebp=2ad75290
+50337:[csc] HOST backtrace (quem estava rodando):
+50358:[csc] callee-saved PERDIDO por call de site=0x009252e1 (visto na chamada site=0x009252e1 target=0x00000000)
+50359:[csc]   ebx 30341601 -> 30341601   esi 2ad75290 -> 2ad628a0   edi 3ffef6f9 -> 3ffef6f9   esp 05feed2c -> 05feed2c ebp=2ad75294
+50360:[csc] HOST backtrace (quem estava rodando):
+50381:[csc] callee-saved PERDIDO por call de site=0x009252e1 (visto na chamada site=0x009252e1 target=0x00000000)
+50382:[csc]   ebx 30341601 -> 30341601   esi 2ad628a0 -> 2ad75290   edi 3ffef6f9 -> 3ffef6f9   esp 05feed2c -> 05feed2c ebp=2ad75298
+50383:[csc] HOST backtrace (quem estava rodando):
+50404:[csc] callee-saved PERDIDO por call de site=0x009252e1 (visto na chamada site=0x009252e1 target=0x00000000)
+50405:[csc]   ebx 30341601 -> 30341601   esi 2ad75290 -> 2ad751d0   edi 3ffef6f9 -> 3ffef6f9   esp 05feed2c -> 05feed2c ebp=2ad752b0
+50406:[csc] HOST backtrace (quem estava rodando):
+50427:[csc] callee-saved PERDIDO por call de site=0x009252e1 (visto na chamada site=0x009252e1 target=0x00000000)
+50428:[csc]   ebx 30341601 -> 30341601   esi 2ad751d0 -> 2ad75270   edi 3ffef6f9 -> 3ffef6f9   esp 05feed2c -> 05feed2c ebp=2ad752b4
+50429:[csc] HOST backtrace (quem estava rodando):
+50450:[csc] callee-saved PERDIDO por call de site=0x009252e1 (visto na chamada site=0x009252e1 target=0x00000000)
+50451:[csc]   ebx 30341601 -> 30341601   esi 2ad75270 -> 2ad752b0   edi 3ffef6f9 -> 3ffef6f9   esp 05feed2c -> 05feed2c ebp=2ad752b8
+
+--- [census] (presents param em 340) ---
+  [census] present 300: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 320: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 340: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+
+--- SIGSEGV final ---
+[fatal] SIGSEGV addr=0x75c463800000  g_mem=0x75c363800000 GSZ=0x100000000
+[fatal] guest eip=0x00925348 esp=0x05feec14 ebp=0x2ad7a6c4
+[fatal] eax=1a1fe254 ebx=00000000 ecx=2e797469 edx=23da2ac0 esi=fffffffe edi=3ffef6f9
+    guest stack trace (esp=0x05feec14):
+      [ 0] +0x0000  return 0x00925348   (sub_009252af + 0x99)
+      [ 1] +0x0008  return 0x00925348   (sub_009252af + 0x99)
+      [ 2] +0x0010  return 0x00925348   (sub_009252af + 0x99)
+      [ 3] +0x0018  return 0x00925348   (sub_009252af + 0x99)
+      [ 4] +0x0020  return 0x00925348   (sub_009252af + 0x99)
+      [ 5] +0x0028  return 0x00925348   (sub_009252af + 0x99)
+      [ 6] +0x0030  return 0x00925348   (sub_009252af + 0x99)
+      [ 7] +0x0038  return 0x00925348   (sub_009252af + 0x99)
+      [ 8] +0x0040  return 0x00925348   (sub_009252af + 0x99)
+      [ 9] +0x0048  return 0x00925348   (sub_009252af + 0x99)
+      [10] +0x0050  return 0x00925348   (sub_009252af + 0x99)
+      [11] +0x0058  return 0x00925348   (sub_009252af + 0x99)
+      [12] +0x0060  return 0x00925348   (sub_009252af + 0x99)
+      [13] +0x0068  return 0x00925348   (sub_009252af + 0x99)
+      [14] +0x0070  return 0x00925348   (sub_009252af + 0x99)
+      [15] +0x0078  return 0x00925348   (sub_009252af + 0x99)
+[fatal] host backtrace:
+/tmp/bfh-walk3(+0x14e62ff5)[0x591f6ce16ff5]
+/tmp/bfh-walk3(+0x14e64132)[0x591f6ce18132]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x75c463a45330]
+/tmp/bfh-walk3(+0xd13fc4)[0x591f58cc7fc4]
+/tmp/bfh-walk3(+0x14ea209a)[0x591f6ce5609a]
+/tmp/bfh-walk3(+0x11694a20)[0x591f69648a20]
+/tmp/bfh-walk3(+0x12b0414b)[0x591f6aab814b]
+/tmp/bfh-walk3(+0x9ca5e0d)[0x591f61c59e0d]
+/tmp/bfh-walk3(+0x14eb9625)[0x591f6ce6d625]
+/tmp/bfh-walk3(+0x4412ea0)[0x591f5c3c6ea0]
+/tmp/bfh-walk3(+0x14e99337)[0x591f6ce4d337]
+/tmp/bfh-walk3(+0x1cfe0d1)[0x591f59cb20d1]
+/tmp/bfh-walk3(+0x14e99709)[0x591f6ce4d709]
+/tmp/bfh-walk3(+0x48bd5d0)[0x591f5c8715d0]
+/tmp/bfh-walk3(+0x14e995dd)[0x591f6ce4d5dd]
+/tmp/bfh-walk3(+0x39805de)[0x591f5b9345de]
+/tmp/bfh-walk3(+0x14e65654)[0x591f6ce19654]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca)[0x75c463a2a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x75c463a2a28b]
+/tmp/bfh-walk3(+0x48f575)[0x591f58443575]

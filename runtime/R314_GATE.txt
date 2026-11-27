@@ -1,0 +1,13 @@
+# R314A (card t_d4b723a2) -- gate do teardown do quit
+# bin=/tmp/bfh-quit (594721376 B)  quit ADIADO (FORCEJOIN_QUIT_AT=1400), join em 900
+host faults (grep -c) = 500
+presents = 23 linhas:
+60 120 180 240 300 360 420 480 540 600 660 720 780 840 900 960 1020 1080 1140 1200 1260 1320 1380 
+NO_CREATED_SOLDIERS = 0
+TXN=Goodbye recebido pelo servidor = 1 (RX #29, len=61)
+Usersettings.con escrito = 1
+threads 101/102 encerradas = 2
+md5 frames:
+f3a177d8cddae706bdef22ede7c9df42  /tmp/match34/frame_0400.png
+dc8d37e7958ed426bc3abdc4f47669ad  /tmp/match34/frame_0900.png
+dc8d37e7958ed426bc3abdc4f47669ad  /tmp/match34/frame_1200.png

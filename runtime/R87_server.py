@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+"""R85 protocol server: conduz o handshake GM (system messages) depois do host hello.
+
+Diferença em relação ao R83_server.py: o R83 mandava UM accept bit-packed de 7 B.
+Aqui o framing é o medido nos handlers (R85, decodificado do lift):
+
+  pacote  = [type+0x80] + corpo, TUDO byte-aligned (o leitor 0x8c23ca lê 1..8 BYTES)
+
+  i8   0x8c2c8f -> lê 1 byte e soma 0x80     (wire = v+0x80)
+  i16  0x8c27de -> lê 2 bytes e soma -0x8000 (wire = v+0x8000)
+  u16  0x8c27b5 -> lê 2 bytes raw
+  bool 0x8c2c6e -> lê 1 byte, ==1
+  i32  0x8c2836 -> lê 4 bytes e soma 0x80000000 (wire = v-0x80000000; zeros => 0x80000000)
+  u64  0x8c289f -> lê 8 bytes raw
+  str  0x8c2c94 -> i32 len + len bytes
+  blob 0x8c2ceb -> i32 len + len bytes (com limite)
+
+Uso: R85_server.py <port> <secs> <sid> [delay:hex ...]
+Env:
+  ACCEPT=hello|old   (default hello) corpo do accept = host hello completo (tipo 2)
+  ACCEPTROSTER=<n>   (default 1)     valor de conn+0x218 (nº de roster elements)
+  SCRIPT="d:type:hex,..."            script GM extra DEPOIS do accept
+  SENDACCEPT=<n>     (default 1)     quantas vezes mandar o accept
+  REACCEPT=<n>       (default 0)     repete o accept em cada datagrama de tipo 1
+  ACCEPTDELAY=<f>    (default 0)     atraso antes do 1º accept
+"""
+import os
+import socket
+import struct
+import sys
+import time
+
+port = int(sys.argv[1]) if len(sys.argv) > 1 else 18567
+secs = float(sys.argv[2]) if len(sys.argv) > 2 else 100.0
+sid = int(sys.argv[3], 0) if len(sys.argv) > 3 else 0x5A
+probes = []
+for spec in sys.argv[4:]:
+    d, h = spec.split(":", 1)
+    probes.append((float(d), bytes.fromhex(h.replace(" ", ""))))
+
+accept_mode = os.environ.get("ACCEPT", "hello")
+accept_roster = int(os.environ.get("ACCEPTROSTER", "1"), 0)
+send_accept = int(os.environ.get("SENDACCEPT", "1"), 0)
+reaccept = int(os.environ.get("REACCEPT", "0"), 0)
+accept_delay = float(os.environ.get("ACCEPTDELAY", "0") or 0)
+tag = os.environ.get("TAG", "R85")
+script_env = os.environ.get("SCRIPT", "")
+script = []
+for spec in [s for s in script_env.split(",") if s.strip()]:
+    d, t, h = spec.split(":", 2)
+    script.append((float(d), int(t, 0), bytes.fromhex(h.replace(" ", ""))))
+
+# NPP (o handshake do NetClient): o CHALLENGE de 9 B que o SERVIDOR DO PROPRIO JOGO
+# mandou no R83_A2 (`11 00 00 9e 51 be 94 69 36`).  NPPSEND=1 manda esse datagrama
+# para TODAS as portas de origem que nao sejam a do transporte (a do NetClient).
+npp_chal = bytes.fromhex(os.environ.get("NPPCHAL", "").replace(" ", "")) if os.environ.get("NPPCHAL") else b""
+npp_send = int(os.environ.get("NPPSEND", "0") or 0)
+npp_times = [float(x) for x in (os.environ.get("NPPTIMES", "1.5,4.0,6.5").split(",")) if x.strip()]
+
+# NPPAUTO=1: responde o handshake do NetClient (NPP) ao proprio jogo.
+# Formato medido no parser do cliente (0x8492e9 le 4 bits de classe + 8 de
+# flags; 0x82bec6 le 8+32+1 bits do CHALLENGE; 0x82b2d8 le 32+1 bits do ACCEPT):
+#   classe 1 = CHALLENGE   -> o cliente responde com a classe 3 (RESPONSE)
+#   classe 2 = ACCEPT      -> o connect completa
+def _packbits(vals):
+    """vals = [(nbits, value), ...] empacotados MSB-first (0x8139bb)."""
+    acc = 0
+    n = 0
+    for nb, v in vals:
+        acc = (acc << nb) | (int(v) & ((1 << nb) - 1))
+        n += nb
+    pad = (-n) % 8
+    acc <<= pad
+    n += pad
+    return acc.to_bytes(n // 8, "big")
+
+
+def npp_accept(value=0x12345678, key=None):
+    bits = [(4, 2), (32, value), (1, 0)]
+    if key is not None:
+        bits = [(4, 2), (32, value), (1, 1), (256, key)]
+    return _packbits(bits)
+
+
+def npp_class(d):
+    return (d[0] >> 4) & 0xF if d else -1
+
+
+npp_auto = int(os.environ.get("NPPAUTO", "0") or 0)
+npp_accept_val = int(os.environ.get("NPPACCEPTV", "0x12345678"), 0)
+
+
+
+# ---------------------------------------------------------------- encoding ----
+# MEDIDO (R85A): o leitor 0x8c23ca monta o valor com o 1o BYTE nos bits ALTOS
+# (case 3 = byte0<<24, case 2 = byte1<<16, ...) => os campos multi-byte vao em
+# BIG-ENDIAN. Prova: i32 00 00 00 80 leu 0x80000080 (log: "player -2147483520").
+def i8(v):
+    return bytes([(int(v) + 0x80) & 0xFF])
+
+
+def i16(v):
+    return struct.pack(">H", (int(v) + 0x8000) & 0xFFFF)
+
+
+def u16(v):
+    return struct.pack(">H", int(v) & 0xFFFF)
+
+
+def i32(v):
+    return struct.pack(">I", (int(v) - 0x80000000) & 0xFFFFFFFF)
+
+
+def u64(v):
+    return struct.pack(">Q", int(v) & 0xFFFFFFFFFFFFFFFF)
+
+
+def gm(t, body=b""):
+    return bytes([(t + 0x80) & 0xFF]) + body
+
+
+def hello_body(roster=1, name=b""):
+    """Corpo do tipo 2 (host hello) na ordem EXATA dos leitores de 0x8ec298:
+       i16, str, i16, i8, i8, i8, u16, 4 bool, i8, bool, u64, u16 [bool [record]]"""
+    b = b""
+    b += i16(0)                     # [ebp-0x10] (ignorado pelo handler)
+    b += i32(len(name)) + name      # conn+0x19  (nome do host, max 0x80)
+    b += i16(0)                     # [ebp-0x14] (ignorado)
+    b += i8(0)                      # conn+0xa0
+    b += i8(0)                      # conn+0x220
+    b += i8(0)                      # conn+0xa8
+    b += u16(0)                     # conn+0xac
+    b += bytes([0, 0, 0, 0])        # conn+0xb8/+0xb0/+0xb1/+0xb2 (bools)
+    b += i8(0)                      # conn+0xb4
+    b += bytes([0])                 # conn+0xb9 (bool)
+    b += b""                        # 0x8e5690: 2x (u16 + bool) = bloco de mapa
+    b += u16(0) + bytes([0])
+    b += u16(0) + bytes([0])
+    b += u64(0)                     # [ebp-0x24] (guid do host)
+    b += u16(roster)                # conn+0x218 (nº de roster elements)
+    b += bytes([0])                 # bool opcional: só lido se vt[0x1c]() > 0
+    return b
+
+
+def accept(sid_):
+    if accept_mode == "old":
+        # o accept provado do R83 (7 B): wire 0x82 A0 05 00 00 00 00
+        return bytes([0x82, 0xA0, 0x05, 0x00, 0x00, 0x00, 0x00])
+    return gm(2, hello_body(accept_roster))
+
+
+def hx(data, n=48):
+    return " ".join("%02x" % b for b in data[:n]) + (" ..." if len(data) > n else "")
+
+
+# ------------------------------------------------------------------ server ----
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+s.bind(("0.0.0.0", port))
+s.settimeout(0.2)
+t0 = time.time()
+n = 0
+accepted = 0
+peer = None
+ports = set()
+sched = []
+probes_done = False
+acc = accept(sid)
+print("listening udp/%d secs=%.0f sid=0x%02x accept=%s(%d B) script=%d probes=%d"
+      % (port, secs, sid, accept_mode, len(acc), len(script), len(probes)), flush=True)
+print("  ACCEPT %s" % hx(acc), flush=True)
+for d, t, h in script:
+    print("  SCRIPT +%.1fs type=%d %d B %s" % (d, t, len(h) + 1, hx(gm(t, h))), flush=True)
+
+while time.time() - t0 < secs:
+    try:
+        data, addr = s.recvfrom(4096)
+    except socket.timeout:
+        data = None
+    if data is not None:
+        n += 1
+        typ = data[0] & 0x0F if data else -1
+        print("RX #%d from %s:%d len=%d low-nibble=%d t=+%.1fs | %s"
+              % (n, addr[0], addr[1], len(data), typ, time.time() - t0, hx(data)), flush=True)
+        with open("/tmp/%s_dgram_%d.bin" % (tag, n), "wb") as f:
+            f.write(data)
+        if peer is None:
+            peer = addr
+        ports.add(addr)
+        if npp_auto and peer is not None and addr != peer:
+            c = npp_class(data)
+            print("  [nppauto] datagrama do NetClient %s:%d len=%d classe=%d"
+                  % (addr[0], addr[1], len(data), c), flush=True)
+            if c == 1:
+                sched.append((time.time() + 0.05, npp_chal, "NPP CHALLENGE(auto)", addr))
+            elif c >= 2:
+                acc2 = npp_accept(npp_accept_val)
+                sched.append((time.time() + 0.05, acc2, "NPP ACCEPT(auto)", addr))
+                print("  [nppauto] ACCEPT %d B %s" % (len(acc2), hx(acc2)), flush=True)
+        if accepted < send_accept and ((data[0] & 0x0F) == 1 or n >= 2):
+            accepted += 1
+            when = time.time() + (accept_delay if accepted == 1 else 0.0)
+            sched.append((when, acc, "ACCEPT", peer))
+            print("  -> ACCEPT agendado (t=+%.1fs)" % (when - t0), flush=True)
+            if accepted == 1:
+                for d, t, h in script:
+                    sched.append((time.time() + d, gm(t, h), "GM type=%d" % t, peer))
+                if npp_send and npp_chal:
+                    # dst=None -> resolvido no envio: TODAS as portas != a do transporte
+                    for d in npp_times:
+                        sched.append((time.time() + d, npp_chal, "NPP CHALLENGE", None))
+                    for k in range(1, 4):
+                        sched.append((time.time() + npp_times[0] + 2.5 * k, npp_chal,
+                                      "NPP CHALLENGE(retry)", None))
+        elif accepted < send_accept:
+            print("  (aceita no proximo datagrama)", flush=True)
+    now = time.time()
+    for item in sorted(sched, key=lambda x: x[0]):
+        when, h, what, dst = item
+        if now >= when:
+            sched.remove(item)
+            if peer is None:
+                continue
+            alvos = [dst] if dst is not None else [pa for pa in ports if pa != peer]
+            for pa in alvos:
+                s.sendto(h, pa)
+                print("  -> %s %d B -> %s:%d t=+%.1fs | %s"
+                      % (what, len(h), pa[0], pa[1], time.time() - t0, hx(h)), flush=True)
+print("total %d datagram(s), accept enviado %d" % (n, accepted), flush=True)

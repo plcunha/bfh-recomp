@@ -1,0 +1,36 @@
+== CLK0
+[ivsvc] resumo adv=2200 svc=2200 vis=2200 fire=4 fire_sem_fn=0 ascall=4 | setint=1 clrint=0 upd=3 state=3 err=3 complete=6 aslog=56
+[dttrace] sum: n=2000 sum=1.1682 avg=0.000584086 min=0.000010000 max=1.000000000
+  [stats] present=2220 draws=24412 settex ok=53259
+faults: 627
+Done: 0
+CharSel: 0
+[gl] present=2220 draws_avg=0.0 frame_ms_avg=39.89 (25.1 fps) readback_ms=6.73
+
+== CLK1
+[ivsvc] resumo adv=1600 svc=1600 vis=1600 fire=1598 fire_sem_fn=0 ascall=1598 | setint=2 clrint=0 upd=31 state=31 err=31 complete=60 aslog=307
+[dttrace] sum: n=1000 sum=63.3813 avg=0.063381317 min=0.008092000 max=1.000000000
+  [stats] present=1740 draws=38106 settex ok=10013
+faults: 657
+Done: 1
+CharSel: 4
+[gl] present=1740 draws_avg=0.0 frame_ms_avg=99.00 (10.1 fps) readback_ms=19.76
+
+== CLK2
+[ivsvc] resumo adv=3200 svc=3200 vis=3200 fire=3198 fire_sem_fn=0 ascall=3198 | setint=2 clrint=0 upd=32 state=32 err=32 complete=62 aslog=308
+[dttrace] sum: n=3000 sum=208.4314 avg=0.069477143 min=0.011291000 max=1.000000000
+  [stats] present=3240 draws=93580 settex ok=25305
+faults: 1049
+Done: 1
+CharSel: 4
+[gl] present=3240 draws_avg=0.0 frame_ms_avg=83.43 (12.0 fps) readback_ms=7.99
+
+== CLK3
+[ivsvc] resumo adv=1000 svc=1000 vis=1000 fire=1000 fire_sem_fn=0 ascall=1000 | setint=1 clrint=0 upd=24 state=24 err=24 complete=47 aslog=162
+[dttrace] sum: n=1000 sum=65.2434 avg=0.065243387 min=0.008342000 max=1.000000000
+  [stats] present=1020 draws=24393 settex ok=64738
+faults: 394
+Done: 1
+CharSel: 4
+[gl] present=1020 draws_avg=0.0 frame_ms_avg=87.45 (11.4 fps) readback_ms=9.48
+

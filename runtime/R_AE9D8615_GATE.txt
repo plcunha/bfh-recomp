@@ -1,0 +1,54 @@
+GATE t_ae9d8615 — medido com /tmp/bfh-chain3 (e5bfa32addc8c39d30bda27303b552c8),
+/tmp/bfh-chain4 (8264f2b1ab83de3e83a91e4cba6e865f), /tmp/bfh-chain5 (977e653c21b61979468901480ba6b369),
+/tmp/bfh-chain6 (2fbaf13ec9b2a6362cf2dc64e253368f). Rodadas R8926A/C/D/E/F/G via PCO_gate.sh
+(flock /tmp/bfh_run.lock, 1 writer), NETOPIMPL_TXN=9, MAPA=4 MAPB=4, CGLSRV=1, SCRIPT no servidor,
+mkdir -p GLDUMPDIR, md5 por frame, host faults reportados.
+python/bf2/__init__.py = 612c22961dcc64fd13ed129175d6c4f7 (INTACTO). 0x86012c NAO patchado.
+
+(a) [census] xform V/P/W != 0 com draws > 100 e PNG fora da lista ..................... NAO
+    [census] present 1040: draws=11 shader=0 ff=11 ui=10 tris=332 | xform V=0 P=0 W=0
+    PNGs: 400/900 = 1cfe5fedfdc973ec464a528e0207898d (carregamento)
+          1400/2000 = e4f663df9122903e8215596b3693e8da (carregamento)
+    O cliente morre (rc=139) ou congela (rc=124) na cauda do carregamento do nivel, antes de
+    qualquer frame do mundo. Nenhuma rodada produziu frame novo.
+
+(b) FALLBACK com o endereco exato que falta ......................................... SIM
+    A cadeia do possess esta COMPLETA e MEDIDA (R8926F/R8926G):
+      0x591a6c  Game->vt[0x0c](id=0x1d4c2)  = QueryInterface; GameServer 0x4f0345 ACEITA 0x1d4c1 e
+                REJEITA 0x1d4c2 (-> 0); GameClient 0x4f4a00 ACEITA 0x1d4c2 -> this+0xa8
+      0x591a7e  o1->vt[0x20]() = 0x4f075c = `mov eax,[ecx+0x18]` com o1=GameClient+0xa8
+                => ebx = *(GameClient+0xc0)
+      MEDIDO:   Game[0x116e390]=0x1cc5f190 vt=0x00d6fb64 (GameClient)
+                *(GameClient+0xc0)=0x1cda7f90 vt=0x00de7f6c = dice::hfe::ClientConnection
+      0x591af0  ebx->vt[0x18](player) = 0x00699253 = ClientConnection::setControlObject:
+                  [conn+8]=player; [conn+0x24]->0x6b2ee5 (PlayerActionManager);
+                  [conn+0x2c]->0x69f0e1 (GhostManager)
+    EXECUTADO em R8926G (createPlayer real 0x4f5493 + setLocalPlayer 0x4f5290 + possess):
+      [fp] createPlayer -> player=0x2a6597a0 vt=0x00df363c (hfe::Player!)
+      [ps] possess(0x00699253)(this=0x1cda7f90, player=0x2a6597a0) -> eax=0x2a6597a0
+      [ch] scan Player=2, PlayerControlObject=17, CameraTemplate=1, Camera=7  [pos-possess]
+
+(c) O COMANDO/PONTO que dispara a recursao ........................................... SIM (ponto medido)
+    [line] #200626 ... "animationTrigger.addBundle flag_idle" -> eax=0   <-- ULTIMA linha executada
+    = ultima linha de Objects/Common/flags/AnimationSystem.inc (445 B). O proximo comando (retorno
+    do include / .tweak pai) nunca e despachado. Repro: R8926D e R8926E param no MESMO #200626
+    (rc=124); R8926C morre com rc=139 (38320 host faults).
+    0x839d22 (a funcao da recursao) tem 4 call sites: 0x809aef/0x809e2b em 0x809727 e
+    0x80c6fa/0x80ca64 em 0x80c2c1 = Console::loadScript -> push/pop do escopo de script.
+
+PREMISSA CORRIGIDA: as 17 criacoes de PlayerControlObject NAO vem das linhas Object.create do
+GamePlayObjects.con (essas ja rodam e criam ObjectSpawner=42/SpawnPoint=63/ControlPoint=6).
+Elas acontecem DEPOIS de GameLogicSettings.con (+ScoreManagerSettings.con -> 0, arquivo ausente),
+na fase de instanciacao do startLevel, e TODAS as 17 sao destruidas na sequencia
+(ctorWrap 0x702130 #1..#17) com [this]=0x00e9d934 = dice::hfe::world::IObject mantendo
++0x194=0x00e06254: sao PCOs convertidos para IObject e liberados, nao entidades do mundo.
+Layout RTTI: 0xe06854=PlayerControlObjectTemplate, 0xe06444=PlayerControlObject,
+0xe06254=IPlayerControlObject, 0xe9d934=IObject. Em BFH veiculo = PlayerControlObject
+(2378 `ObjectTemplate.create PlayerControlObject` nos .con).
+
+RESSALVAS: (1) a injecao de createPlayer+possess na 17a criacao e intrusiva e derruba o cliente
+depois (rc=139, guest eip=0x701420cb, RendDX9); (2) o `world` passado ao createPlayer
+(0x0000c3ea, lido de [0xe995a8]) esta errado; (3) SCOPEDBG nao dispara porque 0x80904d e chamado
+DIRETO — para medir a recursao e preciso renomear o simbolo no .o (padrao LINEDBG/objcopy).
+
+host faults: R8926C 38320 / R8926D 6418 / R8926E n/d (rc=124) / R8926G 14726; baseline ~500-1500.

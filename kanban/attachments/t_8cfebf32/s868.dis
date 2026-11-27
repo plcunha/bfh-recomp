@@ -1,0 +1,81 @@
+0000: ConstantPool     +48 strings
+02c8: Push             "_global"
+02cd: GetVariable      
+02ce: Push             "dice"
+02d3: GetMember        
+02d4: Not              
+02d5: Not              
+02d6: If               ->731
+02db: Push             "_global"
+02e0: GetVariable      
+02e1: Push             "dice" 0 "Object"
+02f1: NewObject        
+02f2: SetMember        
+02f3: Pop              
+02f4: Push             "_global"
+02f9: GetVariable      
+02fa: Push             "dice"
+02ff: GetMember        
+0300: Push             "holders"
+0305: GetMember        
+0306: Not              
+0307: Not              
+0308: If               ->781
+030d: Push             "_global"
+0312: GetVariable      
+0313: Push             "dice"
+0318: GetMember        
+0319: Push             "holders" 0 "Object"
+0329: NewObject        
+032a: SetMember        
+032b: Pop              
+032c: Push             "_global"
+0331: GetVariable      
+0332: Push             "dice"
+0337: GetMember        
+0338: Push             "holders"
+033d: GetMember        
+033e: Push             "West"
+0343: GetMember        
+0344: Not              
+0345: Not              
+0346: If               ->843
+034b: Push             "_global"
+0350: GetVariable      
+0351: Push             "dice"
+0356: GetMember        
+0357: Push             "holders"
+035c: GetMember        
+035d: Push             "West" 0 "Object"
+036d: NewObject        
+036e: SetMember        
+036f: Pop              
+0370: Push             "_global"
+0375: GetVariable      
+0376: Push             "dice"
+037b: GetMember        
+037c: Push             "holders"
+0381: GetMember        
+0382: Push             "West"
+0387: GetMember        
+0388: Push             "StartupFlow"
+038d: GetMember        
+038e: Not              
+038f: Not              
+0390: If               ->917
+0395: Push             "dice"
+039a: GetVariable      
+039b: Push             "holders"
+03a0: GetMember        
+03a1: Push             "West"
+03a6: GetMember        
+03a7: Push             "StartupFlow"
+03ac: DefineFunction   (0) code=0
+03b4: StoreRegister    r1
+03b7: op01             ?DESYNC?
+0393: op1e             ?DESYNC?
+0349: CloneSprite      
+034a: End              ?DESYNC?
+030b: op1e             ?DESYNC?
+02d9: ToInteger        
+02da: End              ?DESYNC?

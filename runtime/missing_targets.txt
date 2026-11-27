@@ -1,0 +1,208 @@
+# Alvos de call/jmp indireto que o lift NÃO tem (medidos com MISSFILE=<arquivo>
+# numa rodada do runtime, um "<alvo> <topo da pilha>" por linha).
+#
+# Por que existem: bfheroes.exe não tem seção .reloc (o diretório de relocação
+# foi zerado), então tools/reloc2.py escreve out/relocs.txt vazio e o genall
+# nunca vê os ponteiros de vtable em .rdata/.data.  Toda função alcançada SÓ
+# por vtable fica fora de gen/all2 e o dispatcher engole o call (deixando os
+# argumentos na pilha).  build_f3d.sh roda tools/lift_missing.py nesta lista e
+# o resultado (sub_missing.c) é registrado em g_dtab por missing_install().
+#
+# AUDITORIA: auditoria_missing.txt (por que cada endereço está aqui).
+#
+# Os 3 [missing] que já existiam na r21 NÃO estão aqui de propósito
+# (0x00949b5c, 0x0040100a, 0x00b00001): são o baseline do gate.
+0x4b8dfc     # slot 0xd59624: bool GetX() deste+0x324/0x325, chamado de 0x7018cba6 (RendDX9)
+#
+# --- t_1842e036 (R30): os 6 alvos medidos depois de Crypt*/WinHttp ------------
+# Os dois THUNKS de ILT não estão aqui: 0x008ab8af e 0x008fa816 são o corpo
+# `ff 25 14 93 2b 01` (jmp *0x12b9314 = KERNEL32!GetTickCount).  O dispatcher
+# agora reconhece um alvo cujo corpo é `ff 25 <slot>` com o slot ligado ao HLE e
+# re-despacha no valor do slot -- exatamente o corpo que o lift emitiria para
+# essa instrução, sem duplicar win32_call (dispatch.c, bloco "[thunk]").
+# Os quatro abaixo são FUNÇÕES reais (verificado nos bytes: 0x004067a3 começa
+# depois de um thunk `ff 25`; 0x008cb547/0x008f8b6c/0x008fe511 depois de um
+# `ret`), cada uma com epílogo próprio `ret`/`ret 4`:
+0x4067a3     # push ebx; push esi; mov ebx,edx; cmp ebx,3 -- 13 blocos, `ret`   (de 0x0080a4af)
+0x8cb547     # mov eax,ecx; dec dword [eax] -- 5 blocos, `ret 4`               (de 0x008f8c3f)
+0x8f8b6c     # push ebp; lea ebp,-0x74(esp); sub esp,0xa4 -- 19 blocos, `ret 4` (de 0x008c9718)
+0x8fe511     # push ebx; push esi; xor ebx,ebx -- 3 blocos, `ret 4`            (de 0x008fb38f)
+# Os oito abaixo são os accessors minúsculos que o corpo de 0x8f8b6c chama
+# (`mov eax,[ecx+0x48]; ret`, `lea eax,[ecx+8]; ret`, ...).  Sem eles o link
+# deixava o símbolo indefinido e a chamada caía num slot .plt.sec ZERADO --
+# medido no gate R30: SIGSEGV addr=0 com a pilha em sub_008cb50d (chamado de
+# 0x008f8cb1 dentro de sub_008f8b6c).  Cada um é função real (epílogo ret/ret 4).
+0x8cb4d2     # xor eax,eax; cmp [ecx],eax; je; mov eax,[ecx+4]; add eax,4; ret
+0x8cb50d     # ret (entrada nua, usada como tail)
+0x8cb50e     # mov eax,[ecx]; ret
+0x8cb511     # mov eax,[esp+4]; rep movsd 6 dwords deste+0x18; ret 4
+0x8cb526     # mov eax,[ecx+4]; ret
+0x8cb52a     # lea eax,[ecx+8]; ret
+0x8cb52e     # mov eax,[esp+4]; rep movsd 6 dwords deste+0x30; ret 4
+0x8cb543     # mov eax,[ecx+0x48]; ret
+# --- segunda medição da R30 (o run que passou do winsock): mais três alvos no
+# mesmo cluster, todos alcançados de dentro de 0x8f9xxx e todos com epílogo
+# próprio (contagem tirada do próprio corpo liftado: `ret 4`, `ret 0xc`, `ret 4`;
+# o byte anterior a cada um é o fim da função de antes, c2/5d/c2):
+0x8f75aa     # mov eax,[esp+4]; mov eax,[eax+0x1c]; and eax,0xffffff -- ret 4   (de 0x008f9511)
+0x8f7702     # mov eax,[esp+4]; mov eax,[eax+0x24]; and eax,0xffffff -- ret 0xc (de 0x008f9152)
+0x8f772e     # xor al,al -- ret 4                                            (de 0x008f9561)
+# --- t_cd63d679 (R39): o caminho que o CLIQUE abriu (NuLoginPersona -> Theater
+# 18275) chama quatro stubs/vthunks minúsculos que só existem por ponteiro de
+# vtable, então o lift não os tem e o call era engolido deixando 4 bytes de
+# argumento na pilha por chamada (o cliente morria com SIGSEGV logo depois do
+# CONN do Theater).  Todos verificados nos bytes do exe:
+0x8f9ecd     # xor eax,eax; cmp [esp+8],al; je; mov eax,0x40000000; ret 0xc  (de 0x008f9152)
+0x8f7501     # xor al,al; ret 4                                            (de 0x008f9525)
+0x8f750b     # xor al,al; ret 4                                            (de 0x008f8df3)
+0x8fc0b0     # mov eax,[ecx]; jmp *0x10(eax) -- thunk de vtable              (de 0x008caaac)
+0x8f9edd     # xor al,al; ret 4 -- irmao do 0x8f9ecd, medido em 0x008f9561 na mesma rodada
+0x8b183e     # mov eax,[ecx+4]; test; je; add eax,0x84; ret -- accessor (de 0x008d9789)
+# --- t_f8aa0482 (R41, boot do servidor dedicado `+dedicated 1`): os dois únicos
+# alvos ausentes medidos numa rodada inteira (MISSFILE=/tmp/miss_ded.txt, 2
+# linhas).  Ambos são entradas de função limpas (o byte anterior é ret/ret N):
+# sem eles o call é engolido e os argumentos ficam na pilha.
+0x8b9950     # mov ecx,[ecx+0x1e8]; test; je; jmp 0x8b9929; xor al,al; ret   (de 0x0066ef75)
+0x8f97b8     # xor eax,eax; push esi; mov esi,ecx; clear +0x0c/+0x14; ret     (de 0x008c8df3)
+#
+# --- t_a606f1f3 (R53): o gamemode chega ao `game`/`game.scoringCommon` e para
+# num tail dispatch para 0x0049155b, cujo pai 0x004916d3 não está no lift.
+# Medido: "[missing] tail dispatch a 0x0049155b (dentro do .text, FORA do lift):
+# sem retorno na pilha (esp=0x05fee5e0, topo=0x7085b525)".  O topo (dice_py
+# 0x7085b525) é o `host` module: o call vem do Python para uma função do exe.
+0x4916d3     # pai do tail dispatch; o alvo 0x49155b é bloco dele
+0x49155b     # o próprio alvo do tail dispatch
+# --- t_fc8f4cc3 (R54): `host.rcon_invoke` (0x00490f74) existe só como entrada da
+# tabela de métodos do modulo `host` (PyMethodDef em 0x10fbcf8), então não está
+# no lift: o PyCFunction_Call de dice_py faz tail dispatch e o dispatcher
+# engolia.  Medido no fim do init_module:
+#   [missing] tail dispatch a 0x00490f74 (…, topo=0x7085b525)
+#   PROBE: rcon_invoke EXC error return without exception set
+# É a porta pelo nome para o console do engine (Console::exec em 0x4947ba):
+# com ela o Python passa a poder pedir hostServer(map,gamemode).
+0x490f74     # PyCFunction host.rcon_invoke(const char*) -> Console::exec
+# --- t_99a31d03 (R55): o CORPO do Console::exec nunca foi liftado.  0x490f74
+# (rcon_invoke, acrescentado no R54) CHAMA 0x4947ba, mas o lift_missing só liftou
+# o pai: o filho ficou como símbolo indefinido, o link
+# (--unresolved-symbols=ignore-all) o mandou para um slot .plt.sec ZERADO e a
+# chamada virou no-op com eax=0.  Efeito medido: `host.rcon_invoke` devolve
+# "RCON command not allowed" para TODO comando e **nenhuma** comparação de
+# string acontece (com CMPDBG=1 não há um único `??$?8` com retorno em 0x49xxxx),
+# ou seja: o mapa de comandos nunca foi consultado -- não estava vazio.
+0x4947ba     # Console::exec(const std::string&) -- this=0x117657c
+# --- t_a57c9794 (R63): o "tick" de frame que 0x864b0a dispara a cada N segundos.
+# Medido no gate R63 (com o startLevel agora devolvendo 1):
+#   [missing] chamada indireta a 0x0050fdd4 ... feita de 0x00864b66
+# 0x50fdd4 = sub_0050fdd4 (0x50fdd4..0x50ff4d, prolog /GS+SEH proprio): lê
+# [0x115ca84], [0x116e390], [0x11e2418], chama 0x406c04/0x4bc8b7/0x46659c e
+# monta strings ("GameModes/<mode>/<16>/") - é o passo por frame do servidor.
+# O dispatcher engole o call e os argumentos ficam na pilha do chamador, o que
+# desloca o epílogo de quem chamou 0x864b0a e deixa registradores callee-saved
+# com lixo (medido: esi=0xffffffff em Game::loadLevel 0x4e9339 depois de
+# 0x4e931c `call 0x4e4f3c`, SIGSEGV em g_mem+0x100000000).
+0x50fdd4     # tick por frame do servidor (de 0x864b66, dentro de 0x864b0a)
+# --- t_1bbb0b32 (R68): as DUAS factories do modulo "Game" que o registry de
+# modulos (0x008606df -> vt+0x40, chamado do proprio 0x408d3b) invoca ao criar
+# o objeto de jogo.  Nenhuma das duas tem corpo no lift (fntab.c nao as lista),
+# entao o call indireto era ENGOLIDO e o dest do Key ficava com lixo/0 --
+# medido com GTRACE: `0x44ea9a: corpo indisponivel (nem exe nem modulo), call
+# engolido`, [0x116e390]=0x05feea01 e 0x408d3b saindo em al=0 SEM chegar ao
+# join.  0x44ea40 = dice.bf.gameServer (new 0x208 + ctor 0x4e97e4); 0x44ea9a =
+# dice.bf.gameClient (new 0x178 + ctor 0x4f0ee5).  Ambas: `(arg ecx, edx) ->
+# objeto->vt+0xc(arg)`, com delete em falha.
+0x44ea40     # factory dice.bf.gameServer (registry id 0x1d8aa)
+0x44ea9a     # factory dice.bf.gameClient (registry id 0x1d8ab) -- o join
+
+# --- t_f2ad6cc9: a THREAD do NetClient (CreateThread em 0x82c48b passa arg=NetClient)
+# e o pump de pacotes do lado cliente. Nunca entrou no lift porque nenhum call/jmp
+# referencia 0x82c2b9 (o endereco so existe como imediato empilhado antes do
+# CreateThread); o dispatcher engolia o start e a thread morria em eax=0 na 1a
+# instrucao. Liftada com JTSWITCH=1 (52 insns, 7 blocos).
+0x82c2b9     # push 0x10; mov eax,0xc5c33d; call __SEH_prolog4(0x8adf27) -- loop do NetClient
+
+# --- t_f1923052 (R76): o ramo de CLIENTE do init da conexao B[2] agora roda
+# (estado 6, params copiado, sockets=1) e morre em dois alvos que so existem
+# como slot de vtable -- medidos em 0x8ec972 e 0x8ecc7e dentro de 0x8ec8ce:
+#   0x8b7bdc = driver->vt[0x24]()->vt[0x44]()   (limite/porta do driver)
+#   0x8e9ee9 = [obj+8]->vt[0x6c]()              (o passo que manda o connect)
+0x8b7bdc     # t_f1923052: driver->vt[0x24]->vt[0x44]
+0x8e9ee9     # t_f1923052: obj+8 vt[0x6c]
+
+# --- t_f1923052 (R76): a jump table de 0x8c2306 (`jmp dword ptr
+# [edx*4+0x8c23aa]`, tabela em .text) tem 8 cases que NAO sao blocos do shard
+# (liftado sem JTSWITCH=1); re-liftar a funcao inteira mudou o baseline (SIGSEGV
+# no teardown), entao os cases entram como alvos proprios.  O epilogo de cada
+# case (`pop edi/esi/ebx/ebp; ret 0x14`) casa com os pushes que 0x8c2306 ja fez
+# antes do jmp, entao um corpo liftado a partir do case e correto.
+0x8c2339     # t_f1923052: 0x8c2306 case 7 (4 bytes)
+0x8c2345     # t_f1923052: case 6
+0x8c2351     # t_f1923052: case 5
+0x8c235d     # t_f1923052: case 4
+0x8c2366     # t_f1923052: case 3
+0x8c2378     # t_f1923052: case 2
+0x8c238a     # t_f1923052: case 1 <<< o que o init da conexao B[2] usa
+0x8c239a     # t_f1923052: case 0
+#
+# --- card t_ae6813ae (R86): o registro de player do handshake GM ------------
+# 0x8fec81 e' chamada INDIRETA (de 0x8d5437, retorno 0x8d543a) no meio da
+# decodificacao do registro de player: medido no R86A, `[missing] chamada
+# indireta a 0x008fec81 ... feita de 0x008d543a` logo depois de
+# "GM: Received roster element."  O dispatcher engolia o call com 0/1 argumento
+# na pilha, o que desalinhava o esp do decodificador e fazia o stream virar lixo
+# (enxurrada de "Dropped packet because of invalid packet type" no R85D).
+0x8fec81     # t_ae6813ae: valida/limpa o registro (cmp [ecx+0x55/0x76/0x97]) ANTES do vt[8]
+#
+# --- card t_ae6813ae (R89): os slots da vtable do PLAYER --------------------
+# Medido no R89A: com o pool de players inicializado (bloco de mapa do hello
+# != 0) o tipo 3 le o registro com 0x90aa1d e o handler chama
+# `[player]->vt[8]` = 0x90a5a1, que NAO esta no lift -> `[missing] chamada
+# indireta a 0x0090a5a1 ... feita de 0x008ebd04`.  Sao os 9 slots da vtable
+# 0xe961e0/0xe961d4 (player: +0 e +4) que o handler do roster exercita.
+0x90a595     # t_ae6813ae: vt[4]  mov eax,[ecx+0xc]
+0x90a599     # t_ae6813ae: vt[8]  ajuste de this (+0x1c) -> [eax+4]
+0x90a5a1     # t_ae6813ae: vt[8] do player (0x8ebd04) -> objeto em +0x1c
+0x90a5a9     # t_ae6813ae: vt[0xc] mov eax,[ecx+0x10]
+0x90a5ad     # t_ae6813ae: vt[0x10] mov eax,[ecx+0x14]
+0x90a5b1     # t_ae6813ae: vt[0x18] eax/edx = [ecx+0x20]/[ecx+0x24]
+0x90a5b8     # t_ae6813ae: vt[0x20] mov eax,[ecx+0x34]
+0x90a612     # t_ae6813ae: vtable secundaria 0xe961d4 slot 0 (sub ecx,4; jmp)
+0x90aa1d     # t_ae6813ae: O DESERIALIZADOR do registro de player (vt[8] de 0xe961d4)
+
+# --- t_51ab1fc5 (R98): os DOIS alvos que o laco de frame do engine chama por
+# vtable e que o lift NAO tem -- medidos com MISSFILE (R98D_miss.txt), 1x por
+# volta, logo depois do join:
+#   0x004f0dfa  <- chamado de 0x00412b58  (predicado: [0x115ca84]+0xf8 != 0 e
+#                  +0x10 != 0 -> "partida em andamento"?)
+#   0x004f3073  <- chamado de 0x0040fe28  (push 0x78 + SEH: update da maquina de
+#                  estados do GameClient, grava em +0xfd do objeto)
+# Enquanto nao estao no lift, o dispatcher engole o call e os argumentos ficam
+# na pilha: o estado do jogo nunca avanca e o cliente fica na tela de load.
+0x4f0dfa     # frame loop 0x412b58: predicado de estado do jogo
+0x4f3073     # frame loop 0x40fe28: update da maquina de estados do GameClient
+
+# --- t_6473688a (R319): o caminho de MUNDO do laco de frame (VIEWNULL=1, com
+# [0x115cdc8]=0) chega no ClientGameLogic e o dispatcher engole dois alvos que o
+# lift nao tem.  Medido: "[missing] tail dispatch a 0x00945dbf ... topo=0x70053a58"
+# (chamado de dentro de RendDX9) e "[missing] chamada indireta a 0x0094cdfb
+# feita de 0x008121c6", seguidos de 285 host faults e o fim dos presents.
+#   0x945dbf  metodo do ClientGameLogic (esi=this): `if ([0x115cdc8]) return;
+#             if (!GameClient) return; if (!ClientGameLogic) return;
+#             PlayerManager->vt+0x30(); if (![this+0x428]) return;
+#             if (![this+0xb8]) return; return [this+0xb8]->vt+0x48();`
+#             -- e' o passo que decide/cria a view do jogo.
+#   0x945e1f  irmao do anterior (anexa a view do player): usa [this+0xc4],
+#             [this+0xec], PlayerManager::getLocalPlayer e
+#             ClientGameLogic[0x116f628]->vt+0x60(player, indice).
+#   0x94cdfb  ClientGameLogic::update (grande: usa [0x12a1d68], [esi+0x138],
+#             [esi+0x82]), alcancado por vtable de 0x008121c6.
+0x945dbf     # t_6473688a: decide/cria a view do jogo quando nao ha view de UI
+0x945e1f     # t_6473688a: anexa o local player a view (vt+0x60 do ClientGameLogic)
+0x94cdfb     # t_6473688a: ClientGameLogic::update (chamado de 0x008121c6)
+# t_6473688a (R319G): com o caminho de mundo ligado (VIEWNULL=1) o begin-frame do
+# renderer chama este metodo por vtable (de 0x00948ec7) e o dispatcher engole --
+# argumentos ficam na pilha e o frame seguinte morre com execucao em 0x20000000
+# (leram 0xCCCCCCCC de um campo nao inicializado).  O corpo nos bytes:
+#   xor eax,eax; cmp byte [ecx+0x48],al; jne +; cmp [ecx+0x49]; jne +;
+#   cmp [ecx+0x4a]; jne +; cmp [ecx+0x4b]; je -> ret 0/1   (`ret`)
+0x949b5c     # t_6473688a: metodo do objeto de view (bytes +0x48..+0x4b), de 0x00948ec7
+0x9d14bd     # t_60081e67: call indireto engolido de 0x0049a4e7 (hud/ingame); deixava os args na pilha

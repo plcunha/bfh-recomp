@@ -1,0 +1,34 @@
+======================================================================
+FUNC 0x008b717c
+======================================================================
+/* ===== sub_008b717c  (11 insns, 3 blocks) ===== */
+void sub_008b717c(CPU *restrict c) {
+    goto L_008b717c;
+L_008b717c:; /* --- block --- */
+    /* 008b717c  push 0xc */
+    PUSH32(0xcu);
+    /* 008b717e  call 0x8cbd8e */
+    PUSH32(0x8b7183u); sub_008cbd8e(c);
+    /* 008b7183  pop ecx */
+    { uint32_t _t; POP32(_t); c->ecx = (uint32_t)(_t); }
+    /* 008b7184  test eax, eax */
+    { uint32_t _r=c->eax & c->eax; FLAGS_LOG_M(_r,32,0x3fu); }
+    /* 008b7186  je 0x8b7194 */
+    if(CC_E) goto L_008b7194;
+    goto L_008b7188;
+L_008b7188:; /* --- block --- */
+    /* 008b7188  push dword ptr [esp + 4] */
+    PUSH32(MR32(c->esp+0x4u));
+    /* 008b718c  mov ecx, eax */
+    c->ecx = (uint32_t)(c->eax);
+    /* 008b718e  call 0x8b5e63 */
+    PUSH32(0x8b7193u); sub_008b5e63(c);
+    /* 008b7193  ret  */
+    POP32(c->eip); return;
+L_008b7194:; /* --- block --- */
+    /* 008b7194  xor eax, eax */
+    { uint32_t _r=(c->eax) ^ (c->eax); FLAGS_LOG_M(_r,32,0x3fu); c->eax = (uint32_t)(_r); }
+    /* 008b7196  ret  */
+    POP32(c->eip); return;
+}
+/* targets: 0x8b5e63, 0x8cbd8e */

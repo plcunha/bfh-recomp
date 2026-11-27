@@ -1,0 +1,72 @@
+# R282 GATE — saida crua (card t_daf65f29)
+
+## binario
+-rwxr-xr-x 1 root root 594707472 Nov 24 17:48 /tmp/bfh-sold
+
+## md5 por frame (R280A = gate puro, /tmp/match29)
+f3a177d8cddae706bdef22ede7c9df42  /tmp/match29/frame_0400.png
+2d4d5f56cc1234f73bfb83b6cf8d546a  /tmp/match29/frame_0820.png
+dc8d37e7958ed426bc3abdc4f47669ad  /tmp/match29/frame_0900.png
+dc8d37e7958ed426bc3abdc4f47669ad  /tmp/match29/frame_1400.png
+
+## md5 por frame (R281A = gate + SWFAPI/TXTT, /tmp/match29b)
+f3a177d8cddae706bdef22ede7c9df42  /tmp/match29b/frame_0400.png
+2d4d5f56cc1234f73bfb83b6cf8d546a  /tmp/match29b/frame_0820.png
+dc8d37e7958ed426bc3abdc4f47669ad  /tmp/match29b/frame_0900.png
+dc8d37e7958ed426bc3abdc4f47669ad  /tmp/match29b/frame_1400.png
+
+## census (R280A)
+  [census] present 400: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 820: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=234 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 900: draws=37 shader=0 ff=37 ui=28 lines=4 rt=0 tris=656 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 1400: draws=37 shader=0 ff=37 ui=28 lines=4 rt=0 tris=656 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+
+## popup / shutdown (R281A, TXTT=1: o trace do filme esta' no log)
+WEST_FE_NO_CREATED_SOLDIERS = 0
+popup_ok                    = 0
+PopupHandler.showPopup      = 1
+sub_004f2565 (frames)       = 2
+
+## o filme, em ordem (R281A)
+[txt] _vsnprintf site=0x7058754a len=28 "PopupHandler::popup_default.
+[txt] _vsnprintf site=0x7058754a len=41 "soldier should go to character selection.
+[txt] _vsnprintf site=0x7058754a len=35 " * * * * CuStomization done * * * .
+[txt] _vsnprintf site=0x7058754a len=22 "Number of soldiers: 1.
+[txt] _vsnprintf site=0x7058754a len=29 "Adding soldier name: POCHero.
+[txt] _vsnprintf site=0x7058754a len=39 "Soldier( mcSoldierEntry1 ) is selected.
+
+## stubs de soldado, valores (R281A)
+[swfret] isLoggedInSoldier -> 0 (0x00000000)
+[swfret] isLoggedInSoldier -> 0 (0x00000000)
+[swfret] isLoggedInSoldier -> 0 (0x00000000)
+[swfret] getSoldierCount -> 1 (0x00000001)
+[swfret] getSoldierCount -> 1 (0x00000001)
+[swfret] getSoldierName -> 0 (0x00000000)
+[swfret] getSoldierClass -> 0 (0x00000000)
+[swfret] getSoldierLevel -> 1 (0x00000001)
+
+## a correcao, medidа (R281A)
+[forcejoin] front end: 1 soldado(s) preservados no ClientInterface 139b8db0 -> 147ee500 (vetor 13a88ca0..13a88ca4)
+
+## A/B do campo (R277A AT=400 / R277B AT=900) — quem troca o ClientInterface
+[bkw] dispatch=0 backend=00000000 inner=00000000 vtable=00000000
+[bkw] dispatch=40 backend=1004b720 inner=139b8db0 vtable=00dd3c1c
+[bkw] dispatch=400 backend=1004b720 inner=147f0190 vtable=00dd3c1c
+--
+[bkw] dispatch=0 backend=00000000 inner=00000000 vtable=00000000
+[bkw] dispatch=40 backend=1004b720 inner=139b8db0 vtable=00dd3c1c
+[bkw] dispatch=900 backend=1004b720 inner=15875970 vtable=00dd3c1c
+
+## personas no fio (R280A)
+{TXN=NuGetPersonas, namespace=}
+{TXN=NuGetPersonas, personas.[]=1, personas.0=POCHero}
+
+## regressao FORCEJOIN_AT=900 (R283C)
+[forcejoin] front end: 1 soldado(s) preservados no ClientInterface 139b8db0 -> 15874ad0 (vetor 13ab31e0..13ab31e4)
+[swfret] getSoldierCount -> 1 (0x00000001)
+[swfret] getSoldierCount -> 1 (0x00000001)
+NO_CREATED=0
+2d4d5f56cc1234f73bfb83b6cf8d546a  /tmp/match29c2/frame_0820.png
+dc8d37e7958ed426bc3abdc4f47669ad  /tmp/match29c2/frame_0900.png
+dc8d37e7958ed426bc3abdc4f47669ad  /tmp/match29c2/frame_1400.png
+present 1920

@@ -1,0 +1,4 @@
+[heap] arena exhausted at 0x2eff18b0 (+65544): returning NULL
+[heap] arena exhausted at 0x2effac90 (+65544): returning NULL
+[heap] arena exhausted at 0x2efff620 (+65544): returning NULL
+[heap] arena exhausted at 0x2efff640 (+5383): returning NULL

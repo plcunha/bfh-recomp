@@ -1,0 +1,32 @@
+== [1.1] baseline SEM knob (só BFH_CMDLINE)  12:03:19
+   exit=0 SIGSEGV=0 missing=0 SettingsManager=35 vsprintf_s=367 netpump=0 netproto=0 guest_exit0=1
+== [1.2] baseline SEM knob (só BFH_CMDLINE)  12:04:05
+   exit=0 SIGSEGV=0 missing=0 SettingsManager=35 vsprintf_s=367 netpump=0 netproto=0 guest_exit0=1
+== [2] NETLISTEN=2 NETPUMP=1 NETPROTO=1  12:04:49
+   listener em 51s
+PASS 1 HELLO -> CHALLENGE  reply=110000955560bcfb11 cls=1 flags=1 challenge=0x955560bc sess=64273
+PASS 2 RESPONSE -> ACK(sess)  reply=400001fb11 cls=4 val=0xfb11 (sess 0xfb11)
+PASS 3 DATA -> ACK(seq)  reply=4000020042 val=0x0042
+PASS 4 HELLO repetido (peer novo) = mesma sessao/challenge  challenge b4221f56/b4221f56 sess 15723/15723
+PASS 5 challenge errado -> sem resposta  timeout (silencio)
+PASS 6 datagrama curto -> sem resposta  timeout (silencio)
+PASS 7 classe desconhecida -> sem resposta  timeout (silencio)
+PASS 8 tres peers, sessoes distintas  sessoes=[26076, 35729, 45365]
+PASS 8b ACK na porta certa para cada peer
+PASS 9 BYE fecha o peer (DATA sem ACK)  timeout (silencio)
+RESUMO: 10/10 PASS em 11.83 s
+VEREDITO: PROTOCOLO OK
+   --- fuzz
+fuzz: 600 datagramas aleatorios em 1.01 s
+fuzz: 3 respostas (algumas classes aleatorias batem em HELLO/RESPONSE)
+pos-fuzz HELLO #1 -> timeout
+pos-fuzz HELLO #2 -> 11000019abc6c8b8a1 cls=1 flags=1
+VEREDITO: VIVO E RESPONDENDO
+   --- rajada
+rajada: 200 HELLO (010001) -> 200 respostas (200 distintas) em 3.87 s
+   Recv-Q=0 SIGSEGV=0 tx=200
+   descartes=172 buffer_tx=1
+   hb: [netpump] hb t=150010746ms chamadas=200 busy=0 datagramas=0 respostas=0 peers=0 fila=0 proto=on estabelecidos=0 invalidos=0 evictados=0
+== [3] NETPUMP=1 NETPROTO=1 sem NETLISTEN  12:06:06
+   exit=0 netpump=1 recusa=1 SIGSEGV=0 missing=0
+== fim 12:06:48

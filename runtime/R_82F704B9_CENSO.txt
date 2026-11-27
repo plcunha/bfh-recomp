@@ -1,0 +1,65 @@
+=== GAME6 (estavel, FPGAME=4 FPCAM=1) ===
+[gm] == FPGAME level=4 ==
+[gm] Game[0x116e390]=0x00000000 vt=0x00000000 | ClassMgr[0x11df160]=0x1003ef10 vt=0x00e78eb4 | [0x11df15c]=0x1003f230 vt=0x00e76394 | [0x11df164]=0x10044ca0
+[gm] [0x116f628]=0x00000000 [0x116f62c]=0x00000000 | [0x1174d94]=0x01174a20 vt=0x00000000 | PM=0x100a7990 local=0x00000000
+[ch] scan ClientGameLogic vt=0x00d7278c = 0 (first=0x00000000) [pos-game]
+[ch] scan CameraTemplate vt=0x00e1e91c = 0 (first=0x00000000) [pos-game]
+[ch] scan Camera         vt=0x00e1eb3c = 0 (first=0x00000000) [pos-game]
+[ch] scan PCO            vt=0x00e06254 = 0 (first=0x00000000) [pos-game]
+[gm] creator 0x45284c(clientGameLogic, edx=0) -> 0x00000000 vt=0x00000000 (esperado 0xd7278c)
+[gm] descriptor CLIENTE (0x409093..0x4090d7): ids 0x1d4c0,0x1d8ab (0x1d8ab = variante cliente; 0x1d8aa = GameServer)
+[gm] descriptor: [0x1c]=0x0116e390 [0x20]=0x0001d4c0 [0x24]=0x0001d8ab [0x28]=0x00000002
+[gm] ClassMgr.vt[0x40](desc) -> eax=0x05feed01 | Game[0x116e390]=0x1c71df40 vt=0x00d6fb64
+[gm] Game.vt[0xc](0x1d4c2) -> 0x1c71dfe8 vt=0x00d6fca4
+[gm]   ->vt[0x20]() -> ebx=0x00000000 vt=0x00000000 possess[0x18]=0x00000000
+[gm] registerClasses(0x463ca6, cm=0x1003ef10) com frame proprio
+[gm] registerClasses -> eax=0x00000090
+[gm] ClassMgr.vt[0x30](0xc48b, 0x1d4c5, 0x0) -> 0x00000000 vt=0x00000000
+[gm] ClassMgr.vt[0x30](0x1d8ae, 0x1d4c5, 0x0) -> 0x1c722c70 vt=0x00d7278c
+[gm] getter 0x452f30(id=0x1d8ae) -> eax=0x1c724750 | [0x116f628]=0x1c724750 vt=0x00d7278c
+[gm] ClassMgr.vt[0x30](0xc48a, 0x1d4c5, 0x0) -> 0x00000000 vt=0x00000000
+[ch] scan ClientGameLogic vt=0x00d7278c = 2 (first=0x1c722c70) [pos-reg]
+[ch] scan CameraTemplate vt=0x00e1e91c = 0 (first=0x00000000) [pos-reg]
+[ch] scan Camera         vt=0x00e1eb3c = 0 (first=0x00000000) [pos-reg]
+[ch] scan PCO            vt=0x00e06254 = 0 (first=0x00000000) [pos-reg]
+[ch] scan ClientGameLogic vt=0x00d7278c = 2 (first=0x1c722c70) [pos-fpgame]
+[ch] scan CameraTemplate vt=0x00e1e91c = 0 (first=0x00000000) [pos-fpgame]
+[ch] scan Camera         vt=0x00e1eb3c = 0 (first=0x00000000) [pos-fpgame]
+[ch] scan PCO            vt=0x00e06254 = 0 (first=0x00000000) [pos-fpgame]
+[gm] ClassMgr.vt[0x30](0xc48a, 0x1d4c5, 0x0) -> 0x00000000 vt=0x00000000
+[gm] ClassMgr.vt[0x30](0xc48b, 0x1d4c5, 0x0) -> 0x00000000 vt=0x00000000
+[gm] ClassMgr.vt[0x30](0x1d8ae, 0x1d4c5, 0x0) -> 0x1c728ac0 vt=0x00d7278c
+[gm] startServer(0x408d3b) #1 this=0x1003ed50 a1=0x00000000 a2=0x00000000 ret=0x004947c0 | Game=0x1c71df40 ClassMgr=0x1003ef10 | [0x116f628]=0x1c724750 [0x116f62c]=0x00000000
+[gm] startServer -> eax=0x1004ad01 (al=1) | Game depois=0x1cc70610 vt=0x00d6fb64 | [0x116f628]=0x1cc70940 [0x116f62c]=0x00000000
+[ch] scan CameraTemplate vt=0x00e1e91c = 0 (first=0x00000000) [pos-player]
+[ch] scan Camera         vt=0x00e1eb3c = 0 (first=0x00000000) [pos-player]
+[ch] Game[0x116e390]=0x1cc70610 vt=0x00d6fb64 | reg[0x11df160]=0x1003ef10 | [0x11dc64c]=0x194d89f0 | PM[0x11fd0b4]=0x100a7990 [pm+0x6c]=0x1ced0e20
+[ch] Game vt[0xc]=0x004f4a00 (stub=0x008ae58a?) vt[0x18]=0x004f29fb vt[0x20]=0x0046d743
+[ch] Game.vt[0xc](0x1d4c2) -> 0x1cc706b8 vt=0x00d6fca4
+[ch]   ->vt[0x20]=0x004f075c
+[ch]   ->vt[0x20]() -> ebx=0x1cdb6840 vt=0x00de7f6c (possess vt[0x18]=0x00699253)
+[cm] CameraManager[0x116f62c]=0x00000000 vt=0x00000000 vt[0x38]=0x00000000 | localPlayer=0x1ced0e20
+
+=== census (ultimos) ===
+  [census] present 4480: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 4500: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 4520: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+
+=== host faults ===
+[faulttotal] 1000 host faults ate agora, 4 rip(s) distintos: 0x55b75c8b63c2 x1 0x55b74f1ce486 x997 0x55b7408fc394 x1 0x55b74fe23647 x1
+
+=== GAME8 process ===
+[gm] registerClasses(0x463ca6, cm=0x1003ef10) com frame proprio
+[gm] registerClasses -> eax=0x00000090
+[gm] ClassMgr.vt[0x30](0x1d8ae, 0x1d4c5, 0x0) -> 0x1c8cd410 vt=0x00d7278c
+[gm] getter 0x452f30(id=0x1d8ae) -> eax=0x1c8ceef0 | [0x116f628]=0x1c8ceef0 vt=0x00d7278c
+[gm] process(0x591a50) ev=0x05fed5a0 Game=0x1c8c86e0 pm=0x100a7990
+[gm] process -> eax=0x00000001 (al=1) | [pm+0x6c]=0x1c71b940
+[gm] ClassMgr.vt[0x30](0x1d8ae, 0x1d4c5, 0x0) -> 0x1c8d3260 vt=0x00d7278c
+
+=== md5 frames /tmp/match48 ===
+1cfe5fedfdc973ec464a528e0207898d  /tmp/match48/frame_0400.png
+1cfe5fedfdc973ec464a528e0207898d  /tmp/match48/frame_0900.png
+d8b49a883e20600b8945e574142ccaae  /tmp/match48/frame_1400.png
+d8b49a883e20600b8945e574142ccaae  /tmp/match48/frame_2000.png
+e4f663df9122903e8215596b3693e8da  /tmp/match48/frame_2600.png

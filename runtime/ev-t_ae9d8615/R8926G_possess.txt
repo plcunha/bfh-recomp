@@ -1,0 +1,28 @@
+[pco] FACTORY 0x6fff30 #14 template=0x24dc6fb0 tplvt=0x00e06854 arg1=0x24dc6fb0[pco]   factory caller(ret)=0x00929768 <- f0:0x00936ea7 <- f1:0x05fedfa4
+[pco]   factory -> obj=0x2a63e7c0 vt=0x00e06444 +0xa8=0x00e06428 +0x194=0x00e06254 +0x198=0x00e06224 refc+0x19c=1 tpl+0x1a0=0x24dc6fb0
+[pco] FACTORY 0x6fff30 #15 template=0x24dfade0 tplvt=0x00e06854 arg1=0x00d727c4[pco]   factory caller(ret)=0x007467fb <- f0:0x00781120 <- f1:0x00929775 <- f2:0x00936ea7 <- f3:0x05fedfa4
+[pco]   factory -> obj=0x2a64ea90 vt=0x00e06444 +0xa8=0x00e06428 +0x194=0x00e06254 +0x198=0x00e06224 refc+0x19c=1 tpl+0x1a0=0x24dfade0
+[pco] FACTORY 0x6fff30 #16 template=0x24dfbae0 tplvt=0x00e06854 arg1=0x00d727c4[pco]   factory caller(ret)=0x007467fb <- f0:0x00781120 <- f1:0x00929775 <- f2:0x00936ea7 <- f3:0x05fedfa4
+[pco]   factory -> obj=0x2a64f0d0 vt=0x00e06444 +0xa8=0x00e06428 +0x194=0x00e06254 +0x198=0x00e06224 refc+0x19c=1 tpl+0x1a0=0x24dfbae0
+[pco] FACTORY 0x6fff30 #17 template=0x24ba00f0 tplvt=0x00e06854 arg1=0x24ba00f0[pco]   factory caller(ret)=0x00929768 <- f0:0x00936ea7 <- f1:0x05fedfa4
+[pco]   factory -> obj=0x2a651b70 vt=0x00e06444 +0xa8=0x00e06428 +0x194=0x00e06254 +0x198=0x00e06224 refc+0x19c=1 tpl+0x1a0=0x24ba00f0
+[fp] createPlayer(0x4f5493, world=0x0000c3ea, name="POCHero", team=0) -> player=0x2a6597a0 vt=0x00df363c (hfe::Player!) | HEAPSCAN hfe::Player before=1 cam before=0
+[lp] **setLocalPlayer(0x4f5290) CALLED** #1 this=0x100a7990 arg=0x2a6597a0 ret=0x004947c0
+[lp]   -> eax=0x2a6597a0 [pm+0x6c] agora=0x2b951415
+[fp] setLocalPlayer(0x4f5290, 0x2a6597a0) -> eax=0x2a6597a0 | [pm+0x6c]=0x2a6597a0 (== player, OK!)
+[fp] HEAPSCAN after: hfe::Player vt=0xdf363c = 1 (first=0x1cc62730) | Camera vt=0xe1eb3c = 0 (first=0x00000000)
+[ps] == POSSESS probe == Game[0x116e390]=0x1cc5f190 vt=0x00d6fb64 localPlayer=0x2a6597a0  field[GameClient+0xc0]=0x1cda7f90
+[ps]   QI(0x1d4c2) via 0x004f4a00 -> 0x1cc5f238 vt=0x00d6fca4
+[ps]   o1->vt[0x20]() via 0x004f075c -> ebx=0x1cda7f90 vt=0x00de7f6c | possess vt[0x18]=0x00699253
+[ps]   possess(0x00699253)(this=0x1cda7f90, player=0x2a6597a0) -> eax=0x2a6597a0
+[ch] scan Player         vt=0x00df363c = 2 (first=0x1cc62730) [pos-possess]
+[ch] scan PlayerControlObject vt=0x00e06254 = 17 (first=0x2a5db9a4) [pos-possess]
+[ch] scan CameraTemplate vt=0x00e1e91c = 1 (first=0x1ea743e0) [pos-possess]
+[ch] scan Camera         vt=0x00e1eb3c = 7 (first=0x2a28f580) [pos-possess]
+[ch] scan CreatePlayerEvent vt=0x00d4224c = 0 (first=0x00000000) [pos-possess]
+[ch] dump Camera @0x2a28f580: 00e1eb3c 00000000 00000000 00000000 00000000 7034061a 00000000 00000000 000003c9 1ea743e0 00000000 00000000 00000000 2a28ef60 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[ch] dump Camera floats: 2.075e-38 0 0 0 0 2.229e+29 0 0 1.358e-42 1.771e-20 0 0 0 1.5e-13 0 0 0 0 0 0 0 0 0 0
+[tx]   ENTRA 0x8e9365(dispatch) ecx=0x1cd299a8 | lista(ecx+0x23c): count=0 head=0x00000000
+[tx]   SAI   0x8e9365 eax=0x00000000 | lista depois: count=0 head=0x00000000
+[pco] ctorWrap 0x702130 #1 mem(this)=0x2a5e8470 flag=[esp+8]=0x2a5e8470[pco]   wrap caller(ret)=0x00701dd3 <- f0:0x0092c2e0 <- f1:0x0092c2e0 <- f2:0x0092c2e0 <- f3:0x0092542b <- f4:0x00515459 <- f5:0x05fedfa4
+[pco]   wrap-antigo obj=0x2a5e8470 vt=0x00e9d934 +0x194=0x00e06254 +0x1a0(tpl)=0x24e3ab40

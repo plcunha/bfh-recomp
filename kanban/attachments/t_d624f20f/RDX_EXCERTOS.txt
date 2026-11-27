@@ -1,0 +1,64 @@
+=== RDE (RDXFIXREG=1, WALSNAP=1, WALK=1) — o walk TERMINA ===
+[rdxw] cfg: RDXWALK=40 RDXBADMAX=200 RDXGUARD=0 RDXSUMMARY=1 RDXKILL=-1
+[rdxw] call #0 R=0x29d03180 vt=0x7038e66c iter=0x4579e990 cont=0x29ce05c8 first=0x4579e990 last=0x4579ed90 cap=0x4579ee80 n=256 edi=0x29ce05c8(ok=1 first=0x4579e990 last=0x4579ed90) bound=0x4579ed90 esp=0x05feea80 ebp=0x05feeae0
+[rdxw] cfg: RDXFIXREG=1 (restore edi/esi/ebx no retorno)
+[rdxw] regfix #0 edi 0x29ce05c8 -> 0x701bf2e5  esi 0x29cc7640 -> 0x3fff0000
+[rdxw] exit #0 iter=0x4579e9d0 adv=+64 cont=0x29ce05c8 last=0x4579ed90 continua
+[rdxw] call #1 R=0x29d24ce0 vt=0x7038e66c iter=0x4579e9d0 cont=0x29ce05c8 first=0x4579e990 last=0x4579ed90 cap=0x4579ee80 n=256 edi=0x29ce05c8(ok=1 first=0x4579e990 last=0x4579ed90) bound=0x4579ed90 esp=0x05feea80 ebp=0x05feeae0
+[rdxw] regfix #1 edi 0x29ce05c8 -> 0x701bf2e5  esi 0x29cc7640 -> 0x3fff0000
+[rdxw] exit #1 iter=0x4579ea10 adv=+64 cont=0x29ce05c8 last=0x4579ed90 continua
+[rdxw] call #2 R=0x29db3d10 vt=0x7038e66c iter=0x4579ea10 cont=0x29ce05c8 first=0x4579e990 last=0x4579ed90 cap=0x4579ee80 n=256 edi=0x29ce05c8(ok=1 first=0x4579e990 last=0x4579ed90) bound=0x4579ed90 esp=0x05feea80 ebp=0x05feeae0
+[rdxw] regfix #2 edi 0x29ce05c8 -> 0x701bf2e5  esi 0x29cc7640 -> 0x3fff0000
+[rdxw] exit #2 iter=0x4579ea50 adv=+64 cont=0x29ce05c8 last=0x4579ed90 continua
+[rdxw] call #3 R=0x29dddec0 vt=0x7038e66c iter=0x4579ea50 cont=0x29ce05c8 first=0x4579e990 last=0x4579ed90 cap=0x4579ee80 n=256 edi=0x29ce05c8(ok=1 first=0x4579e990 last=0x4579ed90) bound=0x4579ed90 esp=0x05feea80 ebp=0x05feeae0
+[rdxw] regfix #3 edi 0x29ce05c8 -> 0x701bf2e5  esi 0x29cc7640 -> 0x3fff0000
+[rdxw] exit #3 iter=0x4579ea90 adv=+64 cont=0x29ce05c8 last=0x4579ed90 continua
+[rdxw] call #4 R=0x29d4ee90 vt=0x7038e66c iter=0x4579ea90 cont=0x29ce05c8 first=0x4579e990 last=0x4579ed90 cap=0x4579ee80 n=256 edi=0x29ce05c8(ok=1 first=0x4579e990 last=0x4579ed90) bound=0x4579ed90 esp=0x05feea80 ebp=0x05feeae0
+[rdxw] regfix #4 edi 0x29ce05c8 -> 0x701bf2e5  esi 0x29cc7640 -> 0x3fff0000
+[rdxw] exit #4 iter=0x4579ead0 adv=+64 cont=0x29ce05c8 last=0x4579ed90 continua
+[rdxw] call #5 R=0x29d815d0 vt=0x7038e66c iter=0x4579ead0 cont=0x29ce05c8 first=0x4579e990 last=0x4579ed90 cap=0x4579ee80 n=256 edi=0x29ce05c8(ok=1 first=0x4579e990 last=0x4579ed90) bound=0x4579ed90 esp=0x05feea80 ebp=0x05feeae0
+[rdxw] regfix #5 edi 0x29ce05c8 -> 0x701bf2e5  esi 0x29cc7640 -> 0x3fff0000
+[rdxw] exit #5 iter=0x4579eb10 adv=+64 cont=0x29ce05c8 last=0x4579ed90 continua
+[rdxw] call #6 R=0x29e18b90 vt=0x7038e66c iter=0x4579eb10 cont=0x29ce05c8 first=0x4579e990 last=0x4579ed90 cap=0x4579ee80 n=256 edi=0x29ce05c8(ok=1 first=0x4579e990 last=0x4579ed90) bound=0x4579ed90 esp=0x05feea80 ebp=0x05feeae0
+[rdxw] exit #6 iter=0x4579eb50 adv=+64 cont=0x29ce05c8 last=0x4579ed90 continua
+[rdxw] call #7 R=0x29e53860 vt=0x7038e66c iter=0x4579eb50 cont=0x29ce05c8 first=0x4579e990 last=0x4579ed90 cap=0x4579ee80 n=256 edi=0x29ce05c8(ok=1 first=0x4579e990 last=0x4579ed90) bound=0x4579ed90 esp=0x05feea80 ebp=0x05feeae0
+[rdxw] exit #7 iter=0x4579eb90 adv=+64 cont=0x29ce05c8 last=0x4579ed90 continua
+[rdxw] call #8 R=0x29e85fa0 vt=0x7038e66c iter=0x4579eb90 cont=0x29ce05c8 first=0x4579e990 last=0x4579ed90 cap=0x4579ee80 n=256 edi=0x29ce05c8(ok=1 first=0x4579e990 last=0x4579ed90) bound=0x4579ed90 esp=0x05feea80 ebp=0x05feeae0
+[rdxw] exit #8 iter=0x4579ebd0 adv=+64 cont=0x29ce05c8 last=0x4579ed90 continua
+[rdxw] call #9 R=0x29eb86e0 vt=0x7038e66c iter=0x4579ebd0 cont=0x29ce05c8 first=0x4579e990 last=0x4579ed90 cap=0x4579ee80 n=256 edi=0x29ce05c8(ok=1 first=0x4579e990 last=0x4579ed90) bound=0x4579ed90 esp=0x05feea80 ebp=0x05feeae0
+[rdxw] exit #9 iter=0x4579ec10 adv=+64 cont=0x29ce05c8 last=0x4579ed90 continua
+[rdxw] call #10 R=0x29f36bf0 vt=0x7038e66c iter=0x4579ec10 cont=0x29ce05c8 first=0x4579e990 last=0x4579ed90 cap=0x4579ee80 n=256 edi=0x29ce05c8(ok=1 first=0x4579e990 last=0x4579ed90) bound=0x4579ed90 esp=0x05feea80 ebp=0x05feeae0
+[rdxw] exit #10 iter=0x4579ec50 adv=+64 cont=0x29ce05c8 last=0x4579ed90 continua
+[rdxw] call #11 R=0x29f47cf0 vt=0x7038e66c iter=0x4579ec50 cont=0x29ce05c8 first=0x4579e990 last=0x4579ed90 cap=0x4579ee80 n=256 edi=0x29ce05c8(ok=1 first=0x4579e990 last=0x4579ed90) bound=0x4579ed90 esp=0x05feea80 ebp=0x05feeae0
+[rdxw] exit #11 iter=0x4579ec90 adv=+64 cont=0x29ce05c8 last=0x4579ed90 continua
+[rdxw] call #12 R=0x29eeae20 vt=0x7038e66c iter=0x4579ec90 cont=0x29ce05c8 first=0x4579e990 last=0x4579ed90 cap=0x4579ee80 n=256 edi=0x29ce05c8(ok=1 first=0x4579e990 last=0x4579ed90) bound=0x4579ed90 esp=0x05feea80 ebp=0x05feeae0
+[rdxw] exit #12 iter=0x4579ecd0 adv=+64 cont=0x29ce05c8 last=0x4579ed90 continua
+[rdxw] call #13 R=0x29f14fd0 vt=0x7038e66c iter=0x4579ecd0 cont=0x29ce05c8 first=0x4579e990 last=0x4579ed90 cap=0x4579ee80 n=256 edi=0x29ce05c8(ok=1 first=0x4579e990 last=0x4579ed90) bound=0x4579ed90 esp=0x05feea80 ebp=0x05feeae0
+[rdxw] exit #13 iter=0x4579ed10 adv=+64 cont=0x29ce05c8 last=0x4579ed90 continua
+[rdxw] call #14 R=0x29f61380 vt=0x7038e66c iter=0x4579ed10 cont=0x29ce05c8 first=0x4579e990 last=0x4579ed90 cap=0x4579ee80 n=256 edi=0x29ce05c8(ok=1 first=0x4579e990 last=0x4579ed90) bound=0x4579ed90 esp=0x05feea80 ebp=0x05feeae0
+[rdxw] exit #14 iter=0x4579ed50 adv=+64 cont=0x29ce05c8 last=0x4579ed90 continua
+[rdxw] call #15 R=0x29f82fa0 vt=0x7038e66c iter=0x4579ed50 cont=0x29ce05c8 first=0x4579e990 last=0x4579ed90 cap=0x4579ee80 n=256 edi=0x29ce05c8(ok=1 first=0x4579e990 last=0x4579ed90) bound=0x4579ed90 esp=0x05feea80 ebp=0x05feeae0
+[rdxw] exit #15 iter=0x4579ed90 adv=+64 cont=0x29ce05c8 last=0x4579ed90 FIM
+
+--- contagem de faults e estado final ---
+host fault lines: 328
+[pp] HB t=292.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x70041cb3 | tid2182835 sw=351 dev=0
+[pp] HB t=294.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x70041cb3 | tid2182835 sw=351 dev=0
+[pp] HB t=296.0s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x70041cb3 | tid2182835 sw=351 dev=0
+chamadas a sub_701bf22d (call+exit): 32
+
+--- ultimos .con carregados antes do novo stall ---
+path="Levels/seaside_skirmish/StaticObjects.con"
+path="Levels/seaside_skirmish/GameModes/gpm_tut/16/GamePlayObjects.con"
+path="Levels/seaside_skirmish/GameModes/gpm_tut/16/GameLogicSettings.con"
+path="Common/Score/ScoreManagerSettings.con"
+path="Sound/GameSounds.con"
+path="Sound/AudioTweak.con"
+total de objetos .con abertos: 2845
+
+--- eip apos o fix: 0x70041cb3 (std::map<std::string> descent) ---
+      1 0x0080b52e
+      2 0x008095e6
+      1 0x00497646
+      1 0x70129e84
+     64 0x70041cb3

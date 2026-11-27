@@ -1,0 +1,153 @@
+# R_4F2E7683 GATE (card t_4f2e7683) — binario /tmp/bfh-4f2e7683 md5 48e51d18a06545db54179b56ef20e9ec
+# run_gate_4f2e.sh: MAPA=4 MAPB=4 ACCEPT=hello ACCEPTROSTER=2 SCRIPT=0.5:3/1.0:5/1.5:9
+# cliente: FORCEJOIN=1 FORCEJOIN_AT=900 FORCEJOIN_QUIT=0 CGLSRV=1 CENSUS=1 RPROBE=1 PCODBG=1 PCODBG_AT=1200 GLDUMP=900,1400,2000
+# server: /tmp/4F2E_F_server.log  cliente: /tmp/4F2E_F_client.log
+
+=== [rp] armed ===
+[rp] armed RV vt+0x68 proj          guest=0x700c11df body=0x5aa12e8b967f
+[rp] armed RV vt+0x6c view          guest=0x700c1431 body=0x5aa12b5cc588
+[rp] armed RV vt+0x84 view*proj     guest=0x700c123b body=0x5aa12fc5a191
+[rp] armed RV vt+0x60 set +0x3c     guest=0x700c1406 body=0x5aa12abfa140
+[rp] armed RV vt+0x1c set +0x24     guest=0x700c0fe3 body=0x5aa12d367090
+[rp] armed RV vt+0x30 set +0x28     guest=0x700c10d2 body=0x5aa130633522
+[rp] armed RV vt+0x38 set +0x2c     guest=0x700c10f8 body=0x5aa131ae981b
+[rp] armed RV vt+0x40 set +0x30     guest=0x700c111e body=0x5aa128d6430f
+[rp] armed RV vt+0x48 set +0x18     guest=0x700c1144 body=0x5aa12a274692
+[rp] armed RV vt+0x50 set +0x34     guest=0x700c116f body=0x5aa12b5cc1ea
+[rp] armed RV vt+0x58 set +0x38     guest=0x700c11a5 body=0x5aa12ca17012
+[rp] armed Renderer vt+0x50 set     guest=0x7000342c body=0x5aa131320e78
+[rp] armed Renderer vt+0x58 set     guest=0x7000b7c1 body=0x5aa12ff61886
+[rp] armed LoadingScreen::render    guest=0x7020a501 body=0x5aa1312b1b2e
+[rp] armed TerrainFactory 100ca6a0  guest=0x700ca6a0 body=0x5aa131075764
+[rp] armed GeomModule::reg 10100d3a guest=0x70100d3a body=0x5aa12ddd26d9
+
+=== [rp] chamadas (amostras: 4 primeiras + 1 a cada 500) ===
+[rp] GeomModule::reg 10100d3a #1 ret=0x008609d5 this=0x1059b8b0 a1=0x05fee8b8
+[rp] RV vt+0x60 set +0x3c     #1 ret=0x7004e876 this=0x105ad620 a1=0x1059e228
+[rp] RV vt+0x40 set +0x30     #1 ret=0x7004e8c8 this=0x105ad620 a1=0x3f100000
+[rp] RV vt+0x1c set +0x24     #1 ret=0x7004e903 this=0x105ad620 a1=0x3f99999a
+[rp] RV vt+0x38 set +0x2c     #1 ret=0x7004e91b this=0x105ad620 a1=0x43c80000
+[rp] RV vt+0x38 set +0x2c     #2 ret=0x7004ea42 this=0x10901560 a1=0x416d70a4
+[rp] RV vt+0x1c set +0x24     #2 ret=0x7004ea57 this=0x10901560 a1=0x3f51eb85
+[rp] RV vt+0x40 set +0x30     #2 ret=0x7002aeca this=0x105ad620 a1=0x3f100000
+[rp] RV vt+0x40 set +0x30     #3 ret=0x7002af0a this=0x105ad620 a1=0x3f100000
+[rp] RV vt+0x40 set +0x30     #4 ret=0x700246f6 this=0x105ad620 a1=0x3f100000
+[rp] RV vt+0x48 set +0x18     #1 ret=0x7007be0d this=0x112d2490 a1=0x00000000
+[rp] RV vt+0x30 set +0x28     #1 ret=0x7007be1c this=0x112d2490 a1=0x3c23d70a
+[rp] RV vt+0x38 set +0x2c     #3 ret=0x7007be2b this=0x112d2490 a1=0x41200000
+[rp] RV vt+0x1c set +0x24     #3 ret=0x7007be49 this=0x112d2490 a1=0x3f800000
+[rp] RV vt+0x38 set +0x2c     #4 ret=0x00472e80 this=0x105ad620 a1=0x443f4000
+[rp] RV vt+0x30 set +0x28     #2 ret=0x70052961 this=0x105ad620 a1=0x3e800000
+[rp] RV vt+0x30 set +0x28     #3 ret=0x70052979 this=0x105ad620 a1=0x3e800000
+[rp] RV vt+0x30 set +0x28     #4 ret=0x70052994 this=0x10901560 a1=0x3e23d70a
+[rp] RV vt+0x60 set +0x3c     #2 ret=0x700529e5 this=0x10901560 a1=0x105ad65c
+[rp] RV vt+0x48 set +0x18     #2 ret=0x7007be0d this=0x1bb0b9d0 a1=0x00000000
+[rp] RV vt+0x1c set +0x24     #4 ret=0x7007be49 this=0x1bb0b9d0 a1=0x3f99999a
+[rp] Renderer vt+0x50 set     #1 ret=0x7007c373 this=0x1059dcd0 a1=0x1bb0b9d0
+[rp] Renderer vt+0x58 set     #1 ret=0x7007c37d this=0x1059dcd0 a1=0x1bb0b9d0
+[rp] RV vt+0x60 set +0x3c     #3 ret=0x7007c41d this=0x1bb0b9d0 a1=0x05feeb9c
+[rp] Renderer vt+0x50 set     #2 ret=0x7007c69b this=0x1059dcd0 a1=0x105ad620
+[rp] Renderer vt+0x58 set     #2 ret=0x7007c6a5 this=0x1059dcd0 a1=0x105ad620
+[rp] Renderer vt+0x50 set     #3 ret=0x7007c373 this=0x1059dcd0 a1=0x1bb0b9d0
+[rp] Renderer vt+0x58 set     #3 ret=0x7007c37d this=0x1059dcd0 a1=0x1bb0b9d0
+[rp] RV vt+0x60 set +0x3c     #4 ret=0x7007c41d this=0x1bb0b9d0 a1=0x05feeb9c
+[rp] Renderer vt+0x50 set     #4 ret=0x7007c69b this=0x1059dcd0 a1=0x105ad620
+[rp] Renderer vt+0x58 set     #4 ret=0x7007c6a5 this=0x1059dcd0 a1=0x105ad620
+[rp] Renderer vt+0x50 set     #500 ret=0x7007c69b this=0x1059dcd0 a1=0x105ad620
+[rp] Renderer vt+0x58 set     #500 ret=0x7007c6a5 this=0x1059dcd0 a1=0x105ad620
+[rp] RV vt+0x60 set +0x3c     #500 ret=0x7007c41d this=0x1bb0b9d0 a1=0x05feeb9c
+[rp] Renderer vt+0x50 set     #1000 ret=0x7007c69b this=0x1059dcd0 a1=0x105ad620
+[rp] Renderer vt+0x58 set     #1000 ret=0x7007c6a5 this=0x1059dcd0 a1=0x105ad620
+[rp] Renderer vt+0x50 set     #1500 ret=0x7007c69b this=0x1059dcd0 a1=0x105ad620
+[rp] Renderer vt+0x58 set     #1500 ret=0x7007c6a5 this=0x1059dcd0 a1=0x105ad620
+[rp] RV vt+0x60 set +0x3c     #1000 ret=0x7007c41d this=0x1bb0b9d0 a1=0x05feeb9c
+[rp] Renderer vt+0x50 set     #2000 ret=0x7007c69b this=0x1059dcd0 a1=0x105ad620
+[rp] Renderer vt+0x58 set     #2000 ret=0x7007c6a5 this=0x1059dcd0 a1=0x105ad620
+[rp] Renderer vt+0x50 set     #2500 ret=0x7007c69b this=0x1059dcd0 a1=0x105ad620
+[rp] Renderer vt+0x58 set     #2500 ret=0x7007c6a5 this=0x1059dcd0 a1=0x105ad620
+[rp] RV vt+0x60 set +0x3c     #1500 ret=0x7007c41d this=0x1bb0b9d0 a1=0x05feeb9c
+[rp] Renderer vt+0x50 set     #3000 ret=0x7007c69b this=0x1059dcd0 a1=0x105ad620
+[rp] Renderer vt+0x58 set     #3000 ret=0x7007c6a5 this=0x1059dcd0 a1=0x105ad620
+[rp] Renderer vt+0x50 set     #3500 ret=0x7007c69b this=0x1059dcd0 a1=0x105ad620
+[rp] Renderer vt+0x58 set     #3500 ret=0x7007c6a5 this=0x1059dcd0 a1=0x105ad620
+[rp] RV vt+0x60 set +0x3c     #2000 ret=0x7007c41d this=0x1bb0b9d0 a1=0x05feeb9c
+[rp] Renderer vt+0x50 set     #4000 ret=0x7007c69b this=0x1059dcd0 a1=0x105ad620
+[rp] Renderer vt+0x58 set     #4000 ret=0x7007c6a5 this=0x1059dcd0 a1=0x105ad620
+[rp] Renderer vt+0x50 set     #4500 ret=0x7007c69b this=0x1059dcd0 a1=0x105ad620
+[rp] Renderer vt+0x58 set     #4500 ret=0x7007c6a5 this=0x1059dcd0 a1=0x105ad620
+[rp] RV vt+0x60 set +0x3c     #2500 ret=0x7007c41d this=0x1bb0b9d0 a1=0x05feeb9c
+[rp] Renderer vt+0x50 set     #5000 ret=0x7007c69b this=0x1059dcd0 a1=0x105ad620
+[rp] Renderer vt+0x58 set     #5000 ret=0x7007c6a5 this=0x1059dcd0 a1=0x105ad620
+[rp] Renderer vt+0x50 set     #5500 ret=0x7007c69b this=0x1059dcd0 a1=0x105ad620
+[rp] Renderer vt+0x58 set     #5500 ret=0x7007c6a5 this=0x1059dcd0 a1=0x105ad620
+[rp] RV vt+0x60 set +0x3c     #3000 ret=0x7007c41d this=0x1bb0b9d0 a1=0x05feeb9c
+[rp] Renderer vt+0x50 set     #6000 ret=0x7007c69b this=0x1059dcd0 a1=0x105ad620
+
+=== [rp] despejos (campos do this / matrizes) ===
+[rp]   this=0x105ad620 vt=0x7035c304 mode[+18]=00000000 fov[+24]=1.047 zn[+28]=0.010 zf[+2c]=1000.000 +30=0.750 +34=1.000 +38=1.000
+[rp]   basis +3c=(1.000 0.000 0.000) +4c=(0.000 1.000 0.000) +5c=(0.000 0.000 1.000) +6c=(0.000 0.000 0.000) flags[+420]=00000003 [+424]=0000000f
+[rp]   this=0x105ad620 vt=0x7035c304 mode[+18]=00000000 fov[+24]=1.047 zn[+28]=0.010 zf[+2c]=1000.000 +30=0.750 +34=1.000 +38=1.000
+[rp]   basis +3c=(1.000 0.000 0.000) +4c=(0.000 1.000 0.000) +5c=(0.000 0.000 1.000) +6c=(0.000 100.000 0.000) flags[+420]=00000003 [+424]=0000000f
+[rp]   this=0x105ad620 vt=0x7035c304 mode[+18]=00000000 fov[+24]=1.047 zn[+28]=0.010 zf[+2c]=1000.000 +30=0.562 +34=1.000 +38=1.000
+[rp]   basis +3c=(1.000 0.000 0.000) +4c=(0.000 1.000 0.000) +5c=(0.000 0.000 1.000) +6c=(0.000 100.000 0.000) flags[+420]=00000003 [+424]=0000000f
+[rp]   this=0x105ad620 vt=0x7035c304 mode[+18]=00000000 fov[+24]=1.200 zn[+28]=0.010 zf[+2c]=1000.000 +30=0.562 +34=1.000 +38=1.000
+[rp]   basis +3c=(1.000 0.000 0.000) +4c=(0.000 1.000 0.000) +5c=(0.000 0.000 1.000) +6c=(0.000 100.000 0.000) flags[+420]=00000003 [+424]=0000000f
+[rp]   this=0x10901560 vt=0x7035c304 mode[+18]=00000000 fov[+24]=1.047 zn[+28]=0.010 zf[+2c]=1000.000 +30=0.750 +34=1.000 +38=1.000
+[rp]   basis +3c=(1.000 0.000 0.000) +4c=(0.000 1.000 0.000) +5c=(0.000 0.000 1.000) +6c=(0.000 0.000 0.000) flags[+420]=00000003 [+424]=0000000f
+[rp]   this=0x10901560 vt=0x7035c304 mode[+18]=00000000 fov[+24]=1.047 zn[+28]=0.010 zf[+2c]=14.840 +30=0.750 +34=1.000 +38=1.000
+[rp]   basis +3c=(1.000 0.000 0.000) +4c=(0.000 1.000 0.000) +5c=(0.000 0.000 1.000) +6c=(0.000 0.000 0.000) flags[+420]=00000003 [+424]=0000000f
+[rp]   this=0x105ad620 vt=0x7035c304 mode[+18]=00000000 fov[+24]=1.200 zn[+28]=0.010 zf[+2c]=400.000 +30=0.562 +34=1.000 +38=1.000
+[rp]   basis +3c=(1.000 0.000 0.000) +4c=(0.000 1.000 0.000) +5c=(0.000 0.000 1.000) +6c=(0.000 100.000 0.000) flags[+420]=00000003 [+424]=0000000f
+[rp]   this=0x105ad620 vt=0x7035c304 mode[+18]=00000000 fov[+24]=1.200 zn[+28]=0.010 zf[+2c]=400.000 +30=0.562 +34=1.000 +38=1.000
+[rp]   basis +3c=(1.000 0.000 0.000) +4c=(0.000 1.000 0.000) +5c=(0.000 0.000 1.000) +6c=(0.000 100.000 0.000) flags[+420]=00000003 [+424]=0000000f
+[rp]   this=0x112d2490 vt=0x7035c304 mode[+18]=00000000 fov[+24]=1.047 zn[+28]=0.010 zf[+2c]=1000.000 +30=0.750 +34=1.000 +38=1.000
+[rp]   basis +3c=(1.000 0.000 0.000) +4c=(0.000 1.000 0.000) +5c=(0.000 0.000 1.000) +6c=(0.000 0.000 0.000) flags[+420]=00000003 [+424]=0000000f
+[rp]   this=0x112d2490 vt=0x7035c304 mode[+18]=00000000 fov[+24]=1.047 zn[+28]=0.010 zf[+2c]=1000.000 +30=0.750 +34=1.000 +38=1.000
+[rp]   basis +3c=(1.000 0.000 0.000) +4c=(0.000 1.000 0.000) +5c=(0.000 0.000 1.000) +6c=(0.000 0.000 0.000) flags[+420]=00000003 [+424]=0000000f
+[rp]   this=0x112d2490 vt=0x7035c304 mode[+18]=00000000 fov[+24]=1.047 zn[+28]=0.010 zf[+2c]=1000.000 +30=0.750 +34=1.000 +38=1.000
+[rp]   basis +3c=(1.000 0.000 0.000) +4c=(0.000 1.000 0.000) +5c=(0.000 0.000 1.000) +6c=(0.000 0.000 0.000) flags[+420]=00000003 [+424]=0000000f
+[rp]   this=0x112d2490 vt=0x7035c304 mode[+18]=00000000 fov[+24]=1.047 zn[+28]=0.010 zf[+2c]=10.000 +30=0.562 +34=1.000 +38=1.000
+[rp]   basis +3c=(1.000 0.000 0.000) +4c=(0.000 1.000 0.000) +5c=(0.000 0.000 1.000) +6c=(0.000 0.000 0.000) flags[+420]=00000003 [+424]=0000000f
+
+=== heap scan (ultimas 2 varreduras) ===
+[ch] scan Player         vt=0x00df363c = 1 (first=0x1cc62730) [pco-periodic]
+[ch] scan PCO            vt=0x00e06254 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan CameraTemplate vt=0x00e1e91c = 0 (first=0x00000000) [pco-periodic]
+[ch] scan Camera         vt=0x00e1eb3c = 0 (first=0x00000000) [pco-periodic]
+[ch] scan PCOTemplate    vt=0x00e06854 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan SpawnPoint     vt=0x00dfa5b4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan ObjectSpawner  vt=0x00df90a4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan ControlPoint   vt=0x00dfb1f4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan Terrain        vt=0x703738c4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan RenderView     vt=0x7035c304 = 6 (first=0x105ad620) [pco-periodic]
+[ch] scan BF2Render      vt=0x702ea0ec = 1 (first=0x1059dcd0) [pco-periodic]
+[ch] scan LoadingScreen  vt=0x703a2c14 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan Player         vt=0x00df363c = 1 (first=0x1cc62730) [pco-periodic]
+[ch] scan PCO            vt=0x00e06254 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan CameraTemplate vt=0x00e1e91c = 0 (first=0x00000000) [pco-periodic]
+[ch] scan Camera         vt=0x00e1eb3c = 0 (first=0x00000000) [pco-periodic]
+[ch] scan PCOTemplate    vt=0x00e06854 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan SpawnPoint     vt=0x00dfa5b4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan ObjectSpawner  vt=0x00df90a4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan ControlPoint   vt=0x00dfb1f4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan Terrain        vt=0x703738c4 = 0 (first=0x00000000) [pco-periodic]
+[ch] scan RenderView     vt=0x7035c304 = 6 (first=0x105ad620) [pco-periodic]
+[ch] scan BF2Render      vt=0x702ea0ec = 1 (first=0x1059dcd0) [pco-periodic]
+[ch] scan LoadingScreen  vt=0x703a2c14 = 0 (first=0x00000000) [pco-periodic]
+
+=== census (frames 900/1400/2000/5000) ===
+  [census] present 900: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 1400: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 2000: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 5040: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x30001e50 ps=1 site=0x7001e428
+
+=== host faults ===
+[faulttotal] 1000 host faults ate agora, 4 rip(s) distintos: 0x5aa134f7a798 x1 0x5aa12788aa8d x997 0x5aa118fb83b4 x1 0x5aa1284e7a1d x1
+
+=== md5 frames ===
+1cfe5fedfdc973ec464a528e0207898d  /tmp/match4f2e_f/frame_0900.png
+d8b49a883e20600b8945e574142ccaae  /tmp/match4f2e_f/frame_1400.png
+d8b49a883e20600b8945e574142ccaae  /tmp/match4f2e_f/frame_2000.png
+
+rc=124 (cliente vivo ate o timeout)

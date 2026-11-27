@@ -1,0 +1,117 @@
+[0s] LOG: running initial setup
+[0s] LOG: setting root fs storage mode to: INDEXED_DB
+[0s] LOG: setting auto run to: true
+[0s] LOG: setting load Desktop to: false
+[0s] LOG: setting root zip file to: boxedwine.zip
+[0s] LOG: setting app zip file to: bfheroes-game2-low.zip
+[0s] LOG: not setting cdrom ISO file
+[0s] LOG: setting program to execute to: bfheroes.exe
+[0s] LOG: setting program arguments to: +sessionId 1 +autoLogin 1 +soldierName POCHero
+[0s] LOG: setting wine-override preset nomono to: mscoree,mshtml=
+[0s] LOG: setting working directory to: /home/username/.wine/dosdevices/c:/files
+[0s] LOG: setting sound to: true
+[0s] LOG: setting audioFreq to: 11025
+[0s] LOG: setting BPP to: 32
+[0s] LOG: setting skipFrameFPS to: 0
+[0s] LOG: setting Resolution to: 640x480
+[0s] LOG: networking enabled through gateway: ws://127.0.0.1:8001/boxedwine-network
+[0s] LOG: setting storage key to: key/bfh6-low
+[0s] LOG: Use Storage mode: INDEXED_DB
+[0s] LOG: Use Root FS storage mode: INDEXED_DB
+[0s] LOG: File created://bfheroes-game2-low.zip
+[0s] LOG: File created://boxedwine.zip
+[0s] LOG: Emulator params:-root,/root/key/bfh6-low,-zip,boxedwine.zip,-mount,bfheroes-game2-low.zip,/home/username/.wine/dosdevices/c:/files,-mount_drive,/d_drive/key/bfh6-low,d,-resolution,640x480,-disableHideCursor,-env,WINEDLLOVERRIDES=mscoree,mshtml=,-w,/home/username/.wine/dosdevices/c:/files,/bin/wine,bfheroes.exe,+sessionId,1,+autoLogin,1,+soldierName,POCHero
+[0s] LOG: Starting ...
+[0s] LOG: Command line arguments: "./boxedwine" "-root" "/root/key/bfh6-low" "-zip" "boxedwine.zip" "-mount" "bfheroes-game2-low.zip" "/home/username/.wine/dosdevices/c:/files" "-mount_drive" "/d_drive/key/bfh6-low" "d" "-resolution" "640x480" "-disableHideCursor" "-env" "WINEDLLOVERRIDES=mscoree,mshtml=" "-w" "/home/username/.wine/dosdevices/c:/files" "/bin/wine" "bfheroes.exe" "+sessionId" "1" "+autoLogin" "1" "+soldierName" "POCHero"
+[0s] LOG: BoxedWine build timestamp: Nov 14 2026 07:27:32
+[0s] LOG: Using root directory: /root/key/bfh6-low
+[0s] LOG: Using zip file system: boxedwine.zip
+[0s] LOG: Resolution set to: 640x480
+[0s] LOG: Loaded boxedwine.zip in 156 ms
+[0s] LOG: Mounted bfheroes-game2-low.zip in 14 ms
+[0s] LOG: Launching "/bin/wine" "bfheroes.exe" "+sessionId" "1" "+autoLogin" "1" "+soldierName" "POCHero" 
+[0s] LOG: [WASM JIT] first JIT block executed, tableIdx: 13504
+[0s] LOG: ran main loop in 207ms
+[0s] LOG: ran main loop in 196ms
+[0s] LOG: [WASM JIT batching] compiledBlocks=1000 browserModules=169 functionsPerGroup=14.4 mapped=882 anonymous=118 rawBytes=11539179 mergedBytes=5412981 flushes[count=1 bytes=2 urgent=57 processCap=0] groups[live=60 created=60 released=0] cancelled=13 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: [WASM JIT batching] compiledBlocks=2000 browserModules=271 functionsPerGroup=11.3 mapped=1880 anonymous=120 rawBytes=22645791 mergedBytes=14601351 flushes[count=1 bytes=10 urgent=149 processCap=0] groups[live=159 created=160 released=1] cancelled=21 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: [WASM JIT batching] compiledBlocks=3000 browserModules=375 functionsPerGroup=10.3 mapped=2877 anonymous=123 rawBytes=40471647 mergedBytes=29190614 flushes[count=1 bytes=28 urgent=232 processCap=0] groups[live=260 created=261 released=1] cancelled=65 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: [MIPS] count=10 raw=27 avg=118 min=0 max=794 warmAvg=118 warmSamples=0
+[0s] LOG: [WASM JIT batching] compiledBlocks=4000 browserModules=486 functionsPerGroup=9.8 mapped=3876 anonymous=124 rawBytes=53146524 mergedBytes=40109658 flushes[count=1 bytes=37 urgent=333 processCap=0] groups[live=370 created=371 released=1] cancelled=65 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: ran main loop in 115ms
+[0s] LOG: [WASM JIT batching] compiledBlocks=5000 browserModules=572 functionsPerGroup=10.1 mapped=4876 anonymous=124 rawBytes=62904500 mergedBytes=47823757 flushes[count=2 bytes=41 urgent=414 processCap=0] groups[live=456 created=457 released=1] cancelled=73 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: ran main loop in 109ms
+[0s] LOG: [WASM JIT batching] compiledBlocks=6000 browserModules=675 functionsPerGroup=9.9 mapped=5875 anonymous=125 rawBytes=76650544 mergedBytes=59382427 flushes[count=2 bytes=51 urgent=506 processCap=0] groups[live=557 created=559 released=2] cancelled=83 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: [WASM JIT batching] compiledBlocks=7000 browserModules=748 functionsPerGroup=10.3 mapped=6875 anonymous=125 rawBytes=81726316 mergedBytes=63203232 flushes[count=3 bytes=52 urgent=577 processCap=0] groups[live=630 created=632 released=2] cancelled=83 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: [WASM JIT batching] compiledBlocks=8000 browserModules=859 functionsPerGroup=10.1 mapped=7873 anonymous=127 rawBytes=95653078 mergedBytes=74633986 flushes[count=3 bytes=64 urgent=674 processCap=0] groups[live=739 created=741 released=2] cancelled=91 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: [MIPS] count=20 raw=32 avg=74 min=0 max=794 warmAvg=32 warmSamples=1
+[0s] LOG: [WASM JIT batching] compiledBlocks=9000 browserModules=933 functionsPerGroup=10.3 mapped=8872 anonymous=128 rawBytes=110514486 mergedBytes=87699694 flushes[count=5 bytes=81 urgent=728 processCap=0] groups[live=812 created=814 released=2] cancelled=91 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: [WASM JIT batching] compiledBlocks=10000 browserModules=1027 functionsPerGroup=10.4 mapped=9872 anonymous=128 rawBytes=122189027 mergedBytes=97960953 flushes[count=6 bytes=91 urgent=811 processCap=0] groups[live=906 created=908 released=2] cancelled=99 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: [WASM JIT batching] compiledBlocks=11000 browserModules=1090 functionsPerGroup=10.6 mapped=10872 anonymous=128 rawBytes=130084254 mergedBytes=104041680 flushes[count=7 bytes=94 urgent=870 processCap=0] groups[live=969 created=971 released=2] cancelled=99 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: 00a4:err:ntoskrnl:ZwLoadDriver failed to create driver L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\winebth": c00000e5
+[0s] LOG: 003c:fixme:service:scmdatabase_autostart_services Auto-start service L"winebth" failed to start: 1359
+[0s] LOG: [WASM JIT batching] compiledBlocks=12000 browserModules=1169 functionsPerGroup=10.8 mapped=11872 anonymous=128 rawBytes=136081623 mergedBytes=108926309 flushes[count=8 bytes=95 urgent=947 processCap=0] groups[live=1048 created=1050 released=2] cancelled=99 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: [WASM JIT batching] compiledBlocks=13000 browserModules=1231 functionsPerGroup=11.0 mapped=12872 anonymous=128 rawBytes=144078717 mergedBytes=115536646 flushes[count=10 bytes=99 urgent=1003 processCap=0] groups[live=1110 created=1112 released=2] cancelled=99 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: [WASM JIT batching] compiledBlocks=14000 browserModules=1313 functionsPerGroup=11.1 mapped=13872 anonymous=128 rawBytes=150406483 mergedBytes=120788980 flushes[count=10 bytes=100 urgent=1084 processCap=0] groups[live=1192 created=1194 released=2] cancelled=99 failed=0 tiny[deferred=10 promoted=1] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: [MIPS] count=30 raw=24 avg=40 min=13 max=105 warmAvg=48 warmSamples=11
+[0s] LOG: ran main loop in 143ms
+[0s] LOG: [WASM JIT batching] compiledBlocks=15000 browserModules=1465 functionsPerGroup=11.1 mapped=14796 anonymous=204 rawBytes=160964935 mergedBytes=128175371 flushes[count=10 bytes=108 urgent=1157 processCap=0] groups[live=1273 created=1275 released=2] cancelled=243 failed=0 tiny[deferred=18 promoted=4] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: [WASM JIT batching] compiledBlocks=16000 browserModules=1566 functionsPerGroup=11.3 mapped=15769 anonymous=231 rawBytes=166642576 mergedBytes=132517222 flushes[count=12 bytes=109 urgent=1225 processCap=0] groups[live=1344 created=1346 released=2] cancelled=243 failed=0 tiny[deferred=20 promoted=9] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: [WASM JIT batching] compiledBlocks=17000 browserModules=1691 functionsPerGroup=11.1 mapped=16746 anonymous=254 rawBytes=177126391 mergedBytes=140997782 flushes[count=12 bytes=116 urgent=1319 processCap=0] groups[live=1442 created=1447 released=5] cancelled=243 failed=0 tiny[deferred=20 promoted=10] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: [WASM JIT batching] compiledBlocks=18000 browserModules=1797 functionsPerGroup=10.9 mapped=17746 anonymous=254 rawBytes=188009488 mergedBytes=149540161 flushes[count=12 bytes=124 urgent=1417 processCap=0] groups[live=1548 created=1553 released=5] cancelled=251 failed=0 tiny[deferred=20 promoted=10] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: [WASM JIT batching] compiledBlocks=19000 browserModules=1863 functionsPerGroup=11.1 mapped=18746 anonymous=254 rawBytes=193308200 mergedBytes=153297656 flushes[count=13 bytes=124 urgent=1482 processCap=0] groups[live=1614 created=1619 released=5] cancelled=251 failed=0 tiny[deferred=20 promoted=10] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: Showing Window
+[0s] LOG: 00dc:err:vulkan:vulkan_init_once Wine was built without Vulkan support.
+[0s] LOG: [WASM JIT batching] compiledBlocks=20000 browserModules=1952 functionsPerGroup=11.1 mapped=19746 anonymous=254 rawBytes=202189088 mergedBytes=160333845 flushes[count=14 bytes=127 urgent=1567 processCap=0] groups[live=1703 created=1708 released=5] cancelled=251 failed=0 tiny[deferred=20 promoted=10] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: WASM JIT simd enabled
+[0s] LOG: [WASM JIT batching] compiledBlocks=21000 browserModules=2032 functionsPerGroup=11.1 mapped=20746 anonymous=254 rawBytes=210703852 mergedBytes=167822848 flushes[count=14 bytes=133 urgent=1641 processCap=0] groups[live=1783 created=1788 released=5] cancelled=251 failed=0 tiny[deferred=20 promoted=10] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: [MIPS] count=40 raw=49 avg=121 min=21 max=826 warmAvg=116 warmSamples=21
+[0s] LOG: [WASM JIT batching] compiledBlocks=22000 browserModules=2143 functionsPerGroup=11.0 mapped=21745 anonymous=255 rawBytes=225219812 mergedBytes=180702807 flushes[count=14 bytes=148 urgent=1736 processCap=0] groups[live=1893 created=1898 released=5] cancelled=259 failed=0 tiny[deferred=20 promoted=10] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: [WASM JIT batching] compiledBlocks=23000 browserModules=2276 functionsPerGroup=11.0 mapped=22697 anonymous=303 rawBytes=234318311 mergedBytes=188013004 flushes[count=14 bytes=152 urgent=1821 processCap=0] groups[live=1982 created=1987 released=5] cancelled=259 failed=0 tiny[deferred=24 promoted=10] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: 0024:err:kerberos:kerberos_LsaApInitializePackage no Kerberos support, expect problems
+[0s] LOG: 0024:fixme:system:NtUserSystemParametersInfo Unimplemented action: 59 (SPI_SETSTICKYKEYS)
+[0s] LOG: 0024:fixme:system:NtUserSystemParametersInfo Unimplemented action: 53 (SPI_SETTOGGLEKEYS)
+[0s] LOG: 0024:fixme:system:NtUserSystemParametersInfo Unimplemented action: 51 (SPI_SETFILTERKEYS)
+[0s] LOG: 0024:fixme:ntdll:NtQuerySystemInformation info_class SYSTEM_PERFORMANCE_INFORMATION
+[0s] LOG: [WASM JIT batching] compiledBlocks=24000 browserModules=2751 functionsPerGroup=10.9 mapped=23230 anonymous=770 rawBytes=239466202 mergedBytes=190359723 flushes[count=15 bytes=152 urgent=1886 processCap=0] groups[live=2048 created=2053 released=5] cancelled=259 failed=0 tiny[deferred=104 promoted=32] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: [WASM JIT] freshCompiled=1000 latestSlot=37180 tableLen=37181
+[0s] LOG: [WASM JIT batching] compiledBlocks=25000 browserModules=3150 functionsPerGroup=11.0 mapped=23823 anonymous=1177 rawBytes=246323705 mergedBytes=193453525 flushes[count=16 bytes=152 urgent=1922 processCap=0] groups[live=2085 created=2090 released=5] cancelled=259 failed=0 tiny[deferred=166 promoted=49] oom[pauses=0 blocked=0 retries=0 resumptions=0]
+[0s] LOG: [MIPS] count=50 raw=18 avg=155 min=16 max=826 warmAvg=117 warmSamples=31
+[0s] LOG: ran main loop in 118ms
+[0s] LOG: [MIPS] count=60 raw=19 avg=66 min=8 max=299 warmAvg=92 warmSamples=41
+[0s] LOG: ran main loop in 105ms
+[0s] LOG: [MIPS] count=70 raw=249 avg=58 min=8 max=249 warmAvg=94 warmSamples=51
+[5s] LOG: [MIPS] count=80 raw=13 avg=95 min=9 max=344 warmAvg=93 warmSamples=61
+[15s] LOG: [MIPS] count=90 raw=11 avg=50 min=9 max=344 warmAvg=82 warmSamples=71
+[26s] LOG: [MIPS] count=100 raw=18 avg=15 min=10 max=20 warmAvg=74 warmSamples=81
+[36s] LOG: [MIPS] count=110 raw=9 avg=16 min=9 max=20 warmAvg=67 warmSamples=91
+[36s] LOG: ran main loop in 291ms
+[36s] LOG: ran main loop in 189ms
+[46s] LOG: [MIPS] count=120 raw=13 avg=14 min=3 max=34 warmAvg=62 warmSamples=101
+[46s] LOG: ran main loop in 115ms
+[46s] LOG: ran main loop in 440ms
+[52s] LOG: ran main loop in 185ms
+[52s] LOG: [MIPS] count=130 raw=10 avg=12 min=3 max=34 warmAvg=57 warmSamples=111
+[52s] LOG: ran main loop in 217ms
+[58s] LOG: ran main loop in 1422ms
+[66s] LOG: ran main loop in 210ms
+[66s] LOG: [MIPS] count=140 raw=59 avg=22 min=3 max=59 warmAvg=55 warmSamples=121
+[66s] LOG: ran main loop in 426ms
+[79s] LOG: ran main loop in 201ms
+[79s] LOG: ran main loop in 1145ms
+[79s] LOG: ran main loop in 440ms
+[179s] LOG: ran main loop in 279ms
+[179s] LOG: ran main loop in 173ms
+[179s] LOG: ran main loop in 252ms
+[179s] LOG: ran main loop in 540ms
+[179s] LOG: ran main loop in 694ms
+[179s] LOG: ran main loop in 3715ms
+[550s] LOG: [MIPS] count=150 raw=0 avg=20 min=0 max=59 warmAvg=51 warmSamples=131
+[550s] LOG: ran main loop in 395730ms
+[560s] LOG: ran main loop in 105ms
+[560s] LOG: [MIPS] count=160 raw=36 avg=14 min=0 max=60 warmAvg=49 warmSamples=141
+[570s] LOG: [MIPS] count=170 raw=71 avg=38 min=5 max=74 warmAvg=50 warmSamples=151
+[570s] LOG: ran main loop in 115ms
+[575s] LOG: ran main loop in 200ms
+[575s] LOG: ran main loop in 127ms
+[575s] LOG: ran main loop in 101ms

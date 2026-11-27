@@ -1,0 +1,31 @@
+======================================================================
+FUNC 0x008bd04a
+======================================================================
+/* ===== sub_008bd04a  (11 insns, 1 blocks) ===== */
+void sub_008bd04a(CPU *restrict c) {
+    goto L_008bd04a;
+L_008bd04a:; /* --- block --- */
+    /* 008bd04a  mov eax, dword ptr [esp + 4] */
+    c->eax = (uint32_t)(MR32(c->esp+0x4u));
+    /* 008bd04e  push esi */
+    PUSH32(c->esi);
+    /* 008bd04f  mov esi, ecx */
+    c->esi = (uint32_t)(c->ecx);
+    /* 008bd051  mov dword ptr [esi + 4], 0xe8bdbc */
+    MR32(c->esi+0x4u) = (0xe8bdbcu);
+    /* 008bd058  mov dword ptr [esi + 8], eax */
+    MR32(c->esi+0x8u) = (c->eax);
+    /* 008bd05b  mov dword ptr [esi], 0xe8d268 */
+    MR32(c->esi) = (0xe8d268u);
+    /* 008bd061  mov dword ptr [esi + 4], 0xe8d254 */
+    MR32(c->esi+0x4u) = (0xe8d254u);
+    /* 008bd068  call 0x8bc4c5 */
+    PUSH32(0x8bd06du); sub_008bc4c5(c);
+    /* 008bd06d  mov eax, esi */
+    c->eax = (uint32_t)(c->esi);
+    /* 008bd06f  pop esi */
+    { uint32_t _t; POP32(_t); c->esi = (uint32_t)(_t); }
+    /* 008bd070  ret 4 */
+    POP32(c->eip); c->esp += 4u; return;
+}
+/* targets: 0x8bc4c5 */

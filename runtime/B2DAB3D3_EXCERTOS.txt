@@ -1,0 +1,77 @@
+### GATE3 = gate do card t_b2dab3d3 (200 s, /tmp/bfh-gate65)
+env cliente extra: FLOWDRIVE=1 SLOGIN=POCHero NOTIFY=1 FLOWEV=1 GLDUMP=781,783,...,799
+cmdline: bfheroes.exe +sessionId=0 +gameMode=1 +soldierName POCHero
+servidor: MAPA=4 MAPB=4 ACCEPT=hello ACCEPTROSTER=2 SCRIPT=0.5:3:REC,1.0:5:REC,1.5:9:80000000
+
+-- [flowdrive] o estado do flow do filme (objeto [0x7064a2cc]) --
+[flowdrive] #1 flow=0x19fb88d0 state 2 -> 2 err=0 ret=0x00000001
+[flowdrive] #2 flow=0x19fb88d0 state 2 -> 2 err=0 ret=0x00000001
+[flowdrive] #3 flow=0x19fb88d0 state 2 -> 2 err=0 ret=0x00000001
+[flowdrive] #4 flow=0x19fb88d0 state 2 -> 2 err=0 ret=0x00000001
+[flowdrive] #5 flow=0x19fb88d0 state 2 -> 2 err=0 ret=0x00000001
+[flowdrive] #6 flow=0x19fb88d0 state 2 -> 2 err=0 ret=0x00000001
+[flowdrive] #7 flow=0x19fb88d0 state 2 -> 2 err=0 ret=0x00000001
+[flowdrive] #8 flow=0x19fb88d0 state 2 -> 2 err=0 ret=0x00000001
+[flowdrive] #9 flow=0x19fb88d0 state 2 -> 3 err=0 ret=0x00000001
+[flowdrive] #10 flow=0x19fb88d0 state 3 -> 3 err=0 ret=0x1004ba01
+[flowdrive] #15 flow=0x19fb88d0 state 3 -> 4 err=0 ret=0x00000001
+[flowdrive] #18 flow=0x19fb88d0 state 4 -> 5 err=0 ret=0x00000001
+[flowdrive] #19 flow=0x19fb88d0 state 5 -> 6 err=0 ret=0x00000001
+[flowdrive] #21 flow=0x19fb88d0 state 6 -> 100 err=0 ret=0x00000001
+
+-- [slogin] enter pelo caminho do filme (vt[0x2c] 0x4b37ac) --
+[slogin] flow=100: chamando EABackend vt[0x2c] 0x4b37ac(eb=0x1004b870, "POCHero") = loginSoldier do filme
+[slogin]  -> eax=0x1004ba01 | state180=1 17c=1 f168=0x00000035 | s188="" s1a4="" s1c0="POCHero"
+
+-- [notify] o braco de notificacao vt[0x58] (0x4b3dfd) --
+[notify] simbolos ocupados por wrapper: vt58=1 vt3c=1 vt5c=1 (NOTIFY=1)
+[notify] vt[0x58] #1 eb=0x1004b870 f168=0x00000005 vt54=1 early=0
+[notify]   -> f168=0x0000000d
+[notify] vt[0x58] #2 eb=0x1004b870 f168=0x00000025 vt54=1 early=0
+[notify]   -> f168=0x0000002d
+
+-- [flowev] transicoes de f168 + histograma de chamadores de vt[0x54] --
+[flowev] init: flowev=1 optdbg=0 vt54=1 sget=0
+[flowev] f168 inicial=0x00000001 (bit4=0)
+[flowev] watches instalados: upd=0x61f1862b1386 flow=0x61f185be3dc0 st8=0x61f185fa7874 lst=0x61f1852de302 (try=1)
+[flowev] flow 0x70504f7a #1 this=0x19fb88d0 state=2 err=0
+[flowev] flow 0x70504f7a #2 this=0x19fb88d0 state=2 err=0
+[flowev] f168 0x00000001 -> 0x00000003  bit4:0->0  | flow=19fb88d0 state=2 err=0 | settings=1003ed50 | bus[0x11df164]=10044ca0
+[flowev] flow 0x70504f7a #3 this=0x19fb88d0 state=2 err=0
+[flowev] flow 0x70504f7a #4 this=0x19fb88d0 state=2 err=0
+[flowev] flow 0x70504f7a #5 this=0x19fb88d0 state=2 err=0
+[flowev] flow 0x70504f7a #6 this=0x19fb88d0 state=2 err=0
+[flowev] flow 0x70504f7a #7 this=0x19fb88d0 state=2 err=0
+[flowev] flow 0x70504f7a #8 this=0x19fb88d0 state=2 err=0
+[flowev] f168 0x00000003 -> 0x00000005  bit4:0->1  | flow=19fb88d0 state=2 err=0 | settings=1003ed50 | bus[0x11df164]=10044ca0
+[flowev] f168 0x00000005 -> 0x0000002d  bit4:1->1  | flow=19fb88d0 state=3 err=0 | settings=1003ed50 | bus[0x11df164]=10044ca0
+[flowev] f168 0x0000002d -> 0x00000035  bit4:1->1  | flow=19fb88d0 state=3 err=0 | settings=1003ed50 | bus[0x11df164]=10044ca0
+[flowev] f168 0x00000035 -> 0x00000021  bit4:1->0  | flow=19fb88d0 state=100 err=0 | settings=1003ed50 | bus[0x11df164]=10044ca0
+[flowev] f168 0x00000021 -> 0x00000023  bit4:0->0  | flow=19fb88d0 state=100 err=0 | settings=1003ed50 | bus[0x11df164]=10044ca0
+[flowev] f168 0x00000023 -> 0x00000025  bit4:0->1  | flow=19fb88d0 state=100 err=0 | settings=1003ed50 | bus[0x11df164]=10044ca0
+[flowev] f168 0x00000025 -> 0x0000002d  bit4:1->1  | flow=19fb88d0 state=100 err=0 | settings=1003ed50 | bus[0x11df164]=10044ca0
+[flowev] f168 0x0000002d -> 0x00000035  bit4:1->1  | flow=19fb88d0 state=100 err=0 | settings=1003ed50 | bus[0x11df164]=10044ca0
+[flowev] hist vt54=2000 chamadores(ret:n): 004b4961:1983 7054a0d6:9 004b3dbc:2 004b441c:2 004b3e10:2 0066f0ec:1 0078dfd3:1
+
+-- FESL: NuLoginPersona / Theater USER --
+[printf] 00:11:39 : [12:11:39 AM] ->N req fsys 0xc0000001 {TXN=Hello, clientString=bfwest-pc, sku=125170, locale=en_US, clientPlatform=PC, clientVersion="1.42.217478.0 ", SDKVersion=5.0.0.0.0, protocolVersion=2.0, fragmentSize=8096, clientType=client-noreg}
+[printf] 00:11:41 : [12:11:41 AM] ->N req fsys 0xc0000009 {TXN=Hello, clientString=bfwest-pc, sku=125170, locale=en_US, clientPlatform=PC, clientVersion="1.42.217478.0 ", SDKVersion=5.0.0.0.0, protocolVersion=2.0, fragmentSize=8096, clientType=client-noreg}
+[printf] 00:11:41 : [12:11:41 AM] ->N req fsys 0xc000000a {TXN=Hello, clientString=bfwest-pc, sku=125170, locale=en_US, clientPlatform=PC, clientVersion="1.42.217478.0 ", SDKVersion=5.0.0.0.0, protocolVersion=2.0, fragmentSize=8096, clientType=client-noreg}
+[printf] 00:11:41 : [12:11:41 AM] ->N req acct 0xc000000d {TXN=NuLoginPersona, name=POCHero}
+[printf] 00:11:41 : [12:11:41 AM] <-N res acct 0x8000000d {TXN=NuLoginPersona, lkey=POC-PLKEY-0001-1, userId=1, profileId=1, personaId=1, name=POCHero}
+[printf] 00:11:42 : [12:11:42 AM] <-N USER {NAME=POCHero, CID=1, TID=2}
+
+-- census --
+  [census] present 740: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 760: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 780: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 800: draws=46 shader=0 ff=46 ui=45 lines=1 rt=0 tris=1240 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+
+host fault lines: 432
+
+-- servidor --
+listening udp/18567 secs=300 sid=0x5a accept=hello(37 B) script=3 probes=0
+  ACCEPT 82 80 00 80 00 00 00 80 00 80 80 80 00 00 00 00 00 00 80 00 00 04 00 00 04 00 00 00 00 00 00 00 00 00 00 02 00
+  SCRIPT +0.5s type=3 45 B 83 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 00 00 00 00 00 00 00 00 80 81 00 00 00 00 00 00 00 00 00
+  SCRIPT +1.0s type=5 45 B 85 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 00 00 00 00 00 00 00 00 80 81 00 00 00 00 00 00 00 00 00
+  SCRIPT +1.5s type=9 5 B 89 80 00 00 00

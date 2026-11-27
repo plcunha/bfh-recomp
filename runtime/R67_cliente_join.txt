@@ -1,0 +1,15 @@
+== 11:29:27 server
+== 11:30:28 client A : bfheroes.exe +sessionId=0 +gameMode=1 +joinServer=127.0.0.1:18567
+  -- 18567 sockets seen: 0
+12:[cmdline] "bfheroes.exe +sessionId=0 +gameMode=1 +joinServer=127.0.0.1:18567"
+  host faults: 260
+== 11:31:29 client B : bfheroes.exe +sessionId=0 +gameMode=1 +joinServer=127.0.0.1 +GSPort=18567
+  -- 18567 sockets seen: 0
+12:[cmdline] "bfheroes.exe +sessionId=0 +gameMode=1 +joinServer=127.0.0.1 +GSPort=18567"
+  host faults: 282
+== 11:32:29 done; server pump:
+[netpump] hb t=147899037ms chamadas=200 busy=0 datagramas=0 respostas=0 peers=0 fila=0
+[netpump] hb t=147918886ms chamadas=400 busy=0 datagramas=0 respostas=0 peers=0 fila=0
+[netpump] hb t=147925439ms chamadas=600 busy=0 datagramas=0 respostas=0 peers=0 fila=0
+[netpump] hb t=147932227ms chamadas=800 busy=0 datagramas=0 respostas=0 peers=0 fila=0
+== ss at end:

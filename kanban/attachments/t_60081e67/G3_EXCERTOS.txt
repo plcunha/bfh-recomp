@@ -1,0 +1,81 @@
+=== G3 (card t_60081e67) — rodada de gate de aceite ===
+bin=/tmp/bfh-ter24 md5 d3390f7b81c809431c0dafac1da2987a
+python/bf2/__init__.py md5 612c22961dcc64fd13ed129175d6c4f7
+server pid=2632320 tag=G3 extra=WALSNAP=1 WALK=1 RDXFIXREG=1 MAPSUMMARY=1 PRESSTOP=1 AA4NULL=1 CSREG=1 TER9=1 T9P=1 T9FIX=1 TREE1=1 TREE_CAP=2500 FAULTLOG=1200 CLRSPIN=1 CLRCAP=200000 fjsrv=350 clit=560 bin=/tmp/bfh-ter24
+
+--- LOAD (retorna) ---
+[pp] LOAD entry: Game::loadLevel(0x4e8f5f) this=0x1cb88150 level="seaside_skirmish"
+[pp] LOAD entry: LevelManager::startLevel(0x51415e) this=0x1e077d80 level="Levels/seaside_skirmish/" -- a partir daqui o frame nao e' re-entrado. Pilha:
+[pp] LOAD exit: startLevel -> eax=0x40d21c01 al=1
+[pp] LOAD exit: Game::loadLevel -> al=1
+
+--- walk do ObjectManager ---
+[wk] #1 this=0x1008e4b0 vt=0x00e9cf24(dice::hfe::world::ObjectManager) lo=0x2b5ec000 hi=0x2b5f2240 cap=0x2b5f48b0 n=6288 BAD! esp=0x05fee8d4 ret=0x007c1494
+[wk] #1 SNAP: 6288 elementos 0x2b5ec000..0x2b5f2240 (cap velho 0x2b5f48b0) -> 0x45ed4c80..0x45edaec0 (cap novo 0x45fd4c7c)
+[wk] #1 SNAP fim: first=0x45ed4c80 last=0x45ed4c80
+[wk] #2 this=0x1008e4b0 vt=0x00e9cf24(dice::hfe::world::ObjectManager) lo=0x45ed4c80 hi=0x45ed4cc8 cap=0x45fd4c7c n=18 esp=0x05feed44 ret=0x004665c9
+[wk] #2 ESP DRIFT entre invocacoes: 0x05fee8d4 -> 0x05feed44 (+1136)
+[wk] #2 SNAP: 18 elementos 0x45ed4c80..0x45ed4cc8 (cap velho 0x45fd4c7c) -> 0x45ed4c80..0x45ed4cc8 (cap novo 0x45fd4c7c)
+[wk] #2 SNAP fim: first=0x45ed4c80 last=0x45ed4c80
+[wk] #3 this=0x1008e4b0 vt=0x00e9cf24(dice::hfe::world::ObjectManager) lo=0x45ed4c80 hi=0x45ed4c80 cap=0x45fd4c7c n=0 esp=0x05feed44 ret=0x004665c9
+total [wk] #: 40
+
+--- _Tree::_Erase wrappers (storm cortado) ---
+entradas [tree]: 16
+[tree] ENTRADA #1 this=0x40d21b64 arg=0x40d21be0 ret=0x006d7f4c isnil=01 left=0x40d21be0 parent=0x40d21be0 right=0x40d21be0
+[tree] caminho [node+8] a partir de 0x40d21be0: ciclo=1 meet=0x40d21be0
+
+--- clear da RendDX9 (CLRSPIN) ---
+[clrspin] it=1 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=2 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=3 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] CAP 200001 iteracoes: node=0x45b44960 -- sai do laco de clear
+
+--- HB: linha do tempo ---
+[pp] HB t=190.2s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x008ae759 | tid2632434 sw=351 dev=0
+[pp] HB t=192.2s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x008ae759 | tid2632434 sw=351 dev=0
+[pp] HB t=194.2s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x0092a055 | tid2632434 sw=351 dev=0
+[pp] HB t=196.2s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x0091fc39 | tid2632434 sw=351 dev=0
+[pp] HB t=198.2s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x0080a683 | tid2632434 sw=351 dev=0
+[pp] HB t=200.2s presents=351 swap=351 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x0085926c | tid2632434 sw=351 dev=0
+[pp] HB t=278.2s presents=401 swap=401 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x70038333 | tid2632434 sw=401 dev=0
+[pp] HB t=40.0s presents=1 swap=1 frames=0 begin=0(ok=0 ret0=0) end=0 eip=0x7050b10f | tid2632434 sw=1 dev=0
+[pp] HB t=554.4s presents=19191 swap=19191 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x7001e2fe | tid2632434 sw=19191 dev=0
+[pp] HB t=556.4s presents=19366 swap=19366 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x009cd3fa | tid2632434 sw=19366 dev=0
+
+--- census antes/depois ---
+  [census] present 300: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 320: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 340: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 360: draws=66 shader=0 ff=66 ui=66 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 380: draws=66 shader=0 ff=66 ui=66 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 400: draws=66 shader=0 ff=66 ui=66 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 420: draws=4 shader=0 ff=4 ui=4 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 440: draws=4 shader=0 ff=4 ui=4 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 1000: draws=4 shader=0 ff=4 ui=4 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 5000: draws=4 shader=0 ff=4 ui=4 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 10000: draws=4 shader=0 ff=4 ui=4 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 19000: draws=4 shader=0 ff=4 ui=4 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+  [census] present 19500: draws=4 shader=0 ff=4 ui=4 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0
+
+--- faults / ausencias ---
+host fault lines = 391
+[lp] setLocalPlayer(0x4f5290) CALLED = 0
+21:[lp] setLocalPlayer(0x4f5290) patched
+SIGSEGV = 0 ; fatal eip 0x9252xx = 0
+
+--- rc / frames ---
+client rc=124
+f3a177d8cddae706bdef22ede7c9df42  /tmp/matchG3/frame_0200.png
+f3a177d8cddae706bdef22ede7c9df42  /tmp/matchG3/frame_0340.png
+14b1f2c743bbec5e0130f7419be90569  /tmp/matchG3/frame_0400.png
+c599bb3c6acff6dbbd2e874a0d791722  /tmp/matchG3/frame_0402.png
+c599bb3c6acff6dbbd2e874a0d791722  /tmp/matchG3/frame_0410.png
+c599bb3c6acff6dbbd2e874a0d791722  /tmp/matchG3/frame_0420.png
+c599bb3c6acff6dbbd2e874a0d791722  /tmp/matchG3/frame_0440.png
+
+--- VERDICT ---
+== VERDICT ==
+presents=19366 frames=349 begin=348 end=348 census=19500 faults=391
+png=frame_0440.png md5=c599bb3c6acff6dbbd2e874a0d791722
+VERDICT: OK
