@@ -1,0 +1,27 @@
+cases=2000 checked=1979 faulted=5 not_liftable=16
+
+--- pushf/popf mask (6 cases) ---
+#457  'pushfl\n\tpopl %eax\n\tandl $0x8d5, %eax'
+    input: eax=00000001 ecx=83bd7c2f edx=3f2ed99e ebx=a58d24f9 ebp=ffffffff esi=0f040bb1 flags=890
+    eax: real 00000890 != ours 00000880
+    flags: real 004 != ours 000 (undef 010)
+#804  'pushfl\n\tpopl %eax\n\tandl $0x8d5, %eax'
+    input: eax=76be45c2 ecx=aa0317f2 edx=fb713429 ebx=83a66dfd ebp=324f3f0e esi=00000003 flags=0d5
+    eax: real 000000d5 != ours 000000c5
+    flags: real 000 != ours 004 (undef 010)
+#1108  'pushfl\n\tpopl %eax\n\tandl $0x8d5, %eax'
+    input: eax=0285d1fb ecx=4591eeb7 edx=89880550 ebx=37aec477 ebp=ed162e8e esi=00000002 flags=051
+    eax: real 00000051 != ours 00000041
+    flags: real 000 != ours 004 (undef 010)
+#1244  'pushfl\n\tpopl %eax\n\tandl $0x8d5, %eax'
+    input: eax=80000000 ecx=b4756fe6 edx=d4e620d8 ebx=f32e3aea ebp=80000000 esi=7f338680 flags=815
+    eax: real 00000815 != ours 00000805
+    flags: real 000 != ours 004 (undef 010)
+#1282  'pushfl\n\tpopl %eax\n\tandl $0x8d5, %eax'
+    input: eax=00000000 ecx=00000002 edx=00000001 ebx=4389e77f ebp=00000001 esi=3337a26d flags=815
+    eax: real 00000815 != ours 00000805
+    flags: real 000 != ours 004 (undef 010)
+#1327  'pushfl\n\tpopl %eax\n\tandl $0x8d5, %eax'
+    input: eax=00000010 ecx=0237ccf2 edx=6007dece ebx=7fffffff ebp=95ba51c1 esi=aa0377c2 flags=810
+    eax: real 00000810 != ours 00000800
+    flags: real 000 != ours 004 (undef 010)

@@ -1,0 +1,33 @@
+
+  cases=2000  checked=1979  faulted(skipped)=5  not-liftable=16
+  --- not liftable (16 cases) ---
+    rt_unimpl: cmovge                                                      templates: cmovcc
+    rt_unimpl: cmovae                                                      templates: cmovcc
+    rt_unimpl: cmovns                                                      templates: cmovcc
+    rt_unimpl: cmovne                                                      templates: cmovcc
+    rt_unimpl: cmovb                                                       templates: cmovcc
+    rt_unimpl: cmovno                                                      templates: cmovcc
+    rt_unimpl: cmovo                                                       templates: cmovcc
+    rt_unimpl: cmovg                                                       templates: cmovcc
+    rt_unimpl: cmove                                                       templates: cmovcc
+    rt_unimpl: cmovnp                                                      templates: cmovcc
+    rt_unimpl: cmovl                                                       templates: cmovcc
+    rt_unimpl: cmovs                                                       templates: cmovcc
+
+  6 mismatches in 1 templates
+
+  --- [EXPLAINED] pushf/popf mask  (6 cases) ---
+    root cause: rt.h has no `af` field: the materialized flag word lacks bit 4, and the trailing `andl $0x8d5` then evaluates a different byte (PF cascades)
+    #457  'pushfl\n\tpopl %eax\n\tandl $0x8d5, %eax'
+        input: eax=00000001 ecx=83bd7c2f edx=3f2ed99e ebx=a58d24f9 ebp=ffffffff esi=0f040bb1 flags=890
+        eax: real 00000890 != ours 00000880
+        flags: real 004 != ours 000 (undef 010)
+    #804  'pushfl\n\tpopl %eax\n\tandl $0x8d5, %eax'
+        input: eax=76be45c2 ecx=aa0317f2 edx=fb713429 ebx=83a66dfd ebp=324f3f0e esi=00000003 flags=0d5
+        eax: real 000000d5 != ours 000000c5
+        flags: real 000 != ours 004 (undef 010)
+
+  GATE  executed>=1000: yes | generated: 2000 | executed on both sides: 1979 | not liftable: 16 | faulted: 5
+  documented gaps (not a gate failure, root cause verified): 1 template(s), 6 case(s)
+    pushf/popf mask            6 cases  <- rt.h has no `af` field: the materialized flag word lacks bit 4, and the trailing `andl $0x8d5` then evaluates a different byte (PF cascades)
+  gate: PASS

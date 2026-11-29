@@ -1,0 +1,70 @@
+--- a/runtime/rt.c
++++ b/runtime/rt.c
+@@ -322,15 +322,22 @@
+     c->cf = v & 1; c->pf = (v >> 2) & 1; c->zf = (v >> 6) & 1; c->sf = (v >> 7) & 1; c->df = (v >> 10) & 1; c->of = (v >> 11) & 1;
+ }
+ 
++/* SHLD/SHRD: SF/ZF/PF come from the result, CF from the last bit shifted out. OF is defined
++   only for count == 1: XOR of the MSB of the original destination and the MSB of the result
++   (for SHRD that is the same pair x86 documents as bit31 ^ bit30 of the result, since
++   bit31(r) = s[0] and bit30(r) = d[31]). For any other count OF is undefined and left as-is.
++   n is never 0 here: the lifter guards `if (n)` (count 0 leaves dest and flags untouched). */
+ uint32_t rt_shld(CPU* c, uint32_t d, uint32_t s, uint32_t n) {
+     uint32_t r = (d << n) | (s >> (32 - n));
+-    c->cf = (d >> (32 - n)) & 1; c->zf = r == 0; c->sf = r >> 31;
++    c->cf = (d >> (32 - n)) & 1; c->zf = r == 0; c->sf = r >> 31; c->pf = PARITY((uint8_t)r);
++    if (n == 1) c->of = ((d >> 31) ^ (r >> 31)) & 1;
+     return r;
+ }
+ 
+ uint32_t rt_shrd(CPU* c, uint32_t d, uint32_t s, uint32_t n) {
+     uint32_t r = (d >> n) | (s << (32 - n));
+-    c->cf = (d >> (n - 1)) & 1; c->zf = r == 0; c->sf = r >> 31;
++    c->cf = (d >> (n - 1)) & 1; c->zf = r == 0; c->sf = r >> 31; c->pf = PARITY((uint8_t)r);
++    if (n == 1) c->of = ((d >> 31) ^ (r >> 31)) & 1;
+     return r;
+ }
+ 
+--- a/lift.py
++++ b/lift.py
+@@ -770,6 +770,19 @@
+ 
+         if m == "lock cmpxchg" or m == "cmpxchg":
+             sz = ops[0].size
++            if ops[0].type != X.X86_OP_MEM:
++                # Register destination: never an atomic RMW (there is no memory address). Plain
++                # compare accumulator/destination, then conditional swap. Flags are those of
++                # 'cmp accumulator, old destination'.
++                if sz not in (1, 2, 4) or ops[1].type != X.X86_OP_REG:
++                    raise NotImplementedError("cmpxchg reg form")
++                ut, msb = UTYPE[sz], MSB[sz]
++                acc = {1: "R8L(0)", 2: "R16(0)", 4: "c->eax"}[sz]
++                self.e(f"{{ {ut} acc = ({ut}){acc}, old = ({ut}){self.rd(ops[0])}; r = ({ut})(acc - old);"
++                       f" CF = acc < old; OF = ((({ut})(acc ^ old) & ({ut})(acc ^ r)) & {msb}) != 0;"
++                       f" ZF = ({ut})r == 0; SF = (({ut})r & {msb}) != 0; PF = PARITY((uint8_t)r);"
++                       f" if (ZF) {{ {self.wr(ops[0], f'({ut})' + self.rd(ops[1]))} }} else {{ {acc} = ({ut})old; }} }}")
++                return
+             if ops[0].type != X.X86_OP_MEM or sz not in (1, 4):
+                 raise NotImplementedError("cmpxchg form")
+             # Flags are those of 'cmp accumulator, old destination'.
+@@ -781,6 +794,20 @@
+                    f" CF = acc < old; OF = (((acc ^ old) & (acc ^ r)) >> 31) & 1; ZF = r == 0; SF = r >> 31; PF = PARITY((uint8_t)r); if (!ZF) c->eax = old; }}")
+             return
+         if m == "lock xadd" or m == "xadd":
++            sz = ops[0].size
++            if ops[0].type != X.X86_OP_MEM:
++                # Register destination: temp = dest; dest += src; src = temp -- no memory, no atomic.
++                # The source is written first, then the destination: with dest == src both operands
++                # name one register and the measured x86-32 result is dest+dest (real CPU, oracle),
++                # i.e. the destination store is the one that survives.
++                if sz not in (1, 2, 4) or ops[1].type != X.X86_OP_REG:
++                    raise NotImplementedError("xadd reg form")
++                ut, msb = UTYPE[sz], MSB[sz]
++                self.e(f"{{ {ut} d0 = ({ut}){self.rd(ops[0])}, s0 = ({ut}){self.rd(ops[1])}; r = ({ut})(d0 + s0);"
++                       f" CF = ({ut})r < d0; OF = ((({ut})(d0 ^ r) & ({ut})(s0 ^ r)) & {msb}) != 0;"
++                       f" ZF = ({ut})r == 0; SF = (({ut})r & {msb}) != 0; PF = PARITY((uint8_t)r);"
++                       f" {self.wr(ops[1], f'({ut})d0')} {self.wr(ops[0], f'({ut})r')} }}")
++                return
+             self.e(f"{{ uint32_t s = {self.rd(ops[1])}; uint32_t old = (uint32_t)_InterlockedExchangeAdd((volatile long*)(uintptr_t){self.addr(ops[0])}, (long)s); r = old + s; CF = r < old; OF = ((old ^ r) & (s ^ r)) >> 31; ZF = r == 0; SF = r >> 31; PF = PARITY((uint8_t)r); {self.wr(ops[1], 'old')} }}")
+             return
+         if m in ("lock inc", "lock dec"):
