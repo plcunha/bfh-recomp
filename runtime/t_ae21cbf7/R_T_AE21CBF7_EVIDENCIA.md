@@ -86,6 +86,13 @@ Quem chama o quê (RPROBE, contagens do log CAM1A):
   ASCII). MATPROBE só vale nos frames de boot — corrigir isso era premissa de
   cards anteriores.
 
+**Tentativa direta (CAM9)**: `CAMREAL=1 CAMRV=0x10a3c650` -> o passe passou a usar
+o produto do RenderView que o exe configura. Medido no dump: `vt+0x6c` devolve
+`1.299/1.732/1.00001` (uma PROJEÇÃO: cot(60°/2) e /aspecto), `vt+0x68` devolve a
+IDENTIDADE e o produto tem a 4ª coluna quebrada (w=1 em tudo). Resultado do frame:
+`md5 b2153937…`, **2 cores**, branco chapado — a matriz do RenderView não é uma
+view e não projeta o mundo. Registrado como resultado negativo com endereço.
+
 **Conclusão do item 1:** a câmera existe como objeto (`0x10a3c650`, configurada
 pelo exe), mas **nenhum código escreve uma pose nela** neste caminho e o passe
 lê um RenderView cuja pose é NaN. O próximo elo é a cadeia que deveria chamar

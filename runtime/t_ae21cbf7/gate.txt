@@ -20,3 +20,10 @@ RESSALVA SEMÂNTICA (não escondida):
 
 Knobs reproduzíveis: R_CAM1.sh TAG=CAM8 GLDUMP=1200,1400,1500 \
   CAMEXTRA="CAMLOOK=1 CAMSHADE=2 CAMBBR=400 CAMUP=0,1,0 CAMEYE=64,-60,64 CAMAT=64,160,64"
+
+--- resultado negativo medido (CAM9, item 1 do card) ---
+CAMREAL=1 CAMRV=0x10a3c650 -> md5 b2153937…, 2 cores (branco chapado).
+Motivo medido: o getter vt+0x6c do RenderView devolve a PROJEÇÃO
+(1.29904 = cot(60/2)/1.333, 1.73205 = cot(30°), 1.00001) e vt+0x68 devolve a
+IDENTIDADE; o produto tem w=1 em todas as linhas -> todos os vértices caem no
+mesmo plano. A RenderView não carrega view matrix nenhuma neste caminho.
