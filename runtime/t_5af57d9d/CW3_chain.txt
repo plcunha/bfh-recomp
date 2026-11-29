@@ -1,0 +1,40 @@
+[cw] camwrite probe on (cap=6 every=100 min=0 max=0 bt=0 chain=1)
+[cw] 75163f #1 present=674 this=5690c8e4 arg=1 ret=0050f686 m84=00000001 m9c=ffffffff
+[cw] 75163f #1 <- done eax=00007801 m84=00000001
+[cw] 75163f #2 present=674 this=5690c8e4 arg=1 ret=0050f686 m84=00000001 m9c=ffffffff
+[cw] 75163f #2 <- done eax=00007801 m84=00000001
+[cw] 75163f #3 present=674 this=5690c8e4 arg=1 ret=0050f686 m84=00000001 m9c=ffffffff
+[cw] 75163f #3 <- done eax=00007801 m84=00000001
+[cw] 75163f #4 present=674 this=5690c8e4 arg=1 ret=0050f686 m84=00000001 m9c=ffffffff
+[cw] 75163f #4 <- done eax=00007801 m84=00000001
+[cw] 6b3c0b #1 present=674 ctrl=5690a8c0 vt=00df363c dt=0.066667 st=0x9 | vt1e8=006b946a vt54=006b5da0 vt1c=006b40dd vt18=0092fa5c
+[cw] 465d6f(site) #1 present=674 list=5690c750 tag=1003ed84 found=5690c8ec vt=00e1fc5c vt1b8=00752399
+[cw] dispatch_patch vt+0x1b8 = 00752399 (slot 0)
+[cw] state1b8(00752399) #1 present=674 this=5690c8ec -> eax=9 (0x9)
+[cw] 75163f #5 present=674 this=5690c8e4 arg=9 ret=006b3d4d m84=00000001 m9c=ffffffff
+[cw] 75163f #5 <- done eax=00007801 m84=00000001
+[cw] 6b3c0b #1 <- st=0x9
+[cw] 6b3c0b #2 present=675 ctrl=5690a8c0 vt=00df363c dt=0.052246 st=0x9 | vt1e8=006b946a vt54=006b5da0 vt1c=006b40dd vt18=0092fa5c
+[cw] 465d6f(site) #2 present=675 list=5690c750 tag=1003ed84 found=5690c8ec vt=00e1fc5c vt1b8=00752399
+[cw] state1b8(00752399) #2 present=675 this=5690c8ec -> eax=9 (0x9)
+[cw] 75163f #6 present=675 this=5690c8e4 arg=9 ret=006b3d4d m84=00000001 m9c=ffffffff
+[cw] 75163f #6 <- done eax=00007801 m84=00000001
+[cw] 6b3c0b #2 <- st=0x9
+[cw] 6b3c0b #3 present=676 ctrl=5690a8c0 vt=00df363c dt=0.051056 st=0x9 | vt1e8=006b946a vt54=006b5da0 vt1c=006b40dd vt18=0092fa5c
+[cw] 465d6f(site) #3 present=676 list=5690c750 tag=1003ed84 found=5690c8ec vt=00e1fc5c vt1b8=00752399
+[cw] state1b8(00752399) #3 present=676 this=5690c8ec -> eax=9 (0x9)
+[cw] 6b3c0b #3 <- st=0x9
+[cw] 6b3c0b #4 present=677 ctrl=5690a8c0 vt=00df363c dt=0.050232 st=0x9 | vt1e8=006b946a vt54=006b5da0 vt1c=006b40dd vt18=0092fa5c
+[cw] 465d6f(site) #4 present=677 list=5690c750 tag=1003ed84 found=5690c8ec vt=00e1fc5c vt1b8=00752399
+[cw] state1b8(00752399) #4 present=677 this=5690c8ec -> eax=9 (0x9)
+[cw] 6b3c0b #4 <- st=0x9
+[cw] 6b3c0b #5 present=678 ctrl=5690a8c0 vt=00df363c dt=0.050720 st=0x9 | vt1e8=006b946a vt54=006b5da0 vt1c=006b40dd vt18=0092fa5c
+[cw] 465d6f(site) #5 present=678 list=5690c750 tag=1003ed84 found=5690c8ec vt=00e1fc5c vt1b8=00752399
+[cw] state1b8(00752399) #5 present=678 this=5690c8ec -> eax=9 (0x9)
+[cw] 6b3c0b #5 <- st=0x9
+[cw] 6b3c0b #6 present=679 ctrl=5690a8c0 vt=00df363c dt=0.048431 st=0x9 | vt1e8=006b946a vt54=006b5da0 vt1c=006b40dd vt18=0092fa5c
+[cw] 465d6f(site) #6 present=679 list=5690c750 tag=1003ed84 found=5690c8ec vt=00e1fc5c vt1b8=00752399
+[cw] state1b8(00752399) #6 present=679 this=5690c8ec -> eax=9 (0x9)
+[cw] 6b3c0b #6 <- st=0x9
+[cw] 75163f #100 present=769 this=5690c8e4 arg=9 ret=006b3d4d m84=00000001 m9c=ffffffff
+[cw] 75163f #100 <- done eax=00007801 m84=00000001
