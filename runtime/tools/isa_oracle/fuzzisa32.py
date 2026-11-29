@@ -60,10 +60,6 @@ KNOWN = {
                             reg_bits={'eax': 0x10}, allow_flags=F_MODELED),
     'lahf/sahf': dict(cause='rt.h has no `af` field: bit 4 of AH (lahf) is not produced and not consumed (sahf)',
                       reg_bits={'eax': 0x10}, allow_flags=F_MODELED),
-    'shld/shrd': dict(cause='rt_shld/rt_shrd set CF/ZF/SF and never PF (measured: real PF=1, ours 0)',
-                      reg_bits={}, allow_flags=F_PF),
-    'shld/shrd count 1': dict(cause='rt_shld/rt_shrd never set OF, which is architecturally defined for count==1',
-                              reg_bits={}, allow_flags=F_PF | F_OF),
 }
 
 T = []
@@ -530,13 +526,6 @@ def lift_bytes(blob):
         return None, 'NotImplementedError: %s' % e
     except Exception as e:                      # noqa: BLE001 - the lifter is third-party code
         return None, '%s: %s' % (type(e).__name__, e)
-    if 'InterlockedExchangeAdd' in code or 'InterlockedCompareExchange' in code:
-        regs_only = all(op.type == capstone.x86.X86_OP_REG
-                        for ins in shim.disasm_range(LIFT_BASE, LIFT_BASE + len(blob))
-                        for op in ins.operands)
-        if regs_only:
-            return None, ('lifter defect: xadd/cmpxchg with register operands is emitted as an '
-                          'interlocked RMW on address 0, not on the operand')
     if 'rt_unimpl' in code:
         why = []
         for line in code.splitlines():

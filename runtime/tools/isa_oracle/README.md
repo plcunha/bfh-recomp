@@ -25,9 +25,12 @@ REX byte and no `r8+`, so the same bytes mean the same thing in both worlds.
 ```bash
 ./run.sh                 # gate run: 2000 cases, seed 12345 -> corpus/ results/
 ./run.sh test            # regression: the 12 stored cases vs tests/expected.*.txt
-./run.sh 400 4242        # ad hoc: 400 cases with that seed
+./run.sh 400 4242        # ad hoc: 400 cases with that seed (corpus/ is NOT touched)
 ISA_ONLY='shld' ./run.sh 100 7     # only templates whose name matches
 ```
+
+Only the gate run writes `corpus/cases.jsonl` and `results/`; an ad-hoc run leaves its detail in
+`out/run_<seed>/` so a filtered run can never shrink the stored corpus.
 
 `./run.sh` exits 0 only when ≥ `ISA_MIN_CHECKED` (default 1000) cases were executed
 **on both sides** and every mismatch is a documented gap whose root cause is verified
@@ -57,25 +60,32 @@ flag comparison vacuous.
 ## Result (seed 12345, 2000 cases)
 
 ```
-generated 2000 · executed on both sides 1948 · not liftable 47 · faulted (real CPU) 5
-mismatches 29, all in 3 classes, all with a verified root cause
+generated 2000 · executed on both sides 1979 · not liftable 16 · faulted (real CPU) 5
+mismatches 6, all in 1 class, with a verified root cause (the AF gap below)
 basic classes (arith/logic/shift/mov/mul/div/lea/setcc/push-pop/movzx/x87): 0 mismatch
+shld/shrd (count 1, 31 and 0), xadd and cmpxchg register forms: 0 mismatch
 ```
+
+D1 (`rt_shld`/`rt_shrd` flags) and D3 (`xadd`/`cmpxchg` register form) were fixed by card
+`t_b2253d7c`; only the AF gap (D2, an owner design decision) remains documented.
 
 `results/summary.tsv` has the per-class counts, `results/results.txt` every mismatch
 with input state and diverging registers, `corpus/cases.jsonl` the corpus itself.
 
 ## Gaps this found in our own runtime/lifter
 
-**D1 — `rt_shld`/`rt_shrd` never write `PF` (and never write `OF` for count 1).**
-`runtime/rt.c` sets only `cf`, `zf`, `sf`. Real x86 sets `SF ZF PF` from the result and
-`OF` when count==1. Measured: `shrdl $15,%ebx,%edx` → real `PF=1`, ours `0`;
-`shrdl $1,%esi,%esi` → real `OF=1`, ours `0`. 9 sites in the current lifts use `shld/shrd`:
+**D1 — `rt_shld`/`rt_shrd` never write `PF` (and never write `OF` for count 1). FIXED.**
+`shld/shrd` now set `PF` from the low byte of the result and set `OF` when `count == 1`
+(`MSB(dest) ^ MSB(result)`, which for SHRD is the same pair x86 documents as
+`bit31 ^ bit30` of the result). For any other count `OF` is undefined and left untouched.
+Before the fix: `shrdl $15,%ebx,%edx` → real `PF=1`, ours `0`; `shrdl $1,%esi,%esi` →
+real `OF=1`, ours `0`. 9 sites in the current lifts use `shld/shrd`:
 `0x8ae5ea`, `0x8ae98a` (exe), `0x8c236a`, `0x8c237c`, `0x8c238c`, `0x8c2449`, `0x8c245e`,
 `0x8c2473` (exe, the `0x8c2…` block) and `0x1002a40a` (RendDX9). **In every one of them
-the very next instruction is `shl/shr/sar/or`, which recomputes ZF/SF/PF/CF/OF** —
-so the defect is real but does not explain a measured failure today. It would bite the
-first `shld`/`shrd` followed by `jp/jnp` (or `pushfd`) in any new/re-lifted module.
+the very next instruction is `shl/shr/sar/or`, which recomputes ZF/SF/PF/CF/OF** — so the
+defect never explained a measured failure; it would have bitten the first `shld`/`shrd`
+followed by `jp/jnp` (or `pushfd`) in any new/re-lifted module. The `KNOWN` tolerance for
+this class is gone: any recurrence is now an unexplained mismatch and fails the gate.
 
 **D2 — the CPU struct has no `af` field, so `AF` is neither produced nor consumed.**
 `rt.h` models `cf zf sf of pf df` only. Consequence: the flag word that `pushfd`
@@ -94,19 +104,32 @@ straight into an SEH context record (`[0x11fc600]`, `[0x1046abe8]`, `[0x1015db78
 CPUID ID-bit idiom (`xor eax,0x200000`, `push/popfd`, compare the two words) and the AF
 bit is identical in both words, so it cancels.
 
-**D3 — `xadd` with register operands is lifted to an interlocked RMW on address 0.**
-`lift.py` routes `xadd` through `_InterlockedExchangeAdd((volatile long*)(uintptr_t)(0u), …)`
-regardless of the operand kind, so the lifted code writes the null page instead of the
-register and then restores it. Reported as *not liftable* (with that reason) rather than
-counted as a pass. No `xadd`/`cmpxchg` site exists in the current lifts, so it is latent.
+**D3 — `xadd`/`cmpxchg` with register operands were lifted as an interlocked RMW on address 0. FIXED.**
+`lift.py` routed both through `_InterlockedExchangeAdd`/`_InterlockedCompareExchange` regardless
+of the operand kind, so the lifted code wrote the null page instead of the register and then
+restored it. The register form is now a plain register operation (`cmpxchg`: compare against the
+accumulator, conditional swap; `xadd`: `dest += src`, `src = old dest`), and only a memory
+destination reaches the interlocked path (`xadd m32`, still lifted with the atomic intrinsic,
+same 32-bit reach as before).
+
+Measured detail that the emitter has to respect: with **both operands naming one register**
+(`xaddl %ebp,%ebp`) the real x86-32 result is `dest + dest`, i.e. the destination store is the
+one that survives. The register form therefore writes the source first and the destination last.
+
+No `xadd`/`cmpxchg` site exists in the current lifts, so the defect was latent; both templates
+are now executed and compared (19 + 12 cases, 0 mismatch) instead of being reported as
+not liftable.
 
 ## Not liftable (honest fallback, never counted as passed)
 
 | class | reason | cases |
 |-------|--------|-------|
 | `cmovcc` | `FnGen.lift()` has no `cmov` case → `rt_unimpl` | 16 |
-| `xadd` (register form) | D3 above | 19 |
-| `cmpxchg` (register form) | `rt_unimpl: cmpxchg form` | 12 |
+
+The previous `xadd`/`cmpxchg` register-form rows are gone: those forms lift and match now. The
+harness no longer special-cases "interlocked intrinsic + register-only operands" as *not
+liftable* — a regression of that emitter bug now shows up as an ordinary mismatch and fails the
+gate instead of being silently reclassified.
 
 `fcmov*` is *not* in this list: the lifted image shows `fcmovb/fcmovnb` already lowered
 inline (`if (!CF) { F2 = F1; }`).

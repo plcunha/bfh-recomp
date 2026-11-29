@@ -1,6 +1,4 @@
 template	generated	executed	mismatched	root_cause
-shld/shrd count 1	21	21	14	rt_shld/rt_shrd never set OF, which is architecturally defined for count==1
-shld/shrd	13	13	9	rt_shld/rt_shrd set CF/ZF/SF and never PF (measured: real PF=1, ours 0)
 pushf/popf mask	18	18	6	rt.h has no `af` field: the materialized flag word lacks bit 4, and the trailing `andl $0x8d5` then evaluates a different byte (PF cascades)
 adc imm32,r32	18	18	0	
 adc imm8,r32	23	23	0	
@@ -40,7 +38,7 @@ cmp r16,r16	13	13	0
 cmp r32,m32	16	16	0	
 cmp r32,r32	17	17	0	
 cmp r8,r8	13	13	0	
-cmpxchg	12	0	0	
+cmpxchg	12	12	0	
 div/idiv 32	23	18	0	
 imul imm,r32,r32	17	17	0	
 imul m32,r32	15	15	0	
@@ -105,7 +103,9 @@ shl cl,r32	16	16	0
 shl imm,r16	14	14	0	
 shl imm,r32	14	14	0	
 shl imm,r8	16	16	0	
+shld/shrd	13	13	0	
 shld/shrd count 0	17	17	0	
+shld/shrd count 1	21	21	0	
 shr cl,r32	12	12	0	
 shr imm,r16	14	14	0	
 shr imm,r32	12	12	0	
@@ -131,7 +131,7 @@ x87 fld st(i)	10	10	0
 x87 fst/fxch st(i)	16	16	0	
 x87 fxch/fcom	11	11	0	
 x87 unary -> mem	18	18	0	
-xadd	19	0	0	
+xadd	19	19	0	
 xchg m32,r32	15	15	0	
 xchg r32,r32	11	11	0	
 xor imm32,r32	18	18	0	

@@ -53,12 +53,20 @@ full|run)
 esac
 
 mkdir -p "out/run_$seed"
-FUZZDIR=$PWD/out/run_$seed ISA_SAVE=$PWD/corpus/cases.jsonl ISA_MIN_CHECKED=$minchk \
+# Only the gate run owns corpus/cases.jsonl: an ad-hoc run with ISA_ONLY or a different seed must
+# not overwrite the stored 2000-case corpus (that silently shrank it to the ad-hoc size once).
+save=
+case "$mode" in full|run) save=$PWD/corpus/cases.jsonl ;; esac
+FUZZDIR=$PWD/out/run_$seed ISA_SAVE=$save ISA_MIN_CHECKED=$minchk \
   $NICE "$PY" fuzzisa32.py "$n" "$seed" 2>&1 | tee "results/run_${n}_seed${seed}.log"
 rc=${PIPESTATUS[0]}
-cp -f "out/run_$seed/results.txt" "out/run_$seed/summary.tsv" results/ 2>/dev/null
+case "$mode" in full|run) cp -f "out/run_$seed/results.txt" "out/run_$seed/summary.tsv" results/ 2>/dev/null ;; esac
 echo
-echo "corpus:  corpus/cases.jsonl ($(grep -c . corpus/cases.jsonl) cases)"
-echo "detail:  results/results.txt   per-class: results/summary.tsv"
+if [ -n "$save" ]; then
+  echo "corpus:  corpus/cases.jsonl ($(grep -c . corpus/cases.jsonl) cases)"
+  echo "detail:  results/results.txt   per-class: results/summary.tsv"
+else
+  echo "ad hoc:  detail out/run_$seed/results.txt   per-class out/run_$seed/summary.tsv (corpus untouched)"
+fi
 echo "log:     results/run_${n}_seed${seed}.log"
 exit $rc
