@@ -1,0 +1,27 @@
+t_7aeefe83 — GATE (medido na rodada CHK1, bin /tmp/bfh-chunk, present 1400/1700)
+
+PASS  bbox do conjunto deixa de ser 0..128
+      [scnbb] present=1700 draw#63 decl=0x30014480 mn=(0 113.93 0) mx=(512 217.04 512)
+      (sem CHUNKOFF, mesma sonda: mx=(128 194.89 128) — DIP1/DIP2)
+      e o crescimento e' POR DRAW, na ordem da tabela de offsets:
+        draw#0  -> z 128        (chunk (0,0))
+        draw#2  -> z 256        (chunk (0,1), +128 em z)
+        draw#4  -> x 256        (chunk (1,0), +128 em x)
+        draw#8  -> z 384
+        draw#10 -> z 512        (chunk (0,3))
+        draw#16 -> x 384
+        draw#20 -> x 512        (chunk (3,0))
+PASS  PNG de nivel novo: md5 262fc44017533767d5d6dc98a7d7b24a
+      (≠ b3293d9b58 baseline sem offset, ≠ 8c7ef4e5 do CAM8)
+      6.001 cores distintas; gradiente continuo cobrindo o quadro (as 16 regioes)
+PASS  draws≈66 / tris≈66037 sustentados
+      [census] present 1400: draws=66 ff=66 ui=0 rt=65 tris=66037
+      [census] present 1700: draws=66 ff=66 ui=0 rt=65 tris=66037
+PASS  host faults < 5000  : 10
+PASS  0 crash             : client rc=124 = timeout do CLIT (kill do harness), não crash
+
+Knobs reproduzíveis:
+  TAG=CHK1 BIN=/tmp/bfh-chunk CLIT=560 GLDUMP=1400,1700 \
+  EXTRA_DIP="CHUNKOFF=1 TRIDBG=1400,1700 CAMLOOK=1 CAMSHADE=2 \
+             CAMEYE=700,-600,700 CAMAT=256,-160,256 CAMUP=0,1,0" ./R_DIP.sh
+  (CHUNKOFF=0 na mesma rodada = o A/B)

@@ -1,0 +1,60 @@
+  [dipbb] present=1400 draw#0 decl=0x30014480 pt=4 basev=0 starti=122880 nprim=2048 ni=6144 minidx=0 numv=16641
+  [dipbb]   vb=0x37c1dd00 vsz=399384 off=0 stride=24 ib=0x37b600c0 fmt=101 isz=2 p_off=0 p_type=4 ok=1
+  [dipbb]   idx=0..16640 vtx=0..16640 bb mn=(0 113.9 0) mx=(128 162.4 128) h=9b9ca5f3716fd8e1 hw=36864
+  [dipbb] present=1400 draw#2 decl=0x30014480 pt=4 basev=0 starti=122880 nprim=2048 ni=6144 minidx=0 numv=16641
+  [dipbb]   vb=0x37cb32c0 vsz=399384 off=0 stride=24 ib=0x37b600c0 fmt=101 isz=2 p_off=0 p_type=4 ok=1
+  [dipbb]   idx=0..16640 vtx=0..16640 bb mn=(0 115.2 0) mx=(128 144.4 128) h=d84cada60c34d817 hw=36864
+  [dipbb] present=1400 draw#4 decl=0x30014480 pt=4 basev=0 starti=122880 nprim=2048 ni=6144 minidx=0 numv=16641
+  [dipbb]   vb=0x37e8ce40 vsz=399384 off=0 stride=24 ib=0x37b600c0 fmt=101 isz=2 p_off=0 p_type=4 ok=1
+  [dipbb]   idx=0..16640 vtx=0..16640 bb mn=(0 113.9 0) mx=(128 189.2 128) h=27dd53be251fc241 hw=36864
+  [dipbb] present=1400 draw#6 decl=0x30014480 pt=4 basev=0 starti=122880 nprim=2048 ni=6144 minidx=0 numv=16641
+  [dipbb]   vb=0x37f24c80 vsz=399384 off=0 stride=24 ib=0x37b600c0 fmt=101 isz=2 p_off=0 p_type=4 ok=1
+  [dipbb]   idx=0..16640 vtx=0..16640 bb mn=(0 115.2 0) mx=(128 194.9 128) h=222a94e02a30d8be hw=36864
+  [dipbb] present=1400 draw#8 decl=0x30014480 pt=4 basev=0 starti=122880 nprim=2048 ni=6144 minidx=0 numv=16641
+  [dipbb]   vb=0x37d47f00 vsz=399384 off=0 stride=24 ib=0x37b600c0 fmt=101 isz=2 p_off=0 p_type=4 ok=1
+  [dipbb]   idx=0..16640 vtx=0..16640 bb mn=(0 114.2 0) mx=(128 170.1 128) h=9fc4f21808f666ce hw=36864
+  [dipbb] present=1400 draw#10 decl=0x30014480 pt=4 basev=0 starti=122880 nprim=2048 ni=6144 minidx=0 numv=16641
+  [dipbb]   vb=0x37de7d80 vsz=399384 off=0 stride=24 ib=0x37b600c0 fmt=101 isz=2 p_off=0 p_type=4 ok=1
+  [dipbb]   idx=0..16640 vtx=0..16640 bb mn=(0 114 0) mx=(128 185.7 128) h=1a08c7b39643bbf5 hw=36864
+  [dipbb] present=1400 draw#12 decl=0x30014480 pt=4 basev=0 starti=122880 nprim=2048 ni=6144 minidx=0 numv=16641
+  [dipbb]   vb=0x37fea800 vsz=399384 off=0 stride=24 ib=0x37b600c0 fmt=101 isz=2 p_off=0 p_type=4 ok=1
+  [dipbb]   idx=0..16640 vtx=0..16640 bb mn=(0 126.2 0) mx=(128 187.9 128) h=e803bbe88e9d2495 hw=36864
+  [dipbb] present=1400 draw#14 decl=0x30014480 pt=4 basev=0 starti=122880 nprim=2048 ni=6144 minidx=0 numv=16641
+  [dipbb]   vb=0x380b98c0 vsz=399384 off=0 stride=24 ib=0x37b600c0 fmt=101 isz=2 p_off=0 p_type=4 ok=1
+  [dipbb]   idx=0..16640 vtx=0..16640 bb mn=(0 158.7 0) mx=(128 202.3 128) h=ba860423fc1818f1 hw=36864
+  [dipbb] present=1400 draw#16 decl=0x30014480 pt=4 basev=0 starti=122880 nprim=2048 ni=6144 minidx=0 numv=16641
+  [dipbb]   vb=0x38180040 vsz=399384 off=0 stride=24 ib=0x37b600c0 fmt=101 isz=2 p_off=0 p_type=4 ok=1
+  [dipbb]   idx=0..16640 vtx=0..16640 bb mn=(0 113.9 0) mx=(128 210.6 128) h=217f186decaffa05 hw=36864
+  [dipbb] present=1400 draw#18 decl=0x30014480 pt=4 basev=0 starti=122880 nprim=2048 ni=6144 minidx=0 numv=16641
+  [dipbb]   vb=0x3822bf00 vsz=399384 off=0 stride=24 ib=0x37b600c0 fmt=101 isz=2 p_off=0 p_type=4 ok=1
+  [dipbb]   idx=0..16640 vtx=0..16640 bb mn=(0 119.5 0) mx=(128 197 128) h=5f8cda540c468a95 hw=36864
+  [dipbb] present=1400 draw#20 decl=0x30014480 pt=4 basev=0 starti=122880 nprim=2048 ni=6144 minidx=0 numv=16641
+  [dipbb]   vb=0x3847c040 vsz=399384 off=0 stride=24 ib=0x37b600c0 fmt=101 isz=2 p_off=0 p_type=4 ok=1
+  [dipbb]   idx=0..16640 vtx=0..16640 bb mn=(0 183.7 0) mx=(128 211.9 128) h=3faaa2902272fa69 hw=36864
+  [dipbb] present=1400 draw#22 decl=0x30014480 pt=4 basev=0 starti=122880 nprim=2048 ni=6144 minidx=0 numv=16641
+  [dipbb]   vb=0x3853c080 vsz=399384 off=0 stride=24 ib=0x37b600c0 fmt=101 isz=2 p_off=0 p_type=4 ok=1
+  [dipbb]   idx=0..16640 vtx=0..16640 bb mn=(0 170.5 0) mx=(128 197.1 128) h=29a46084e1d24660 hw=36864
+  [dipbb] present=1400 draw#24 decl=0x30014480 pt=4 basev=0 starti=122880 nprim=2048 ni=6144 minidx=0 numv=16641
+  [dipbb]   vb=0x382f2e40 vsz=399384 off=0 stride=24 ib=0x37b600c0 fmt=101 isz=2 p_off=0 p_type=4 ok=1
+  [dipbb]   idx=0..16640 vtx=0..16640 bb mn=(0 155.5 0) mx=(128 216 128) h=5be8fb9088b4e92c hw=36864
+  [dipbb] present=1400 draw#26 decl=0x30014480 pt=4 basev=0 starti=122880 nprim=2048 ni=6144 minidx=0 numv=16641
+  [dipbb]   vb=0x383baf80 vsz=399384 off=0 stride=24 ib=0x37b600c0 fmt=101 isz=2 p_off=0 p_type=4 ok=1
+  [dipbb]   idx=0..16640 vtx=0..16640 bb mn=(0 176.7 0) mx=(128 217 128) h=d706563c814c966d hw=36864
+  [dipbb] present=1400 draw#28 decl=0x30014480 pt=4 basev=0 starti=122880 nprim=2048 ni=6144 minidx=0 numv=16641
+  [dipbb]   vb=0x385fcd80 vsz=399384 off=0 stride=24 ib=0x37b600c0 fmt=101 isz=2 p_off=0 p_type=4 ok=1
+  [dipbb]   idx=0..16640 vtx=0..16640 bb mn=(0 149.3 0) mx=(128 183 128) h=d44378b57a69f371 hw=36864
+  [dipbb] present=1400 draw#30 decl=0x30014480 pt=4 basev=0 starti=122880 nprim=2048 ni=6144 minidx=0 numv=16641
+  [dipbb]   vb=0x386b95c0 vsz=399384 off=0 stride=24 ib=0x37b600c0 fmt=101 isz=2 p_off=0 p_type=4 ok=1
+  [dipbb]   idx=0..16640 vtx=0..16640 bb mn=(0 168.5 0) mx=(128 217 128) h=9daffac5fb0bea3a hw=36864
+  [dipbb] present=1400 draw#32 decl=0x30014480 pt=4 basev=0 starti=122880 nprim=2048 ni=6144 minidx=0 numv=16641
+  [dipbb]   vb=0x37c1dd00 vsz=399384 off=0 stride=24 ib=0x37b600c0 fmt=101 isz=2 p_off=0 p_type=4 ok=1
+  [dipbb]   idx=0..16640 vtx=0..16640 bb mn=(0 113.9 0) mx=(128 162.4 128) h=9b9ca5f3716fd8e1 hw=36864
+  [dipbb] present=1400 draw#34 decl=0x30014480 pt=4 basev=0 starti=122880 nprim=2048 ni=6144 minidx=0 numv=16641
+  [dipbb]   vb=0x37cb32c0 vsz=399384 off=0 stride=24 ib=0x37b600c0 fmt=101 isz=2 p_off=0 p_type=4 ok=1
+  [dipbb]   idx=0..16640 vtx=0..16640 bb mn=(0 115.2 0) mx=(128 144.4 128) h=d84cada60c34d817 hw=36864
+  [dipbb] present=1400 draw#36 decl=0x30014480 pt=4 basev=0 starti=122880 nprim=2048 ni=6144 minidx=0 numv=16641
+  [dipbb]   vb=0x37e8ce40 vsz=399384 off=0 stride=24 ib=0x37b600c0 fmt=101 isz=2 p_off=0 p_type=4 ok=1
+  [dipbb]   idx=0..16640 vtx=0..16640 bb mn=(0 113.9 0) mx=(128 189.2 128) h=27dd53be251fc241 hw=36864
+  [dipbb] present=1400 draw#38 decl=0x30014480 pt=4 basev=0 starti=122880 nprim=2048 ni=6144 minidx=0 numv=16641
+  [dipbb]   vb=0x37f24c80 vsz=399384 off=0 stride=24 ib=0x37b600c0 fmt=101 isz=2 p_off=0 p_type=4 ok=1
+  [dipbb]   idx=0..16640 vtx=0..16640 bb mn=(0 115.2 0) mx=(128 194.9 128) h=222a94e02a30d8be hw=36864

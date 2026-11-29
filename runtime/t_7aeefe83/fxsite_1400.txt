@@ -1,0 +1,40 @@
+  [fxsite] present=1400 m=63 ID3DXEffect::Begin self=0x30033cc0 a1=0x05feea7c a2=0x00000007 a3=717772048 site=0x7004085d
+  [fxsite] present=1400 m=64 ID3DXEffect::BeginPass self=0x30033cc0 a1=0x00000000 a2=0x2ac85510 a3=1880253067 site=0x700408dd d=2.2682e+29 2.2682e+29 2.2682e+29 4.2039e-45
+  [fxsite] present=1400 m=52 ID3DXEffect::SetTexture self=0x30033cc0 a1=0x30033f50 a2=0x00000000 a3=717876632 site=0x70044752 pname="texture0"
+  [fxsite] present=1400 m=65 ID3DXEffect::CommitChanges self=0x30033cc0 a1=0x05feeacc a2=0x1059dd40 a3=717876632 site=0x70049d04 d=2.1618e+29 1.4013e-45 4.6574e-10 4.658e-10
+  [fxsite] present=1400 m=52 ID3DXEffect::SetTexture self=0x30033cc0 a1=0x30033f50 a2=0x00000000 a3=717876632 site=0x70044752 pname="texture0"
+  [fxsite] present=1400 m=65 ID3DXEffect::CommitChanges self=0x30033cc0 a1=0x05feeacc a2=0x1059dd40 a3=717876632 site=0x70049d04 d=2.1618e+29 1.4013e-45 4.6574e-10 4.658e-10
+  [fxsite] present=1400 m=52 ID3DXEffect::SetTexture self=0x30033cc0 a1=0x30033f50 a2=0x00000000 a3=717876632 site=0x70044752 pname="texture0"
+  [fxsite] present=1400 m=65 ID3DXEffect::CommitChanges self=0x30033cc0 a1=0x05feeacc a2=0x1059dd40 a3=717876632 site=0x70049d04 d=2.1618e+29 1.4013e-45 4.6574e-10 4.658e-10
+  [fxsite] present=1400 m=52 ID3DXEffect::SetTexture self=0x30033cc0 a1=0x30033f50 a2=0x00000000 a3=717876632 site=0x70044752 pname="texture0"
+  [fxsite] present=1400 m=65 ID3DXEffect::CommitChanges self=0x30033cc0 a1=0x05feeacc a2=0x1059dd40 a3=717876632 site=0x70049d04 d=2.1618e+29 1.4013e-45 4.6574e-10 4.658e-10
+  [fxsite] present=1400 m=52 ID3DXEffect::SetTexture self=0x30033cc0 a1=0x30033f50 a2=0x00000000 a3=717876632 site=0x70044752 pname="texture0"
+  [fxsite] present=1400 m=65 ID3DXEffect::CommitChanges self=0x30033cc0 a1=0x05feeacc a2=0x1059dd40 a3=717876632 site=0x70049d04 d=2.1618e+29 1.4013e-45 4.6574e-10 4.658e-10
+  [fxsite] present=1400 m=52 ID3DXEffect::SetTexture self=0x30033cc0 a1=0x30033f50 a2=0x00000000 a3=717876632 site=0x70044752 pname="texture0"
+  [fxsite] present=1400 m=65 ID3DXEffect::CommitChanges self=0x30033cc0 a1=0x05feeacc a2=0x1059dd40 a3=717876632 site=0x70049d04 d=2.1618e+29 1.4013e-45 4.6574e-10 4.658e-10
+  [fxsite] present=1400 m=52 ID3DXEffect::SetTexture self=0x30033cc0 a1=0x30033f50 a2=0x00000000 a3=717876632 site=0x70044752 pname="texture0"
+  [fxsite] present=1400 m=65 ID3DXEffect::CommitChanges self=0x30033cc0 a1=0x05feeacc a2=0x1059dd40 a3=717876632 site=0x70049d04 d=2.1618e+29 1.4013e-45 4.6574e-10 4.658e-10
+  [fxsite] present=1400 m=52 ID3DXEffect::SetTexture self=0x30033cc0 a1=0x30033f50 a2=0x00000000 a3=717876632 site=0x70044752 pname="texture0"
+  [fxsite] present=1400 m=65 ID3DXEffect::CommitChanges self=0x30033cc0 a1=0x05feeacc a2=0x1059dd40 a3=717876632 site=0x70049d04 d=2.1618e+29 1.4013e-45 4.6574e-10 4.658e-10
+  [fxsite] present=1400 m=52 ID3DXEffect::SetTexture self=0x30033cc0 a1=0x30033f50 a2=0x00000000 a3=717876632 site=0x70044752 pname="texture0"
+  [fxsite] present=1400 m=65 ID3DXEffect::CommitChanges self=0x30033cc0 a1=0x05feeacc a2=0x1059dd40 a3=717876632 site=0x70049d04 d=2.1618e+29 1.4013e-45 4.6574e-10 4.658e-10
+  [fxsite] present=1400 m=52 ID3DXEffect::SetTexture self=0x30033cc0 a1=0x30033f50 a2=0x00000000 a3=717876632 site=0x70044752 pname="texture0"
+  [fxsite] present=1400 m=65 ID3DXEffect::CommitChanges self=0x30033cc0 a1=0x05feeacc a2=0x1059dd40 a3=717876632 site=0x70049d04 d=2.1618e+29 1.4013e-45 4.6574e-10 4.658e-10
+  [fxsite] present=1400 m=52 ID3DXEffect::SetTexture self=0x30033cc0 a1=0x30033f50 a2=0x00000000 a3=717876632 site=0x70044752 pname="texture0"
+  [fxsite] present=1400 m=65 ID3DXEffect::CommitChanges self=0x30033cc0 a1=0x05feeacc a2=0x1059dd40 a3=717876632 site=0x70049d04 d=2.1618e+29 1.4013e-45 4.6574e-10 4.658e-10
+  [fxsite] present=1400 m=52 ID3DXEffect::SetTexture self=0x30033cc0 a1=0x30033f50 a2=0x00000000 a3=717876632 site=0x70044752 pname="texture0"
+  [fxsite] present=1400 m=65 ID3DXEffect::CommitChanges self=0x30033cc0 a1=0x05feeacc a2=0x1059dd40 a3=717876632 site=0x70049d04 d=2.1618e+29 1.4013e-45 4.6574e-10 4.658e-10
+  [fxsite] present=1400 m=52 ID3DXEffect::SetTexture self=0x30033cc0 a1=0x30033f50 a2=0x00000000 a3=717876632 site=0x70044752 pname="texture0"
+  [fxsite] present=1400 m=65 ID3DXEffect::CommitChanges self=0x30033cc0 a1=0x05feeacc a2=0x1059dd40 a3=717876632 site=0x70049d04 d=2.1618e+29 1.4013e-45 4.6574e-10 4.658e-10
+  [fxsite] present=1400 m=52 ID3DXEffect::SetTexture self=0x30033cc0 a1=0x30033f50 a2=0x00000000 a3=717876632 site=0x70044752 pname="texture0"
+  [fxsite] present=1400 m=65 ID3DXEffect::CommitChanges self=0x30033cc0 a1=0x05feeacc a2=0x1059dd40 a3=717876632 site=0x70049d04 d=2.1618e+29 1.4013e-45 4.6574e-10 4.658e-10
+  [fxsite] present=1400 m=52 ID3DXEffect::SetTexture self=0x30033cc0 a1=0x30033f50 a2=0x00000000 a3=717876632 site=0x70044752 pname="texture0"
+  [fxsite] present=1400 m=65 ID3DXEffect::CommitChanges self=0x30033cc0 a1=0x05feeacc a2=0x1059dd40 a3=717876632 site=0x70049d04 d=2.1618e+29 1.4013e-45 4.6574e-10 4.658e-10
+  [fxsite] present=1400 m=52 ID3DXEffect::SetTexture self=0x30033cc0 a1=0x30033f50 a2=0x00000000 a3=717876632 site=0x70044752 pname="texture0"
+  [fxsite] present=1400 m=65 ID3DXEffect::CommitChanges self=0x30033cc0 a1=0x05feeacc a2=0x1059dd40 a3=717876632 site=0x70049d04 d=2.1618e+29 1.4013e-45 4.6574e-10 4.658e-10
+  [fxsite] present=1400 m=66 ID3DXEffect::EndPass self=0x30033cc0 a1=0x2ac85510 a2=0x7012648b a3=3401805944 site=0x70040899 d=6.2425e-30 -6.2819e-37 0.01431 5.5022e-14
+  [fxsite] present=1400 m=67 ID3DXEffect::End self=0x30033cc0 a1=0x2ac85510 a2=0x7012648b a3=3401805944 site=0x700408a5 d=6.2425e-30 -6.2819e-37 0.01431 5.5022e-14
+  [fxsite] present=1400 m=63 ID3DXEffect::Begin self=0x30033cc0 a1=0x05feea94 a2=0x00000007 a3=717772048 site=0x7004085d
+  [fxsite] present=1400 m=52 ID3DXEffect::SetTexture self=0x30033cc0 a1=0x30033f50 a2=0x00000000 a3=718018896 site=0x70044752 pname="texture0"
+  [fxsite] present=1400 m=52 ID3DXEffect::SetTexture self=0x30033cc0 a1=0x30034040 a2=0x00000000 a3=718018896 site=0x70044752 pname="texture5"
+  [fxsite] present=1400 m=64 ID3DXEffect::BeginPass self=0x30033cc0 a1=0x00000003 a2=0x2acc1950 a3=1880885224 site=0x700408dd d=2.289e+29 3.5586e-13 0 3.6257e-13
