@@ -1,0 +1,4 @@
+  [census] present 600: draws=51 shader=0 ff=51 ui=50 lines=1 rt=0 tris=1200 | vsc=0 mat=0 | fx mat=57 vec=142 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 1000: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=21070/64005816 comp=322
+  [census] present 2000: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=86070/262113816 comp=1322
+  [census] present 3180: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=162770/495881256 comp=2502

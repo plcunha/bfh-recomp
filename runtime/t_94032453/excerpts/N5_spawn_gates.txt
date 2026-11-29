@@ -1,0 +1,4 @@
+[sp] SPAWNAT=900 ClassManager=1003ef20 vt=00e78eb4 vt[0x48]=008604bd
+[sp]  estagio2  ClassManager.vt[0x48]("Backend") -> 1004b8e0 
+[sp]  estagio2b cls->vt[0x20]() -> 1c7368c0 
+[sp]  estagio2c provedor->vt[0x18]() -> 00000000 (NULL: e' AQUI que o spawn morre)

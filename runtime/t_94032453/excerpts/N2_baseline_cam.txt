@@ -1,0 +1,25 @@
+[cw] **BIND** present=668 call#1 this=56922184 arg=1 camera+0x34: ffffffff->00000000  camera+0x198: ffffffff->00000000 [198+4]=00000000
+[cw] 7515a0 #1 present=668 this=56922184 arg=0.000000 ret=00874fd8 -> 569222a0 m84=00000001
+      [cw] view[0] =     +1.000000     +0.000000     +0.000000     +0.000000
+      [cw] view[1] =     +0.000000     +1.000000     +0.000000     +0.000000
+      [cw] view[2] =     +0.000000     +0.000000     +1.000000     +0.000000
+      [cw] view[3] =     +0.000000     +0.000000     +0.000000     +1.000000
+[cw] 7515a0 #2 present=668 this=56922184 arg=0.066667 ret=00472dd3 -> 569222a0 m84=00000001
+      [cw] view[0] =          +nan          +nan          +nan     +0.000000
+      [cw] view[1] =          +nan          +nan          +nan     +0.000000
+      [cw] view[2] =          +nan          +nan          +nan     +0.000000
+      [cw] view[3] =     +0.000000     +0.000000     +0.000000     +1.000000
+[cw] 7515a0 #3 present=668 this=56922184 arg=0.000000 ret=00949efe -> 569222a0 m84=00000001
+      [cw] view[0] =          +nan          +nan          +nan     +0.000000
+      [cw] view[1] =          +nan          +nan          +nan     +0.000000
+      [cw] view[2] =          +nan          +nan          +nan     +0.000000
+      [cw] view[3] =     +0.000000     +0.000000     +0.000000     +1.000000
+[cw] 7515a0 #4 present=668 this=56922184 arg=0.000000 ret=00949efe -> 569222a0 m84=00000001
+      [cw] view[0] =          +nan          +nan          +nan     +0.000000
+      [cw] view[1] =          +nan          +nan          +nan     +0.000000
+      [cw] view[2] =          +nan          +nan          +nan     +0.000000
+      [cw] view[3] =     +0.000000     +0.000000     +0.000000     +1.000000
+[cw] 7515a0 #40 present=677 this=56922184 arg=0.000000 ret=70163be5 -> 569222a0 m84=00000001
+      [cw] view[0] =          +nan          +nan          +nan     +0.000000
+      [cw] view[1] =          +nan          +nan          +nan     +0.000000
+      [cw] view[2] =          +nan          +nan          +nan     +0.000000
