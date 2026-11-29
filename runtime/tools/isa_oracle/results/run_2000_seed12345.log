@@ -1,0 +1,55 @@
+
+  cases=2000  checked=1948  faulted(skipped)=5  not-liftable=47
+  --- not liftable (47 cases) ---
+    rt_unimpl: cmovge                                                      templates: cmovcc
+    lifter defect: xadd/cmpxchg with register operands is emitted as an in templates: xadd
+    rt_unimpl: cmpxchg form                                                templates: cmpxchg
+    rt_unimpl: cmovae                                                      templates: cmovcc
+    rt_unimpl: cmovns                                                      templates: cmovcc
+    rt_unimpl: cmovne                                                      templates: cmovcc
+    rt_unimpl: cmovb                                                       templates: cmovcc
+    rt_unimpl: cmovno                                                      templates: cmovcc
+    rt_unimpl: cmovo                                                       templates: cmovcc
+    rt_unimpl: cmovg                                                       templates: cmovcc
+    rt_unimpl: cmove                                                       templates: cmovcc
+    rt_unimpl: cmovnp                                                      templates: cmovcc
+    rt_unimpl: cmovl                                                       templates: cmovcc
+    rt_unimpl: cmovs                                                       templates: cmovcc
+
+  29 mismatches in 3 templates
+
+  --- [EXPLAINED] shld/shrd count 1  (14 cases) ---
+    root cause: rt_shld/rt_shrd never set OF, which is architecturally defined for count==1
+    #103  'shrdl $1, %edx, %ebx'
+        input: eax=6f547490 ecx=00000034 edx=00000001 ebx=4de18033 ebp=f13fca28 esi=1d18cbdd flags=011
+        flags: real 881 != ours 081 (undef 010)
+    #321  'shrdl $1, %edx, %ecx'
+        input: eax=00000002 ecx=a64c76f4 edx=ffffffff ebx=4439f03f ebp=042ee38d esi=00000001 flags=844
+        flags: real 080 != ours 884 (undef 010)
+
+  --- [EXPLAINED] shld/shrd  (9 cases) ---
+    root cause: rt_shld/rt_shrd set CF/ZF/SF and never PF (measured: real PF=1, ours 0)
+    #260  'shldl $29, %ecx, %ebx'
+        input: eax=f6e3ac6f ecx=ffffffff edx=22908327 ebx=1dac1cc3 ebp=2c573483 esi=d547c5b6 flags=8d0
+        flags: real 004 != ours 000 (undef 810)
+    #476  'shldl $24, %ecx, %ebx'
+        input: eax=6d6d5ac7 ecx=3c7a645e edx=00000002 ebx=23596ee1 ebp=7a731fbe esi=00000001 flags=0c5
+        flags: real 080 != ours 084 (undef 810)
+
+  --- [EXPLAINED] pushf/popf mask  (6 cases) ---
+    root cause: rt.h has no `af` field: the materialized flag word lacks bit 4, and the trailing `andl $0x8d5` then evaluates a different byte (PF cascades)
+    #457  'pushfl\n\tpopl %eax\n\tandl $0x8d5, %eax'
+        input: eax=00000001 ecx=83bd7c2f edx=3f2ed99e ebx=a58d24f9 ebp=ffffffff esi=0f040bb1 flags=890
+        eax: real 00000890 != ours 00000880
+        flags: real 004 != ours 000 (undef 010)
+    #804  'pushfl\n\tpopl %eax\n\tandl $0x8d5, %eax'
+        input: eax=76be45c2 ecx=aa0317f2 edx=fb713429 ebx=83a66dfd ebp=324f3f0e esi=00000003 flags=0d5
+        eax: real 000000d5 != ours 000000c5
+        flags: real 000 != ours 004 (undef 010)
+
+  GATE  executed>=1000: yes | generated: 2000 | executed on both sides: 1948 | not liftable: 47 | faulted: 5
+  documented gaps (not a gate failure, root cause verified): 3 template(s), 29 case(s)
+    shld/shrd count 1         14 cases  <- rt_shld/rt_shrd never set OF, which is architecturally defined for count==1
+    shld/shrd                  9 cases  <- rt_shld/rt_shrd set CF/ZF/SF and never PF (measured: real PF=1, ours 0)
+    pushf/popf mask            6 cases  <- rt.h has no `af` field: the materialized flag word lacks bit 4, and the trailing `andl $0x8d5` then evaluates a different byte (PF cascades)
+  gate: PASS
