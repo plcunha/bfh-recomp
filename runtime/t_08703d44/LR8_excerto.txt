@@ -1,0 +1,27 @@
+[lr] armado: at=700 cap=40 nowrite=0 win2hi=2c000000 mode=6
+[lr] == LRSET present=700 player=5690f610 vt=00df363c vt1e8=006b946a
+[lr]   player: +ac=9 +140=000000ff +164=ffffffff +198=00000000 +14c=1 +148=1
+[lr]   camera=56911634 vt=00e20024 | +34=00000000 +198=00000000 +19c=00000000 +84=00000001
+[lr]   A: vt54=006b5da0 p1=569114a0 found=5691163c vt=00e1fc5c vt1b8=00752399 state=9
+[lr]   A2: Player::getControlObject(0x6b4827) -> 00000000 vt=00000000
+[lr]   B: 34 objetos com vt 0xe06254 (=PlayerControlObject)
+[lr]    obj[0]=2b925e74 vt=00e06254 vt2=00e06224 ref=00000001 p0x0c=1faee4f0 | p->player=00000000(+0) player->p=00000000(+0)
+[lr]    obj[1]=2bc6a254 vt=00e06254 vt2=00e06224 ref=00000001 p0x0c=25f03420 | p->player=00000000(+0) player->p=00000000(+0)
+[lr]    obj[2]=2bc72724 vt=00e06254 vt2=00e06224 ref=00000000 p0x0c=26029770 | p->player=00000000(+0) player->p=00000000(+0)
+[lr]   B2: 0x91cb47(player->vt[0x54]()) = 569114a0 vt=00e1fe6c +14=7134ca0a bit1000000=1
+[lr]       vt[0x78]=0092b8d3 vt[0x90]=0092b69e mat->56911550: nan 0 nan 0 0 1 0 0 -nan 0 nan 0 vt90=256
+[lr]   B3: PlayerManager.vt[0x20] -> indice do jogador local = -1
+[lr]   ALVO = objeto de visao do jogador local (0x91cb47 de player->vt[0x54]())
+[lr]   parent(cam_base+0x34)=2b925e74 flags 5134ca0a -> 513c4a0a
+[lr]   0x92b8d3 getTransform(base) -> 56911550: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1
+[lr]   restore: cam_base+0x34=0 flags=5134ca0a +b0: 0 0 0 0
+[lr]   LRNOINST: sem setMode/alvo (so' a matriz do controlador)
+--- censo LR8 (sem setMode; so' a matriz do controlador)
+  [census] present 640: draws=52 shader=0 ff=52 ui=51 lines=1 rt=0 tris=1210 | vsc=0 mat=0 | fx mat=58 vec=145 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 660: draws=206 shader=0 ff=206 ui=0 lines=0 rt=205 tris=137717 | vsc=0 mat=0 | fx mat=3 vec=90 | xform V=0 P=0 W=0 | scene=205/413148 comp=1
+  [census] present 680: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=1505/4375308 comp=21
+  [census] present 700: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=2805/8337468 comp=41
+  [census] present 720: draws=2 shader=0 ff=2 ui=0 lines=0 rt=1 tris=501 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=2889/8564076 comp=61
+  [census] present 760: draws=2 shader=0 ff=2 ui=0 lines=0 rt=1 tris=501 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=2929/8624076 comp=101
+  [census] present 800: draws=2 shader=0 ff=2 ui=0 lines=0 rt=1 tris=501 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=2969/8684076 comp=141
+  [census] present 900: draws=2 shader=0 ff=2 ui=0 lines=0 rt=1 tris=501 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=3069/8834076 comp=241

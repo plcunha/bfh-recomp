@@ -1,0 +1,18 @@
+[lr] armado: at=700 cap=40 nowrite=1 win2hi=2c000000 mode=6
+[lr] == LRSET present=700 player=56921c80 vt=00df363c vt1e8=006b946a
+[lr]   camera=56923ca4 vt=00e20024 | +34=00000000 +198=00000000 +19c=00000000 +84=00000001
+[lr]   A: vt54=006b5da0 p1=56923b10 found=56923cac vt=00e1fc5c vt1b8=00752399 state=9
+[lr]   B: 34 PCO vivos; ClientInterface=1008e4b0 (+2c=05feeb87)
+[lr]    pco[0]=2b9d6614 vt=00e06254 pco->player@+0 player->pco@+0 pco->CI=0 [pco+24]=00000000 [pco+14]=00
+[lr]    pco[1]=2bd1a9f4 vt=00e06254 pco->player@+0 player->pco@+0 pco->CI=0 [pco+24]=00000000 [pco+14]=00
+[lr]    pco[2]=2bd22ec4 vt=00e06254 pco->player@+0 player->pco@+0 pco->CI=0 [pco+24]=00000000 [pco+14]=00
+[lr]    pco[3]=2bd31824 vt=00e06254 pco->player@+0 player->pco@+0 pco->CI=0 [pco+24]=00000000 [pco+14]=00
+[lr]    pco[4]=2bd31e64 vt=00e06254 pco->player@+0 player->pco@+0 pco->CI=0 [pco+24]=00000000 [pco+14]=00
+[lr]    pco[5]=2bd34424 vt=00e06254 pco->player@+0 player->pco@+0 pco->CI=0 [pco+24]=00000000 [pco+14]=00
+[lr]    pco[6]=2bd42aa4 vt=00e06254 pco->player@+0 player->pco@+0 pco->CI=0 [pco+24]=00000000 [pco+14]=00
+--- censo LR1 (sem instalar)
+  [census] present 680: draws=53 shader=0 ff=53 ui=52 lines=1 rt=0 tris=1184 | vsc=0 mat=0 | fx mat=59 vec=148 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 700: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=660/1799904 comp=8
+  [census] present 720: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=1960/5762064 comp=28
+  [census] present 900: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=13660/41421504 comp=208
+  [census] present 1060: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=24060/73118784 comp=368
