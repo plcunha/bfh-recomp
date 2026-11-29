@@ -1,0 +1,300 @@
+[cp] campose probe on (CPDEF cap=6 talk=0)
+    [cpbt] set +0x3c #1 this=0x105ad690 ret=0x7004e876 src=0x1059e298 present=0
+    [cpbt]   arg[0..2] = (+1.000000 +0.000000 +0.000000)
+    [cpbt]   arg[0] =  +1.000000  +0.000000  +0.000000  +0.000000
+    [cpbt]   arg[1] =  +0.000000  +1.000000  +0.000000  +0.000000
+    [cpbt]   arg[2] =  +0.000000  +0.000000  +1.000000  +0.000000
+    [cpbt]   arg[3] =  +0.000000 +100.000000  +0.000000  +1.000000
+    [cpbt] cadeia EBP ebp=0x05feea5c esp=0x05fee9ec:
+    [cpbt]  [ 0] ret 0x7004e876 (renddx9.dll sub_70047846 +0x7030
+    [cpbt] set +0x3c #1 this=0x10904650 ret=0x700529e5 src=0x105ad6cc present=0
+    [cpbt]   arg[0..2] = (+1.000000 +0.000000 +0.000000)
+    [cpbt]   arg[0] =  +1.000000  +0.000000  +0.000000  +0.000000
+    [cpbt]   arg[1] =  +0.000000  +1.000000  +0.000000  +0.000000
+    [cpbt]   arg[2] =  +0.000000  +0.000000  +1.000000  +0.000000
+    [cpbt]   arg[3] =  +0.000000 +100.000000  +0.000000  +1.000000
+    [cpbt] cadeia EBP ebp=0x05feec90 esp=0x05feeae8:
+    [cpbt]  [ 0] ret 0x700529e5 (renddx9.dll sub_70047846 +0xb19f
+    [cpbt] set +0x3c #1 this=0x1bb97840 ret=0x7007c41d src=0x05feeb9c present=1
+    [cpbt]   arg[0..2] = (+1.000000 +0.000000 +0.000000)
+    [cpbt]   arg[0] =  +1.000000  +0.000000  +0.000000  +0.000000
+    [cpbt]   arg[1] =  +0.000000  +1.000000  +0.000000  +0.000000
+    [cpbt]   arg[2] =  +0.000000  +0.000000  +1.000000  +0.000000
+    [cpbt]   arg[3] =  +0.000000  +0.000000  +0.000000  +1.000000
+    [cpbt] cadeia EBP ebp=0x05feec20 esp=0x05feeac4:
+    [cpbt]  [ 0] ret 0x7007c41d (renddx9.dll sub_70079e8c +0x2591
+    [cpbt]  [ 1] ret 0x05feed70   (exe/fora de modulo)
+    [cpbt] set +0x3c #2 this=0x1bb97840 ret=0x7007c41d src=0x05feeb9c present=2
+    [cpbt]   arg[0..2] = (+1.000000 +0.000000 +0.000000)
+    [cpbt]   arg[0] =  +1.000000  +0.000000  +0.000000  +0.000000
+    [cpbt]   arg[1] =  +0.000000  +1.000000  +0.000000  +0.000000
+    [cpbt]   arg[2] =  +0.000000  +0.000000  +1.000000  +0.000000
+    [cpbt]   arg[3] =  +0.000000  +0.000000  +0.000000  +1.000000
+    [cpbt] cadeia EBP ebp=0x05feec20 esp=0x05feeac4:
+    [cpbt]  [ 0] ret 0x7007c41d (renddx9.dll sub_70079e8c +0x2591
+    [cpbt]  [ 1] ret 0x05feed70   (exe/fora de modulo)
+    [cpbt] set +0x3c #3 this=0x1bb97840 ret=0x7007c41d src=0x05feeb9c present=3
+    [cpbt]   arg[0..2] = (+1.000000 +0.000000 +0.000000)
+    [cpbt]   arg[0] =  +1.000000  +0.000000  +0.000000  +0.000000
+    [cpbt]   arg[1] =  +0.000000  +1.000000  +0.000000  +0.000000
+    [cpbt]   arg[2] =  +0.000000  +0.000000  +1.000000  +0.000000
+    [cpbt]   arg[3] =  +0.000000  +0.000000  +0.000000  +1.000000
+    [cpbt] cadeia EBP ebp=0x05feec20 esp=0x05feeac4:
+    [cpbt]  [ 0] ret 0x7007c41d (renddx9.dll sub_70079e8c +0x2591
+    [cpbt]  [ 1] ret 0x05feed70   (exe/fora de modulo)
+    [cpbt] set +0x3c #4 this=0x1bb97840 ret=0x7007c41d src=0x05feeb9c present=4
+    [cpbt]   arg[0..2] = (+1.000000 +0.000000 +0.000000)
+    [cpbt]   arg[0] =  +1.000000  +0.000000  +0.000000  +0.000000
+    [cpbt]   arg[1] =  +0.000000  +1.000000  +0.000000  +0.000000
+    [cpbt]   arg[2] =  +0.000000  +0.000000  +1.000000  +0.000000
+    [cpbt]   arg[3] =  +0.000000  +0.000000  +0.000000  +1.000000
+    [cpbt] cadeia EBP ebp=0x05feec20 esp=0x05feeac4:
+    [cpbt]  [ 0] ret 0x7007c41d (renddx9.dll sub_70079e8c +0x2591
+    [cpbt]  [ 1] ret 0x05feed70   (exe/fora de modulo)
+[cp] Matrix4::fromTransform #2000 out=0x05fed05c transform=0x2b0ac9d0 ret=0x004ebf0a present=351
+[cp]   tr[0] =   +1.000000   +0.000000   +0.000000   +0.000000
+[cp]   tr[1] =   +0.000000   +1.000000   +0.000000   +0.000000
+[cp]   tr[2] =   +0.000000   +0.000000   +1.000000   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #4000 out=0x2b438780 transform=0x011df070 ret=0x0092dd30 present=351
+[cp]   tr[0] =   +1.000000   +0.000000   +0.000000   +0.000000
+[cp]   tr[1] =   +0.000000   +1.000000   +0.000000   +0.000000
+[cp]   tr[2] =   +0.000000   +0.000000   +1.000000   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp]   -> camera=0x00000000 (n/c) vt=0x00000000 present=351
+[cp]   -> camera=0x00000000 (n/c) vt=0x00000000 present=351
+[cp]   -> camera=0x00000000 (n/c) vt=0x00000000 present=351
+[cp]   -> camera=0x00000000 (n/c) vt=0x00000000 present=351
+[cp]   -> camera=0x560765e4 vt=0x00e20024 present=351
+[cp]   cam[+00..+4c] = 00e20024 00e1fe30 00e1fc5c 00000001 00000000 00000000 00000000 00000000 00000000 56076840 00000000 00000000 56076870 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[cp]   -> camera=0x560765e4 vt=0x00e20024 present=351
+[cp]   cam[+00..+4c] = 00e20024 00e1fe30 00e1fc5c 00000001 00000000 00000000 00000000 00000000 00000000 56076840 00000000 00000000 56076870 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[cp] Matrix4::fromTransform #5574 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=351
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+    [cpbt] set +0x3c #2 this=0x105ad690 ret=0x00472e12 src=0x05feed20 present=351
+    [cpbt]   arg[0..2] = (+nan +nan +nan)
+    [cpbt]   arg[0] =       +nan       +nan       +nan  +0.000000
+    [cpbt]   arg[1] =       +nan       +nan       +nan  +0.000000
+    [cpbt]   arg[2] =       +nan       +nan       +nan  +0.000000
+    [cpbt]   arg[3] =  +0.000000  +0.000000  +0.000000  +1.000000
+    [cpbt] cadeia EBP ebp=0x05feed90 esp=0x05feed08:
+    [cpbt]  [ 0] ret 0x00472e12 sub_00000000 +0x0
+    [cpbt] set +0x3c #2 this=0x10904650 ret=0x700529e5 src=0x105ad6cc present=351
+    [cpbt]   arg[0..2] = (+nan +nan +nan)
+    [cpbt]   arg[0] =       +nan       +nan       +nan  +0.000000
+    [cpbt]   arg[1] =       +nan       +nan       +nan  +0.000000
+    [cpbt]   arg[2] =       +nan       +nan       +nan  +0.000000
+    [cpbt]   arg[3] =  +0.000000  +0.000000  +0.000000  +1.000000
+    [cpbt] cadeia EBP ebp=0x05feec90 esp=0x05feeae8:
+    [cpbt]  [ 0] ret 0x700529e5 (renddx9.dll sub_70047846 +0xb19f
+[cp] sub_009cefde #1 this=0x10a3bc90 ret=0x009ce78d [this+0x6e0]=rv 0x10a3c650  (present=351)
+    [cpbt] set +0x3c #1 this=0x10a3c650 ret=0x009cf02e src=0x05feea3c present=351
+    [cpbt]   arg[0..2] = (+1.000000 +0.000000 +0.000000)
+    [cpbt]   arg[0] =  +1.000000  +0.000000  +0.000000  +0.000000
+    [cpbt]   arg[1] =  +0.000000  -1.000000  -0.000000  +0.000000
+    [cpbt]   arg[2] =  +0.000000  +0.000000  -1.000000  +0.000000
+    [cpbt]   arg[3] =  +0.000000  +0.000000  +0.020000  +1.000000
+    [cpbt] cadeia EBP ebp=0x05feea7c esp=0x05feea30:
+    [cpbt]  [ 0] ret 0x009cf02e sub_00000000 +0x0
+[cp] Matrix4::fromTransform #5581 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=352
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+    [cpbt] set +0x3c #3 this=0x105ad690 ret=0x00472e12 src=0x05feed20 present=352
+    [cpbt]   arg[0..2] = (+nan +nan +nan)
+    [cpbt]   arg[0] =       +nan       +nan       +nan  +0.000000
+    [cpbt]   arg[1] =       +nan       +nan       +nan  +0.000000
+    [cpbt]   arg[2] =       +nan       +nan       +nan  +0.000000
+    [cpbt]   arg[3] =  +0.000000  +0.000000  +0.000000  +1.000000
+    [cpbt] cadeia EBP ebp=0x05feed90 esp=0x05feed08:
+    [cpbt]  [ 0] ret 0x00472e12 sub_00000000 +0x0
+    [cpbt] set +0x3c #3 this=0x10904650 ret=0x700529e5 src=0x105ad6cc present=352
+    [cpbt]   arg[0..2] = (+nan +nan +nan)
+    [cpbt]   arg[0] =       +nan       +nan       +nan  +0.000000
+    [cpbt]   arg[1] =       +nan       +nan       +nan  +0.000000
+    [cpbt]   arg[2] =       +nan       +nan       +nan  +0.000000
+    [cpbt]   arg[3] =  +0.000000  +0.000000  +0.000000  +1.000000
+    [cpbt] cadeia EBP ebp=0x05feec90 esp=0x05feeae8:
+    [cpbt]  [ 0] ret 0x700529e5 (renddx9.dll sub_70047846 +0xb19f
+[cp] sub_009cefde #2 this=0x10a3bc90 ret=0x009ce78d [this+0x6e0]=rv 0x10a3c650  (present=352)
+    [cpbt] set +0x3c #2 this=0x10a3c650 ret=0x009cf02e src=0x05feea3c present=352
+    [cpbt]   arg[0..2] = (+1.000000 +0.000000 +0.000000)
+    [cpbt]   arg[0] =  +1.000000  +0.000000  +0.000000  +0.000000
+    [cpbt]   arg[1] =  +0.000000  -1.000000  -0.000000  +0.000000
+    [cpbt]   arg[2] =  +0.000000  +0.000000  -1.000000  +0.000000
+    [cpbt]   arg[3] =  +0.000000  +0.000000  +0.020000  +1.000000
+    [cpbt] cadeia EBP ebp=0x05feea7c esp=0x05feea30:
+    [cpbt]  [ 0] ret 0x009cf02e sub_00000000 +0x0
+[cp] Matrix4::fromTransform #5589 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=353
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+    [cpbt] set +0x3c #4 this=0x105ad690 ret=0x00472e12 src=0x05feed20 present=353
+    [cpbt]   arg[0..2] = (+nan +nan +nan)
+    [cpbt]   arg[0] =       +nan       +nan       +nan  +0.000000
+    [cpbt]   arg[1] =       +nan       +nan       +nan  +0.000000
+    [cpbt]   arg[2] =       +nan       +nan       +nan  +0.000000
+    [cpbt]   arg[3] =  +0.000000  +0.000000  +0.000000  +1.000000
+    [cpbt] cadeia EBP ebp=0x05feed90 esp=0x05feed08:
+    [cpbt]  [ 0] ret 0x00472e12 sub_00000000 +0x0
+    [cpbt] set +0x3c #4 this=0x10904650 ret=0x700529e5 src=0x105ad6cc present=353
+    [cpbt]   arg[0..2] = (+nan +nan +nan)
+    [cpbt]   arg[0] =       +nan       +nan       +nan  +0.000000
+    [cpbt]   arg[1] =       +nan       +nan       +nan  +0.000000
+    [cpbt]   arg[2] =       +nan       +nan       +nan  +0.000000
+    [cpbt]   arg[3] =  +0.000000  +0.000000  +0.000000  +1.000000
+    [cpbt] cadeia EBP ebp=0x05feec90 esp=0x05feeae8:
+    [cpbt]  [ 0] ret 0x700529e5 (renddx9.dll sub_70047846 +0xb19f
+[cp] sub_009cefde #3 this=0x10a3bc90 ret=0x009ce78d [this+0x6e0]=rv 0x10a3c650  (present=353)
+    [cpbt] set +0x3c #3 this=0x10a3c650 ret=0x009cf02e src=0x05feea3c present=353
+    [cpbt]   arg[0..2] = (+1.000000 +0.000000 +0.000000)
+    [cpbt]   arg[0] =  +1.000000  +0.000000  +0.000000  +0.000000
+    [cpbt]   arg[1] =  +0.000000  -1.000000  -0.000000  +0.000000
+    [cpbt]   arg[2] =  +0.000000  +0.000000  -1.000000  +0.000000
+    [cpbt]   arg[3] =  +0.000000  +0.000000  +0.020000  +1.000000
+    [cpbt] cadeia EBP ebp=0x05feea7c esp=0x05feea30:
+    [cpbt]  [ 0] ret 0x009cf02e sub_00000000 +0x0
+[cp] Matrix4::fromTransform #5597 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=354
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] sub_009cefde #4 this=0x10a3bc90 ret=0x009ce78d [this+0x6e0]=rv 0x10a3c650  (present=354)
+    [cpbt] set +0x3c #4 this=0x10a3c650 ret=0x009cf02e src=0x05feea3c present=354
+    [cpbt]   arg[0..2] = (+1.000000 +0.000000 +0.000000)
+    [cpbt]   arg[0] =  +1.000000  +0.000000  +0.000000  +0.000000
+    [cpbt]   arg[1] =  +0.000000  -1.000000  -0.000000  +0.000000
+    [cpbt]   arg[2] =  +0.000000  +0.000000  -1.000000  +0.000000
+    [cpbt]   arg[3] =  +0.000000  +0.000000  +0.020000  +1.000000
+    [cpbt] cadeia EBP ebp=0x05feea7c esp=0x05feea30:
+    [cpbt]  [ 0] ret 0x009cf02e sub_00000000 +0x0
+[cp] Matrix4::fromTransform #5605 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=355
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5613 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=356
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5621 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=357
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5629 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=358
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5637 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=359
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5645 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=360
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5653 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=361
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5661 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=362
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5669 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=363
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5677 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=364
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5685 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=365
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5693 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=366
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp]   -> camera=0x560765e4 vt=0x00e20024 present=367
+[cp]   cam[+00..+4c] = 00e20024 00e1fe30 00e1fc5c 00000001 00000000 00000000 00000000 00000000 00000000 56076840 00000000 00000000 56076870 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[cp] Matrix4::fromTransform #5701 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=367
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5709 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=368
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5717 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=369
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5725 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=370
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5733 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=371
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5741 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=372
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5749 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=373
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5757 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=374
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5765 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=375
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5773 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=376
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5781 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=377
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5789 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=378
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #5797 out=0x05feed20 transform=0x56076700 ret=0x00472ddc present=379
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000

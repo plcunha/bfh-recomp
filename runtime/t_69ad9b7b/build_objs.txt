@@ -1,0 +1,20 @@
+308:# (card t_69ad9b7b) sub_009cefde = o corpo do EXE que faz
+309-# `call [[this+0x6e0]]->vt[0x60]` (return address 0x9cf02e): configura a basis
+310-# do RenderView com a matriz de 4x4 montada na pilha.  Renomeado para
+311-# `_lifted` sob um wrapper em pool_campose_probe.c (knobs CPDEF/CPGATE) -- o
+312-# wrapper intercepta TODOS os callers, diretos e virtuais.
+313-SH63=/tmp/bfhobj4/shard_0063.o
+314-if [ -f "$SH63" ]; then
+315-  if [ ! -f "$SH63.pristine" ]; then cp -p "$SH63" "$SH63.pristine"; fi
+316-  if nm "$SH63" | grep -q ' T sub_009cefde$'; then
+317-    objcopy --redefine-sym sub_009cefde=sub_009cefde_lifted "$SH63"
+318-    echo "  objcopy $SH63: sub_009cefde -> sub_009cefde_lifted (camera basis hook)"
+319-  fi
+320-fi
+321:# (card t_69ad9b7b) os dois elos que FORNECEM a matriz da view do mundo:
+322-#   0x473d18 = Matrix4::fromTransform (copia as 4 linhas de um transform)
+323-#   0x6b946a = Player::vt[0x1e8] (getter da camera do jogador local)
+324-for pair in "shard_0045.o:sub_00473d18" "shard_0030.o:sub_006b946a"; do
+325-  so=${pair%%:*}; sym=${pair##*:}
+326-  if [ -f "/tmp/bfhobj4/$so" ]; then
+327-    if [ ! -f "/tmp/bfhobj4/$so.pristine" ]; then cp -p "/tmp/bfhobj4/$so" "/tmp/bfhobj4/$so.pristine"; fi

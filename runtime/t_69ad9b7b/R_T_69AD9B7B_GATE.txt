@@ -1,0 +1,95 @@
+=== [gate] campose: quem escreveu o que ===
+[cp] campose probe on (CPDEF cap=6 talk=0)
+[cp] Matrix4::fromTransform #2000 out=0x05fed05c transform=0x2b7e5fe0 ret=0x004ebf0a present=616
+[cp] Matrix4::fromTransform #4000 out=0x2bb9d140 transform=0x011df070 ret=0x0092dd30 present=617
+[cp] Matrix4::fromTransform #5424 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=678
+[cp] sub_009cefde #1 this=0x10a3bc90 ret=0x009ce78d [this+0x6e0]=rv 0x10a3c650  (present=678)
+[cp] Matrix4::fromTransform #5432 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=679
+[cp] sub_009cefde #2 this=0x10a3bc90 ret=0x009ce78d [this+0x6e0]=rv 0x10a3c650  (present=679)
+[cp] Matrix4::fromTransform #5440 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=680
+[cp] Matrix4::fromTransform #5448 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=681
+[cp] Matrix4::fromTransform #5456 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=682
+[cp] Matrix4::fromTransform #5464 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=683
+[cp] Matrix4::fromTransform #5472 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=684
+=== [gate] o site do passe do mundo (0x472ddc) e a matriz de origem ===
+[cp] Matrix4::fromTransform #5424 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=678
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+--
+[cp] Matrix4::fromTransform #5432 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=679
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+--
+[cp] Matrix4::fromTransform #5440 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=680
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+--
+[cp] Matrix4::fromTransform #5448 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=681
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+--
+=== [gate] CAMV2: a view do jogo (view[0..3]) ===
+  [camreal] present=678 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=0
+  [camreal] view[0] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[1] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[2] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[3] =       -nan       -nan       -nan   +1.00000
+  [camreal] proj[0] =        inf    0.00000    0.00000    0.00000
+  [camreal] proj[1] =    0.00000        inf    0.00000    0.00000
+  [camreal] proj[2] =    0.00000    0.00000    1.01389    1.00000
+  [camreal] proj[3] =    0.00000    0.00000   -0.25347    0.00000
+  [camreal] M[0]   =       +nan       +nan       +nan       +nan
+  [camreal] M[1]   =       +nan       +nan       +nan       +nan
+  [camreal] M[2]   =       +nan       +nan       +nan       +nan
+  [camreal] M[3]   =       -nan       -nan       -nan       -nan
+  [camreal] present=679 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=0
+  [camreal] view[0] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[1] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[2] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[3] =       -nan       -nan       -nan   +1.00000
+  [camreal] proj[0] =        inf    0.00000    0.00000    0.00000
+  [camreal] proj[1] =    0.00000        inf    0.00000    0.00000
+  [camreal] proj[2] =    0.00000    0.00000    1.01389    1.00000
+  [camreal] proj[3] =    0.00000    0.00000   -0.25347    0.00000
+  [camreal] M[0]   =       +nan       +nan       +nan       +nan
+  [camreal] M[1]   =       +nan       +nan       +nan       +nan
+  [camreal] M[2]   =       +nan       +nan       +nan       +nan
+  [camreal] M[3]   =       -nan       -nan       -nan       -nan
+  [camreal] present=680 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=0
+  [camreal] view[0] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[1] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[2] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[3] =       -nan       -nan       -nan   +1.00000
+  [camreal] proj[0] =        inf    0.00000    0.00000    0.00000
+  [camreal] proj[1] =    0.00000        inf    0.00000    0.00000
+  [camreal] proj[2] =    0.00000    0.00000    1.01389    1.00000
+  [camreal] proj[3] =    0.00000    0.00000   -0.25347    0.00000
+  [camreal] M[0]   =       +nan       +nan       +nan       +nan
+  [camreal] M[1]   =       +nan       +nan       +nan       +nan
+  [camreal] M[2]   =       +nan       +nan       +nan       +nan
+  [camreal] M[3]   =       -nan       -nan       -nan       -nan
+  [camreal] present=681 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=0
+=== [gate] census (draws/tris) ===
+  [census] present 7520: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=444870/1355669976 comp=6842
+  [census] present 7540: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=446170/1359632136 comp=6862
+  [census] present 7560: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=447470/1363594296 comp=6882
+  [census] present 7580: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=448770/1367556456 comp=6902
+  [census] present 7600: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=450070/1371518616 comp=6922
+  [census] present 7620: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=451370/1375480776 comp=6942
+=== [gate] host faults ===
+10
+=== [gate] frames ===
+b21539375d7bd5b95ab91a080dcbf0e1  /tmp/matchCP3A/frame_1400.png
+   frame_1400.png 1280x720 19764 B
+=== [gate] rc ===
+=== md5 frames ===
+b21539375d7bd5b95ab91a080dcbf0e1  /tmp/matchCP3A/frame_1400.png
+=== rc=124 ===

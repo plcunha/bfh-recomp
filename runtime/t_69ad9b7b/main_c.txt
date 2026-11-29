@@ -1,0 +1,3 @@
+427:    /* card t_69ad9b7b: a camera — wrapper de sub_009cefde (CPDEF) e a cadeia
+428-     * do player/PCO (CPGATE).  Inerte sem env. */
+429-    { extern void pool_campose_probe_init(void); pool_campose_probe_init(); }

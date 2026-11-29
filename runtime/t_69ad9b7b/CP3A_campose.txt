@@ -1,0 +1,203 @@
+[cp] campose probe on (CPDEF cap=6 talk=0)
+    [cpbt] set +0x3c #1 this=0x105ad690 ret=0x7004e876 src=0x1059e298 present=0
+    [cpbt]   arg[0..2] = (+1.000000 +0.000000 +0.000000)
+    [cpbt]   arg[0] =  +1.000000  +0.000000  +0.000000  +0.000000
+    [cpbt]   arg[1] =  +0.000000  +1.000000  +0.000000  +0.000000
+    [cpbt]   arg[2] =  +0.000000  +0.000000  +1.000000  +0.000000
+    [cpbt]   arg[3] =  +0.000000 +100.000000  +0.000000  +1.000000
+    [cpbt] cadeia EBP ebp=0x05feea5c esp=0x05fee9ec:
+    [cpbt]  [ 0] ret 0x7004e876 (renddx9.dll sub_70047846 +0x7030
+    [cpbt] set +0x3c #1 this=0x10904650 ret=0x700529e5 src=0x105ad6cc present=0
+    [cpbt]   arg[0..2] = (+1.000000 +0.000000 +0.000000)
+    [cpbt]   arg[0] =  +1.000000  +0.000000  +0.000000  +0.000000
+    [cpbt]   arg[1] =  +0.000000  +1.000000  +0.000000  +0.000000
+    [cpbt]   arg[2] =  +0.000000  +0.000000  +1.000000  +0.000000
+    [cpbt]   arg[3] =  +0.000000 +100.000000  +0.000000  +1.000000
+    [cpbt] cadeia EBP ebp=0x05feec90 esp=0x05feeae8:
+    [cpbt]  [ 0] ret 0x700529e5 (renddx9.dll sub_70047846 +0xb19f
+    [cpbt] set +0x3c #1 this=0x1bb97840 ret=0x7007c41d src=0x05feeb9c present=1
+    [cpbt]   arg[0..2] = (+1.000000 +0.000000 +0.000000)
+    [cpbt]   arg[0] =  +1.000000  +0.000000  +0.000000  +0.000000
+    [cpbt]   arg[1] =  +0.000000  +1.000000  +0.000000  +0.000000
+    [cpbt]   arg[2] =  +0.000000  +0.000000  +1.000000  +0.000000
+    [cpbt]   arg[3] =  +0.000000  +0.000000  +0.000000  +1.000000
+    [cpbt] cadeia EBP ebp=0x05feec20 esp=0x05feeac4:
+    [cpbt]  [ 0] ret 0x7007c41d (renddx9.dll sub_70079e8c +0x2591
+    [cpbt]  [ 1] ret 0x05feed70   (exe/fora de modulo)
+    [cpbt] set +0x3c #2 this=0x1bb97840 ret=0x7007c41d src=0x05feeb9c present=2
+    [cpbt]   arg[0..2] = (+1.000000 +0.000000 +0.000000)
+    [cpbt]   arg[0] =  +1.000000  +0.000000  +0.000000  +0.000000
+    [cpbt]   arg[1] =  +0.000000  +1.000000  +0.000000  +0.000000
+    [cpbt]   arg[2] =  +0.000000  +0.000000  +1.000000  +0.000000
+    [cpbt]   arg[3] =  +0.000000  +0.000000  +0.000000  +1.000000
+    [cpbt] cadeia EBP ebp=0x05feec20 esp=0x05feeac4:
+    [cpbt]  [ 0] ret 0x7007c41d (renddx9.dll sub_70079e8c +0x2591
+    [cpbt]  [ 1] ret 0x05feed70   (exe/fora de modulo)
+[cp]   -> camera=0x00000000 (n/c) vt=0x00000000 present=199
+[cp]   -> camera=0x00000000 (n/c) vt=0x00000000 present=199
+[cp]   -> camera=0x00000000 (n/c) vt=0x00000000 present=199
+[cp]   -> camera=0x00000000 (n/c) vt=0x00000000 present=199
+[cp] Matrix4::fromTransform #2000 out=0x05fed05c transform=0x2b7e5fe0 ret=0x004ebf0a present=616
+[cp]   tr[0] =   +1.000000   +0.000000   +0.000000   +0.000000
+[cp]   tr[1] =   +0.000000   +1.000000   +0.000000   +0.000000
+[cp]   tr[2] =   +0.000000   +0.000000   +1.000000   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp] Matrix4::fromTransform #4000 out=0x2bb9d140 transform=0x011df070 ret=0x0092dd30 present=617
+[cp]   tr[0] =   +1.000000   +0.000000   +0.000000   +0.000000
+[cp]   tr[1] =   +0.000000   +1.000000   +0.000000   +0.000000
+[cp]   tr[2] =   +0.000000   +0.000000   +1.000000   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+[cp]   -> camera=0x00000000 (n/c) vt=0x00000000 present=678
+[cp]   -> camera=0x00000000 (n/c) vt=0x00000000 present=678
+[cp] Matrix4::fromTransform #5424 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=678
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+    [cpbt] set +0x3c #2 this=0x105ad690 ret=0x00472e12 src=0x05feed20 present=678
+    [cpbt]   arg[0..2] = (+nan +nan +nan)
+    [cpbt]   arg[0] =       +nan       +nan       +nan  +0.000000
+    [cpbt]   arg[1] =       +nan       +nan       +nan  +0.000000
+  ... (corte)
+  [camreal] use rv=0x105ad690 vt=0x7035c304 mode[+18]=0x00000000 fov[+24]=0.0000 zn[+28]=0.25000 zf[+2c]=18.00000 +30=0.5625 +34=1.0000 +38=1.0000
+  [camreal]        basis +3c=(nan nan nan) +4c=(nan nan nan) +5c=(nan nan nan) +6c=(0.0000 0.0000 0.0000)
+  [camreal]        flags[+420]=00000002 [+424]=0000000e
+  [camreal] present=678 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=0
+  [camreal] at rv=0x105ad690 vt=0x7035c304 mode[+18]=0x00000000 fov[+24]=0.0000 zn[+28]=0.25000 zf[+2c]=18.00000 +30=0.5625 +34=1.0000 +38=1.0000
+  [camreal]        basis +3c=(nan nan nan) +4c=(nan nan nan) +5c=(nan nan nan) +6c=(0.0000 0.0000 0.0000)
+  [camreal]        flags[+420]=00000002 [+424]=0000000e
+  [camreal] view[0] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[1] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[2] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[3] =       -nan       -nan       -nan   +1.00000
+  [camreal] proj[0] =        inf    0.00000    0.00000    0.00000
+  [camreal] proj[1] =    0.00000        inf    0.00000    0.00000
+  [camreal] proj[2] =    0.00000    0.00000    1.01389    1.00000
+  [camreal] proj[3] =    0.00000    0.00000   -0.25347    0.00000
+  [camreal] M[0]   =       +nan       +nan       +nan       +nan
+  [camreal] M[1]   =       +nan       +nan       +nan       +nan
+  [camreal] M[2]   =       +nan       +nan       +nan       +nan
+  [camreal] M[3]   =       -nan       -nan       -nan       -nan
+  [camreal] present=679 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=0
+  [camreal] at rv=0x105ad690 vt=0x7035c304 mode[+18]=0x00000000 fov[+24]=0.0000 zn[+28]=0.25000 zf[+2c]=18.00000 +30=0.5625 +34=1.0000 +38=1.0000
+  [camreal]        basis +3c=(nan nan nan) +4c=(nan nan nan) +5c=(nan nan nan) +6c=(0.0000 0.0000 0.0000)
+  [camreal]        flags[+420]=00000002 [+424]=0000000e
+  [camreal] view[0] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[1] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[2] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[3] =       -nan       -nan       -nan   +1.00000
+  [camreal] proj[0] =        inf    0.00000    0.00000    0.00000
+  [camreal] proj[1] =    0.00000        inf    0.00000    0.00000
+  [camreal] proj[2] =    0.00000    0.00000    1.01389    1.00000
+  [camreal] proj[3] =    0.00000    0.00000   -0.25347    0.00000
+  [camreal] M[0]   =       +nan       +nan       +nan       +nan
+  [camreal] M[1]   =       +nan       +nan       +nan       +nan
+  [camreal] M[2]   =       +nan       +nan       +nan       +nan
+  [camreal] M[3]   =       -nan       -nan       -nan       -nan
+  [camreal] present=680 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=0
+  [camreal] at rv=0x105ad690 vt=0x7035c304 mode[+18]=0x00000000 fov[+24]=0.0000 zn[+28]=0.25000 zf[+2c]=18.00000 +30=0.5625 +34=1.0000 +38=1.0000
+  [camreal]        basis +3c=(nan nan nan) +4c=(nan nan nan) +5c=(nan nan nan) +6c=(0.0000 0.0000 0.0000)
+  [camreal]        flags[+420]=00000002 [+424]=0000000e
+  [camreal] view[0] =       +nan       +nan       +nan   +0.00000
+  ... (corte: NaN ate present 1300)
+  [camreal] present=1300 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[cp]   -> camera=0x569114d4 vt=0x00e20024 present=1300
+[cp]   cam[+00..+4c] = 00e20024 00e1fe30 00e1fc5c 00000001 00000000 00000000 00000000 00000000 00000000 56911730 00000000 00000000 56911760 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[cp] Matrix4::fromTransform #10407 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=1301
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+  [camreal] present=1301 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[cp] Matrix4::fromTransform #10415 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=1302
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+  [camreal] present=1302 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[cp] Matrix4::fromTransform #10423 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=1303
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+  [camreal] present=1303 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[cp] Matrix4::fromTransform #10431 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=1304
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+  [camreal] present=1304 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[cp] Matrix4::fromTransform #10439 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=1305
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+  [camreal] present=1305 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[cp] Matrix4::fromTransform #10447 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=1306
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+  [camreal] present=1306 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[cp] Matrix4::fromTransform #10455 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=1307
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+  [camreal] present=1307 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[cp] Matrix4::fromTransform #10463 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=1308
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+  [camreal] present=1308 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[cp] Matrix4::fromTransform #10471 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=1309
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+  [camreal] present=1309 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[cp] Matrix4::fromTransform #10479 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=1310
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+  [camreal] present=1310 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[cp] Matrix4::fromTransform #10487 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=1311
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+  [camreal] present=1311 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[cp] Matrix4::fromTransform #10495 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=1312
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+  [camreal] present=1312 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[cp] Matrix4::fromTransform #10503 out=0x05feed20 transform=0x569115f0 ret=0x00472ddc present=1313
+[cp]   tr[0] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[1] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[2] =        +nan        +nan        +nan   +0.000000
+[cp]   tr[3] =   +0.000000   +0.000000   +0.000000   +1.000000
+  [camreal] present=1400 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=1
+  [camreal] at rv=0x105ad690 vt=0x7035c304 mode[+18]=0x00000001 fov[+24]=1.0472 zn[+28]=0.01000 zf[+2c]=200.00000 +30=0.7500 +34=800.0000 +38=600.0000
+  [camreal]        basis +3c=(1.0000 0.0000 0.0000) +4c=(0.0000 -1.0000 -0.0000) +5c=(0.0000 0.0000 -1.0000) +6c=(0.0000 0.0000 0.0200)
+  [camreal]        flags[+420]=00000002 [+424]=0000000e
+  [camreal] view[0] =   +1.00000   +0.00000   +0.00000   +0.00000
+  [camreal] view[1] =   +0.00000   -1.00000   +0.00000   +0.00000
+  [camreal] view[2] =   +0.00000   -0.00000   -1.00000   +0.00000
+  [camreal] view[3] =   -0.00000   +0.00000   +0.02000   +1.00000
+  [camreal] proj[0] =    0.00250    0.00000    0.00000    0.00000
+  [camreal] proj[1] =    0.00000    0.00333    0.00000    0.00000
+  [camreal] proj[2] =    0.00000    0.00000    0.00500    0.00000
+  [camreal] proj[3] =   -0.00000   -0.00000   -0.00005    1.00000
+  [camreal] M[0]   =   +0.00250   +0.00000   +0.00000   +0.00000
+  [camreal] M[1]   =   +0.00000   -0.00333   +0.00000   +0.00000
+  [camreal] M[2]   =   +0.00000   -0.00000   -0.00500   +0.00000
+  [camreal] M[3]   =   +0.00000   +0.00000   +0.00005   +1.00000
+  [camreal] present=1400 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[netts] Sleep(50 ms) eip=0x008ab873 esp=0x600feff4
+[vpm] at-4886b5    #3966 eng=1003ed60 mgr=100430e0 m0=1 reg=[00000000..00000000) n=0 | list=[56b32d60..56b32df0) cap=56b32df0 n=1 | id1=00009472 id2=0000948b b10fb6c8=1
+[vpm]   cgl=1e1d37d0 +428=1 +b8=1e1d4020 vt=1e1d4020 | b8vt: +34=00000101 +54=00000101 +78=00000000 +80=00000000 +d8=00000000 +e4=00000000 +e8=00000040 +ec=00000000 | b8: +18=00000000 +24=1e1d4040 +34=00000101 +38=00000000 +40=1e1d4060
+  [vsprintf_s] "0"

@@ -1,0 +1,60 @@
+[map]   mapa=0x106487b8 calls=4 first=#8 last_ok=#3928 bad=0
+[map]   mapa=0x106604e8 calls=4 first=#10 last_ok=#3908 bad=0
+[map]   mapa=0x10679af8 calls=4 first=#12 last_ok=#3898 bad=0
+[map]   mapa=0x106db0b8 calls=5 first=#14 last_ok=#3920 bad=0
+[map]   mapa=0x10701158 calls=9 first=#17 last_ok=#3922 bad=0
+[map]   mapa=0x1071a098 calls=4 first=#20 last_ok=#3918 bad=0
+[map]   mapa=0x10835dc8 calls=4 first=#22 last_ok=#3914 bad=0
+[map]   mapa=0x1084e288 calls=4 first=#24 last_ok=#3894 bad=0
+[map]   mapa=0x1085f7b8 calls=4 first=#26 last_ok=#3892 bad=0
+[map]   mapa=0x108717f8 calls=4 first=#28 last_ok=#3912 bad=0
+=== [map] TRANSICAO/summary ===
+[map]   mapa=0x106487b8 calls=6 first=#8 last_ok=#7633 bad=0
+[map]   mapa=0x106604e8 calls=6 first=#10 last_ok=#7609 bad=0
+[map]   mapa=0x10679af8 calls=6 first=#12 last_ok=#7599 bad=0
+[map]   mapa=0x106db0b8 calls=7 first=#14 last_ok=#7621 bad=0
+[map]   mapa=0x10701158 calls=6812 first=#17 last_ok=#95988 bad=0
+[map]   mapa=0x1071a098 calls=6 first=#20 last_ok=#7619 bad=0
+[map]   mapa=0x10835dc8 calls=13600 first=#22 last_ok=#95997 bad=0
+[map]   mapa=0x1084e288 calls=6 first=#24 last_ok=#7595 bad=0
+[map]   mapa=0x1085f7b8 calls=6 first=#26 last_ok=#7593 bad=0
+[map]   mapa=0x108717f8 calls=6 first=#28 last_ok=#7613 bad=0
+[map]   mapa=0x1088bec8 calls=6 first=#30 last_ok=#7617 bad=0
+[map]   mapa=0x108b21c8 calls=8 first=#32 last_ok=#7603 bad=0
+[map]   mapa=0x108dde28 calls=47585 first=#36 last_ok=#95995 bad=0
+[map] summary calls=98000 bad=0 forced=0 mapas=23
+[map]   mapa=0x105f4158 calls=7 first=#0 last_ok=#7627 bad=0
+[map]   mapa=0x1060fd78 calls=7 first=#3 last_ok=#7591 bad=0
+[map]   mapa=0x10630c78 calls=6 first=#6 last_ok=#7611 bad=0
+[map]   mapa=0x106487b8 calls=6 first=#8 last_ok=#7633 bad=0
+[map]   mapa=0x106604e8 calls=6 first=#10 last_ok=#7609 bad=0
+[map]   mapa=0x10679af8 calls=6 first=#12 last_ok=#7599 bad=0
+[map]   mapa=0x106db0b8 calls=7 first=#14 last_ok=#7621 bad=0
+[map]   mapa=0x10701158 calls=6966 first=#17 last_ok=#97990 bad=0
+[map]   mapa=0x1071a098 calls=6 first=#20 last_ok=#7619 bad=0
+[map]   mapa=0x10835dc8 calls=13908 first=#22 last_ok=#97999 bad=0
+[map]   mapa=0x1084e288 calls=6 first=#24 last_ok=#7595 bad=0
+[map]   mapa=0x1085f7b8 calls=6 first=#26 last_ok=#7593 bad=0
+[map]   mapa=0x108717f8 calls=6 first=#28 last_ok=#7613 bad=0
+[map]   mapa=0x1088bec8 calls=6 first=#30 last_ok=#7617 bad=0
+[map]   mapa=0x108b21c8 calls=8 first=#32 last_ok=#7603 bad=0
+[map]   mapa=0x108dde28 calls=48663 first=#36 last_ok=#97997 bad=0
+=== [rdxw] cfg ===
+[rdxw] cfg: RDXFIXREG=1 (restore edi/esi/ebx no retorno)
+=== [pp] HB ===
+[pp] HB t=1066.2s presents=7547 swap=7547 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x0049a912 | SG st=0x105ac0f0 fxc=0x105ac410 fxm=0x105ac5a0 | tid2881705 sw=7547 dev=0
+[pp] HB t=1068.2s presents=7561 swap=7561 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x7001e2fe | SG st=0x105ac0f0 fxc=0x105ac410 fxm=0x105ac5a0 | tid2881705 sw=7561 dev=0
+[pp] HB t=1070.2s presents=7576 swap=7576 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x00933117 | SG st=0x105ac0f0 fxc=0x105ac410 fxm=0x105ac5a0 | tid2881705 sw=7576 dev=0
+[pp] HB t=1072.2s presents=7593 swap=7593 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x7019168b | SG st=0x105ac0f0 fxc=0x105ac410 fxm=0x105ac5a0 | tid2881705 sw=7593 dev=0
+[pp] HB t=1074.2s presents=7609 swap=7609 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x701da2e1 | SG st=0x105ac0f0 fxc=0x105ac410 fxm=0x105ac5a0 | tid2881705 sw=7609 dev=0
+[pp] HB t=1076.2s presents=7625 swap=7625 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x7019168b | SG st=0x105ac0f0 fxc=0x105ac410 fxm=0x105ac5a0 | tid2881705 sw=7625 dev=0
+=== census ===
+  [census] present 7560: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=447470/1363594296 comp=6882
+  [census] present 7580: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=448770/1367556456 comp=6902
+  [census] present 7600: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=450070/1371518616 comp=6922
+  [census] present 7620: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=451370/1375480776 comp=6942
+=== host faults ===
+10
+=== md5 frames ===
+b21539375d7bd5b95ab91a080dcbf0e1  /tmp/matchCP3A/frame_1400.png
+=== rc=124 ===
