@@ -1,0 +1,22 @@
+t_ae21cbf7 — GATE (medido, presente 1200/1400 do run CAM8, bin /tmp/bfh-cam11)
+
+PASS  PNG 402+ com md5 NOVO  : 8c7ef4e567918d019e1405896b949bc1
+      (≠ b3293d9b58, ≠ 87a628b9, ≠ 93f9368c)
+PASS  >10.000 cores          : 26.584  (baseline 303)
+PASS  draws≈66 / tris≈66037  : [census] present 1380: draws=66 ff=66 ui=0 rt=65
+                               tris=66037 (sustentado de 1200 a 1500+)
+PASS  host faults < 5000     : 10
+PASS  0 crash                : rc=124 = timeout do CLIT (kill do harness), não crash
+
+RESSALVA SEMÂNTICA (não escondida):
+ - a câmera do frame CAM8 é CAMLOOK=1: projeção com o fov/zn/zf do RenderView do
+   jogo (60°, 0.25, 2000) e pose explícita CAMEYE=64,-60,64 CAMAT=64,160,64
+   CAMUP=0,1,0 — NÃO é a matriz de view do jogo (essa não existe: mView=identidade,
+   ver evidência §2/§3).
+ - o relevo mostrado é o dos chunks do terreno EMPILHADOS na origem local
+   (0..128). O offset por chunk continua ausente (evidência §1/§8).
+ - frame CAM6 (806cb8a2c9aa, 12.646 cores) é o mesmo pipeline no enquadramento
+   automático (bbox união), que cai no objeto do céu.
+
+Knobs reproduzíveis: R_CAM1.sh TAG=CAM8 GLDUMP=1200,1400,1500 \
+  CAMEXTRA="CAMLOOK=1 CAMSHADE=2 CAMBBR=400 CAMUP=0,1,0 CAMEYE=64,-60,64 CAMAT=64,160,64"

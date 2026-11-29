@@ -1,0 +1,56 @@
+  [camlook] present=686 eye=(108.29 -20.95 111.46) at=(64.00 126.17 64.00) fov=60.00 zn=0.250 zf=2000.0 asp=1.778 mapbb mn=(0.0 113.9 0.0) mx=(128.0 138.4 128.0)
+  [camlook] present=686 eye=(109.44 -12.75 112.69) at=(64.00 138.19 64.00) fov=60.00 zn=0.250 zf=2000.0 asp=1.778 mapbb mn=(0.0 113.9 0.0) mx=(128.0 162.4 128.0)
+  [camlook] present=686 eye=(109.44 -12.75 112.69) at=(64.00 138.19 64.00) fov=60.00 zn=0.250 zf=2000.0 asp=1.778 mapbb mn=(0.0 113.9 0.0) mx=(128.0 162.4 128.0)
+  [camlook] present=1400 eye=(679.66 -2350.12 731.55) at=(-3.13 -82.31 -0.00) fov=60.00 zn=0.250 zf=2000.0 asp=1.778 mapbb mn=(-780.6 -960.3 -779.0) mx=(774.3 795.7 779.0)
+  [camlook] present=1400 eye=(679.66 -2350.12 731.55) at=(-3.13 -82.31 -0.00) fov=60.00 zn=0.250 zf=2000.0 asp=1.778 mapbb mn=(-780.6 -960.3 -779.0) mx=(774.3 795.7 779.0)
+  [camlook] present=1400 eye=(679.66 -2350.12 731.55) at=(-3.13 -82.31 -0.00) fov=60.00 zn=0.250 zf=2000.0 asp=1.778 mapbb mn=(-780.6 -960.3 -779.0) mx=(774.3 795.7 779.0)
+  [camlook] present=1400 eye=(679.66 -2350.12 731.55) at=(-3.13 -82.31 -0.00) fov=60.00 zn=0.250 zf=2000.0 asp=1.778 mapbb mn=(-780.6 -960.3 -779.0) mx=(774.3 795.7 779.0)
+  [camlook] present=1400 eye=(679.66 -2350.12 731.55) at=(-3.13 -82.31 -0.00) fov=60.00 zn=0.250 zf=2000.0 asp=1.778 mapbb mn=(-780.6 -960.3 -779.0) mx=(774.3 795.7 779.0)
+  [camlook] present=1400 eye=(679.66 -2350.12 731.55) at=(-3.13 -82.31 -0.00) fov=60.00 zn=0.250 zf=2000.0 asp=1.778 mapbb mn=(-780.6 -960.3 -779.0) mx=(774.3 795.7 779.0)
+  [camlook] present=1400 eye=(679.66 -2350.12 731.55) at=(-3.13 -82.31 -0.00) fov=60.00 zn=0.250 zf=2000.0 asp=1.778 mapbb mn=(-780.6 -960.3 -779.0) mx=(774.3 795.7 779.0)
+  [camlook] present=1400 eye=(679.66 -2350.12 731.55) at=(-3.13 -82.31 -0.00) fov=60.00 zn=0.250 zf=2000.0 asp=1.778 mapbb mn=(-780.6 -960.3 -779.0) mx=(774.3 795.7 779.0)
+  [camlook] present=1400 eye=(679.66 -2350.12 731.55) at=(-3.13 -82.31 -0.00) fov=60.00 zn=0.250 zf=2000.0 asp=1.778 mapbb mn=(-780.6 -960.3 -779.0) mx=(774.3 795.7 779.0)
+  [camlook] present=1400 eye=(679.66 -2350.12 731.55) at=(-3.13 -82.31 -0.00) fov=60.00 zn=0.250 zf=2000.0 asp=1.778 mapbb mn=(-780.6 -960.3 -779.0) mx=(774.3 795.7 779.0)
+  [camlook] present=1400 eye=(679.66 -2350.12 731.55) at=(-3.13 -82.31 -0.00) fov=60.00 zn=0.250 zf=2000.0 asp=1.778 mapbb mn=(-780.6 -960.3 -779.0) mx=(774.3 795.7 779.0)
+  [camlook] present=1400 eye=(679.66 -2350.12 731.55) at=(-3.13 -82.31 -0.00) fov=60.00 zn=0.250 zf=2000.0 asp=1.778 mapbb mn=(-780.6 -960.3 -779.0) mx=(774.3 795.7 779.0)
+  [camlook] present=1400 eye=(679.66 -2350.12 731.55) at=(-3.13 -82.31 -0.00) fov=60.00 zn=0.250 zf=2000.0 asp=1.778 mapbb mn=(-780.6 -960.3 -779.0) mx=(774.3 795.7 779.0)
+  [camlook] present=1400 eye=(679.66 -2350.12 731.55) at=(-3.13 -82.31 -0.00) fov=60.00 zn=0.250 zf=2000.0 asp=1.778 mapbb mn=(-780.6 -960.3 -779.0) mx=(774.3 795.7 779.0)
+  [camlook] present=1400 eye=(679.66 -2350.12 731.55) at=(-3.13 -82.31 -0.00) fov=60.00 zn=0.250 zf=2000.0 asp=1.778 mapbb mn=(-780.6 -960.3 -779.0) mx=(774.3 795.7 779.0)
+  [camlook] present=1400 eye=(679.66 -2350.12 731.55) at=(-3.13 -82.31 -0.00) fov=60.00 zn=0.250 zf=2000.0 asp=1.778 mapbb mn=(-780.6 -960.3 -779.0) mx=(774.3 795.7 779.0)
+  [camlook] present=1400 eye=(679.66 -2350.12 731.55) at=(-3.13 -82.31 -0.00) fov=60.00 zn=0.250 zf=2000.0 asp=1.778 mapbb mn=(-780.6 -960.3 -779.0) mx=(774.3 795.7 779.0)
+  [fxmat] present=1300 "mWorld" site=0x7004477d: 1 0 0 0 0 -1 -8.7423e-08 0 0 8.7423e-08 -1 0 0 0 0.02 1
+  [fxmat] present=1300 "mView" site=0x7004477d: 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+  [fxmat] present=1300 "mProj" site=0x7004477d: 0.0025 0 0 0 0 0.0033333 0 0 0 0 0.005 0 -0 -0 -5e-05 1
+  [fxmat] present=1500 "mWorld" site=0x7004477d: 1 0 0 0 0 -1 -8.7423e-08 0 0 8.7423e-08 -1 0 0 0 0.02 1
+  [fxmat] present=1500 "mView" site=0x7004477d: 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+  [fxmat] present=1500 "mProj" site=0x7004477d: 0.0025 0 0 0 0 0.0033333 0 0 0 0 0.005 0 -0 -0 -5e-05 1
+/tmp/CAM1A_client.log:[rp] RV vt+0x60 set +0x3c     #1 ret=0x7004e876 this=0x105ad690 a1=0x1059e298
+/tmp/CAM1A_client.log:[rp] RV vt+0x40 set +0x30     #1 ret=0x7004e8c8 this=0x105ad690 a1=0x3f100000
+/tmp/CAM1A_client.log:[rp] RV vt+0x1c set +0x24     #1 ret=0x7004e903 this=0x105ad690 a1=0x3f99999a
+/tmp/CAM1A_client.log:[rp] RV vt+0x38 set +0x2c     #1 ret=0x7004e91b this=0x105ad690 a1=0x43c80000
+/tmp/CAM1A_client.log:[rp] RV vt+0x38 set +0x2c     #2 ret=0x7004ea42 this=0x10904650 a1=0x416d70a4
+/tmp/CAM1A_client.log:[rp] RV vt+0x1c set +0x24     #2 ret=0x7004ea57 this=0x10904650 a1=0x3f51eb85
+/tmp/CAM1A_client.log:[rp] RV vt+0x40 set +0x30     #2 ret=0x7002aeca this=0x105ad690 a1=0x3f100000
+/tmp/CAM1A_client.log:[rp] RV vt+0x40 set +0x30     #3 ret=0x7002af0a this=0x105ad690 a1=0x3f100000
+/tmp/CAM1A_client.log:[rp] RV vt+0x40 set +0x30     #4 ret=0x700246f6 this=0x105ad690 a1=0x3f100000
+/tmp/CAM1A_client.log:[rp] RV vt+0x48 set +0x18     #1 ret=0x7007be0d this=0x112d5680 a1=0x00000000
+/tmp/CAM1A_client.log:[rp] RV vt+0x30 set +0x28     #1 ret=0x7007be1c this=0x112d5680 a1=0x3c23d70a
+/tmp/CAM1A_client.log:[rp] RV vt+0x38 set +0x2c     #3 ret=0x7007be2b this=0x112d5680 a1=0x41200000
+/tmp/CAM1A_client.log:[rp] RV vt+0x1c set +0x24     #3 ret=0x7007be49 this=0x112d5680 a1=0x3f800000
+/tmp/CAM1A_client.log:[rp] RV vt+0x38 set +0x2c     #4 ret=0x00472e80 this=0x105ad690 a1=0x443f4000
+/tmp/CAM1A_client.log:[rp] RV vt+0x30 set +0x28     #2 ret=0x70052961 this=0x105ad690 a1=0x3e800000
+/tmp/CAM1A_client.log:[rp] RV vt+0x30 set +0x28     #3 ret=0x70052979 this=0x105ad690 a1=0x3e800000
+/tmp/CAM1A_client.log:[rp] RV vt+0x30 set +0x28     #4 ret=0x70052994 this=0x10904650 a1=0x3e23d70a
+/tmp/CAM1A_client.log:[rp] RV vt+0x60 set +0x3c     #2 ret=0x700529e5 this=0x10904650 a1=0x105ad6cc
+/tmp/CAM1A_client.log:[rp] RV vt+0x48 set +0x18     #2 ret=0x7007be0d this=0x1bb97840 a1=0x00000000
+/tmp/CAM1A_client.log:[rp] RV vt+0x1c set +0x24     #4 ret=0x7007be49 this=0x1bb97840 a1=0x3f99999a
+/tmp/CAM1A_client.log:[rp] RV vt+0x60 set +0x3c     #3 ret=0x7007c41d this=0x1bb97840 a1=0x05feeb9c
+/tmp/CAM1A_client.log:[rp] RV vt+0x60 set +0x3c     #4 ret=0x7007c41d this=0x1bb97840 a1=0x05feeb9c
+/tmp/CAM1A_client.log:[rp] RV vt+0x48 set +0x18     #3 ret=0x7007be0d this=0x1e591e80 a1=0x00000000
+/tmp/CAM1A_client.log:[rp] RV vt+0x68 proj          #1 ret=0x701d1612 this=0x105ad690 a1=0x3d1f3cde
+/tmp/CAM1A_client.log:[rp] RV vt+0x6c view          #1 ret=0x701d1624 this=0x105ad690 a1=0x3d1f3cde
+/tmp/CAM1A_client.log:[rp] RV vt+0x84 view*proj     #1 ret=0x701d181a this=0x105ad690 a1=0x3d1f3cde
+/tmp/CAM1A_client.log:[rp] RV vt+0x6c view          #2 ret=0x700c124c this=0x105ad690 a1=0x2b9b6090
+/tmp/CAM1A_client.log:[rp] RV vt+0x68 proj          #2 ret=0x700c1254 this=0x105ad690 a1=0x105ad7cc
+/tmp/CAM1A_client.log:[rp] RV vt+0x84 view*proj     #2 ret=0x70122eb5 this=0x105ad690 a1=0x3d1f3c8a
+/tmp/CAM1A_client.log:[rp] RV vt+0x6c view          #3 ret=0x70120a68 this=0x105ad690 a1=0x3d1f3c16

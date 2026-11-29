@@ -1,0 +1,6 @@
+  [scnbb] present=1500 draw#0 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(128 138.42 128) scn=1
+  [scnbb] present=1500 draw#1 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(128 162.45 128) scn=1
+  [scnbb] present=1500 draw#2 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(128 162.45 128) scn=1
+  [scnbb] present=1500 draw#3 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(128 162.45 128) scn=1
+  [scnbb] present=1500 draw#4 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(128 189.25 128) scn=1
+  [scnbb] present=1500 draw#5 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(128 189.25 128) scn=1
