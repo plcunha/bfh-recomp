@@ -1,0 +1,131 @@
+##### /tmp/PC43_client.log
+[sc] SPCAM=3 player=58fa4a40 pvt=00df363c PM=100a7a00 key(+140)=000000ff flag(+15d)=0 vt[0x7c]=006c4a58 vt[0x78]=006b3dc4 cam+9c=ffffffff cam+84=1
+[c1fe] #0 present=690 base=58fa68d0 key(+230=cam+9c)=000000ff player=58fa4a40 flag(+15d)=1 mode(cam+84)=6 34(+34)=00000000
+[c1fe] #0 <- eax=58fa6b80: 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+  [census] present 740: draws=2 shader=0 ff=2 ui=0 lines=0 rt=1 tris=501 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=2335/6827604 comp=83
+  [camreal] present=740 CAMV2 rv=0x10904650 view@0x109046cc proj@0x1090478c ok=1
+  [camreal] present=740 first draw decl=0x300029c0 bbox mn=(-780.6 -960.3 -779) mx=(774.3 795.7 779)
+  [census] present 760: draws=2 shader=0 ff=2 ui=0 lines=0 rt=1 tris=501 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=2355/6857604 comp=103
+  [camreal] present=760 CAMV2 rv=0x10904650 view@0x109046cc proj@0x1090478c ok=1
+  [camreal] present=760 first draw decl=0x300029c0 bbox mn=(-780.6 -960.3 -779) mx=(774.3 795.7 779)
+  [census] present 780: draws=2 shader=0 ff=2 ui=0 lines=0 rt=1 tris=501 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=2375/6887604 comp=123
+  [camreal] present=780 first draw decl=0x300029c0 bbox mn=(-780.6 -960.3 -779) mx=(774.3 795.7 779)
+  [census] present 800: draws=2 shader=0 ff=2 ui=0 lines=0 rt=1 tris=501 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=2395/6917604 comp=143
+  [camreal] present=800 first draw decl=0x300029c0 bbox mn=(-780.6 -960.3 -779) mx=(774.3 795.7 779)
+  [census] present 840: draws=2 shader=0 ff=2 ui=0 lines=0 rt=1 tris=501 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=2435/6977604 comp=183
+  [camreal] present=840 first draw decl=0x300029c0 bbox mn=(-780.6 -960.3 -779) mx=(774.3 795.7 779)
+  [census] present 860: draws=2 shader=0 ff=2 ui=0 lines=0 rt=1 tris=501 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=2455/7007604 comp=203
+  [camreal] present=860 first draw decl=0x300029c0 bbox mn=(-780.6 -960.3 -779) mx=(774.3 795.7 779)
+  [census] present 880: draws=2 shader=0 ff=2 ui=0 lines=0 rt=1 tris=501 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=2475/7037604 comp=223
+  [camreal] present=880 first draw decl=0x300029c0 bbox mn=(-780.6 -960.3 -779) mx=(774.3 795.7 779)
+  [census] present 900: draws=2 shader=0 ff=2 ui=0 lines=0 rt=1 tris=501 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=2495/7067604 comp=243
+  [scnlvl] present=900 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [camreal] present=900 first draw decl=0x300029c0 bbox mn=(-780.6 -960.3 -779) mx=(774.3 795.7 779)
+##### /tmp/PC46_client.log
+[sc] SPCAM=5 player=56909b20 pvt=00df363c PM=100a7a00 key(+140)=000000ff flag(+15d)=0 vt[0x7c]=006c4a58 vt[0x78]=006b3dc4 cam+9c=ffffffff cam+84=1
+[sc5] PCO scan=40 I=56b21b04 B=56b21970 vtB=00e06444
+[sc5] local matrix: base+0xf4=011df070 alloc(0x40)->56e2e050
+[sc5]   base+0xf4=56e2e050 (identidade)
+[sc5] base+14 7134ca0a -> 713c4a0a parent=B
+[sc5] 92b8d3 -> 5690ba60 M: -0.7071 -0.4072 0.5781 0 0 -0.8176 -0.5758 0 0.7071 -0.4072 0.5781 0 0 420 0 1
+[sc5] handle(player+0xa4)=5690bd70 [h]=00000005 [h+4]=5690b9b0 -> [h+4]=56b21970 vt54()=56b21970
+[sc5] vt54=006b5da0 ctrl=56b21970 vt=00e06444 root=56b21970 node=56b21b04 nvt=00e06254
+[sc5]   node+0x88 = 0 0 0
+[c1fe] #0 present=690 base=5690b9b0 key(+230=cam+9c)=000000ff player=56909b20 flag(+15d)=1 mode(cam+84)=6 34(+34)=56b21970
+[c1fe] #0 <- eax=5690bc60: 1 0 0 0 0 1 0 0 0 -1 0 0 0 0 0 1
+##### /tmp/PC48_client.log
+  [census] present 740: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=2610/7743144 comp=38
+  [census] present 760: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=3910/11705304 comp=58
+[sc] SPCAM=7 player=56905b70 pvt=00df363c PM=100a7a00 key(+140)=000000ff flag(+15d)=0 vt[0x7c]=006c4a58 vt[0x78]=006b3dc4 cam+9c=ffffffff cam+84=1
+[sc7] PCO scan=40 I=56b1db54 B=56b1d9c0
+[sc7] local base+0xf4 011df070 -> 56e57140 (identidade)
+[sc7] L0 M(base+b0): 0.7071 0.3328 -0.6239 0 0 -0.8823 -0.4707 0 -0.7071 0.3328 -0.6239 0 700 500 700 1
+[sc7] L0 92b8d3=56907ab0 7515a0=56907cb0 cam+11c: nan nan nan 0 nan nan nan 0 nan nan nan 0 7.006e-44 0 0 1  [NaN]
+[sc7] L1 M(base+b0): 0.7071 0 -0.7071 0 0.3328 -0.8823 0.3328 0 -0.6239 -0.4707 -0.6239 0 0 0 0 1
+[sc7] L1 92b8d3=56907ab0 7515a0=56907cb0 cam+11c: nan nan nan 0 nan nan nan 0 nan nan nan 0 7.006e-44 0 0 1  [NaN]
+[sc7] L2 M(base+b0): 0.7071 0.3328 0.6239 0 0 -0.8823 0.4707 0 -0.7071 0.3328 0.6239 0 700 500 700 1
+[sc7] L2 92b8d3=56907ab0 7515a0=56907cb0 cam+11c: nan nan nan 0 nan nan nan 0 nan nan nan 0 7.006e-44 0 0 1  [NaN]
+[sc7] L3 M(base+b0): 0.7071 0 -0.7071 0 0.3328 -0.8823 0.3328 0 0.6239 0.4707 0.6239 0 0 0 0 1
+[sc7] L3 92b8d3=56907ab0 7515a0=56907cb0 cam+11c: nan nan nan 0 nan nan nan 0 nan nan nan 0 7.006e-44 0 0 1  [NaN]
+[sc7] final: cam+84=1 base+34=56b1d9c0 cam+9c=000000ff
+[c1fe] #0 present=760 base=56907a00 key(+230=cam+9c)=000000ff player=56905b70 flag(+15d)=1 mode(cam+84)=6 34(+34)=56b1d9c0
+[c1fe] #0 <- eax=56907cb0: 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+  [census] present 780: draws=68 shader=0 ff=68 ui=0 lines=0 rt=66 tris=66041 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=5230/15667584 comp=98
+  [camreal] present=780 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=0
+  [census] present 800: draws=68 shader=0 ff=68 ui=0 lines=0 rt=66 tris=66041 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=6550/19629864 comp=138
+  [camreal] present=800 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=0
+  [census] present 840: draws=68 shader=0 ff=68 ui=0 lines=0 rt=66 tris=66041 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=9190/27554424 comp=218
+  [census] present 860: draws=68 shader=0 ff=68 ui=0 lines=0 rt=66 tris=66041 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=10510/31516704 comp=258
+  [census] present 880: draws=68 shader=0 ff=68 ui=0 lines=0 rt=66 tris=66041 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=11830/35478984 comp=298
+  [census] present 900: draws=68 shader=0 ff=68 ui=0 lines=0 rt=66 tris=66041 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=13150/39441264 comp=338
+  [scnlvl] present=900 camera = level union (background excluded) mn=(-23.27 -23.27 -5.166e-15) mx=(512 217 512)
+##### /tmp/PC49_client.log
+  [census] present 740: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=4690/14082600 comp=70
+  [census] present 760: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=5990/18044760 comp=90
+[sc] SPCAM=7 player=58e8b950 pvt=00df363c PM=100a7a00 key(+140)=000000ff flag(+15d)=0 vt[0x7c]=006c4a58 vt[0x78]=006b3dc4 cam+9c=ffffffff cam+84=1
+[sc7] PCO scan=7 I=590a3934 B=590a37a0
+[sc7] local base+0xf4 011df070 -> 59414750 (identidade)
+[sc7] L0 M(base+b0): 0.7071 0.3328 -0.6239 0 0 -0.8823 -0.4707 0 -0.7071 0.3328 -0.6239 0 700 500 700 1
+[sc7] L0 92b8d3=58e8d890 7515a0=58e8da90 cam+11c: nan nan nan 0 nan nan nan 0 nan nan nan 0 7.006e-44 0 0 1  [NaN]
+[sc7] L1 M(base+b0): 0.7071 0 -0.7071 0 0.3328 -0.8823 0.3328 0 -0.6239 -0.4707 -0.6239 0 0 0 0 1
+[sc7] L1 92b8d3=58e8d890 7515a0=58e8da90 cam+11c: nan nan nan 0 nan nan nan 0 nan nan nan 0 7.006e-44 0 0 1  [NaN]
+[sc7] L2 M(base+b0): 0.7071 0.3328 0.6239 0 0 -0.8823 0.4707 0 -0.7071 0.3328 0.6239 0 700 500 700 1
+[sc7] L2 92b8d3=58e8d890 7515a0=58e8da90 cam+11c: nan nan nan 0 nan nan nan 0 nan nan nan 0 7.006e-44 0 0 1  [NaN]
+[sc7] L3 M(base+b0): 0.7071 0 -0.7071 0 0.3328 -0.8823 0.3328 0 0.6239 0.4707 0.6239 0 0 0 0 1
+[sc7] L3 92b8d3=58e8d890 7515a0=58e8da90 cam+11c: nan nan nan 0 nan nan nan 0 nan nan nan 0 7.006e-44 0 0 1  [NaN]
+[sc7] final: cam+84=1 base+34=590a37a0 cam+9c=000000ff
+[hks] pronto: player=58e8b950 cam=58e8d974 PCO I=590a3934 B=590a37a0 local=59414790 key=000000ff
+[hks] 1a aplicacao present=760 cam=58e8d974 base+34=590a37a0 base+f4=59414790 base+14=513c4a0a 9c=000000ff 84=1
+  [census] present 780: draws=8 shader=0 ff=8 ui=0 lines=0 rt=6 tris=5625 | vsc=0 mat=0 | fx mat=4 vec=4 | xform V=0 P=0 W=0 | scene=6174/18578688 comp=130
+  [census] present 800: draws=8 shader=0 ff=8 ui=0 lines=0 rt=6 tris=5625 | vsc=0 mat=0 | fx mat=4 vec=4 | xform V=0 P=0 W=0 | scene=6294/18916008 comp=170
+  [census] present 840: draws=8 shader=0 ff=8 ui=0 lines=0 rt=6 tris=5625 | vsc=0 mat=0 | fx mat=4 vec=4 | xform V=0 P=0 W=0 | scene=6534/19590648 comp=250
+  [camreal] present=840 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=0
+  [census] present 860: draws=8 shader=0 ff=8 ui=0 lines=0 rt=6 tris=5625 | vsc=0 mat=0 | fx mat=4 vec=4 | xform V=0 P=0 W=0 | scene=6654/19927968 comp=290
+  [census] present 880: draws=8 shader=0 ff=8 ui=0 lines=0 rt=6 tris=5625 | vsc=0 mat=0 | fx mat=4 vec=4 | xform V=0 P=0 W=0 | scene=6774/20265288 comp=330
+[hks] DUMP present=880 cam=58e8d974 b+34=590a37a0 b+f4=59414790 b+14=513c4a0a 9c=000000ff 84=1
+[hks] DUMP base+b0: 0.7071 0.3328 -0.6239 0 0 -0.8823 -0.4707 0 -0.7071 0.3328 -0.6239 0 700 500 700 1
+[hks] DUMP cam+11c: 0.7071 0.3328 -0.6239 0 0 -0.8823 -0.4707 0 -0.7071 0.3328 -0.6239 0 700 500 700 1
+  [camreal] present=880 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=0
+  [census] present 900: draws=8 shader=0 ff=8 ui=0 lines=0 rt=6 tris=5625 | vsc=0 mat=0 | fx mat=4 vec=4 | xform V=0 P=0 W=0 | scene=6894/20602608 comp=370
+  [scnlvl] present=900 camera = level union (background excluded) mn=(-23.27 -23.27 -5.166e-15) mx=(128 128 5.166e-15)
+##### /tmp/PC50_client.log
+  [census] present 740: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=5340/16063680 comp=80
+  [census] present 760: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=6640/20025840 comp=100
+[sc] SPCAM=7 player=5690f4b0 pvt=00df363c PM=100a7a00 key(+140)=000000ff flag(+15d)=0 vt[0x7c]=006c4a58 vt[0x78]=006b3dc4 cam+9c=ffffffff cam+84=1
+[sc7] PCO scan=40 I=56b27494 B=56b27300
+[sc7] local base+0xf4 011df070 -> 56ea9710 (identidade)
+[sc7] L0 M(base+b0): 0.7071 0.3328 -0.6239 0 0 -0.8823 -0.4707 0 -0.7071 0.3328 -0.6239 0 700 500 700 1
+[sc7] L0 92b8d3=569113f0 7515a0=569115f0 cam+11c: nan nan nan 0 nan nan nan 0 nan nan nan 0 7.006e-44 0 0 1  [NaN]
+[sc7] L1 M(base+b0): 0.7071 0 -0.7071 0 0.3328 -0.8823 0.3328 0 -0.6239 -0.4707 -0.6239 0 0 0 0 1
+[sc7] L1 92b8d3=569113f0 7515a0=569115f0 cam+11c: nan nan nan 0 nan nan nan 0 nan nan nan 0 7.006e-44 0 0 1  [NaN]
+[sc7] L2 M(base+b0): 0.7071 0.3328 0.6239 0 0 -0.8823 0.4707 0 -0.7071 0.3328 0.6239 0 700 500 700 1
+[sc7] L2 92b8d3=569113f0 7515a0=569115f0 cam+11c: nan nan nan 0 nan nan nan 0 nan nan nan 0 7.006e-44 0 0 1  [NaN]
+[sc7] L3 M(base+b0): 0.7071 0 -0.7071 0 0.3328 -0.8823 0.3328 0 0.6239 0.4707 0.6239 0 0 0 0 1
+[sc7] L3 92b8d3=569113f0 7515a0=569115f0 cam+11c: nan nan nan 0 nan nan nan 0 nan nan nan 0 7.006e-44 0 0 1  [NaN]
+[sc7] final: cam+84=1 base+34=56b27300 cam+9c=000000ff
+[hks] pronto: player=5690f4b0 cam=569114d4 PCO I=56b27494 B=56b27300 local=56ea9750 key=000000ff
+[hks] 1a aplicacao present=760 cam=569114d4 base+34=56b27300 base+f4=56ea9750 base+14=513c4a0a 9c=000000ff 84=1
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [census] present 780: draws=8 shader=0 ff=8 ui=0 lines=0 rt=6 tris=5625 | vsc=0 mat=0 | fx mat=4 vec=4 | xform V=0 P=0 W=0 | scene=6824/20559768 comp=140
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [camreal] present=780 first draw decl=0x300143e0 bbox mn=(0 0 0) mx=(32 22 0)
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
+  [camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era 0.0000)
