@@ -1,0 +1,13 @@
+=== G8: FOVFIX, censo e frame ===
+[fovfix] present=735 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+[fovfix] present=736 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+[fovfix] present=737 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [camreal] present=761 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [camreal] present=762 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [camreal] present=763 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [camreal] present=764 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [camreal] present=765 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [camreal] present=766 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [camreal] present=767 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [camreal] present=768 first draw decl=0x30014480 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+frame_0940.png md5: 472e83f07213d260a69a43088e88e4ad  cores: 2  == frame_0900 sem FOVFIX (mesmo md5)

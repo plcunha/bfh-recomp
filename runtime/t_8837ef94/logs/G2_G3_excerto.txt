@@ -1,0 +1,113 @@
+=== G2: segundo portao de sub_70195238 (view finita, sem force) ===
+80620:[g2] #1 gate2 this=2d548cf0 node=2d9664d4 flag75=1 F=105ad8cc P=105ad6fc T=0
+80621:[g2]   bbox min=(-512 88.8184 -512) max=(512 169.574 512) f4=1 fc=0
+80622:[g2]   ponto=(700 500 700)
+80623:[g2]   -> teste dos 6 planos (frustum=105ad8cc)
+80624:[g2]     plano #0 canto0 d=nan (T=0) w=-nan
+80625:[g2]     plano #0: cantos com d>T = 0
+80626:[g2]     plano #1 canto0 d=nan (T=0) w=-nan
+80627:[g2]     plano #1: cantos com d>T = 0
+80628:[g2]     plano #2 canto0 d=nan (T=0) w=-nan
+80629:[g2]     plano #2: cantos com d>T = 0
+80630:[g2]     plano #3 canto0 d=nan (T=0) w=-nan
+80631:[g2]     plano #3: cantos com d>T = 0
+80632:[g2]     plano #4 canto0 d=nan (T=0) w=-nan
+80633:[g2]     plano #4: cantos com d>T = 0
+80634:[g2]     plano #5 canto0 d=nan (T=0) w=-nan
+80635:[g2]     plano #5: cantos com d>T = 0
+80636:[g2]   => PASSOU o portao 2: type[this+0x70]=2147483648 f4=1 fc=0 -> dispatch
+80637:[g2]   => DESCARTADO (retorno cedo) f4=1 fc=0
+
+=== G3: watchpoint de HARDWARE no RV 0x105ad690 (arm + hits + bt) ===
+[armw] present=801 armando 4 enderecos do RV 105ad690: fov=105ad6b4 zf=105ad6bc frustum=105ad8cc vt=105ad690 | estado agora: fov=1.2 zf=765 plano0=(-0.483046 0 -0.875595 -0) dirty429=0
+
+[GDB] ARMW n=4 g_mem=0x155454800000
+[GDB]  arm fov+24       guest=0x105ad6b4 host=0x155464dad6b4 valor=0x3f99999a
+Hardware watchpoint 2: *0x155464dad6b4
+[GDB]  arm zf+2c        guest=0x105ad6bc host=0x155464dad6bc valor=0x443f4000
+Hardware watchpoint 3: *0x155464dad6bc
+[GDB]  arm frustum+23c  guest=0x105ad8cc host=0x155464dad8cc valor=0xbef751be
+Hardware watchpoint 4: *0x155464dad8cc
+[GDB]  arm vptr         guest=0x105ad690 host=0x155464dad690 valor=0x7035c304
+Hardware watchpoint 5: *0x155464dad690
+[GDB] 4 watchpoints de hardware criados
+[lr] armado: at=760 cap=40 nowrite=0 win2hi=2c000000 mode=6
+[lr] == LRSET present=801 player=592dd4e0 vt=00df363c vt1e8=006b946a
+--
+[GDB] WATCH fov+24 guest=0x105ad6b4 valor=0x1 (1.o hit) guest_eip=0x700c106f
+#0  0x000055556fef7f06 in sub_700c0fe3 ()
+#1  0x000055556a3ae970 in dsp_call ()
+#2  0x000055556a3b1652 in di_inner ()
+#3  0x000055556a3b00e2 in dispatch_indirect ()
+#4  0x000055556f5a636f in sub_700c0fc1 ()
+#5  0x000055556a3ae970 in dsp_call ()
+#6  0x000055556a3b1652 in di_inner ()
+#7  0x000055556a3b00e2 in dispatch_indirect ()
+#8  0x000055555bb50381 in sub_00472c98_lifted ()
+#9  0x000055556a42ca6f in sub_00472c98 ()
+
+[GDB] WATCH zf+2c guest=0x105ad6bc valor=0x41900000 (1.o hit) guest_eip=0x472e72
+#0  0x0000555574679533 in sub_700c10f8 ()
+#1  0x000055556a3ae970 in dsp_call ()
+#2  0x000055556a3b1652 in di_inner ()
+#3  0x000055556a3b00e2 in dispatch_indirect ()
+#4  0x000055555bb51163 in sub_00472c98_lifted ()
+#5  0x000055556a42ca6f in sub_00472c98 ()
+#6  0x000055556a454e62 in sub_00401078 ()
+#7  0x0000555559968020 in sub_00401091_lifted ()
+#8  0x000055556a41fd79 in sub_00401091 ()
+#9  0x0000555557253251 in sub_00401041_lifted ()
+[rdx2] scene-render #2 this=1059dd40 caller=0x00472f05 presents=801
+--
+[GDB] WATCH zf+2c guest=0x105ad6bc valor=0x42960000 (2.o hit) guest_eip=0x7018135f
+#0  0x0000555574679533 in sub_700c10f8 ()
+#1  0x000055556a3ae970 in dsp_call ()
+#2  0x000055556a3b1652 in di_inner ()
+#3  0x000055556a3b00e2 in dispatch_indirect ()
+#4  0x000055556e2ca102 in sub_70181038 ()
+#5  0x000055556f7042a0 in sub_70181c54 ()
+#6  0x000055556a3ae970 in dsp_call ()
+#7  0x000055556a3b1652 in di_inner ()
+#8  0x000055556a3b00e2 in dispatch_indirect ()
+#9  0x0000555573f03cac in sub_70006fb4_lifted ()
+
+--
+[GDB] WATCH zf+2c guest=0x105ad6bc valor=0x41900000 (3.o hit) guest_eip=0x70181383
+#0  0x0000555574679533 in sub_700c10f8 ()
+#1  0x000055556a3ae970 in dsp_call ()
+#2  0x000055556a3b1652 in di_inner ()
+#3  0x000055556a3b00e2 in dispatch_indirect ()
+#4  0x000055556e2ca4a1 in sub_70181038 ()
+#5  0x000055556f7042a0 in sub_70181c54 ()
+
+=== G3: escritas no frustum (construtor) ===
+[GDB] WATCH frustum+23c guest=0x105ad8cc valor=0xbf800000 (1.o hit) guest_eip=0x70210027
+#0  0x0000555572a61678 in sub_70001ef6 ()
+#1  0x000055556ffb2650 in sub_7012ad9c ()
+#2  0x000055556e3bb109 in sub_7020ff2d ()
+#3  0x00005555731c410d in sub_700c126f ()
+#4  0x000055556a3ae970 in dsp_call ()
+#5  0x000055556a3b1652 in di_inner ()
+--
+[GDB] WATCH frustum+23c guest=0x105ad8cc valor=0x7fffff58 (2.o hit) guest_eip=0x70210102
+#0  0x00005555708f2068 in sub_700c1c81 ()
+#1  0x000055556ee0d272 in sub_70214e02 ()
+#2  0x000055556e3bc8f2 in sub_7020ff2d ()
+#3  0x00005555731c410d in sub_700c126f ()
+#4  0x000055556a3ae970 in dsp_call ()
+#5  0x000055556a3b1652 in di_inner ()
+--
+[GDB] WATCH frustum+23c guest=0x105ad8cc valor=0xbf800000 (3.o hit) guest_eip=0x70210027
+#0  0x0000555572a61678 in sub_70001ef6 ()
+#1  0x000055556ffb2650 in sub_7012ad9c ()
+#2  0x000055556e3bb109 in sub_7020ff2d ()
+#3  0x00005555731c410d in sub_700c126f ()
+#4  0x000055556a3ae970 in dsp_call ()
+#5  0x000055556a3b1652 in di_inner ()
+--
+[GDB] WATCH frustum+23c guest=0x105ad8cc valor=0x7fffff58 (4.o hit) guest_eip=0x70210102
+#0  0x00005555708f2068 in sub_700c1c81 ()
+#1  0x000055556ee0d272 in sub_70214e02 ()
+#2  0x000055556e3bc8f2 in sub_7020ff2d ()
+#3  0x00005555731c410d in sub_700c126f ()
+#4  0x000055556a3ae970 in dsp_call ()

@@ -1,0 +1,47 @@
+=== G5/G6B: FOVFIX (fov degenerado -> frustum do proprio jogo) ===
+[fovfix] present=781 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+[fovfix] present=782 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+[fovfix] present=783 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+[fovfix] present=784 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+[fovfix] present=785 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+[fovfix] present=786 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+
+=== G6B: camreal ok e censo por frame ===
+  [census] present 740: draws=52 shader=0 ff=52 ui=51 lines=1 rt=0 tris=1098 | vsc=0 mat=0 | fx mat=58 vec=145 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 760: draws=53 shader=0 ff=53 ui=52 lines=1 rt=0 tris=1112 | vsc=0 mat=0 | fx mat=59 vec=148 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 780: draws=58 shader=0 ff=58 ui=57 lines=1 rt=0 tris=1182 | vsc=0 mat=0 | fx mat=64 vec=163 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [camreal] present=781 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=0
+  [camreal] present=782 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=1
+  [camreal] present=783 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=1
+  [camreal] present=784 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=1
+  [camreal] present=785 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=1
+  [camreal] present=786 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=1
+  [census] present 860: draws=68767 shader=0 ff=68767 ui=0 lines=0 rt=68764 tris=1157211 | vsc=0 mat=0 | fx mat=11 vec=4 | xform V=0 P=0 W=0 | scene=7480/24531690 comp=158
+  [census] present 900: draws=104127 shader=0 ff=104127 ui=0 lines=0 rt=104124 tris=1555051 | vsc=0 mat=0 | fx mat=11 vec=4 | xform V=0 P=0 W=0 | scene=11280/37002570 comp=238
+  [census] present 920: draws=121807 shader=0 ff=121807 ui=0 lines=0 rt=121804 tris=1753971 | vsc=0 mat=0 | fx mat=11 vec=4 | xform V=0 P=0 W=0 | scene=13180/43238010 comp=278
+
+=== G6B: frustum DEPOIS (FR no present 860) ===
+[fr] in present=860 scene=2d6ab240
+[fr]   in view=2d6c4a90 vt=00000040 fov[+24]=0.4 zn=0.9 zf[+2c]=2 asp=2.7 F[+58]=105ad8cc P[+5c]=105ad6fc flag[+75]=1 type[+70]=3
+[fr]   view plano+00 n=(0.922676 0.37757 0.0781662) w=-889.375
+[fr]   view plano+10 n=(0.0781662 0.37757 0.922676) w=-889.375
+[fr]   view plano+20 n=(0.0236835 0.999439 0.0236835) w=-532.876
+[fr]   view plano+30 n=(0.600187 -0.528726 0.600187) w=-575.899
+[fr]   view plano+40 n=(0.623871 0.470713 0.623871) w=-1108.53
+[fr]   view plano+50 n=(-0.623871 -0.470713 -0.623871) w=-2891.47
+[fr]   in RV=105ad690 vt=7035c304 mode[+18]=0 fov[+24]=1.0472 zn=0.25 zf[+2c]=4000 asp=0.5625 w=1 h=1 dirty=00000002/0000000e/0/0
+[fr]   rv plano+00 n=(0.922676 0.37757 0.0781662) w=-889.375
+
+=== G6B: declaracao de terreno no device ===
+  [camreal] present=800 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [camreal] present=801 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+
+=== G2 (sem FOVFIX): frustum degenerado medido no mesmo RV ===
+[fr]   in RV=105ad690 vt=7035c304 mode[+18]=0 fov[+24]=1.4013e-45 zn=0.25 zf[+2c]=18 asp=0.5625 w=1 h=1 dirty=00000002/0000000e/0/0
+[fr]   rv plano+00 n=(nan nan nan) w=-nan
+[fr]   rv plano+10 n=(nan nan nan) w=-nan
+[fr]   rv plano+20 n=(nan nan nan) w=-nan
+[fr]   rv plano+30 n=(nan nan nan) w=-nan
+[fr]   rv plano+40 n=(nan nan nan) w=-nan
+[fr]   rv plano+50 n=(nan nan nan) w=-nan
+[fr]   RV.vt[28] = 700c10bf

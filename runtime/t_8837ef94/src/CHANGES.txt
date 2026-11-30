@@ -1,0 +1,38 @@
+card t_8837ef94 — onde o frustum de culling e' montado e quem escreve fov/zf
+
+1) pool_camwrite_probe.c (binario /tmp/bfh-g2)
+   * FR: wrapper de sub_70120a39 (rename em /tmp/rdxobj_g2/shard_0001.o).
+     FR=1 FR_FROM=<present> FR_CAP=<n> RVTGT=<hex>
+     imprime, 1x por present, o SCENE, [scene+0x34c] (o contexto de culling),
+     seu F/P/flag/tipo e o RenderView RVTGT (default 0x105ad690): mode,
+     fov/zn/zf/asp, dims, marcas +0x420/+0x424/+0x428/+0x429, os 6 planos em
+     +0x23c e os slots do vtable do RV nomeados (vpw_name).
+   * ARMW: vpw_gdb_armw() + g_armw[]/g_armw_n; armw_try() e' chamado do
+     sub_006b3c0b (hook do frame) e do sub_70120a39, e arma (via gdb) 4
+     watchpoints de HARDWARE: RV+0x24 (fov), +0x2c (zf), +0x23c (plano0), +0x0.
+     ARMW=1.  O gdb le g_armw[] em src/watch_rv.gdb.
+   * FOVFIX: wrapper de sub_700c126f (rename em shard_0013.o) = o getter do
+     frustum, renderer->vt[0x74].  Se o fov do RV e' degenerado, escreve
+     fov/zn/zf plausiveis e marca +0x429=1 para o construtor do PROPRIO jogo
+     (sub_7020ff2d/sub_702101e7) refazer os 6 planos.  Nao toca na view.
+     FOVFIX=1 CAMFOV/CAMZFAR/CAMZN FOVFIX_CAP=<n>.
+
+2) src/g2_patch.py — instrumenta uma COPIA do shard_0006.c gerado
+   (/tmp/g2src/shard_0006.c) com trace do SEGUNDO portao de sub_70195238
+   (L_7019527b..L_70195569): entrada (this/node/flag75/F/P/bbox/ponto),
+   veredito do teste 2D, d do canto 0 de cada plano, contagem de cantos por
+   plano e o desfecho (dispatch/retorno). G2=1 G2_CAP=<n>.
+
+3) src/watch_rv.gdb + src/gwrap_rv.sh — watchpoints de hardware (sem debuginfo:
+   os globais sao lidos com cast) e o wrapper de gdb do cliente.
+
+4) R_G2..R_G7.sh — receitas das rodadas (view finita PLMTX=20 CAMREAL=1
+   CAMRV=0x105ad690; G2 = trace do portao 2; G3 = ARMW; G4 = CAMSETF (nao usado
+   no fim); G5/G6B/G7 = FOVFIX).
+
+Binario: /tmp/bfh-g2 = build_f3d.sh com
+  RT=/tmp/bfhrt_d5f6 RDXOBJ=/tmp/rdxobj_g2 DPOBJ=/tmp/dpobj_dpjt
+/tmp/rdxobj_g2 e' copia de /tmp/rdxobj_t533 com shard_0006.o recompilado da
+copia instrumentada e os renames sub_70120a39/sub_700c126f (os .pristine ficam
+ao lado).  ATENCAO: sem DPOBJ=/tmp/dpobj_dpjt o link fica sem g_dp_modinfo e o
+runtime morre no boot em module.c by_name.
