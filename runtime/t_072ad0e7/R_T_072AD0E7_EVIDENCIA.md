@@ -125,6 +125,53 @@ instalar `camera+0x198`; a interface 0xe06254 devolve **bool**, então o alvo
 correto do setMode é a **BASE (0xe06444)**, cujo vt[0x18] é refcount de verdade.
 (Por isso as rodadas PC3/PC4 com alvo=interface deram `camera+0x198=0`.)
 
+**PCOWORLD (PC7–PC9): a cadeia que faz a câmera seguir o PCO pelo caminho do
+jogo.** Interface `I = hit`, base `B = hit-0x194` (com `[B] == 0xe06444`):
+
+1. matriz de mundo em `I+0x68` (é o que `I.vt[0x78]=0x6c826f` devolve);
+2. `B.parent (+0x34) = I`, `B+0x14 |= 0x80000`, e **`B+0xf4 = ponteiro` para uma
+   matriz LOCAL identidade** (ver abaixo);
+3. câmera: `cam+0x34 = B`, `cam+0x19c = 1`, `updateTarget` (0x758630) e
+   `setMode(6, B, 0, 1)` (0x75163f).
+
+Medido em PC8/PC9:
+```
+[pw] B.vt78 -> 0.7071 -0.4058 -0.5791 0 / 0 -0.8189 0.5739 0 / -0.7071 -0.4058 -0.5791 0 / 700 -600 700 1
+[pw] cam+34=5923d8a0 cam+198=5923dd50 cam+84=6
+[pw] cam+11c: 0.7071 0 -0.7071 0 / 0.3665 0.8552 0.3665 0 / 0.6047 -0.5183 0.6047 0 / -35.58 30.57 -35.58 1
+```
+
+Ou seja: **`camera+0x34 != 0` e `camera+0x198 != 0` (handle refcountado do
+jogo)**, `controller+0xb0` finito e `camera+0x11c` **FINITA** (saiu do NaN) —
+três linhas do gate fechadas sem nenhuma matriz de câmera injetada.
+
+**Descoberta-chave: `base+0xf4` é um PONTEIRO para a matriz local**
+(`0x92b8d3`/`0x92b898` fazem `push DWORD PTR [esi+0xf4]`). Ele nasce com lixo
+(`2.9e-38`, `2.2e15`) nesta topologia, então `parent*local` virava NaN/inf.
+Apontando `+0xf4` para uma identidade em scratch, a composição devolve **a
+matriz de mundo exata** (linha `[pw] L0 B.vt78` acima). O `PLFIX` antigo que
+escrevia floats no slot estava errado e foi substituído.
+
+**Segunda descoberta**: `setMode(6)` copia `base.vt[0x78] + 0x20` para
+`camera+0x15c` (ctrl+0x2f0), que `0x750da2` trata como a POSIÇÃO da câmera.
+Então a translação da matriz de mundo precisa estar em **+0x20** (layouts 4..7),
+não em +0x30. Com layouts 0..3 a view saía com translação ~0 (draws=4).
+
+**Terceira descoberta (PC11/PC12)**: com olho `E` em +0x20, a translação da view
+sai **`-E/20`** (há um fator ~0.05 na composição de `0x750da2`); usando
+`byte/olho x20` a view sai exatamente `-E`:
+```
+[pw] cam+11c: 0.7071 0 -0.7071 0 / 0.3665 0.8552 0.3665 0 / 0.6047 -0.5183 0.6047 0 / -699.4 599.5 -699.4 1
+```
+E a ROTAÇÃO da view é sempre `zaxis = normalize(E)` — isto é, a câmera olha para
+a **origem** (o ponto-alvo fica em `camera+0x16c`/ctrl+0x300, que o ctor deixa 0
+e o `setMode` não escreve). Por isso `draws` cai para 4/2: a câmera está em `(700,
+-600, 700)` olhando para fora do mapa. Para enquadrar o terreno com esse alvo
+fixo na origem, o olho tem de estar na direção oposta ao mapa (ex.: `E=(-8000,
+12000,-8000)` → view em `(-400,600,-400)` olhando para a origem, onde o mapa tem
+seu canto em `(0,114,0)`).
+
+
 ## 4. O que ainda falta (medido, não suposto)
 
 `Player::getControlObject` (0x6b4827) = `vt[0x54]()` (0x6b5da0 → objeto de
@@ -143,9 +190,9 @@ E a basis de `0x7501fe` sai NaN porque o nó da câmera lê `camera+0x11c`, que 
 |---|---|---|
 | `player+0x198 != 0xffffffff` | `0x0000002a` (PC2..PC6) | **SIM** |
 | `Player::getControlObject != 0` | `0` | **NÃO** |
-| `camera+0x34 != 0` / `camera+0x198 != 0` | `2df80b04` / `0` | **NÃO** |
-| `controller+0xb0` finito | NaN (parent zero) / `-nan` com local lixo | **NÃO** |
-| `camera+0x11c` finita não-degenerada | `nan nan nan` (frame 690) | **NÃO** |
+| `camera+0x34 != 0` / `camera+0x198 != 0` | `5923d8a0` / `5923dd50` (PC8/PC9) | **SIM** |
+| `controller+0xb0` finito | `0.7071 -0.4058 -0.5791 0` (PC8/PC9) | **SIM** |
+| `camera+0x11c` finita não-degenerada | finita em PC8/PC9 (sem NaN); translação errada → draws=4 | **PARCIAL** |
 | PNG 402+ terreno/céu | 303 cores, md5 `b3293d9b…` (PC3/PC4) | **NÃO** |
 | draws≈66 / tris 66037 | 66 / 66037 sustentado (present 680–780) | **SIM** |
 | 0 crash / faults < 5000 | rc=124 (timeout), 11 host faults (PC6) | **SIM** |

@@ -1,0 +1,6 @@
+  [census] present 680: draws=58 shader=0 ff=58 ui=57 lines=1 rt=0 tris=1156 | vsc=0 mat=0 | fx mat=64 vec=163 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 700: draws=4 shader=0 ff=4 ui=0 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=745/2013072 comp=29
+  [census] present 720: draws=4 shader=0 ff=4 ui=0 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=785/2043192 comp=69
+  [census] present 740: draws=4 shader=0 ff=4 ui=0 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=825/2073312 comp=109
+  [census] present 760: draws=4 shader=0 ff=4 ui=0 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=865/2103432 comp=149
+  [census] present 780: draws=4 shader=0 ff=4 ui=0 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=905/2133552 comp=189
