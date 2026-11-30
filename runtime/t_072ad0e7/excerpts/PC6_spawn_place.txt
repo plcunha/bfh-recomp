@@ -1,0 +1,18 @@
+[lr]   base+0xf4 (local): 2.901e-38 0 0 0 0 0 0 0 0 0 7.979e+13 1.401e-45 0 7.979e+13 0 0
+[sp] SpawnInfo @05fee5a0 vt=00dea0a8 (ctor 0x69ead3)
+[sp] applySpawnData(0x6b4751) -> 00000001 | +164 ffffffff->0000002a +60=00000001 +198 00000000
+[sp] Player::vt[0x3e8](42) -> 0000002a | +198=0000002a
+[sp] getControlObject(0x6b4827) -> 00000000
+[sp] PM=100a7a00 vt=00d707ac vt[0x10]=004f5bc8 vt[0x20]=004f5aee key(+140)=000000ff
+[sp] PM.vt[0x10](player) -> 56910250
+[sp]   PM.vt[0x20](000000ff) -> 56910250 vt=00df363c
+[sp]   PM.vt[0x20](0000002a) -> 00000000 vt=00000000
+[sp]   PM.vt[0x20](000000ff) -> 56910250 vt=00df363c
+[sp]   PM.vt[0x20](0000002a) -> 00000000 vt=00000000
+[lr]   ALVO = PCO real do nivel (interface vt 0xe06254) (2b9576d4)
+[lr]   pco=2b9576d4 vt=00e06254 REAL=1
+[lr]   PCOBASE: base do PCO 2b957540 vt=00e9d934 vt[0x78]=008ae58a
+[lr]   PCOBASE: alvo = base 2b957540 (vt 0xe06444/derivada)
+[pl] base+0xf4 nao-identidade -> identidade (PLFIX)
+[pl] PLACE pco=2b957540 off=+68 layout=0 eye=(700.00 -600.00 700.00) at=(256.00 -160.00 256.00) up=(0.0 1.0 0.0)
+[pl]   pco+68: 0.7071 -0.4058 -0.5791 0 0 -0.8189 0.5739 0 -0.7071 -0.4058 -0.5791 0 700 -600 700 1
