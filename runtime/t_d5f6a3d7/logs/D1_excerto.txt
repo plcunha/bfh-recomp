@@ -1,0 +1,652 @@
+  [census]   ff draw: prog=yes nel=0 stride=24 lines=0
+  [census] present 1: draws=2 shader=0 ff=2 ui=1 lines=0 rt=0 tris=2 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x30003c60 ps=1 site=0x7001e428
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 2: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=264 | vsc=0 mat=0 | fx mat=21 vec=21 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -1.0979     1.1302     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (-0 0.0007813 0 0.007812)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 3: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=21 vec=21 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -1.0979     1.1302     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (-0 0.0007813 0 0.007812)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 20: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -1.0979     1.1302     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (-0 0.0007813 0 0.007812)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 40: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -1.0979     1.1302     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (-0 0.0007813 0 0.007812)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 60: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -1.0979     1.1302     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (-0 0.0007813 0 0.007812)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 80: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -1.0979     1.1302     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (-0 0.0007813 0 0.007812)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 100: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -1.0979     1.1302     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (-0 0.0007813 0 0.007812)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 120: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -1.0979     1.1302     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (-0 0.0007813 0 0.007812)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 140: draws=10 shader=0 ff=10 ui=10 lines=0 rt=0 tris=312 | vsc=0 mat=0 | fx mat=12 vec=27 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -1.0979     1.1302     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (-0 0.0007813 0 0.007812)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 160: draws=10 shader=0 ff=10 ui=10 lines=0 rt=0 tris=312 | vsc=0 mat=0 | fx mat=12 vec=27 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -1.0979     1.1302     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (-0 0.0007813 0 0.007812)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 180: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -1.0979     1.1302     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (-0 0.0007813 0 0.007812)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 200: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -1.0979     1.1302     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (-0 0.0007813 0 0.007812)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 220: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -1.0979     1.1302     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (-0 0.0007813 0 0.007812)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 240: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -1.0979     1.1302     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (-0 0.0007813 0 0.007812)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 260: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -1.0979     1.1302     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (-0 0.0007813 0 0.007812)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 280: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -1.0979     1.1302     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (-0 0.0007813 0 0.007812)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 300: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -1.0979     1.1302     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (-0 0.0007813 0 0.007812)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 320: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -1.0979     1.1302     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (-0 0.0007813 0 0.007812)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 340: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -1.0979     1.1302     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (-0 0.0007813 0 0.007812)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 360: draws=46 shader=0 ff=46 ui=45 lines=1 rt=0 tris=1080 | vsc=0 mat=0 | fx mat=52 vec=127 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 380: draws=46 shader=0 ff=46 ui=45 lines=1 rt=0 tris=1080 | vsc=0 mat=0 | fx mat=52 vec=127 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 400: draws=46 shader=0 ff=46 ui=45 lines=1 rt=0 tris=1080 | vsc=0 mat=0 | fx mat=52 vec=127 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 420: draws=46 shader=0 ff=46 ui=45 lines=1 rt=0 tris=1080 | vsc=0 mat=0 | fx mat=52 vec=127 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 440: draws=48 shader=0 ff=48 ui=47 lines=1 rt=0 tris=1108 | vsc=0 mat=0 | fx mat=54 vec=133 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 460: draws=48 shader=0 ff=48 ui=47 lines=1 rt=0 tris=1108 | vsc=0 mat=0 | fx mat=54 vec=133 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 480: draws=49 shader=0 ff=49 ui=48 lines=1 rt=0 tris=1122 | vsc=0 mat=0 | fx mat=55 vec=136 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 500: draws=50 shader=0 ff=50 ui=49 lines=1 rt=0 tris=1136 | vsc=0 mat=0 | fx mat=56 vec=139 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 520: draws=50 shader=0 ff=50 ui=49 lines=1 rt=0 tris=1136 | vsc=0 mat=0 | fx mat=56 vec=139 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 540: draws=50 shader=0 ff=50 ui=49 lines=1 rt=0 tris=1136 | vsc=0 mat=0 | fx mat=56 vec=139 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 560: draws=51 shader=0 ff=51 ui=50 lines=1 rt=0 tris=1150 | vsc=0 mat=0 | fx mat=57 vec=142 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 580: draws=51 shader=0 ff=51 ui=50 lines=1 rt=0 tris=1150 | vsc=0 mat=0 | fx mat=57 vec=142 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 600: draws=51 shader=0 ff=51 ui=50 lines=1 rt=0 tris=1150 | vsc=0 mat=0 | fx mat=57 vec=142 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 620: draws=51 shader=0 ff=51 ui=50 lines=1 rt=0 tris=1150 | vsc=0 mat=0 | fx mat=57 vec=142 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 640: draws=51 shader=0 ff=51 ui=50 lines=1 rt=0 tris=1150 | vsc=0 mat=0 | fx mat=57 vec=142 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 660: draws=51 shader=0 ff=51 ui=50 lines=1 rt=0 tris=1150 | vsc=0 mat=0 | fx mat=57 vec=142 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 680: draws=51 shader=0 ff=51 ui=50 lines=1 rt=0 tris=1150 | vsc=0 mat=0 | fx mat=57 vec=142 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+[vpl] ctor viewport #0 = 2d66fcb0 (cont=2d66fce8) first=00000000 last=00000000 cap=00000000 (present 687)
+  [census] present 700: draws=52 shader=0 ff=52 ui=51 lines=1 rt=0 tris=1164 | vsc=0 mat=0 | fx mat=58 vec=145 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+[vpl] present=700 vp#0 obj=2d66fcb0 cont=2d66fce8 first=00000000 last=00000000 cap=00000000 n=0
+[vpl]   buffer: first/cap invalidos (00000000/00000000)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 720: draws=52 shader=0 ff=52 ui=51 lines=1 rt=0 tris=1164 | vsc=0 mat=0 | fx mat=58 vec=145 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 740: draws=52 shader=0 ff=52 ui=51 lines=1 rt=0 tris=1164 | vsc=0 mat=0 | fx mat=58 vec=145 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+[vpl] present=740 vp#0 obj=2d66fcb0 cont=2d66fce8 first=00000000 last=00000000 cap=00000000 n=0
+[vpl]   buffer: first/cap invalidos (00000000/00000000)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+  [census] present 760: draws=54 shader=0 ff=54 ui=53 lines=1 rt=0 tris=1192 | vsc=0 mat=0 | fx mat=60 vec=151 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census]   first ui draw: vs=0x00000001(prog=yes) decl=0x300031a0 ps=1 site=0x7001e428
+  [census]   effect SetMatrix "WorldView" (site 0x7004477d):
+  [census]         0.0001     0.0000     0.0000     0.0000
+  [census]         0.0000    -0.0001     0.0000     0.0000
+  [census]         0.0000     0.0000     1.0000     0.0000
+  [census]        -0.0508    -0.7473     0.0000     1.0000
+  [census]   effect SetVector "TexGenT" = (0 0.0008333 0 0.008333)
+[vpl] present=760 vp#0 obj=2d66fcb0 cont=2d66fce8 first=00000000 last=00000000 cap=00000000 n=0
+[vpl]   buffer: first/cap invalidos (00000000/00000000)
+  [census]   ff draw: prog=yes nel=0 stride=16 lines=0
+[vpl] present=769 vp#0 obj=2d66fcb0 cont=2d66fce8 first=5943e620 last=5943ea20 cap=5943eb10 n=256
+[vpl] present=770 vp#0 obj=2d66fcb0 cont=2d66fce8 first=5943e620 last=5943e620 cap=5943eb10 n=0   <== ZEROU AQUI (truncou)
+[vpl]   BUFFER 5943e620..5943eb10: slots=316 zerados=60 nao-zero=256 ptr_commitado=256 entry_like(E[0]=R,vtable)=256 passos_0x114=255
+[vpl]     s[0]=2da93038 E0=2d6928a0 Rvt=7038e66c
+[vpl]     s[1]=2da9314c E0=2d6928a0 Rvt=7038e66c
+[vpl]     s[2]=2da93260 E0=2d6928a0 Rvt=7038e66c
+[vpl]     s[3]=2da93374 E0=2d6928a0 Rvt=7038e66c
+[vpl]     s[4]=2da93488 E0=2d6928a0 Rvt=7038e66c
+[vpl]     s[5]=2da9359c E0=2d6928a0 Rvt=7038e66c
+  [census] present 780: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=136/399000 comp=24
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+[vpl] present=780 vp#0 obj=2d66fcb0 cont=2d66fce8 first=5943e620 last=5943e620 cap=5943eb10 n=0
+[vpl]   BUFFER 5943e620..5943eb10: slots=316 zerados=60 nao-zero=256 ptr_commitado=256 entry_like(E[0]=R,vtable)=256 passos_0x114=255
+[vpl]     s[0]=2da93038 E0=2d6928a0 Rvt=7038e66c
+[vpl]     s[1]=2da9314c E0=2d6928a0 Rvt=7038e66c
+[vpl]     s[2]=2da93260 E0=2d6928a0 Rvt=7038e66c
+[vpl]     s[3]=2da93374 E0=2d6928a0 Rvt=7038e66c
+[vpl]     s[4]=2da93488 E0=2d6928a0 Rvt=7038e66c
+[vpl]     s[5]=2da9359c E0=2d6928a0 Rvt=7038e66c
+[tk] in present=780 scene=2d656460 esp=05feeae4
+[tk]   [+34c]=2d66fcb0 cont=2d66fce8 first=5943e620 last=5943e620 cap=5943eb10 n=0
+[tk]   BUFFER 5943e620..5943eb10: slots=316 zerados=60 nao-zero=256 ptr_commitado=256 entry_like(E[0]=R,vtable)=256 passos_0x114=255
+[tk]     s[0]=2da93038 E0=2d6928a0 Rvt=7038e66c
+[tk]     s[1]=2da9314c E0=2d6928a0 Rvt=7038e66c
+[tk]     s[2]=2da93260 E0=2d6928a0 Rvt=7038e66c
+[tk]     s[3]=2da93374 E0=2d6928a0 Rvt=7038e66c
+[tk]     s[4]=2da93488 E0=2d6928a0 Rvt=7038e66c
+[tk]     s[5]=2da9359c E0=2d6928a0 Rvt=7038e66c
+  [census] present 800: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=256/736320 comp=64
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+[vpl] present=800 vp#0 obj=2d66fcb0 cont=2d66fce8 first=5943e620 last=5943e620 cap=5943eb10 n=0
+[vpl]   BUFFER 5943e620..5943eb10: slots=316 zerados=60 nao-zero=256 ptr_commitado=256 entry_like(E[0]=R,vtable)=256 passos_0x114=255
+[vpl]     s[0]=2da93038 E0=2d6928a0 Rvt=7038e66c
+[vpl]     s[1]=2da9314c E0=2d6928a0 Rvt=7038e66c
+[vpl]     s[2]=2da93260 E0=2d6928a0 Rvt=7038e66c
+[vpl]     s[3]=2da93374 E0=2d6928a0 Rvt=7038e66c
+[vpl]     s[4]=2da93488 E0=2d6928a0 Rvt=7038e66c
+[vpl]     s[5]=2da9359c E0=2d6928a0 Rvt=7038e66c
+[tk] in present=800 scene=2d656460 esp=05feeae4
+[tk]   [+34c]=2d66fcb0 cont=2d66fce8 first=5943e620 last=5943e620 cap=5943eb10 n=0
+[tk]   BUFFER 5943e620..5943eb10: slots=316 zerados=60 nao-zero=256 ptr_commitado=256 entry_like(E[0]=R,vtable)=256 passos_0x114=255
+[tk]     s[0]=2da93038 E0=2d6928a0 Rvt=7038e66c
+[tk]     s[1]=2da9314c E0=2d6928a0 Rvt=7038e66c
+[tk]     s[2]=2da93260 E0=2d6928a0 Rvt=7038e66c
+[tk]     s[3]=2da93374 E0=2d6928a0 Rvt=7038e66c
+[tk]     s[4]=2da93488 E0=2d6928a0 Rvt=7038e66c
+[tk]     s[5]=2da9359c E0=2d6928a0 Rvt=7038e66c
+  [census] present 820: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=376/1073640 comp=104
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+[tk] in present=820 scene=2d656460 esp=05feeae4
+[tk]   [+34c]=2d66fcb0 cont=2d66fce8 first=5943e620 last=5943e620 cap=5943eb10 n=0
+[tk]   BUFFER 5943e620..5943eb10: slots=316 zerados=60 nao-zero=256 ptr_commitado=256 entry_like(E[0]=R,vtable)=256 passos_0x114=255
+[tk]     s[0]=2da93038 E0=2d6928a0 Rvt=7038e66c
+[tk]     s[1]=2da9314c E0=2d6928a0 Rvt=7038e66c
+[tk]     s[2]=2da93260 E0=2d6928a0 Rvt=7038e66c
+[tk]     s[3]=2da93374 E0=2d6928a0 Rvt=7038e66c
+[tk]     s[4]=2da93488 E0=2d6928a0 Rvt=7038e66c
+[tk]     s[5]=2da9359c E0=2d6928a0 Rvt=7038e66c
+  [census] present 840: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=496/1410960 comp=144
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 860: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=616/1748280 comp=184
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+[tk] in present=860 scene=2d656460 esp=05feeae4
+[tk]   [+34c]=2d66fcb0 cont=2d66fce8 first=5943e620 last=5943e620 cap=5943eb10 n=0
+[tk]   BUFFER 5943e620..5943eb10: slots=316 zerados=60 nao-zero=256 ptr_commitado=256 entry_like(E[0]=R,vtable)=256 passos_0x114=255
+[tk]     s[0]=2da93038 E0=2d6928a0 Rvt=7038e66c
+[tk]     s[1]=2da9314c E0=2d6928a0 Rvt=7038e66c
+[tk]     s[2]=2da93260 E0=2d6928a0 Rvt=7038e66c
+[tk]     s[3]=2da93374 E0=2d6928a0 Rvt=7038e66c
+[tk]     s[4]=2da93488 E0=2d6928a0 Rvt=7038e66c
+[tk]     s[5]=2da9359c E0=2d6928a0 Rvt=7038e66c
+  [census] present 880: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=736/2085600 comp=224
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 900: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=856/2422920 comp=264
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+[vpl] present=900 vp#0 obj=2d66fcb0 cont=2d66fce8 first=5943e620 last=5943e620 cap=5943eb10 n=0
+[vpl]   BUFFER 5943e620..5943eb10: slots=316 zerados=60 nao-zero=256 ptr_commitado=256 entry_like(E[0]=R,vtable)=256 passos_0x114=255
+[vpl]     s[0]=2da93038 E0=2d6928a0 Rvt=7038e66c
+[vpl]     s[1]=2da9314c E0=2d6928a0 Rvt=7038e66c
+[vpl]     s[2]=2da93260 E0=2d6928a0 Rvt=7038e66c
+[vpl]     s[3]=2da93374 E0=2d6928a0 Rvt=7038e66c
+[vpl]     s[4]=2da93488 E0=2d6928a0 Rvt=7038e66c
+[vpl]     s[5]=2da9359c E0=2d6928a0 Rvt=7038e66c
+[tk] in present=900 scene=2d656460 esp=05feeae4
+[tk]   [+34c]=2d66fcb0 cont=2d66fce8 first=5943e620 last=5943e620 cap=5943eb10 n=0
+[tk]   BUFFER 5943e620..5943eb10: slots=316 zerados=60 nao-zero=256 ptr_commitado=256 entry_like(E[0]=R,vtable)=256 passos_0x114=255
+[tk]     s[0]=2da93038 E0=2d6928a0 Rvt=7038e66c
+[tk]     s[1]=2da9314c E0=2d6928a0 Rvt=7038e66c
+[tk]     s[2]=2da93260 E0=2d6928a0 Rvt=7038e66c
+[tk]     s[3]=2da93374 E0=2d6928a0 Rvt=7038e66c
+[tk]     s[4]=2da93488 E0=2d6928a0 Rvt=7038e66c
+[tk]     s[5]=2da9359c E0=2d6928a0 Rvt=7038e66c
+  [census] present 920: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=976/2760240 comp=304
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 940: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=1096/3097560 comp=344
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 960: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=1216/3434880 comp=384
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 980: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=1336/3772200 comp=424
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 1000: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=1456/4109520 comp=464
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 1020: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=1576/4446840 comp=504
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 1040: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=1696/4784160 comp=544
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 1060: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=1816/5121480 comp=584
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 1080: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=1936/5458800 comp=624
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 1100: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=2056/5796120 comp=664
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 1120: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=2176/6133440 comp=704
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 1140: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=2296/6470760 comp=744
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 1160: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=2416/6808080 comp=784
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 1180: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=2536/7145400 comp=824
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 1200: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=2656/7482720 comp=864
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 1220: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=2776/7820040 comp=904
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 1240: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=2896/8157360 comp=944
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 1260: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=3016/8494680 comp=984
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 1280: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=3136/8832000 comp=1024
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 1300: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=3256/9169320 comp=1064
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 1320: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=3376/9506640 comp=1104
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)
+  [census] present 1340: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=3496/9843960 comp=1144
+  [census]   effect SetMatrix "mProj" (site 0x7004477d):
+  [census]         0.0025     0.0000     0.0000     0.0000
+  [census]         0.0000     0.0033     0.0000     0.0000
+  [census]         0.0000     0.0000     0.0050     0.0000
+  [census]        -0.0000    -0.0000    -0.0000     1.0000
+  [census]   effect SetVector "Colors[9]" = (1 1 1 1)

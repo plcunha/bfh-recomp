@@ -1,0 +1,34 @@
+card t_d5f6a3d7 — "nunca empurrou" x "empurrou e truncou" (lista do viewport)
+
+1) pool_camwrite_probe.c
+   * entry_scan(tag, first, cap, nmax): varre o CONTEUDO do buffer do vetor
+     (slots, zerados, nao-zero, ponteiros commitados, entry_like E[0]=R+vtable,
+     passos de 0x114) e decodifica as primeiras entradas (E0, Rvt, Ef8, bbox).
+   * vpl_present_probe(present): timeline da lista do viewport por Present
+     (n/first/last/cap quando MUDAM; "<== ZEROU AQUI" quando n cai para 0).
+     Knobs: VPL=1 VPL_FROM= VPL_EVERY= VPLAT= VPBUF=1 VPBUF_N=
+   * VPM=1: arma mprot ONE-SHOT em cont+8 no primeiro present com n>0 e chama
+     mprot_stop() no present seguinte (janela de 1 evento).
+   * wrapper do ctor sub_70192b63 agora SEMPRE registra o objeto de viewport
+     (até 8) e imprime first/last/cap no nascimento.
+   * tk_dump: TKB=1 chama entry_scan no tick.
+
+2) mem.c
+   * mprot_stop(): derruba o re-arme do mprot (a thread de re-arme protegia a
+     pagina quente 20k vezes/s e arrastava/ matava rodadas longas).
+
+3) com.c
+   * no frame do Present (junto do com_census_frame):
+       { void vpl_present_probe(unsigned); vpl_present_probe(g_present_no); }
+
+MEDIDO (binario /tmp/bfh-vpl1, RT=/tmp/bfhrt_d5f6 RDXOBJ=/tmp/rdxobj_t533
+DPOBJ=/tmp/dpobj_dpjt):
+  D1  view finita: populou 256 no present 769 -> ZEROU no 770; buffer intacto
+      (256 ponteiros, entry_like=256, passo 0x114); draws=9 rt=6 tris=5635.
+  D1B view finita + bbox: populou 729, zerou 762; entradas com Ef8=2 e
+      bb=[-nan -nan -nan -nan].
+  D2  view NaN (controle): populou 742 e FICOU 256 ate' 900; draws=68 rt=66
+      tris=66041; mesmas entradas (Ef8=2, bb NaN).
+  D3  view finita + VPM+MPROT_HARD: armou em cont+8 no present 791 (n=256),
+      janela fechada em 792 (n=0) e ZERO faults na pagina -> mprot nao serve
+      nessa pagina; usar watchpoint de hardware (gdb).

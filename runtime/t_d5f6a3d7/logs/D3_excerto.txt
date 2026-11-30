@@ -1,0 +1,102 @@
+  [census] present 1: draws=2 shader=0 ff=2 ui=1 lines=0 rt=0 tris=2 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 2: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=264 | vsc=0 mat=0 | fx mat=21 vec=21 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 3: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=21 vec=21 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 20: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 40: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 60: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 80: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 100: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 120: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 140: draws=10 shader=0 ff=10 ui=10 lines=0 rt=0 tris=312 | vsc=0 mat=0 | fx mat=12 vec=27 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 160: draws=10 shader=0 ff=10 ui=10 lines=0 rt=0 tris=312 | vsc=0 mat=0 | fx mat=12 vec=27 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 180: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 200: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 220: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 240: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 260: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 280: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 300: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 320: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 340: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 360: draws=46 shader=0 ff=46 ui=45 lines=1 rt=0 tris=1154 | vsc=0 mat=0 | fx mat=52 vec=127 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 380: draws=46 shader=0 ff=46 ui=45 lines=1 rt=0 tris=1154 | vsc=0 mat=0 | fx mat=52 vec=127 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 400: draws=46 shader=0 ff=46 ui=45 lines=1 rt=0 tris=1154 | vsc=0 mat=0 | fx mat=52 vec=127 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 420: draws=46 shader=0 ff=46 ui=45 lines=1 rt=0 tris=1154 | vsc=0 mat=0 | fx mat=52 vec=127 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 440: draws=46 shader=0 ff=46 ui=45 lines=1 rt=0 tris=1154 | vsc=0 mat=0 | fx mat=52 vec=127 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 460: draws=48 shader=0 ff=48 ui=47 lines=1 rt=0 tris=1182 | vsc=0 mat=0 | fx mat=54 vec=133 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 480: draws=48 shader=0 ff=48 ui=47 lines=1 rt=0 tris=1182 | vsc=0 mat=0 | fx mat=54 vec=133 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 500: draws=48 shader=0 ff=48 ui=47 lines=1 rt=0 tris=1182 | vsc=0 mat=0 | fx mat=54 vec=133 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 520: draws=49 shader=0 ff=49 ui=48 lines=1 rt=0 tris=1196 | vsc=0 mat=0 | fx mat=55 vec=136 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 540: draws=50 shader=0 ff=50 ui=49 lines=1 rt=0 tris=1210 | vsc=0 mat=0 | fx mat=56 vec=139 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 560: draws=50 shader=0 ff=50 ui=49 lines=1 rt=0 tris=1210 | vsc=0 mat=0 | fx mat=56 vec=139 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 580: draws=50 shader=0 ff=50 ui=49 lines=1 rt=0 tris=1210 | vsc=0 mat=0 | fx mat=56 vec=139 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 600: draws=51 shader=0 ff=51 ui=50 lines=1 rt=0 tris=1224 | vsc=0 mat=0 | fx mat=57 vec=142 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 620: draws=51 shader=0 ff=51 ui=50 lines=1 rt=0 tris=1224 | vsc=0 mat=0 | fx mat=57 vec=142 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 640: draws=51 shader=0 ff=51 ui=50 lines=1 rt=0 tris=1224 | vsc=0 mat=0 | fx mat=57 vec=142 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 660: draws=51 shader=0 ff=51 ui=50 lines=1 rt=0 tris=1224 | vsc=0 mat=0 | fx mat=57 vec=142 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 680: draws=51 shader=0 ff=51 ui=50 lines=1 rt=0 tris=1224 | vsc=0 mat=0 | fx mat=57 vec=142 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 700: draws=51 shader=0 ff=51 ui=50 lines=1 rt=0 tris=1224 | vsc=0 mat=0 | fx mat=57 vec=142 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+[vpl] ctor viewport #0 = 2d702d50 (cont=2d702d88) first=00000000 last=00000000 cap=00000000 (present 713)
+  [census] present 720: draws=52 shader=0 ff=52 ui=51 lines=1 rt=0 tris=1238 | vsc=0 mat=0 | fx mat=58 vec=145 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 740: draws=52 shader=0 ff=52 ui=51 lines=1 rt=0 tris=1238 | vsc=0 mat=0 | fx mat=58 vec=145 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+[vpl] present=740 vp#0 obj=2d702d50 cont=2d702d88 first=00000000 last=00000000 cap=00000000 n=0
+[vpl]   buffer: first/cap invalidos (00000000/00000000)
+  [census] present 760: draws=52 shader=0 ff=52 ui=51 lines=1 rt=0 tris=1238 | vsc=0 mat=0 | fx mat=58 vec=145 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+[vpl] present=760 vp#0 obj=2d702d50 cont=2d702d88 first=00000000 last=00000000 cap=00000000 n=0
+[vpl]   buffer: first/cap invalidos (00000000/00000000)
+  [census] present 780: draws=54 shader=0 ff=54 ui=53 lines=1 rt=0 tris=1266 | vsc=0 mat=0 | fx mat=60 vec=151 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+[vpl] present=780 vp#0 obj=2d702d50 cont=2d702d88 first=00000000 last=00000000 cap=00000000 n=0
+[vpl]   buffer: first/cap invalidos (00000000/00000000)
+[vpl] VPM arm cont+8 = 2d702d90 (present 791, n=256)
+mprot: guest 0x2d702d90 page read-only (to catch the writer)
+[vpl] present=791 vp#0 obj=2d702d50 cont=2d702d88 first=594bff70 last=594c0370 cap=594c0460 n=256
+[vpl] VPM stop (present 792): janela fechada
+[vpl] present=792 vp#0 obj=2d702d50 cont=2d702d88 first=594bff70 last=594bff70 cap=594c0460 n=0   <== ZEROU AQUI (truncou)
+[vpl]   BUFFER 594bff70..594c0460: slots=316 zerados=60 nao-zero=256 ptr_commitado=256 entry_like(E[0]=R,vtable)=256 passos_0x114=255
+[vpl]     s[0]=2db260d8 E0=2d725940 Rvt=7038e66c
+[vpl]     s[1]=2db261ec E0=2d725940 Rvt=7038e66c
+[vpl]     s[2]=2db26300 E0=2d725940 Rvt=7038e66c
+[vpl]     s[3]=2db26414 E0=2d725940 Rvt=7038e66c
+[vpl]     s[4]=2db26528 E0=2d725940 Rvt=7038e66c
+[vpl]     s[5]=2db2663c E0=2d725940 Rvt=7038e66c
+  [census] present 800: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=124/365268 comp=20
+[vpl] present=800 vp#0 obj=2d702d50 cont=2d702d88 first=594bff70 last=594bff70 cap=594c0460 n=0
+[vpl]   BUFFER 594bff70..594c0460: slots=316 zerados=60 nao-zero=256 ptr_commitado=256 entry_like(E[0]=R,vtable)=256 passos_0x114=255
+[vpl]     s[0]=2db260d8 E0=2d725940 Rvt=7038e66c
+[vpl]     s[1]=2db261ec E0=2d725940 Rvt=7038e66c
+[vpl]     s[2]=2db26300 E0=2d725940 Rvt=7038e66c
+[vpl]     s[3]=2db26414 E0=2d725940 Rvt=7038e66c
+[vpl]     s[4]=2db26528 E0=2d725940 Rvt=7038e66c
+[vpl]     s[5]=2db2663c E0=2d725940 Rvt=7038e66c
+  [census] present 820: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=244/702588 comp=60
+  [census] present 840: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=364/1039908 comp=100
+  [census] present 860: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=484/1377228 comp=140
+  [census] present 880: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=604/1714548 comp=180
+  [census] present 900: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=724/2051868 comp=220
+[vpl] present=900 vp#0 obj=2d702d50 cont=2d702d88 first=594bff70 last=594bff70 cap=594c0460 n=0
+[vpl]   BUFFER 594bff70..594c0460: slots=316 zerados=60 nao-zero=256 ptr_commitado=256 entry_like(E[0]=R,vtable)=256 passos_0x114=255
+[vpl]     s[0]=2db260d8 E0=2d725940 Rvt=7038e66c
+[vpl]     s[1]=2db261ec E0=2d725940 Rvt=7038e66c
+[vpl]     s[2]=2db26300 E0=2d725940 Rvt=7038e66c
+[vpl]     s[3]=2db26414 E0=2d725940 Rvt=7038e66c
+[vpl]     s[4]=2db26528 E0=2d725940 Rvt=7038e66c
+[vpl]     s[5]=2db2663c E0=2d725940 Rvt=7038e66c
+  [census] present 920: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=844/2389188 comp=260
+  [census] present 940: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=964/2726508 comp=300
+  [census] present 960: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=1084/3063828 comp=340
+  [census] present 980: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=1204/3401148 comp=380
+  [census] present 1000: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=1324/3738468 comp=420
+  [census] present 1020: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=1444/4075788 comp=460
+  [census] present 1040: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=1564/4413108 comp=500
+  [census] present 1060: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=1684/4750428 comp=540
+  [census] present 1080: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=1804/5087748 comp=580
+  [census] present 1100: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=1924/5425068 comp=620
+  [census] present 1120: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=2044/5762388 comp=660
+  [census] present 1140: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=2164/6099708 comp=700
+  [census] present 1160: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=2284/6437028 comp=740
+  [census] present 1180: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=2404/6774348 comp=780
+  [census] present 1200: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=2524/7111668 comp=820
+  [census] present 1220: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=2644/7448988 comp=860
+  [census] present 1240: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=2764/7786308 comp=900
+  [census] present 1260: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=2884/8123628 comp=940
+  [census] present 1280: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=3004/8460948 comp=980

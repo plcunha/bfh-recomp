@@ -1,0 +1,96 @@
+server pid=510960 tag=D2 extra=WALSNAP=1 WALK=1 RDXFIXREG=1 MAPSUMMARY=1 PRESSTOP=1 AA4NULL=1 CSREG=1 TER9=1 T9P=1 T9FIX=1 TREE1=1 TREE_CAP=2500 FAULTLOG=1200 CLRSPIN=1 CLRCAP=200000 CENSUS=1 GTRACE=0x4c570c,0x4c5b6c GTRACE_ARGS=0 GTRACE_REGS=0 LOGICGL=20 INGBT=410 BUSQ=1 VIEWWATCH=1 VIEWREGW=1 DRAWLOG=402,403,405,410,420,430,440,460,480,500,520,600 SCENELOG=1 NETINIT=3 NETCONN=8 NETOPIMPL=9 NETTRANSPORT=1 NCDBG=1 NCSEND=3 NCPARSE=1 NETTS=1 JPROBE=1 CIGATE=1 VIEWPROBE=1 SCRTRACE=1 SCREENNEW=0 SCRF5TRACE=1 SCRFORCE=1 SCRLEVEL=0 SCRRESTORE=0 LR=1 LRAT=760 LRNORESTORE=1 SPW=1 SPREG=1 SPCAM=7 SPCAMONLY=1 SPHOOK=1 SPDUMPAT=900 PLMTX=99 PLEYE=700,500,700 PLAT=256,165,256 PLUP=0,1,0 CAMREAL=1 CAMRV=0x105ad690 CAMZFAR=4000 CAMFOV=55 CHUNKOFF=1 CENSUS=1 CAMDUMP=900 RTSUM=1 GATE=900 TRIDBG=900 DRAWLOG=900 CPSRC=1 TK=1 TKAT=740,760,780,800,820,860,900 TK_CAP=8 TKN=2 TKB=1 TKB_N=6 VPL=1 VPL_FROM=560 VPBUF=1 VPBUF_N=6 RDXESP=1 RDXESP_CAP=40000 RDXHOT=0 DSPCHK=1 EBPGUARD=1 EBPGUARD_MAX=0 GENLOG=/tmp/genlog_D2.log OYABI=1 OYDBG=0 EHLOG=0 OYCHAIN=1 OYCCAP=400 OYCPER=100 OYHDBG=1 OYHCAP=60 DSPTGT=50000000,58000000 DSPTGT_MAX=40 SCRLOADGAME=0 SCRLOADGAME_NAME=seaside_skirmish NCHTAB=1 NCRECD=1 LOADCTL=1 CSWAIT=2000 XLINETGT=0 XLINETGT_MAX=40 LOADCLK=1 LINEDBG=1 LINEDBG_MAX=200  fjsrv=350 clit=560 bin=/tmp/bfh-vpl1
+client pid=510963
+client rc=124
+=== [map] cfg + primeiras linhas ===
+[map] cfg: MAPDBG=4 MAPWALK=24 MAPSTEPS=4096 MAPEMU=0 MAPBT=1 MAPSUMMARY=1
+[map] call #0 map=0x105f4158 hdr=0x105f41a0 size=0 root=0x105f41a0 hdr[0]=0x105f41a0 hdr[4]=0x105f41a0 hdr[8]=0x105f41a0 hdr+38=01 hdr+39=01 root+38=01 root+39=01 key=0x05fee58c "" sim=0 ok
+[map] summary calls=0 bad=0 forced=0 mapas=1
+[map]   mapa=0x105f4158 calls=1 first=#0 last_ok=#0 bad=0
+[map] call #1 map=0x105f4158 hdr=0x105f41a0 size=1 root=0x105f46c0 hdr[0]=0x105f46c0 hdr[4]=0x105f46c0 hdr[8]=0x105f46c0 hdr+38=01 hdr+39=01 root+38=01 root+39=00 key=0x105f46cc "" sim=1 ok
+[map]   [0] no=0x105f46c0 L=0x105f41a0 P=0x105f41a0 R=0x105f41a0 +38=01 +39=00 keysz=0 keyres=15 data=0x105f46d0 ""
+[map] call #2 map=0x105f4158 hdr=0x105f41a0 size=1 root=0x105f46c0 hdr[0]=0x105f46c0 hdr[4]=0x105f46c0 hdr[8]=0x105f46c0 hdr+38=01 hdr+39=01 root+38=01 root+39=00 key=0x05fee6b8 "DrawShadowMapNV" sim=1 ok
+[map]   [0] no=0x105f46c0 L=0x105f41a0 P=0x105f41a0 R=0x105f41a0 +38=01 +39=00 keysz=0 keyres=15 data=0x105f46d0 ""
+[map] call #3 map=0x1060fd78 hdr=0x1060fdc0 size=0 root=0x1060fdc0 hdr[0]=0x1060fdc0 hdr[4]=0x1060fdc0 hdr[8]=0x1060fdc0 hdr+38=01 hdr+39=01 root+38=01 root+39=01 key=0x05fee58c "" sim=0 ok
+[map] summary calls=2000 bad=0 forced=0 mapas=20
+[map]   mapa=0x105f4158 calls=3 first=#0 last_ok=#2 bad=0
+[map]   mapa=0x1060fd78 calls=3 first=#3 last_ok=#5 bad=0
+[map]   mapa=0x10630c78 calls=2 first=#6 last_ok=#7 bad=0
+[map]   mapa=0x106487b8 calls=2 first=#8 last_ok=#9 bad=0
+[map]   mapa=0x106604e8 calls=2 first=#10 last_ok=#11 bad=0
+[map]   mapa=0x10679af8 calls=2 first=#12 last_ok=#13 bad=0
+[map]   mapa=0x106db0b8 calls=3 first=#14 last_ok=#16 bad=0
+[map]   mapa=0x10701158 calls=5 first=#17 last_ok=#43 bad=0
+[map]   mapa=0x1071a098 calls=2 first=#20 last_ok=#21 bad=0
+[map]   mapa=0x10835dc8 calls=2 first=#22 last_ok=#23 bad=0
+[map]   mapa=0x1084e288 calls=2 first=#24 last_ok=#25 bad=0
+[map]   mapa=0x1085f7b8 calls=2 first=#26 last_ok=#27 bad=0
+[map]   mapa=0x108717f8 calls=2 first=#28 last_ok=#29 bad=0
+[map]   mapa=0x1088bec8 calls=2 first=#30 last_ok=#31 bad=0
+[map]   mapa=0x108b21c8 calls=4 first=#32 last_ok=#35 bad=0
+[map]   mapa=0x108dde28 calls=2 first=#36 last_ok=#37 bad=0
+[map] summary calls=4000 bad=0 forced=0 mapas=20
+[map]   mapa=0x105f4158 calls=5 first=#0 last_ok=#3935 bad=0
+[map]   mapa=0x1060fd78 calls=5 first=#3 last_ok=#3901 bad=0
+[map]   mapa=0x10630c78 calls=4 first=#6 last_ok=#3921 bad=0
+[map]   mapa=0x106487b8 calls=4 first=#8 last_ok=#3939 bad=0
+[map]   mapa=0x106604e8 calls=4 first=#10 last_ok=#3919 bad=0
+[map]   mapa=0x10679af8 calls=4 first=#12 last_ok=#3909 bad=0
+[map]   mapa=0x106db0b8 calls=5 first=#14 last_ok=#3931 bad=0
+[map]   mapa=0x10701158 calls=9 first=#17 last_ok=#3933 bad=0
+[map]   mapa=0x1071a098 calls=4 first=#20 last_ok=#3929 bad=0
+[map]   mapa=0x10835dc8 calls=4 first=#22 last_ok=#3925 bad=0
+[map]   mapa=0x1084e288 calls=4 first=#24 last_ok=#3905 bad=0
+[map]   mapa=0x1085f7b8 calls=4 first=#26 last_ok=#3903 bad=0
+[map]   mapa=0x108717f8 calls=4 first=#28 last_ok=#3923 bad=0
+=== [map] TRANSICAO/summary ===
+[map]   mapa=0x106487b8 calls=6 first=#8 last_ok=#8337 bad=0
+[map]   mapa=0x106604e8 calls=6 first=#10 last_ok=#8313 bad=0
+[map]   mapa=0x10679af8 calls=6 first=#12 last_ok=#8303 bad=0
+[map]   mapa=0x106db0b8 calls=7 first=#14 last_ok=#8325 bad=0
+[map]   mapa=0x10701158 calls=717 first=#17 last_ok=#11997 bad=0
+[map]   mapa=0x1071a098 calls=6 first=#20 last_ok=#8323 bad=0
+[map]   mapa=0x10835dc8 calls=498 first=#22 last_ok=#11992 bad=0
+[map]   mapa=0x1084e288 calls=6 first=#24 last_ok=#8299 bad=0
+[map]   mapa=0x1085f7b8 calls=6 first=#26 last_ok=#8297 bad=0
+[map]   mapa=0x108717f8 calls=6 first=#28 last_ok=#8317 bad=0
+[map]   mapa=0x1088bec8 calls=6 first=#30 last_ok=#8321 bad=0
+[map]   mapa=0x108b21c8 calls=8 first=#32 last_ok=#8307 bad=0
+[map]   mapa=0x108dde28 calls=1731 first=#36 last_ok=#12000 bad=0
+[map] summary calls=14000 bad=0 forced=0 mapas=23
+[map]   mapa=0x105f4158 calls=7 first=#0 last_ok=#8331 bad=0
+[map]   mapa=0x1060fd78 calls=7 first=#3 last_ok=#8295 bad=0
+[map]   mapa=0x10630c78 calls=6 first=#6 last_ok=#8315 bad=0
+[map]   mapa=0x106487b8 calls=6 first=#8 last_ok=#8337 bad=0
+[map]   mapa=0x106604e8 calls=6 first=#10 last_ok=#8313 bad=0
+[map]   mapa=0x10679af8 calls=6 first=#12 last_ok=#8303 bad=0
+[map]   mapa=0x106db0b8 calls=7 first=#14 last_ok=#8325 bad=0
+[map]   mapa=0x10701158 calls=1117 first=#17 last_ok=#14000 bad=0
+[map]   mapa=0x1071a098 calls=6 first=#20 last_ok=#8323 bad=0
+[map]   mapa=0x10835dc8 calls=764 first=#22 last_ok=#13987 bad=0
+[map]   mapa=0x1084e288 calls=6 first=#24 last_ok=#8299 bad=0
+[map]   mapa=0x1085f7b8 calls=6 first=#26 last_ok=#8297 bad=0
+[map]   mapa=0x108717f8 calls=6 first=#28 last_ok=#8317 bad=0
+[map]   mapa=0x1088bec8 calls=6 first=#30 last_ok=#8321 bad=0
+[map]   mapa=0x108b21c8 calls=8 first=#32 last_ok=#8307 bad=0
+[map]   mapa=0x108dde28 calls=2666 first=#36 last_ok=#13999 bad=0
+=== [rdxw] cfg ===
+[rdxw] cfg: RDXFIXREG=1 (restore edi/esi/ebx no retorno)
+=== [pp] HB ===
+[pp] HB t=546.2s presents=1133 swap=1133 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x7001e3e9 | SG st=0x105ac0f0 fxc=0x105ac410 fxm=0x105ac5a0 | tid510964 sw=1133 dev=0
+[pp] HB t=548.2s presents=1152 swap=1152 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x7001e428 | SG st=0x105ac0f0 fxc=0x105ac410 fxm=0x105ac5a0 | tid510964 sw=1152 dev=0
+[pp] HB t=550.2s presents=1173 swap=1173 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x7001e2fe | SG st=0x105ac0f0 fxc=0x105ac410 fxm=0x105ac5a0 | tid510964 sw=1173 dev=0
+[pp] HB t=552.2s presents=1192 swap=1192 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x7001e3e9 | SG st=0x105ac0f0 fxc=0x105ac410 fxm=0x105ac5a0 | tid510964 sw=1192 dev=0
+[pp] HB t=554.2s presents=1206 swap=1206 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x004a93fd | SG st=0x105ac0f0 fxc=0x105ac410 fxm=0x105ac5a0 | tid510964 sw=1206 dev=0
+[pp] HB t=556.2s presents=1218 swap=1218 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x70129e45 | SG st=0x105ac0f0 fxc=0x105ac410 fxm=0x105ac5a0 | tid510964 sw=1218 dev=0
+=== census ===
+  [census] present 1160: draws=68 shader=0 ff=68 ui=0 lines=0 rt=66 tris=66041 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=27775/83224692 comp=819
+  [census] present 1180: draws=68 shader=0 ff=68 ui=0 lines=0 rt=66 tris=66041 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=29095/87186972 comp=859
+  [census] present 1200: draws=68 shader=0 ff=68 ui=0 lines=0 rt=66 tris=66041 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=30415/91149252 comp=899
+  [census] present 1220: draws=68 shader=0 ff=68 ui=0 lines=0 rt=66 tris=66041 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=31735/95111532 comp=939
+=== host faults ===
+21
+=== md5 frames ===
+503e518ad9ffed2eb0dfa5ab0b04f4df  /tmp/matchD2/frame_0780.png
+503e518ad9ffed2eb0dfa5ab0b04f4df  /tmp/matchD2/frame_0900.png
+=== rc=124 ===
+rc=0
