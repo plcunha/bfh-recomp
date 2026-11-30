@@ -1,0 +1,44 @@
+card t_c987ca72 — mudancas de fonte (bfh-runtime) sobre o t_558d87cd:
+
+pool_camwrite_probe.c
+  * Wrapper de sub_007501fe (no build renomeado para sub_007501fe_lifted):
+    loga key(+0x230 == cam+0x9c), player do PM, flag [player+0x15d]
+    (player->vt[0x7c]), M(base+0xb0), base+0x27c/0x2f0/0x310 e o resultado.
+    Knob SPDBG=1.
+  * SPCAM=<n>: caminho do 0x7501fe com o jogador registrado.
+      1 = flag + key + modo 6 (sem matriz)
+      2 = + PCO colocado como parent da camera (local identity inline — errado)
+      3 = escreve base+0xb0 direto (cache; o jogo reescreve)
+      4 = erro de sonda (cam+0x198 nao e' handle do player) — documentado
+      5 = handle player+0xa4 -> PCO base + parent + local identity ALOCADA
+      7 = ramo generico de 0x7515a0 (cam+0x84 fora de {6,7}) com A/B de layout
+    Sub-knobs: SPHANDLER=1 (usa Player::vt[0x78](1) = 0x6b3dc4 como setter do
+    flag), SPCAMONLY=1 (nao segue o resto do LRSET).
+  * SPHOOK=1: reaplica por frame o estado da camera (modo 1, parent = PCO
+    colocado, base+0xf4 = ponteiro para identidade alocada, chave no
+    cam+0x9c e flag do player) — o nivel recria a camera na carga e um ajuste
+    one-shot se perde.  SPDUMPAT=<present> despeja base+b0/cam+11c uma vez.
+  * CORRECAO DE PREMISSA: base+0xf4 e' PONTEIRO para a matriz LOCAL
+    (0x92b8d3 faz `push 0xf4(%esi)` e 0x8500ca desreferencia).  Escrever 16
+    floats ali destroi o ponteiro e o produto vira NaN.
+
+build (bfh-runtime/build_f3d.sh)
+  * sub_007501fe:shard_0040 entra na lista de hooks do pool_camwrite_probe.
+
+Notas de medicao:
+  * CAMREAL=1 com CAMRV=0x105ad690 (o RenderView do passe do mundo); o scan por
+    escore do com.c escolhia outro objeto vt 0x1035c304 (0x10904650).
+  * LRAT=760 (e nao 690): em parte das rodadas o 690 cai antes da carga do
+    nivel (PCO scan=6 em vez de 40).
+  * build: DPOBJ=/tmp/dpobj_dpjt (o default /tmp/dpobj tem stubs do dice_py
+    que quebram o boot em by_name).
+
+com.c
+  * rv_matrix: o `ok` era medido ANTES do bloco CAMZFAR e caia para 0 quando o fov
+    do RenderView do mundo e' 0 (rv+0x24 = 0 -> projecao inf).  Agora, depois de
+    reconstruir a projecao com CAMZFAR/CAMFOV, `ok` e' recomputado a partir da
+    VIEW (log "[camreal] ok 0 -> 1 (proj reconstruida pelo CAMZFAR; rv fov era
+    0.0000)").
+  * CAMRV=<addr> (ja existente) passou a ser usado: 0x105ad690 e' o RenderView do
+    PASSE DO MUNDO; o scan por escore escolhia 0x10904650.
+
