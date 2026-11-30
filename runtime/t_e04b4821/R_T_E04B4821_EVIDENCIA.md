@@ -189,7 +189,13 @@ frame chapado (10,8 % vs 2,2 %).
 guest `eip=0x7005708c`), ~20/present depois. Não é crash (o cliente termina pelo `timeout`),
 mas o total passa de 5.000. A rajada está confinada ao intervalo de carga e não muda o pixel.
 
-## 6. O que continua aberto (para o próximo card)
+## 6. O que continua aberto — virou card filho
+
+- `t_4778d0e3` — a rajada de faults do §5.2 (atribuir `guest eip=0x7005708c`, medir
+  pré-commit de páginas sem mudar o md5).
+- `t_6044a132` — a declaração `0x300169d0` lida como SHORT2/3 posições.
+
+## 6.1 Detalhe
 
 1. **Declaração `0x300169d0`** (o passe do mundo que cai no rt27 em ~800+):
    `[decl] stride=12 p_off=0 p_type=6` + elementos `off=4 type=1 usage=0/1`,
