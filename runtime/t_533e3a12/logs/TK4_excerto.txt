@@ -1,0 +1,2 @@
+75199:[vp] ctor viewport=2d757940 (#1) -> arm mprot 0x2d757980 (cont+last)
+75200:mprot: guest 0x2d757980 page read-only (to catch the writer)

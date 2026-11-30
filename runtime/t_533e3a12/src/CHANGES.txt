@@ -1,0 +1,53 @@
+card t_533e3a12 — a LISTA de draw entries do viewport do RendDX9 (n=0 com a
+view finita, n=256 com a NaN)
+
+1) TK (pool_camwrite_probe.c) — wrap de sub_70125f2e (o TICK de render do
+   RendDX9, shard_0014) por RENOMEACAO DE SIMBOLO.  O unico caller e' 0x701269ec
+   dentro de sub_701269c0 (shard_0000), `call` direto intra-DLL -> module_watch
+   nao ve.  O dump e' na ENTRADA do tick, antes de qualquer iteracao, so' lendo
+   os campos que o proprio tick le ([scene+0x34c], cont=+0x38 com first/last/cap
+   em +4/+8/+0xc) -- sem tocar em R de lixo e sem cont_ok(), que foi o que
+   quebrou as rodadas do RDXAT no card pai.
+   Knobs: TK=1 TKAT=<presents> TK_CAP=<n> TKN=<n> TKW=<present> TKW2=<present>
+
+   MEDIDO (TK1 = view finita PLMTX=20 CAMREAL=1 CAMRV=0x105ad690; TK2 = view NaN
+   PLMTX=99; mesmo binario, mesma receita):
+
+     TK1 present 780 e 900  scene=2d6227c0  [+34c]=2d6419a0  cont=2d6419d8
+                            first==last=59439710  cap=59439c00   n=0
+     TK2 present 780 e 900  scene=2d64d400  [+34c]=2d666c50  cont=2d666c88
+                            first=5942a8e0 last=5942ace0 cap=5942add0  n=256
+
+     censo 900: TK1 draws=9 rt=6 tris=5635 | TK2 draws=69 rt=66 tris=66051
+
+   => a diferenca 8/9 x 66/69 draws esta' na POPULACAO dessa lista, nao no laco
+   de celulas nem no walker.
+   Entradas (NaN): objetos de 0x114 bytes; E[0]=R=2d689840 (vt 7038e66c, bbox
+   [R+0x74..0x80] = NaN), R+4 = scene, E[+0xf8] = 2.  As 256 entradas apontam
+   para UM unico renderable.
+
+2) A lista NAO e' reconstruida por frame: first/last identicos em 780 e 900 nos
+   dois estados, e mprot em cont+8 (TKW no present 800/860) nao viu NENHUMA
+   escrita -> a populacao (ou a poda) acontece no BUILD da cena.
+   O buffer do vetor existe nos dois casos (cap-first = 0x4F0 = 316 ponteiros).
+
+3) Estrutura: [scene+0x34c] = objeto de viewport (init de cena sub_70121e06 ->
+   sub_701e74b1 + sub_70192b63).  O ctor sub_70192b63 zera o vetor em
+   +0x3c/+0x40/+0x44 (= cont+4/+8/+0xc), grava +0x4=0x32, +0x1c=0x64, bordas em
+   +0x24/+0x28/+0x2c/+0x30.  O tick pre-passa por renderable (sub_701be3b2,
+   teste de bounds de tela) e depois chama o walker sub_701bf22d.
+
+4) CORRECAO do card pai: o frame 0x007c0ead da cadeia do DBT e' retorno STALE.
+   No exe: 007c0ea8 `call 0x7c0339`; sub_007c0339 e' leaf (indice linear de
+   grade); quem chama e' sub_007c0d96 (bilinear na grade +0x14/+0x18/+0x1c), por
+   sua vez chamado por sub_007ddcd3 = consulta de altura em (x,z).  Nao e' o
+   passe de coleta.
+
+5) VP (wrapper de sub_70192b63, shard_0003, chamado de shard_0008) — arma
+   mprot_arm(viewport+0x40) no ctor para o SIGSEGV nomear QUEM empurra a
+   entrada.  Knob VP=1 VP_CAP=<n>.
+   Duas rodadas perdidas no load (congela em 0x70041cb3 entre present 720-740):
+   TK3 (NaN) com MPROT_HARD=1 -> 554k host faults (a pagina do viewport e'
+   quente) e morreu no load; TK4 (finita) sem MPROT_HARD congelou no load.
+   => usar mprot ONE-SHOT em viewport+0x40 sem MPROT_HARD e repetir a rodada ate'
+   o mundo subir.

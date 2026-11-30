@@ -1,0 +1,30 @@
+77253:  [census] present 780: draws=69 shader=0 ff=69 ui=0 lines=0 rt=66 tris=66051 | vsc=0 mat=0 | fx mat=6 vec=4 | xform V=0 P=0 W=0 | scene=1924/6515172 comp=36
+77312:[tk] in present=780 scene=2d64d400 esp=05feeae4
+77313:[tk]   [+34c]=2d666c50 cont=2d666c88 first=5942a8e0 last=5942ace0 cap=5942add0 n=256
+77314:[tk]     E[0]=2da89fd8 R=2d689840 vt=7038e66c bb=[-nan -nan -nan -nan] +4=2d64d400 +4c=2d6ab2e0 E.f8=2
+77315:[tk]     E[1]=2da8a0ec R=2d689840 vt=7038e66c bb=[-nan -nan -nan -nan] +4=2d64d400 +4c=2d6ab2e0 E.f8=2
+77316:[tk]     E[2]=2da8a200 R=2d689840 vt=7038e66c bb=[-nan -nan -nan -nan] +4=2d64d400 +4c=2d6ab2e0 E.f8=2
+77317:[tk]     E[3]=2da8a314 R=2d689840 vt=7038e66c bb=[-nan -nan -nan -nan] +4=2d64d400 +4c=2d6ab2e0 E.f8=2
+77318:[tk]     E[4]=2da8a428 R=2d689840 vt=7038e66c bb=[-nan -nan -nan -nan] +4=2d64d400 +4c=2d6ab2e0 E.f8=2
+77319:[tk]     E[5]=2da8a53c R=2d689840 vt=7038e66c bb=[-nan -nan -nan -nan] +4=2d64d400 +4c=2d6ab2e0 E.f8=2
+77320:[tk]     E[6]=2da8a650 R=2d689840 vt=7038e66c bb=[-nan -nan -nan -nan] +4=2d64d400 +4c=2d6ab2e0 E.f8=2
+77321:[tk]     E[7]=2da8a764 R=2d689840 vt=7038e66c bb=[-nan -nan -nan -nan] +4=2d64d400 +4c=2d6ab2e0 E.f8=2
+77322:[tk]     E[8]=2da8a878 R=2d689840 vt=7038e66c bb=[-nan -nan -nan -nan] +4=2d64d400 +4c=2d6ab2e0 E.f8=2
+77323:[tk]     E[9]=2da8a98c R=2d689840 vt=7038e66c bb=[-nan -nan -nan -nan] +4=2d64d400 +4c=2d6ab2e0 E.f8=2
+77324:[tk]     E[10]=2da8aaa0 R=2d689840 vt=7038e66c bb=[-nan -nan -nan -nan] +4=2d64d400 +4c=2d6ab2e0 E.f8=2
+77325:[tk]     E[11]=2da8abb4 R=2d689840 vt=7038e66c bb=[-nan -nan -nan -nan] +4=2d64d400 +4c=2d6ab2e0 E.f8=2
+77326:[tk]     E[12]=2da8acc8 R=2d689840 vt=7038e66c bb=[-nan -nan -nan -nan] +4=2d64d400 +4c=2d6ab2e0 E.f8=2
+77327:[tk]     E[13]=2da8addc R=2d689840 vt=7038e66c bb=[-nan -nan -nan -nan] +4=2d64d400 +4c=2d6ab2e0 E.f8=2
+77328:[tk]     E[14]=2da8aef0 R=2d689840 vt=7038e66c bb=[-nan -nan -nan -nan] +4=2d64d400 +4c=2d6ab2e0 E.f8=2
+77329:[tk]     E[15]=2da8b004 R=2d689840 vt=7038e66c bb=[-nan -nan -nan -nan] +4=2d64d400 +4c=2d6ab2e0 E.f8=2
+77330:[tk]     ... (256 entradas no total)
+77331:[tk] out present=780 scene=2d64d400 n_cont=256 n_vis=0 (f3dc=00000000 f3e0=00000000)
+80875:[tk] TKW arm cont+8 = 2d666c90 (present 860)
+80876:mprot: guest 0x2d666c90 page read-only (to catch the writer)
+82593:  [census] present 900: draws=69 shader=0 ff=69 ui=0 lines=0 rt=66 tris=66051 | vsc=0 mat=0 | fx mat=6 vec=4 | xform V=0 P=0 W=0 | scene=9844/30288852 comp=276
+82669:[tk] in present=900 scene=2d64d400 esp=05feeae4
+82670:[tk]   [+34c]=2d666c50 cont=2d666c88 first=5942a8e0 last=5942ace0 cap=5942add0 n=256
+82671:[tk]     E[0]=2da89fd8 R=2d689840 vt=7038e66c bb=[-nan -nan -nan -nan] +4=2d64d400 +4c=2d6ab2e0 E.f8=2
+82672:[tk]     E[1]=2da8a0ec R=2d689840 vt=7038e66c bb=[-nan -nan -nan -nan] +4=2d64d400 +4c=2d6ab2e0 E.f8=2
+82673:[tk]     E[2]=2da8a200 R=2d689840 vt=7038e66c bb=[-nan -nan -nan -nan] +4=2d64d400 +4c=2d6ab2e0 E.f8=2
+82674:[tk]     E[3]=2da8a314 R=2d689840 vt=7038e66c bb=[-nan -nan -nan -nan] +4=2d64d400 +4c=2d6ab2e0 E.f8=2
