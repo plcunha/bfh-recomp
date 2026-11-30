@@ -98,36 +98,44 @@ passe que COLETA os renderáveis (EXE), não no laço de células nem no walker.
   `src/pool_rdxwrap.c.patch` (RDXAT), `src/CHANGES.txt`.
 * Binários: `/tmp/bfh-pc77` (TRH), `/tmp/bfh-pc79` (+DBT), `/tmp/bfh-pc81` (+RDXAT).
 
-## 5. Tentativa de medir a lista de renderáveis (RDXAT) — resultado parcial
+## 5. Tentativa de medir a lista de renderáveis (RDXAT) — sem dado aproveitável
 
-`RDXAT=740,760,780,900` no `R_PC81` (view finita) **não imprimiu nenhuma linha**, e
-o censo daquele run explica por quê:
+Três rodadas com `RDXAT` (740/760/780/800) foram gastas e **nenhuma entregou a
+lista**, porque em todas elas o passe do MUNDO não subiu:
 
-```
-[census] present 780: draws=54 ui=53 rt=0 tris=1234 | scene=0/0
-```
+| rodada | knobs extra | presents alcançados | censo |
+|---|---|---|---|
+| PC81 | `RDXAT` + `NILFIX=1` + `RDXFIXREG=1` | 786 | `present 780: draws=54 ui=53 rt=0 scene=0/0` — só UI |
+| PC82 | idem, view NaN | congela em 692 | — |
+| PC84 | `RDXAT` + `RDXFIXREG=1`, sem NILFIX | 756 | nenhum `rt` != 0 até 756 |
 
-Isto é: **o passe do mundo não aconteceu nesse run** (só UI; nenhum render target
-3D). Não é o walker com lista vazia — é o cenário inteiro ausente. O `NILFIX=1`
-(que foi ligado justamente para não congelar em `0x70041cb3`; sem ele as rodadas
-PC79/PC81 travaram em ~present 700–740) parece ter desviado o caminho de carga:
-compare com `R_PC75` (mesma view finita, sem NILFIX):
+Contraste: `R_PC75` (sem esses knobs) em 780 tem `draws=8 ui=0 rt=6`, e `R_PC79b`
+(DBT, sem RDXAT) tem os draws de terreno em 720 com `stride=24`.
 
-```
-[census] present 780: draws=8 ui=0 rt=6 tris=5625 | scene=...
-```
+Duas causas concorrentes, ambas registradas para o próximo card:
+1. **a carga do nível é instável** nesta topologia: 3 das 7 rodadas do card
+   congelaram em `0x70041cb3` (descida de `std::map` do RendDX9, ver
+   `pool_nilfix.c`) entre present 680 e 740, com `NILFIX` ou sem ele;
+2. **o próprio instrumento pode perturbar**: `cont_ok()`/`mem_is_committed()`
+   tocam os ponteiros que o walker carrega — inclusive os de lixo (R = padrão de
+   float, já documentado em `pool_rdxwrap.c`) — e o pager de demanda COMMITA
+   páginas: em rodada, medir o estado do walk muda o conjunto de páginas
+   commitadas e, com ele, o resultado de qualquer varredura posterior.
 
-⇒ as rodadas com `NILFIX=1` **não servem** para medir o caminho do mundo; e as sem
-`NILFIX` são instáveis (congelam em `0x70041cb3` — descida de `std::map` do
-RendDX9, ver `pool_nilfix.c`; `NILFIX` troca o nó NULL por um nó "nil", o que muda
-o resultado da consulta).
+⇒ `RDXAT` (assim como `RDXWALK`) só é seguro DEPOIS de o mundo estar de pé; a
+medição da lista de renderáveis fica para o próximo card, com um gatilho
+condicionado a `rt != 0` (ou ao primeiro `stride=24` do frame).
 
-O que fica medido, apesar disso:
+## 6. O que fica estabelecido (para o card seguinte)
 
-* o walker (`sub_701bf22d`) **é** o caminho de submit dos 64 draws de terreno
-  (cadeia validada, §1) — logo a decisão está na população da lista
-  `[[R+4]+0x34c]+0x38` (passe de coleta no EXE), não no laço de células nem no
-  walker;
-* o laço de células do RendDX9 (`FUN_10120737`) roda todo frame e submete 0
-  células nos dois estados (§0.1) — o card pai pode ser fechado nesse ponto.
+1. `FUN_10120737` (laço de células, `0x10120737..0x10120a39`) roda todo frame,
+   emite `submit` (`0x101bd13d`) **zero vezes** com a view finita E com a view
+   NaN (`terreno+0x3a8 = 0` nos dois). Não é o caminho do submit do terreno.
+2. Os 64 draws de terreno (`stride=24`) saem do walker de renderáveis
+   `sub_701bf22d`, chamado por `sub_70125f2e` (tick de render) a partir de
+   `sub_701269c0`, e percorrem a lista `[[R+4]+0x34c]+0x38` com
+   `n = (last-first)/4` entradas — 16 no caso do terreno.
+3. Logo a decisão “quem para de chamar o submit” está no **passe de coleta** que
+   popula essa lista (lado EXE/jogo), e não no RendDX9.
+
 

@@ -1,0 +1,59 @@
+##### PC77 (view finita, TRH) — laco de celulas submete 0
+[trh] in present=900 terr=2adfabd0 arg=05fee8a4 cols[+40]=4 +14=2 +1c=2 +38=128 arr[+310]=2ae36fd0 subm[+3a8]=0 f2e8=1 f2e9=1 f2ec=1
+[trh]    arg+60: 700 500 700
+[trh]    arg+6c: 700 500 700
+[trh]    arg+78: 700 500 700
+[trh]    arg+84: 700 500 700
+[trh]    arg+90: 673.018 479.642 673.018
+[trh]    arg+9c: 673.018 479.642 673.018
+[trh]    arg+a8: 673.018 479.642 673.018
+[trh]    arg+b4: 673.018 479.642 673.018
+[trh]    cel00=2ae37010 +30=0 +34=959 +38=0
+[trh]    cel01=2ae58b70 +30=0 +34=959 +38=0
+[trh]    cel02=2ae82d20 +30=0 +34=959 +38=0
+[trh]    cel03=2aeb5460 +30=0 +34=959 +38=0
+[trh]    cel04=2aee7ba0 +30=0 +34=959 +38=0
+[trh]    cel05=2af11d50 +30=0 +34=959 +38=0
+
+##### PC78 (view NaN, 69 draws, TRH) — idem 0 celulas
+[trh] in present=900 terr=2d6a5700 arg=05fee8a4 cols[+40]=4 +14=2 +1c=2 +38=128 arr[+310]=2d6e1b00 subm[+3a8]=0 f2e8=1 f2e9=1 f2ec=1
+[trh]    arg+60: nan nan nan
+[trh]    arg+6c: nan nan nan
+[trh]    arg+78: nan nan nan
+[trh]    arg+84: nan nan nan
+[trh]    arg+90: nan nan nan
+[trh]    arg+9c: nan nan nan
+[trh]    arg+a8: nan nan nan
+[trh]    arg+b4: nan nan nan
+[trh]    cel00=2d6e1b40 +30=0 +34=1124 +38=0
+[trh]    cel01=2d7036a0 +30=0 +34=1124 +38=0
+[trh]    cel02=2d72d850 +30=0 +34=1124 +38=0
+[trh]    cel03=2d75ff90 +30=0 +34=1124 +38=0
+[trh]    cel04=2d7926d0 +30=0 +34=1124 +38=0
+[trh]    cel05=2d7bc880 +30=0 +34=1124 +38=0
+
+##### PC78 censo
+  [census] present 900: draws=69 shader=0 ff=69 ui=0 lines=0 rt=66 tris=66051 | vsc=0 mat=0 | fx mat=6 vec=4 | xform V=0 P=0 W=0 | scene=8722/26920914 comp=242
+
+##### PC79b DBT (cadeia validada) draws de terreno
+  [dbt] drawT#1 eip=0x7001e3e9 esp=0x05fee834 ebp=0x05fee854
+  [dbt]   ebp=05fee854 ra=701bf7a1 call ->7000894f mod=renddx9.dll fn=701bf22d
+  [dbt]   ebp=05feea08 ra=44000000 -- mod=- fn=00000000
+  [dbt]   ebp=05feeae0 ra=701269ec call ->70125f2e mod=renddx9.dll fn=701269c0
+  [dbt]   ebp=05feec90 ra=00000000 -- mod=- fn=00000000
+  [dbt]   +024 sp=701bf7a1 call ->7000894f mod=renddx9.dll fn=701bf22d
+  [dbt]   +044 sp=701bf2e5 call ->7000b59b mod=renddx9.dll fn=701bf22d
+  [dbt]   +0c4 sp=7019451d call ->70194109 mod=renddx9.dll fn=70194109
+  [dbt]   +150 sp=007c0ead call ->007c0339 mod=- fn=00000000
+  [dbt]   +18c sp=70120b7e call ->70003521 mod=renddx9.dll fn=70120a39
+  [dbt]   +20c sp=70041cb3 call[] ->7046bca0 mod=renddx9.dll fn=70040524
+  [dbt]   +24c sp=701262bb call ->701bf22d mod=renddx9.dll fn=70125f2e
+  [dbt]   +2b0 sp=701269ec call ->70125f2e mod=renddx9.dll fn=701269c0
+
+##### PC81/PC84: mundo nao subiu
+  [census] present 780: draws=54 shader=0 ff=54 ui=53 lines=1 rt=0 tris=1234 | vsc=0 mat=0 | fx mat=60 vec=151 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+[pp] HB t=516.3s presents=756 swap=756 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x0080db48 | SG st=0x105ac0f0 fxc=0x105ac410 fxm=0x105ac5a0 | tid295522 sw=756 dev=0
+
+##### PC75 censo (referencia)
+  [census] present 780: draws=8 shader=0 ff=8 ui=0 lines=0 rt=6 tris=5625 | vsc=0 mat=0 | fx mat=4 vec=4 | xform V=0 P=0 W=0 | scene=3769/11248692 comp=93
+  [census] present 900: draws=8 shader=0 ff=8 ui=0 lines=0 rt=6 tris=5625 | vsc=0 mat=0 | fx mat=4 vec=4 | xform V=0 P=0 W=0 | scene=4489/13272612 comp=333
