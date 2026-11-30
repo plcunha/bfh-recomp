@@ -1,0 +1,75 @@
+card t_a6db9058 — mudancas de fonte (bfh-runtime) sobre o t_c987ca72:
+(somente pool_camwrite_probe.c; diff completo em pool_camwrite_probe.c.patch)
+
+cw_m4_build — layouts 20 e 21 (novos)
+  * 20 = a CONVENCAO DA CAMERA DO JOGO, derivada do proprio construtor do jogo
+    (0x850ef1, chamado por 0x750da2) e conferida contra a saida medida nos logs
+    PC33:
+
+        f3 = norm(alvo - olho)          <- eixo para onde a camera olha
+        R  = norm(up x f3)
+        U  = f3 x R
+        linhas = (R, 0) (U, 0) (f3, 0) (olho, 1)
+
+    Reproduz os 16 floats medidos do 0x850ef1 (olho 221,-130,221 / alvo
+    256,-160,256) nas 6 casas:
+        +0.707107  +0.000000  -0.707107   0
+        +0.366508  +0.855186  +0.366508   0
+        +0.604708  -0.518321  +0.604708   0
+        +221.000  -130.000  +221.000   1
+    21 = o mesmo com R e U negados (A/B de sinal do up).
+
+  * O layout 0 (o que o PC50/t_c987ca72 usava) grava os eixos nas COLUNAS
+    (R[i], U[i], f3[i]) — a TRANSPOSTA da convencao do jogo.  Nao foi removido
+    (receitas antigas dependem dele), mas para a CAMERA o correto e' PLMTX=20.
+    ATENCAO: medido (PC62/PC64) que a convencao da view NAO e' o que derruba os
+    32 draws do terreno — com a pose do PC50 e o layout 20 o nivel fica na
+    frente (dot +1.00, 6 cantos dentro do frustum) e os draws continuam caindo.
+
+  * PLMTX=99: matriz LOCAL = NaN (controle).  Mesmo ESTADO de camera do PLMTX=20
+    (parent/chave/flag/modo) mas o produto 0x92b8d3 sai NaN -> a view volta a ser
+    a degenerada.  Medido no PC69: 68 draws/66041 tris => os draws NAO dependem
+    do estado, dependem de a view ser NaN (com view NaN o culling e' no-op).
+
+CAMSETF (novo knob, no SPHOOK)
+  * CAMSETF=<0|1|hex> grava por frame os campos de projecao do RenderView
+    (fov +0x24 em RADIANOS, zn +0x28, zf +0x2c via CAMZN/CAMZFAR, aspecto +0x30,
+    CAMASPECT) e as marcas de sujeira (+0x420=3, +0x424=0xf, +0x428/9=1).
+    Usado no PC66: forcar fov 55 graus / zf 4000 no RV do passe NAO devolve os
+    draws (a projecao do RV ja' estava sa: fov 1.2 rad, zn .25, zf 765).
+
+SPVT (novo knob) — censo do predicado por objeto
+  * Intercepta (dispatch_patch) o wrapper 0x7bffd6 do EXE — que e' vt[0x6c] do
+    objeto 0x10064d10 (heap) — le vt[0x9c]/vt[0x4c]/vt[0x98] do objeto, a CLASSE
+    (RTTI) e intercepta tambem o proprio predicado vt[0x9c] para contar as
+    respostas "=1".  Knobs SPVT=1 SPVT_N=<n>.
+  * RESULTADO (PC67/PC70): 0x7bffd6 e' CONSULTA DE ALTURA do terreno, nao o
+    desenho: 3 chamadas por frame com (60,60) e (0,0), e o chamador do RendDX9
+    (0x10198f13) faz `call *0x6c(eax)` seguido de `fsubrl` (resultado - y).
+    Registrado para nao ser re-investigado como "predicado de visibilidade".
+
+SPDUMP (SPDUMPAT=<present>) — despejo estendido
+  * Alem de base+0xb0 e cam+0x11c, passou a despejar cam+0x15c (posicao do alvo),
+    cam+0x17c (alvo), cam+0x19c, cam+0x198, cam+0x234 e cam+0xa0 (matriz do alvo)
+    — os campos que o caminho do JOGO preenche e que o 0x751803 NAO atualiza
+    quando base+0x34 != 0 (o update sai cedo).
+  * Chama tambem spvt_report() (censo do SPVT no present do dump).
+
+SPTR (novo knob) — o descarte por celula do terreno (RendDX9)
+  * SPTR=1 arma module_watch em 0x10120737 (modulo em 0x70000000) = o render do
+    hfe::geom::Terrain, que contem o laco de celulas; SPTRAT=<lista> escolhe os
+    presents do relatorio (default 740,780,900).  Relata: `this` do terreno,
+    grade (+0x40 colunas, +0x14/+0x1c/+0x38), array de celulas (+0x310),
+    +0x30/+0x34/+0x38 das 4 primeiras celulas, contador +0x3a8 e
+    [[0x1043ebe0]+0x724] ("agora").
+  * Medido (disasm): o descarte NAO e' frustum puro --
+        10120a01: eax = [celula+0x34] + agora ; cmp t0 ; jae SKIP   (t0 = obj->vt[0x60]())
+        10120a0b: eax = [celula+0x38] + agora ; cmp t0 ; jae SKIP
+        10120a15: call 0x101bd13d            ; submit da celula
+        10120a1a: incl [terreno+0x3a8]       ; contador
+    Com a view NaN o par nao rejeita (16 celulas entram, 66 draws); com a view
+    finita rejeita todas (8 ou 4 draws).
+  * RPROBE (PC65) mostra que, nesta topologia, os getters da view/proj do
+    RenderView SAO chamados por frame pelo render do terreno
+    (ret=0x70120a68 view, 0x70120a70 proj) -- corrige a leitura antiga
+    ("os getters nunca sao chamados", medida em outra topologia/rodada).

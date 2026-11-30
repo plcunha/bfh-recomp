@@ -1,0 +1,15 @@
+##### PC67 — GTRACE 0x7bffd6 (vt[0x6c] do objeto 0x10064d10 = patch do terreno)
+[gt] tracing 007bffd6
+[gt]> 007bffd6 ret=007c004a ecx=10064d10 esp=05fee660 a1=00000000 a2=00000000 a3=0072f2fd a4=05fee6d8
+[gt]> 007bffd6 ret=007c004a ecx=10064d10 esp=05fee660 a1=00000000 a2=40000000 a3=0072f326 a4=05fee6e4
+[gt]> 007bffd6 ret=007c004a ecx=10064d10 esp=05fee660 a1=00000000 a2=c0000000 a3=0072f352 a4=05fee6e4
+[gt]> 007bffd6 ret=007c004a ecx=10064d10 esp=05fee660 a1=40000000 a2=00000000 a3=0072f37e a4=05fee6e4
+[gt]> 007bffd6 ret=007c004a ecx=10064d10 esp=05fee660 a1=c0000000 a2=00000000 a3=0072f3aa a4=05fee6e4
+[gt]> 007bffd6 ret=007c004a ecx=10064d10 esp=05fee9b8 a1=00000032 a2=00000000 a3=70120b17 a4=704544bc
+[gt]> 007bffd6 ret=70198b6a ecx=10064d10 esp=05fee998 a1=00000226 a2=00000226 a3=4ebc89ba a4=105ad690
+[gt]> 007bffd6 ret=70198b6a ecx=10064d10 esp=05fee998 a1=000001c2 a2=00000226 a3=4ebc89ba a4=105ad690
+[gt]> 007bffd6 ret=70198b6a ecx=10064d10 esp=05fee998 a1=0000015e a2=00000226 a3=4ebc89ba a4=105ad690
+--- census ---
+  [census] present 760: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V
+  [census] present 780: draws=8 shader=0 ff=8 ui=0 lines=0 rt=6 tris=5625 | vsc=0 mat=0 | fx mat=4 vec=4 | xform V=0 P
+  [census] present 900: draws=8 shader=0 ff=8 ui=0 lines=0 rt=6 tris=5625 | vsc=0 mat=0 | fx mat=4 vec=4 | xform V=0 P

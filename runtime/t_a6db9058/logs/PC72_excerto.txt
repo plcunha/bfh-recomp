@@ -1,0 +1,14 @@
+##### PC72 — GTRACE nos slots de HeightmapCluster ainda nao nomeados
+[gt] tracing 007c0ebc
+[gt] tracing 007c0f72
+[gt] tracing 007c00aa
+    217 007c0f77
+      2 007c02b5
+--- exemplo ---
+[gt]> 007c0f77 ret=00925716 ecx=10064d10 esp=05fee898 a1=59041be0 a2=05fee8d8 a3=05fee908 a4=05fee958
+[gt]> 007c0f77 ret=00925716 ecx=10064d10 esp=05fee898 a1=59041be0 a2=05fee8d8 a3=05fee908 a4=05fee958
+[gt]> 007c0f77 ret=00925716 ecx=10064d10 esp=05fee898 a1=59041be0 a2=05fee8d8 a3=05fee908 a4=05fee958
+--- census ---
+  [census] present 760: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 |
+  [census] present 780: draws=8 shader=0 ff=8 ui=0 lines=0 rt=6 tris=5625 | vsc=0 mat=0 | fx mat=4 vec=4 | xfo
+  [census] present 900: draws=8 shader=0 ff=8 ui=0 lines=0 rt=6 tris=5625 | vsc=0 mat=0 | fx mat=4 vec=4 | xfo

@@ -1,0 +1,5 @@
+##### PC66 — CAMSETF: projecao do RV saneada por frame (fov 55deg, zf 4000)
+[hks] CAMSETF rv=105ad690 fov=0.9599 rad (55.0 deg) zn=0.250 zf=4000.0 asp=0.5625
+  [census] present 760: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V
+  [census] present 780: draws=8 shader=0 ff=8 ui=0 lines=0 rt=6 tris=5625 | vsc=0 mat=0 | fx mat=4 vec=4 | xform V=0 P
+  [census] present 900: draws=8 shader=0 ff=8 ui=0 lines=0 rt=6 tris=5625 | vsc=0 mat=0 | fx mat=4 vec=4 | xform V=0 P

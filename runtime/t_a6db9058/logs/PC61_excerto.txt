@@ -1,0 +1,19 @@
+##### PC61
+  [census] present 740: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V
+  [census] present 760: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V
+  [census] present 780: draws=4 shader=0 ff=4 ui=0 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=
+  [census] present 800: draws=4 shader=0 ff=4 ui=0 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=
+  [census] present 820: draws=4 shader=0 ff=4 ui=0 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=
+  [census] present 840: draws=4 shader=0 ff=4 ui=0 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=
+  [census] present 860: draws=4 shader=0 ff=4 ui=0 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=
+  [census] present 880: draws=4 shader=0 ff=4 ui=0 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=
+  [census] present 900: draws=4 shader=0 ff=4 ui=0 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=
+--- view entregue ao passe (CPSRC 0x472ddc) ---
+[cp] Matrix4::fromTransform #6562 out=0x05feed20 transform=0x59028830 ret=0x00472ddc present=820
+[cp]   tr[0] =   +1.000000   +0.000000   +0.000000   +0.000000
+[cp]   tr[1] =   +0.000000   -0.875002   -0.484120   +0.000000
+[cp]   tr[2] =   +0.000000   +0.484120   -0.875002   +0.000000
+[cp]   tr[3] = +256.000000 +300.000000 +500.000000   +1.000000
+--- camreal no 900 ---
+  [camreal] at rv=0x105ad690 vt=0x7035c304 mode[+18]=0x00000000 fov[+24]=0.0000 zn[+28]=0.25000 zf[+2c]=18.00000 +30=0.5625 +34=1.
+  [camreal] at rv=0x105ad690 vt=0x7035c304 mode[+18]=0x00000000 fov[+24]=0.0000 zn[+28]=0.25000 zf[+2c]=18.00000 +30=0.5625 +34=1.

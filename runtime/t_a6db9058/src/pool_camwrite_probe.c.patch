@@ -1,0 +1,296 @@
+--- /root/bfh-work/bfh-recomp/runtime/t_c987ca72/src/pool_camwrite_probe.c	2026-11-30 06:56:33.420973097 -0300
++++ pool_camwrite_probe.c	2026-11-30 08:53:05.507137273 -0300
+@@ -613,6 +613,31 @@
+         memcpy(M, T, sizeof T);
+         return;
+     }
++    /* card t_a6db9058 — a CONVENCAO DA CAMERA DO JOGO, derivada do proprio
++     * builder (0x850ef1, chamado por 0x750da2) e medida nos logs PC33:
++     *   f3 = norm(at-eye) ; R = norm(up x f3) ; U = f3 x R
++     *   linhas = (R, 0) (U, 0) (f3, 0) (eye, 1)      <- eixo "para onde olha"
++     * Reproduz a saida medida do jogo (eye 221,-130,221 / at 256,-160,256):
++     *   +0.707107 0 -0.707107 | +0.366508 +0.855186 +0.366508 |
++     *   +0.604708 -0.518321 +0.604708 | 221 -130 221 1     -- 6 casas.
++     * O layout 0 (o do PC50) e' a TRANSPOSTA disto: os eixos caem nas colunas,
++     * o "right" ganha +y e o "up" aponta para baixo -> a camera olha para o
++     * lado oposto ao alvo e o culling do passe do mundo descarta o terreno
++     * (66 -> 8 draws). layout 20 = esta convencao; 21 = R/U negados. */
++    if (layout == 20 || layout == 21){
++        float R[3] = { up[1]*f3[2]-up[2]*f3[1], up[2]*f3[0]-up[0]*f3[2], up[0]*f3[1]-up[1]*f3[0] };
++        float rl = sqrtf(R[0]*R[0]+R[1]*R[1]+R[2]*R[2]);
++        if (!(rl > 1e-6f)){ R[0]=1.f; R[1]=0.f; R[2]=0.f; rl=1.f; }
++        for (int k = 0; k < 3; k++) R[k] /= rl;
++        float U[3] = { f3[1]*R[2]-f3[2]*R[1], f3[2]*R[0]-f3[0]*R[2], f3[0]*R[1]-f3[1]*R[0] };
++        float s = (layout == 21) ? -1.f : 1.f;
++        float T[16] = { s*R[0],         s*R[1],         s*R[2],         0.f,
++                        s*U[0],         s*U[1],         s*U[2],         0.f,
++                        f3[0],          f3[1],          f3[2],          0.f,
++                        eye[0],         eye[1],         eye[2],         1.f };
++        memcpy(M, T, sizeof T);
++        return;
++    }
+     if (layout >= 4){
+         /* convencoes em que o OLHO fica em +0x20 (elements 8..10): e' de la que
+          * 0x75163f copia ctrl+0x2f0 (camera+0x15c), que 0x750da2 nega como
+@@ -1370,6 +1395,171 @@
+       fprintf(stderr, "\n"); }
+     fflush(stderr);
+ }
++/* card t_a6db9058 — SPVT: o PREDICADO DE VISIBILIDADE por objeto do EXE.
++ * O wrapper 0x7bffd6 (chamado de dentro do RendDX9 por objeto) faz:
++ *     if (this->vt[0x9c](a,b) != 1) return 0;      <- visivel?
++ *     o = this->vt[0x4c](a,b); if (!o) return 0;
++ *     return o->vt[0x98](a,b);                     <- desenha (0x7d99ee/0x7dac08)
++ * Aqui o wrapper e' interceptado (dispatch_patch), o slot vt[0x9c] do objeto e'
++ * lido e o PROPRIO predicado passa a ser interceptado tambem, para contar por
++ * objeto quantas vezes ele responde "visivel" (=1).  E' o que decide se o chunk
++ * entra no frame; com a view NaN o culling nao rejeita nada (66 draws) e com a
++ * view finita restam 8 (ceu/backdrop) -- este instrumento diz ONDE se perde.
++ *   SPVT=1        liga
++ *   SPVT_N=<n>    quantos objetos distintos logar (default 24) */
++typedef void (*spvt_fn)(CPU *);
++typedef struct { uint32_t self, vt, s9c; long n, vis; } spvt_ent;
++static spvt_ent g_spvt[64]; static int g_spvt_n;
++static long g_spvt_calls;
++static uint32_t g_spvt_pred_addr;
++static spvt_fn g_spvt_orig, g_spvt_pred_orig;
++static int g_spvt_inst, g_spvt_logged;
++static spvt_fn spvt_raw(uint32_t a){ return (spvt_fn)guest_fn_raw(a); }
++static void spvt_pred(CPU *c){
++    uint32_t self = c->ecx;
++    int vis;
++    if (!g_spvt_pred_orig) g_spvt_pred_orig = spvt_raw(g_spvt_pred_addr);
++    if (g_spvt_pred_orig) g_spvt_pred_orig(c);
++    else { extern int run_generated(CPU *, uint32_t);
++           if (!run_generated(c, g_spvt_pred_addr)){ POP32(c->eip); return; } }
++    vis = ((c->eax & 0xffu) == 1u);
++    for (int i = 0; i < g_spvt_n; i++)
++        if (g_spvt[i].self == self){ g_spvt[i].n++; g_spvt[i].vis += vis; return; }
++    if (g_spvt_n < 64){
++        g_spvt[g_spvt_n].self = self; g_spvt[g_spvt_n].vt = mem_is_committed(self) ? MR32(self) : 0;
++        g_spvt[g_spvt_n].s9c = g_spvt_pred_addr;
++        g_spvt[g_spvt_n].n = 1; g_spvt[g_spvt_n].vis = vis;
++        g_spvt_n++;
++    }
++}
++static void spvt_wrap(CPU *c){
++    uint32_t self = c->ecx;
++    if (!g_spvt_orig) g_spvt_orig = spvt_raw(0x7bffd6u);
++    if (self && mem_is_committed(self) && mem_is_committed(self + 3u)){
++        uint32_t vt = MR32(self);
++        if (vt && mem_is_committed(vt + 0x9cu)){
++            uint32_t s9c = MR32(vt + 0x9cu);
++            if (s9c && !g_spvt_pred_addr){
++                g_spvt_pred_addr = s9c;
++                fprintf(stderr, "[spvt] objeto vt=%08x class=", vt);
++                cw_class("spvt", vt);
++                fprintf(stderr, "[spvt] vt[0x9c]=%08x vt[0x4c]=%08x vt[0x98]=%08x\n",
++                        s9c, MR32(vt + 0x4cu), MR32(vt + 0x98u));
++                dispatch_patch(s9c, spvt_pred);
++            }
++        }
++    }
++    g_spvt_calls++;
++    if (g_spvt_orig) g_spvt_orig(c); else { POP32(c->eip); return; }
++}
++static void spvt_install(void){
++    if (g_spvt_inst) return; g_spvt_inst = 1;
++    if (!env_on("SPVT")) return;
++    dispatch_patch(0x7bffd6u, spvt_wrap);
++    fprintf(stderr, "[spvt] armado em 0x7bffd6 (predicado vt[0x9c] por objeto)\n");
++}
++static long g_spvt_prints;
++static void spvt_report(void){
++    long cap = env_l("SPVT_N", 24);
++    unsigned long pres = com_present_total();
++    if (!g_spvt_inst || !env_on("SPVT")) return;
++    /* linha do tempo: imprime quando algo muda, no maximo 60 vezes */
++    { static long last_n = -1, last_vis = -1; long v = 0;
++      for (int i = 0; i < g_spvt_n; i++) v += g_spvt[i].vis;
++      if (g_spvt_calls == last_n && v == last_vis) return;
++      if (g_spvt_prints > 60) return;
++      last_n = g_spvt_calls; last_vis = v; g_spvt_prints++;
++      fprintf(stderr, "[spvt] present=%lu chamadas=%ld visiveis=%ld objetos=%d\n",
++              pres, g_spvt_calls, v, g_spvt_n); }
++    if (g_spvt_logged) return; g_spvt_logged = 1;
++    for (int i = 0; i < g_spvt_n && i < (int)cap; i++){
++        char nm[96]; nm[0] = 0;
++        if (g_spvt[i].vt && mem_is_committed(g_spvt[i].vt - 4u)){
++            uint32_t col = MR32(g_spvt[i].vt - 4u);
++            if (col > 0x1000u && mem_is_committed(col + 0x10u)){
++                uint32_t td = MR32(col + 0xcu);
++                if (td > 0x1000u && mem_is_committed(td + 12u)){
++                    int j = 0;
++                    for (; j < 90; j++){
++                        if (!mem_is_committed(td + 8u + (uint32_t)j)) break;
++                        uint8_t ch = MR8(td + 8u + (uint32_t)j);
++                        if (!ch) break;
++                        nm[j] = (char)ch;
++                    }
++                    nm[j] = 0;
++                }
++            }
++        }
++        fprintf(stderr, "[spvt]   #%d self=%08x vt=%08x s9c=%08x class=%s n=%ld vis=%ld\n",
++                i, g_spvt[i].self, g_spvt[i].vt, g_spvt[i].s9c, nm[0] ? nm : "?", g_spvt[i].n, g_spvt[i].vis);
++    }
++}
++/* card t_a6db9058 — SPTR: o LOOP DE CELULAS do terreno no RendDX9.
++ * A funcao 0x10120737 (modulo em 0x70000000; corpo liftado por module_fn_at) e'
++ * o render do hfe::geom::Terrain: ela calcula a faixa de celulas visiveis e, por
++ * celula, faz (disasm 0x101209dc..0x10120a1a):
++ *     if (cell->0x34 + now >= t0) skip;      now=[0x1043ebe0]+0x724  t0=obj->vt[0x60]()
++ *     if (cell->0x38 + now >= t0) skip;
++ *     call 0x101bd13d                        ; SUBMIT da celula
++ *     incl +0x3a8(terrain)                   ; contador de celulas desenhadas
++ * ou seja: o descarte por celula NAO e' um teste de frustum puro -- e' um par de
++ * campos de estado (+0x34/+0x38) comparados com um "agora" e com obj->vt[0x60]().
++ * Este probe le, no present pedido (SPTRAT=740,780,900), o `this` do terreno, a
++ * grade (+0x40 colunas, +0x14/+0x1c/+0x38), o array de celulas (+0x310) e os
++ * campos das primeiras celulas -- que e' o que falta para saber se o descarte vem
++ * do par (campos, t0) ou da faixa calculada antes do laco.
++ *   SPTR=1  liga   SPTRAT=<lista>  presents do relatorio (default 740,780,900) */
++static mod_fn g_tr_orig; static int g_tr_inst; static long g_tr_n;
++static uint32_t g_tr_this;
++static void tr_wrap(CPU *c){
++    g_tr_n++; g_tr_this = c->ecx;
++    if (g_tr_orig) g_tr_orig(c);
++}
++static void tr_install(void){
++    if (g_tr_inst) return; g_tr_inst = 1;
++    if (!env_on("SPTR")) return;
++    { uint32_t va = 0x60000000u + 0x10120737u;
++      g_tr_orig = module_fn_at(va);
++      if (!g_tr_orig){ fprintf(stderr, "[sptr] 0x%08x sem corpo liftado\n", va); return; }
++      module_watch(va, tr_wrap);
++      fprintf(stderr, "[sptr] armado em 0x%08x (loop de celulas do terreno)\n", va); }
++}
++static int tr_at(unsigned long p){
++    const char *e = getenv("SPTRAT"); static long done[8]; static int nd;
++    if (!e || !*e) e = "740,780,900";
++    { const char *q = e; long x;
++      while (*q){
++          char *end = 0; x = strtol(q, &end, 10);
++          if (end == q) break;
++          if ((unsigned long)x == p){
++              for (int i = 0; i < nd; i++) if (done[i] == x) return 0;
++              if (nd < 8) done[nd++] = x;
++              return 1; }
++          q = end; while (*q == ' ' || *q == ',') q++; } }
++    return 0;
++}
++static void tr_report(void){
++    uint32_t t = g_tr_this, arr;
++    if (!g_tr_inst || !env_on("SPTR") || !t) return;
++    if (!tr_at(com_present_total())) return;
++    arr = mem_is_committed(t + 0x310u) ? MR32(t + 0x310u) : 0;
++    fprintf(stderr, "[sptr] present=%lu chamadas=%ld this=%08x cols[+40]=%u +14=%u +1c=%u +38=%u arr[+310]=%08x draws[+3a8]=%u\n",
++            com_present_total(), g_tr_n, t,
++            mem_is_committed(t+0x40u)?MR32(t+0x40u):0u, mem_is_committed(t+0x14u)?MR32(t+0x14u):0u,
++            mem_is_committed(t+0x1cu)?MR32(t+0x1cu):0u, mem_is_committed(t+0x38u)?MR32(t+0x38u):0u,
++            arr, mem_is_committed(t+0x3acu)?MR32(t+0x3acu):0u);
++    if (arr && mem_is_committed(arr + 4u*3u))
++        for (int i = 0; i < 4; i++){
++            uint32_t cl = MR32(arr + 4u*(uint32_t)i);
++            if (cl && mem_is_committed(cl + 0x3bu))
++                fprintf(stderr, "[sptr]   celula%d=%08x +30=%08x +34=%08x +38=%08x\n", i, cl,
++                        MR32(cl+0x30u), MR32(cl+0x34u), MR32(cl+0x38u));
++        }
++    { uint32_t g = mem_is_committed(0x1043ebe0u) ? MR32(0x1043ebe0u) : 0;
++      if (g && mem_is_committed(g + 0x727u))
++          fprintf(stderr, "[sptr]   glob[0x1043ebe0]=%08x vt=%08x +724(agora)=%u\n",
++                  g, MR32(g), MR32(g + 0x724u)); }
++}
+ /* card t_c987ca72 — SPHOOK: reaplica o estado da camera TODO frame (o nivel
+  * recria a camera na carga; um ajuste one-shot em LRAT se perde).  O que e'
+  * reaplicado e' ESTADO (modo 1, parent = PCO colocado, local = identidade,
+@@ -1380,6 +1570,9 @@
+ static int sphook_on(void){ static int v = -1; if (v < 0) v = env_on("SPHOOK"); return v; }
+ static void sphook_apply(CPU *c, uint32_t player){
+     uint32_t pvt = cw_get(player), cam = 0;
++    spvt_install();
++    tr_install();
++    tr_report();
+     if (!pvt) return;
+     if (!g_hk_ready){
+         uint32_t f1e8 = cw_get(pvt + 0x1e8u);
+@@ -1396,7 +1589,15 @@
+         { uint32_t b = cam - 0x194u, A[1]; A[0] = 0x40u;
+           uint32_t p = bfh_gcall(c, 0x40329c, 0, A, 1);
+           if (!p || !mem_is_committed(p + 60u)) return;
+-          for (int k = 0; k < 16; k++) MRF32(p + 4u*(uint32_t)k) = (float)((k % 5) == 0 ? 1 : 0);
++          /* card t_a6db9058 — PLMTX=99: matriz LOCAL = NaN.  Serve de CONTROLE:
++           * o ESTADO da camera (parent/cam+0x34, chave, flag, modo) fica igual ao
++           * do PLMTX=20, mas o produto 0x92b8d3 sai NaN -- isto e', a view volta a
++           * ser a degenerada do PC50 SEM mexer no resto.  Se os 66 draws voltarem,
++           * quem os derruba e' a VIEW (culling), nao o estado da camera. */
++          if (env_l("PLMTX", 0) == 99){
++              for (int k = 0; k < 16; k++) MR32(p + 4u*(uint32_t)k) = 0x7fc00000u;
++          } else
++              for (int k = 0; k < 16; k++) MRF32(p + 4u*(uint32_t)k) = (float)((k % 5) == 0 ? 1 : 0);
+           g_hk_local = p; (void)b; }
+         g_hk_pcoB = B; g_hk_key = cw_get(player + 0x140u);
+         g_hk_ready = 1;
+@@ -1415,6 +1616,39 @@
+       cw_put(cam + 0x84u, 1u);
+       cw_put(cam + 0x9cu, g_hk_key);
+       MR8(player + 0x15du) = 1;
++      /* card t_a6db9058 — CAMSETF: os campos de PROJECAO do RenderView do passe
++       * (fov +0x24 em RADIANOS, zn +0x28, zf +0x2c, aspecto +0x30) e as marcas
++       * de sujeira (+0x420=3, +0x424=0xf, +0x428/+0x429=1).  Medido neste card:
++       * o RV do passe (CAMRV) fica com fov=0 e zf=18 mesmo com a view valida --
++       * e com a view NaN o culling nao rejeita nada (66 draws).  Se a projecao
++       * que o culling usa sai daqui, fov=0/zf=18 descarta o mundo inteiro.
++       * CAMSETF=<0|1|hex>: 0/ausente = off, 1 = usa CAMRV, hex = aquele RV. */
++      { static int st = -1; static uint32_t rv = 0;
++        if (st < 0){
++            const char *e = getenv("CAMSETF");
++            st = (e && *e && *e != '0') ? 1 : 0;
++            if (st){
++                uint32_t v = (uint32_t)strtoul(e, 0, 0);
++                if (v > 1u) rv = v;
++                else { const char *r = getenv("CAMRV"); if (r && *r) rv = (uint32_t)strtoul(r, 0, 0); }
++            }
++        }
++        if (st && rv && mem_is_committed(rv + 0x430u)){
++            float fov = 60.f, zn = 0.25f, zf = 4000.f, asp = 0.5625f;
++            { const char *e = getenv("CAMFOV");    if (e && *e) fov = (float)atof(e); }
++            { const char *e = getenv("CAMZN");     if (e && *e) zn  = (float)atof(e); }
++            { const char *e = getenv("CAMZFAR");   if (e && *e) zf  = (float)atof(e); }
++            { const char *e = getenv("CAMASPECT"); if (e && *e) asp = (float)atof(e); }
++            if (!(fov > 1.f && fov < 179.f)) fov = 60.f;
++            MRF32(rv + 0x24u) = fov * 3.14159265f / 180.f;
++            MRF32(rv + 0x28u) = zn;
++            MRF32(rv + 0x2cu) = zf;
++            MRF32(rv + 0x30u) = asp;
++            MR32(rv + 0x420u) = 3u; MR32(rv + 0x424u) = 0xfu;
++            MR8(rv + 0x428u) = 1; MR8(rv + 0x429u) = 1;
++            { static int once; if (!once){ once = 1;
++                fprintf(stderr, "[hks] CAMSETF rv=%08x fov=%.4f rad (%.1f deg) zn=%.3f zf=%.1f asp=%.4f\n",
++                        rv, (double)MRF32(rv + 0x24u), (double)fov, (double)zn, (double)zf, (double)asp); } } } }
+       if (!g_hk_dumped){
+           g_hk_dumped = 1;
+           fprintf(stderr, "[hks] 1a aplicacao present=%lu cam=%08x base+34=%08x base+f4=%08x base+14=%08x 9c=%08x 84=%u\n",
+@@ -1432,7 +1666,21 @@
+             for (int k = 0; k < 16; k++) fprintf(stderr, " %.4g", (double)MRF32(b + 0xb0u + 4u*(uint32_t)k));
+             fprintf(stderr, "\n[hks] DUMP cam+11c:");
+             for (int k = 0; k < 16; k++) fprintf(stderr, " %.4g", (double)MRF32(cam + 0x11cu + 4u*(uint32_t)k));
+-            fprintf(stderr, "\n"); } } }
++            /* card t_a6db9058: os campos que o caminho do JOGO preenche no setMode
++             * e que o 0x751803 NAO atualiza quando base+0x34 != 0 (o update sai
++             * cedo): posicao do alvo (+0x15c), alvo (+0x17c), handle (+0x198),
++             * matriz do alvo (+0xa0) e a posicao da camera (+0x19c). */
++            fprintf(stderr, "\n[hks] DUMP cam+15c/alvo:");
++            for (int k = 0; k < 3; k++) fprintf(stderr, " %.4g", (double)MRF32(cam + 0x15cu + 4u*(uint32_t)k));
++            fprintf(stderr, " cam+17c:");
++            for (int k = 0; k < 3; k++) fprintf(stderr, " %.4g", (double)MRF32(cam + 0x17cu + 4u*(uint32_t)k));
++            fprintf(stderr, " cam+19c:");
++            for (int k = 0; k < 3; k++) fprintf(stderr, " %.4g", (double)MRF32(cam + 0x19cu + 4u*(uint32_t)k));
++            fprintf(stderr, " +198=%08x +234=%08x", cw_get(cam + 0x198u), cw_get(cam + 0x234u));
++            fprintf(stderr, "\n[hks] DUMP cam+a0:");
++            for (int k = 0; k < 16; k++) fprintf(stderr, " %.4g", (double)MRF32(cam + 0xa0u + 4u*(uint32_t)k));
++            fprintf(stderr, "\n"); } }
++      spvt_report(); }
+ }
+ void sub_006b3c0b(CPU *c){
+     cw_cfg();

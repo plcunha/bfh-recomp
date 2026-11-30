@@ -1,0 +1,9 @@
+##### PC73 (view finita) x PC74 (view NaN) — SPTR
+-- PC73:
+[sptr] armado em 0x70120737 (loop de celulas do terreno)
+  [census] present 780: draws=8 shader=0 ff=8 ui=0 lines=0 rt=6 tris=5625 | vsc=0 mat=0 | fx mat=4 vec=4 | xform V=0 P=0 W=0 | scene=3639/10852476 com
+  [census] present 900: draws=8 shader=0 ff=8 ui=0 lines=0 rt=6 tris=5625 | vsc=0 mat=0 | fx mat=4 vec=4 | xform V=0 P=0 W=0 | scene=4359/12876396 com
+-- PC74:
+[sptr] armado em 0x70120737 (loop de celulas do terreno)
+  [census] present 780: draws=68 shader=0 ff=68 ui=0 lines=0 rt=66 tris=66041 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=3215/9526236 
+  [census] present 900: draws=68 shader=0 ff=68 ui=0 lines=0 rt=66 tris=66041 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=11135/3329991
