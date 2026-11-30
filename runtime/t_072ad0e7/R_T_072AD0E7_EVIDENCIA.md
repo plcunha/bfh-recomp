@@ -193,7 +193,7 @@ E a basis de `0x7501fe` sai NaN porque o nó da câmera lê `camera+0x11c`, que 
 | `camera+0x34 != 0` / `camera+0x198 != 0` | `5923d8a0` / `5923dd50` (PC8/PC9) | **SIM** |
 | `controller+0xb0` finito | `0.7071 -0.4058 -0.5791 0` (PC8/PC9) | **SIM** |
 | `camera+0x11c` finita não-degenerada | finita em PC8/PC9 (sem NaN); translação errada → draws=4 | **PARCIAL** |
-| PNG 402+ terreno/céu | 303 cores, md5 `b3293d9b…` (PC3/PC4) | **NÃO** |
+| PNG 402+ terreno/céu | 303 cores (PC3/PC4) / 135 cores escuras (PC13/PC14); sem terreno | **NÃO** |
 | draws≈66 / tris 66037 | 66 / 66037 sustentado (present 680–780) | **SIM** |
 | 0 crash / faults < 5000 | rc=124 (timeout), 11 host faults (PC6) | **SIM** |
 | CAMCOPY/CAMV2 OFF | nenhum knob ligado | **SIM** |
@@ -204,3 +204,19 @@ E a basis de `0x7501fe` sai NaN porque o nó da câmera lê `camera+0x11c`, que 
   CAMPATH1FE PLACE PCOBASE PLEYE PLAT PLUP PLMTX PLTRY PLFIX`, além dos `LR*`).
 * Rodada: `R_PC6.sh` (base `R_LR.sh`).
 * Binários: `/tmp/bfh-pc1 … /tmp/bfh-pc6`.
+
+## 7. PC13/PC14 — tentativa de enquadrar o terreno com o alvo fixo na origem
+
+Com o alvo fixo em `(0,0,0)`, a view é um lookAt para a origem. Tentativas:
+`E=(-8000,12000,-8000)` e `E=(-10240,6400,-10240)` (olho x20). Medido:
+
+```
+[pw] L4 cam+11c: -0.7071 0 0.7071 0 / -0.001176 1 -0.001176 0 / -0.7071 -0.001663 -0.7071 0 / 512.6 0.8 512.6 1
+```
+
+A translação acompanha `-E/20` mas o eixo Y entra como direção, não como posição
+— o consumidor de `ctrl+0x300` (alvo) e a montagem de eixos de `0x750da2` não
+foram fechados. `draws=2`, PNG 135 cores `(30,31,33)`: ainda **não** é terreno.
+Para enquadrar o mapa é preciso escrever o ALVO (`camera+0x16c`/ctrl+0x300, que o
+ctor deixa 0) ou completar a cadeia de eixos do controlador — não a matriz da
+câmera (proibido pelo card).
