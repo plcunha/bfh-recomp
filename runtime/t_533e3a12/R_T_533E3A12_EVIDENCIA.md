@@ -170,3 +170,38 @@ rodada até o mundo subir** (a carga falha ~3/7).
 * Renames no `build_f3d.sh`: `sub_70125f2e` (shard_0014) e `sub_70192b63`
   (shard_0003), ambos chamados de outro shard.
 * Binários: `/tmp/bfh-tk1`/`/tmp/bfh-tk2` (TK), `/tmp/bfh-vp1` (TK+VP).
+
+## 10. Varredura de presents com a view finita (TK6)
+
+`R_TK6.sh` (mesma receita do TK1, `TKAT=740,760,780,800,820,860,900`, `TKN=2`):
+o tick **não é chamado** em 740/760 (o wrapper só aparece a partir do mundo de
+pé) e, de 780 a 900, a lista está **vazia em TODOS os presents**:
+
+```
+[tk] in present=780  scene=2d69c2a0  [+34c]=2d6b5af0  cont=2d6b5b28
+     first==last=594c6600  cap=594c6af0   n=0
+[tk] in present=800/820/860/900  ... idem (first==last, n=0)
+censo 1480/1500: draws=9 rt=6 tris=5635
+```
+
+`cap - first = 0x4F0 = 1264 bytes = 316 ponteiros` — o MESMO valor das outras
+três rodadas (TK1 `0x59439c00-0x59439710`, TK2 `0x5942add0-0x5942a8e0`, TK6
+`0x594c6af0-0x594c6600`). Ou seja: o vetor foi dimensionado do mesmo jeito nos
+dois estados (o caminho de build roda nos dois); com a view finita ele termina
+**vazio**. Isso deixa duas possibilidades, e a próxima rodada tem de separá-las:
+
+* (a) o build **nunca empurra** (o passe de coleta sai antes, com a view
+  inválida); ou
+* (b) o build **empurra e trunca** (`last = first`) — 316 é exatamente a
+  capacidade que o crescimento do `std::vector` do MSVC atinge depois de 212
+  pushes (1,2,3,4,6,9,13,19,28,42,63,94,141,211,316), o que sugere que houve
+  pushes nesta mesma rodada.
+
+`mprot` na página do viewport **não serve** para separar (a): (i) com
+`MPROT_HARD=1` a página é quente e a rodada morre no load (554k faults, TK3);
+(ii) one-shot armado no ctor (TK4/TK5) a rodada **congela no load** em ~680–720
+nas duas tentativas — o instrumento em si atrapalha a carga. Alternativa para o
+próximo card: hook por rename de um candidato (ex.: o push do vetor visível
+`sub_701290b3`/pre-passe `sub_701be3b2`) ou dump do CONTEÚDO do buffer
+`first..cap` no tick (se as 316 posições ainda tiverem ponteiros de R, houve
+push+truncamento).

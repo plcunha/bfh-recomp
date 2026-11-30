@@ -1,0 +1,17 @@
+81093:  [census] present 780: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=146/443814 comp=6
+81188:[tk] in present=780 scene=2d69c2a0 esp=05feeae4
+81189:[tk]   [+34c]=2d6b5af0 cont=2d6b5b28 first=594c6600 last=594c6600 cap=594c6af0 n=0
+81190:[tk] out present=780 scene=2d69c2a0 n_cont=0 n_vis=0 (f3dc=00000000 f3e0=00000000)
+82332:[tk] in present=800 scene=2d69c2a0 esp=05feeae4
+82333:[tk]   [+34c]=2d6b5af0 cont=2d6b5b28 first=594c6600 last=594c6600 cap=594c6af0 n=0
+82334:[tk] out present=800 scene=2d69c2a0 n_cont=0 n_vis=0 (f3dc=00000000 f3e0=00000000)
+83357:[tk] in present=820 scene=2d69c2a0 esp=05feeae4
+83358:[tk]   [+34c]=2d6b5af0 cont=2d6b5b28 first=594c6600 last=594c6600 cap=594c6af0 n=0
+83359:[tk] out present=820 scene=2d69c2a0 n_cont=0 n_vis=0 (f3dc=00000000 f3e0=00000000)
+85315:[tk] in present=860 scene=2d69c2a0 esp=05feeae4
+85316:[tk]   [+34c]=2d6b5af0 cont=2d6b5b28 first=594c6600 last=594c6600 cap=594c6af0 n=0
+85317:[tk] out present=860 scene=2d69c2a0 n_cont=0 n_vis=0 (f3dc=00000000 f3e0=00000000)
+87163:  [census] present 900: draws=9 shader=0 ff=9 ui=0 lines=0 rt=6 tris=5635 | vsc=0 mat=0 | fx mat=7 vec=4 | xform V=0 P=0 W=0 | scene=866/2467734 comp=246
+87240:[tk] in present=900 scene=2d69c2a0 esp=05feeae4
+87241:[tk]   [+34c]=2d6b5af0 cont=2d6b5b28 first=594c6600 last=594c6600 cap=594c6af0 n=0
+87244:[tk] out present=900 scene=2d69c2a0 n_cont=0 n_vis=0 (f3dc=00000000 f3e0=00000000)
