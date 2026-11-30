@@ -1,0 +1,37 @@
+card t_486d1f26 — quem reescreve last=first + o teste que decide o descarte
+
+1) debug.c
+   * watch_report_change() chama o hook fraco bfh_watch_hook(ip, old, new)
+     (o watch de GUEST do runtime — cpu.h WCHK — so' existe em shard liftado
+     com WATCH=1, e NENHUM shard deste build tem WCHK; o hook fica pronto para
+     quando algum for).
+
+2) pool_camwrite_probe.c
+   * vpw_gdb_arm(guest_addr): ponto de parada (noinline) para o gdb armar o
+     watchpoint de HARDWARE no instante exato do arm. Knobs:
+       VPW=1        arma no primeiro Present com n>0
+       VPW_CTOR=1   arma no ctor do viewport (sub_70192b63) -> pega os push_back
+       VPW_GDB=1    chama vpw_gdb_arm() no arm
+       VPW_OFF, VPW_CAP
+   * VPR=1: wrappers de sub_70195573 e sub_70196825 (renames no shard) que
+     imprimem argumentos e o `n` do vetor antes/depois.
+   * VPV=1 (+VPV_CAP/VPV_FROM/VPVAT/VPV_1PP): operands do teste de frustum
+     sub_7020fab2 (6 planos, ponto, R, dot+d por plano).
+   * VPV_FORCE=<present>: diagnostico — roda o corpo e sobrescreve o veredito
+     para 1 (visivel).
+
+MEDIDO (RT=/tmp/bfhrt_d5f6 RDXOBJ=/tmp/rdxobj_t533 DPOBJ=/tmp/dpobj_dpjt):
+  G1 /tmp/bfh-vp3 + gdb: last=first vem de sub_701961e8 <- sub_70196825
+     <- sub_70195573 <- sub_701202e9 (reset de frame do viewport, view finita).
+  G3 /tmp/bfh-vp4: watch no ctor -> push_back por sub_7019662a <- sub_70196863
+     <- sub_701968ff <- sub_70194109 <- sub_70195238 <- sub_70195573;
+     VPR: present 766 "n 0 -> 256", present 767 "n 256 -> 0", 768+ "0 -> 0".
+  G5 /tmp/bfh-vp6: teste sub_7020fab2, planos em F=0x105ad8cc com w = +/-0
+     (laterais), +/-24.84 (up/down), -1108.53/+1090.53 (frente/tras, 18 = zf);
+     ponto (0,129.196,0) R=725.202 -> d=0 < R no 1o plano -> descarta.
+     VPV_FORCE=800 nao repopula a lista (n=0 ate' o present 2540).
+  G6 /tmp/bfh-vp7: o teste e' chamado em TODO frame (~5 chamadas/frame, sempre
+     a mesma celula) e sempre descarta no 1o plano.
+
+Instrumentos: /tmp/bfh-vp3..vp7; /tmp/w1.gdb (src/watch_hw.gdb) + gwrap.sh;
+src/rename_vpr.sh (renames idempotentes com .pristine).
