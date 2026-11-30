@@ -225,6 +225,41 @@ nomear, dentro do passe de cena, por que 4095 vértices com `clip` dentro do NDC
 não produzem tinta (candidatos medidos: `scn_persp`/`scnoff`/ordem do
 `scn_matrix` por draw).
 
+**Controle do pipeline (PC23) — o defeito está no FIT, não no composite.**
+Mesma configuração de PC19 (PLACE + `PLMTX=12`, 66 draws), trocando **só** a
+câmera do passe inerte para a que t_7aeefe83 usou (`CAMLOOK=1 CAMSHADE=2
+CAMEYE=700,-600,700 CAMAT=256,-160,256 CAMUP=0,1,0`):
+
+```
+census present 700/720/740: draws=66 tris=66037   (igual a PC19)
+frame_0760.png: 6001 cores, md5 489 kB de PNG — TERRENO visível
+```
+
+⇒ o caminho `rt26/27 → composite → back buffer` **funciona**; o que não produz
+tinta é a câmera **sintética por draw** (`scn_matrix`/fit de bbox) usada quando
+`CAMLOOK`/`CAMREAL` estão desligados. `CAMLOOK` injeta matriz de câmera (proibido
+pelo gate deste card), então ele serve só de controle: a próxima correção é no
+fit (ou entregar ao passe o produto do RenderView do jogo via `CAMREAL`, que não
+injeta nada).
+
+**PC24 (`CAMREAL=1` no caminho PLACE, `LRAT=780`).** 66 draws mantidos
+(`present 780: draws=66 tris=66037`), mas o RenderView do jogo está **NaN** nesse
+ponto (`basis +3c=(nan nan nan)`, `ok=0`) — no caminho `PLACE` a view do jogo vem
+de `0x7501fe` (PlayerManager) e é NaN; só o `PCOWORLD` (`cam+0x9c=-1` →
+`0x750da2`) produz pose finita, e ele derruba o render para 2 draws.
+
+**Caminho mais curto para fechar o gate (não executado: sem rebuild).** O
+`PCOWORLD` derruba os draws por causa do `player+0xac=6` (o tickCamera passa a
+pedir modo 6). O patch já está na árvore viva (`pool_camwrite_probe.c`, knob
+`PLPMODE`, default 1): `PCOWORLD=1 PLPMODE=0 CAMREAL=1 PLMTX=12` deveria manter
+os 66 draws, deixar `camera+0x11c` com a nossa pose (via `0x750da2`) e o
+`CAMREAL` levar essa pose ao passe inerte. **Não foi medido porque o link
+quebrou**: `/tmp/rdxrt`, `/tmp/swfobj` e `/tmp/dpobj` estão **vazios** (limpeza de
+/tmp depois das rodadas) — `build_f3d.sh` morre em
+`cannot find /tmp/rdxrt/rdx_impargs.o`. Os binários prontos desta série
+(`/tmp/bfh-pc15`, `/tmp/bfh-pc18`) continuam válidos para rodar; para compilar é
+preciso regerar os três diretórios de objetos auxiliares.
+
 **b) O `mode 6` puxa a câmera para o alvo.** Medido: `pos = olho + quat.xyz *
 f(ctrl+0x2fc, ctrl+0x31c)` com `quat = -olho*0.1` (o jogo aponta a câmera para
 a **origem** quando não há input) — no 1º frame de render a posição saiu de

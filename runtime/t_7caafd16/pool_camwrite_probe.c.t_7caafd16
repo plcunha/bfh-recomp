@@ -832,7 +832,11 @@ static void cw_lr_run(CPU *c, uint32_t player){
             /* getTransform (0x7515a0) modo 6: com +0x9c == -1 usa 0x750da2
              * (compoe do cache +0xb0) em vez de 0x7501fe (PlayerManager). */
             cw_put(cam + 0x9cu, 0xffffffffu);
-            cw_put(player + 0xacu, 6u);        /* tickCamera pede modo 6 */
+            /* card t_7caafd16: PLPMODE=0 NAO pede modo 6 ao tickCamera (o jogo
+             * chama setMode(1) em 736); com o modo padrao o renderizador do
+             * nivel continua desenhando (66 draws) e a view que instalamos fica
+             * so' em camera+0x11c -> RenderView. */
+            if (env_l("PLPMODE", 1)) cw_put(player + 0xacu, 6u);
             fprintf(stderr, "[pw] cam+0x9c=-1 player+0xac=6 (getTransform compoe do cache)\n");
         }
         fflush(stderr);
