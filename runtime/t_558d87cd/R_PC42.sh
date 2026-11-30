@@ -1,0 +1,11 @@
+#!/bin/bash
+# card t_558d87cd — PC42: GATE. Uma camera por present (CAMSNAP=2 + CAMGAME),
+# overview a 45 graus, CAMSHADE=2 para o relevo aparecer.
+cd /root/bfh-work/bfh-runtime || exit 1
+export TAG=PC42
+export BIN=${BIN:-/tmp/bfh-pc41}
+export MATCH=/tmp/matchPC42
+export CLIT=${CLIT:-520}
+export GLDUMP=402,690,740,760,780,900
+export CAMEXTRA="LR=1 LRAT=690 LRNORESTORE=1 CAMSNAP=2 PLEYE=${PLEYE:-1,-1,1} PLAT=${PLAT:-256,165,256} PLUP=${PLUP:-0,1,0} PLDIST=${PLDIST:-450} CAMGAME=1 CAMZFAR=${CAMZFAR:-4000} CAMFOV=${CAMFOV:-55} CAMSHADE=2 CHUNKOFF=1 CENSUS=1 COMPDBG=1 CAMREAL=0 CAMDUMP=740,760 RTDUMP=740,760 RTIMG=740,760 CW=1 CW_CAP=6 CW_EVERY=0 GATE=760 TRIDBG=760 DRAWLOG=740,760"
+exec nice -n 19 ./R_LR.sh

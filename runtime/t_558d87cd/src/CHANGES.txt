@@ -1,0 +1,23 @@
+card t_558d87cd — mudancas de fonte (bfh-runtime):
+
+com.c
+  * CAMZFAR=<f>  (dentro de rv_matrix): reconstroi SO a projecao com far que
+    contem o nivel (o RenderView do jogo tem zf=14,84, camera de hero).
+  * camgame_on()/camgame_matrix(): knob CAMGAME=1 — o passe de cena usa UMA
+    view por present (a guardada por cw_cam_snapshot) em vez de scn_matrix/fit.
+    Projecao: fov/CAMFOV + zn 0.25 + far/CAMZFAR.  Nenhuma pose injetada.
+
+pool_camwrite_probe.c
+  * PCOBASE: so troca para a base quando vt[0x78]==0x92b8d3 (o heuristico
+    0xcf0000..0xf00000 aceitava um objeto que nao compoe e o install era
+    recusado -> as rodadas ditas "66 draws" nunca instalaram camera).
+  * PLDIST=<f> (PCOWORLD): leva ctrl+0x31c/0x2fc (raio da orbita do modo 6).
+  * PLNOCACHE=1: nao escreve cam+0x9c=-1 (A/B que isola o campo).
+  * CAMSNAP=1: dirige o compositor do jogo (0x750da2, t=0) e guarda cam+0x11c.
+  * CAMSNAP=2: monta a view por look-at no harness com a convencao MEDIDA do
+    0x850ef1 (r=norm(f x up), u=f x r, t=-eye.axis), pose do PCO
+    (PLAT/PLEYE/PLUP/PLDIST).  NAO chama setMode, NAO toca cam+0x34/+0x9c.
+  * cw_cam_snapshot(): getter usado por com.c (CAMGAME).
+
+build: DPOBJ=/tmp/dpobj_dpjt (o default /tmp/dpobj tem stubs do dice_py que
+quebram o boot).
