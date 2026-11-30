@@ -1,0 +1,65 @@
+Card t_7caafd16 — mudancas em /root/bfh-work/bfh-runtime/com.c (HLE do render).
+Aplicar sobre a arvore viva (o runtime/com.c do git esta' defasado de outros
+cards: NAO copiar o arquivo inteiro por cima).
+
+--- a/com.c
++++ b/com.c
+@@ (depois de rv_sane, ~linha 4263)
+ }
++/* card t_7caafd16: com a camera do jogo instalada existem VARIOS RenderView no
++ * heap e o primeiro "sane" era um de basis IDENTIDADE (fov 60 graus), que jogava
++ * o passe inerte numa view sem pose.  A escolha passa a ser por ESCORE: basis
++ * nao-identidade (a pose que o jogo acabou de compor) > fov plausivel em
++ * radianos > zf > 0. */
++static int rv_basis_ident(uint32_t rv){
++    float b[9];
++    for (int i = 0; i < 9; i++)
++        b[i] = MRF32(rv + 0x3cu + 0x10u*(uint32_t)(i / 3) + 4u*(uint32_t)(i % 3));
++    return (b[0] == 1.f && b[1] == 0.f && b[2] == 0.f &&
++            b[3] == 0.f && b[4] == 1.f && b[5] == 0.f &&
++            b[6] == 0.f && b[7] == 0.f && b[8] == 1.f);
++}
++static int rv_score(uint32_t rv){
++    if (!rv || !mem_is_committed(rv + 0x78u)) return -1;
++    if (MR32(rv) != 0x1035c304u && MR32(rv) != 0x7035c304u) return -1;
++    if (MR32(rv + 0x18u) > 8u) return -1;
++    float fov = MRF32(rv + 0x24u), zf = MRF32(rv + 0x2cu);
++    if (!(zf > 0.f)) return -1;
++    int s = 0;
++    if (!rv_basis_ident(rv)) s += 4;
++    if (fov > 0.1f && fov < 3.2f) s += 2;          /* radianos (0.82 = 47 graus) */
++    else if (fov > 5.f && fov < 179.f) s += 1;     /* graus */
++    return s;
++}
+ /* heap scan for the RenderView: bounded, once per run */
+ static uint32_t rv_find(void){
+     uint32_t cand[8]; int nc = 0; long hits = 0;
+@@ (fim de rv_find)
+     fprintf(stderr, "  [camreal] heap scan: %ld object(s) with vt 0x1035c304\n", hits);
+     for (int i = 0; i < nc; i++) rv_dump_obj(i ? "cand" : "cand", cand[i]);
+-    for (int i = 0; i < nc; i++) if (rv_sane(cand[i])) return cand[i];
++    { int best = -1, bs = -1;
++      for (int i = 0; i < nc; i++){
++          int s = rv_score(cand[i]);
++          fprintf(stderr, "  [camreal] cand[%d]=%08x score=%d basis_ident=%d\n",
++                  i, cand[i], s, (s < 0) ? -1 : rv_basis_ident(cand[i]));
++          if (s > bs){ bs = s; best = i; }
++      }
++      if (best >= 0 && bs >= 4){
++          fprintf(stderr, "  [camreal] pick cand[%d]=%08x (score=%d)\n", best, cand[best], bs);
++          return cand[best];
++      }
++    }
++    for (int i = 0; i < nc; i++) if (rv_sane(cand[i])) return cand[i];
+     return 0;
+ }
+@@ (~linha 4367, dentro de rv_matrix)
+     { static int v2 = -1;
+-      if (v2 < 0){ const char *e = ENVC("CAMV2"); v2 = (e && *e && *e != '0'); }
++      /* card t_7caafd16: MEDIDO — vt+0x68 devolve a VIEW (a partir de
++       * basis+olho) e vt+0x6c a PROJECAO; o par estava trocado e o produto
++       * saia sem pose.  O par correto (V*P, row-major) passa a ser o DEFAULT;
++       * CAMV2=0 reativa o caminho antigo so' para A/B.  Isto NAO injeta matriz
++       * de camera: as duas vem do RenderView do JOGO. */
++      if (v2 < 0){ const char *e = ENVC("CAMV2"); v2 = (e && *e) ? (*e != '0') : 1; }
+       if (v2 && pp && pv && mem_is_committed(pp + 60u) && mem_is_committed(pv + 60u)){

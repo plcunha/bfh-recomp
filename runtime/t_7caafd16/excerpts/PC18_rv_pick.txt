@@ -1,0 +1,7 @@
+  [camreal]        flags[+420]=00000003 [+424]=0000000f
+  [camreal] cand[0]=105ad690 score=4 basis_ident=0
+  [camreal] cand[1]=105adeb0 score=2 basis_ident=1
+  [camreal] cand[2]=10904650 score=6 basis_ident=0
+  [camreal] cand[3]=10a3c650 score=2 basis_ident=1
+  [camreal] cand[4]=112d5680 score=2 basis_ident=1
+  [camreal] pick cand[2]=10904650 (score=6)
