@@ -1,0 +1,159 @@
+--- runtime/com.c	(live, antes do card t_f6fa51c0)
++++ runtime/com.c	(live, com os fixes do card t_f6fa51c0)
+@@ -1795,6 +1795,16 @@
+ /* card t_0f2b6f29: last render target that received geometry this frame --
+  * the composite into the back buffer binds it (SetTexture for it never comes) */
+ static uint32_t g_last_scn_rt = 0;
++/* card t_f6fa51c0: the composite has to sample the target that holds the LEVEL.
++ * Measured on the 66-draw frame (present 760): the level pass writes rt26
++ * (32 draws, 1.116.589 px of heightfield) and then rt27 (33 draws = the same
++ * 32 + the background container 0x300029c0, nv=1500, 11.299.666 px = 12.3
++ * screens, drawn LAST).  g_last_scn_rt therefore points at the target the
++ * background just covered.  These two track, per present, the FIRST target that
++ * received scene geometry and the target that took the background object
++ * (g_scn_pdraw, the eye-inside perspective fit), so the composite can prefer
++ * the level target when the last one is the background's. */
++static uint32_t g_scn_first_rt = 0, g_scn_bg_rt = 0;
+ static int COMPDBG_ON(void){ static int v = -1; if (v < 0){ const char *e = getenv("COMPDBG"); v = (e && *e && *e != '0'); } return v; }
+ /* card t_0f2b6f29: world vertex pipeline counters (defined here because
+  * com_census_frame, above draw_up, reports them) */
+@@ -3524,6 +3534,16 @@
+ /* card t_97aa2d2d: union of the PREVIOUS present's scene (SCNUNION=2). */
+ static float g_scn_pmn[3] = { 0, 0, 0 }, g_scn_pmx[3] = { 0, 0, 0 };
+ static int g_scn_pok = 0;
++/* card t_f6fa51c0: the same union with the BACKGROUND object removed.  The level
++ * pass draws 32 heightfield draws that ALL share one declaration and then the
++ * backdrop container (which gets the eye-inside perspective fit, g_scn_pdraw).
++ * With the background in the union the camera has to frame a 1560-unit sphere
++ * plus a 2048-unit terrain, and with a per-draw prefix union each chunk gets its
++ * own camera (measured: 20.4% of rt26 inked, in diagonal bands).  The level
++ * alone is one bbox, hence one camera for every draw of the pass. */
++static float g_scn_lmn[3] = { 0, 0, 0 }, g_scn_lmx[3] = { 0, 0, 0 };
++static int g_scn_lok = 0;
++static uint32_t g_scn_bg_decl = 0;
+ /* ---- card t_017c1fc6: depth, eye and per-object measurement in the scn pass.
+  * Knobs (all default OFF, so the default binary keeps the measured behaviour):
+  *   SCNDEPTH=1        emit real per-vertex depth from the camera's clip z
+@@ -3546,7 +3566,14 @@
+ static int  g_scn_last_slot = -1;   /* slot of the last scn draw of the present */
+ static int scn_depth_on(void){
+     static int v = -1;
+-    if (v < 0){ const char *e = ENVC("SCNDEPTH"); v = (e && *e && *e != '0') ? 1 : 0; }
++    /* card t_f6fa51c0: DEFAULT is now ON.  Measured on the 66-draw frame: with
++     * every scene vertex at z = -1 (depth 0) the heightfield writes NOTHING into
++     * the level target -- COMPSRC=26 (PC27) shows rt26 96.3% pure black with a
++     * 113-colour sky blob while [tri] reports 1.116.589 px of potential
++     * coverage for the same 32 draws.  The far clear per (present,target) +
++     * real per-vertex depth is what makes them land (PC29).  SCNDEPTH=0 keeps
++     * the old constant-depth path for A/B. */
++    if (v < 0){ const char *e = ENVC("SCNDEPTH"); v = (e && *e == '0') ? 0 : 1; }
+     return v;
+ }
+ static int scn_eye_on(void){
+@@ -3672,6 +3699,28 @@
+             for (int k = 0; k < 3; k++){ g_scn_pmn[k] = mn[k]; g_scn_pmx[k] = mx[k]; }
+             g_scn_pok = 1;
+         }
++        /* card t_f6fa51c0: the same, without the background declaration. */
++        { float lmn[3], lmx[3]; int lany = 0;
++          for (int k = 0; k < 3; k++){ lmn[k] = 1e30f; lmx[k] = -1e30f; }
++          for (int i = 0; i < g_scn_nbb; i++){
++              if (!g_scn_bb[i].n) continue;
++              if (g_scn_bg_decl && g_scn_bb[i].decl == g_scn_bg_decl) continue;
++              lany = 1;
++              for (int k = 0; k < 3; k++){
++                  if (g_scn_bb[i].mn[k] < lmn[k]) lmn[k] = g_scn_bb[i].mn[k];
++                  if (g_scn_bb[i].mx[k] > lmx[k]) lmx[k] = g_scn_bb[i].mx[k];
++              }
++          }
++          if (lany){
++              for (int k = 0; k < 3; k++){ g_scn_lmn[k] = lmn[k]; g_scn_lmx[k] = lmx[k]; }
++              g_scn_lok = 1;
++              if (scn_log() && envlist_has(ENVC("SCNLOGL"), (long)scn_present))
++                  fprintf(stderr, "  [scnlvl] present=%u level union (bg decl 0x%08x excluded)"
++                                  " mn=(%.4g %.4g %.4g) mx=(%.4g %.4g %.4g)\n",
++                          scn_present, g_scn_bg_decl, (double)lmn[0], (double)lmn[1],
++                          (double)lmn[2], (double)lmx[0], (double)lmx[1], (double)lmx[2]);
++          }
++        }
+         /* card t_017c1fc6: the present that just ENDED is complete here, so this
+          * is the only place where "contains every other object of the present"
+          * is a fact and not a prefix. */
+@@ -4427,10 +4476,26 @@
+ static int scn_matrix(uint32_t decl, float M[16]){
+     int s = scn_slot(decl);
+     if (s < 0 || !g_scn_bb[s].n) return 0;
+-    static int uni = -2;
+-    if (uni == -2){ const char *e = ENVC("SCNUNION");
+-                    uni = (e && *e) ? atoi(e) : 1;
+-                    if (uni < 0 || uni > 2) uni = (uni < 0) ? 0 : 1; }
++    static int ubase = -2;
++    if (ubase == -2){ const char *e = ENVC("SCNUNION");
++                    ubase = (e && *e) ? atoi(e) : 1;
++                    if (ubase < 0 || ubase > 3) ubase = (ubase < 0) ? 0 : 1; }
++    /* card t_f6fa51c0: decided per call -- the background declaration is only
++     * known after the first level present (the first call happens before it). */
++    int uni = ubase;
++    if (uni == 1 && g_scn_bg_decl) uni = 3;
++    if (uni == 3){
++        if (!g_scn_lok) return scn_fit(g_scn_bb[s].mn, g_scn_bb[s].mx, M);
++        { static uint32_t lp3 = 0xFFFFFFFFu;
++          if (lp3 != g_present_no){ lp3 = g_present_no;
++              if (scn_log())
++                  fprintf(stderr, "  [scnlvl] present=%u camera = level union (background"
++                                  " excluded) mn=(%.4g %.4g %.4g) mx=(%.4g %.4g %.4g)\n",
++                          g_present_no, (double)g_scn_lmn[0], (double)g_scn_lmn[1],
++                          (double)g_scn_lmn[2], (double)g_scn_lmx[0], (double)g_scn_lmx[1],
++                          (double)g_scn_lmx[2]); } }
++        return scn_fit(g_scn_lmn, g_scn_lmx, M);
++    }
+     if (uni == 2){
+         /* one camera for the whole present: the union of the previous present's
+          * scene, i.e. the same frame's full bbox for a steady frame. */
+@@ -5291,6 +5356,7 @@
+                 }
+                 if (hero && scn_fit_persp(g_scn_bb[s9].mn, g_scn_bb[s9].mx, scnM)){
+                     g_scn_pdraw = 1; scn = 1;
++                    g_scn_bg_decl = g_cur_decl;   /* card t_f6fa51c0 */
+                     if (scn_log()){
+                         static int npersp = 0;
+                         fprintf(stderr, "  [scnpersp] present=%u draw#%ld decl=0x%08x"
+@@ -5331,6 +5397,13 @@
+             }
+         }
+         if (scn){ g_scn_draws++; g_scn_verts += nv; g_last_scn_rt = g_cur_rt;
++                  /* card t_f6fa51c0: per present, FIRST target with scene
++                   * geometry and the target that took the background object. */
++                  { static uint32_t fp = 0xFFFFFFFFu, frt = 0, bp = 0xFFFFFFFFu, brt = 0;
++                    if (fp != g_present_no){ fp = g_present_no; frt = g_cur_rt; }
++                    if (g_scn_pdraw){ bp = g_present_no; brt = g_cur_rt; }
++                    g_scn_first_rt = (fp == g_present_no) ? frt : 0;
++                    g_scn_bg_rt    = (bp == g_present_no) ? brt : 0; }
+                   g_scn_run++; g_scn_last_slot = scn_slot(g_cur_decl); }
+         /* card t_017c1fc6: the shared depth buffer arrives holding whatever an
+          * earlier pass left (rt26's clear is colour-only, flags=0x1), so a real
+@@ -5397,6 +5470,24 @@
+          * the present (g_last_scn_rt==0, e.g. the menus) it changes nothing, so
+          * the A/B isolates WHICH target the composite samples and nothing else. */
+         uint32_t src = (csrc > 0 && g_last_scn_rt) ? (uint32_t)csrc : g_last_scn_rt;
++        /* card t_f6fa51c0: when the LAST target that received geometry is also
++         * the one the background object painted into (g_scn_pdraw: the
++         * eye-inside perspective fit the backdrop sphere gets), that target no
++         * longer shows the level -- the background covered it (measured: 12.3
++         * screens on rt27, present 760).  The level itself is in the FIRST
++         * target of the same present, which the background never touches.
++         * COMPSRC still overrides; COMPBG=0 restores the old choice (A/B). */
++        { static int cbg = -1; int cfix = 0;
++          if (cbg < 0){ const char *e = ENVC("COMPBG"); cbg = (e && *e == '0') ? 0 : 1; }
++          if (cbg && !(csrc > 0 && g_last_scn_rt) && g_scn_bg_rt && g_scn_first_rt &&
++              g_scn_bg_rt == g_last_scn_rt && g_scn_first_rt != g_scn_bg_rt){
++              src = g_scn_first_rt; cfix = 1;
++          }
++          if (cfix && (COMPDBG_ON() || g_scn_comp <= 2))
++              fprintf(stderr, "  [comp] present=%u composite source: rt%u (last_scn_rt=rt%u"
++                              " is the background target) COMPBG\n",
++                      g_present_no, src, g_last_scn_rt);
++        }
+         if (src){
+             g_cur_tex = src; comp = 1; g_scn_comp++;
+             if (csrc > 0 && (COMPDBG_ON() || g_scn_comp <= 3))
