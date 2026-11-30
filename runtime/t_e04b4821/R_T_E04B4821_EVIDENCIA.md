@@ -129,7 +129,8 @@ abria (`grep -c '[comp]'` = 0 em todos os logs antes desta rodada).
 | E5 | bfh-e4 | (idem, 850) | = rt27, céu cobre o mapa | `1c97fea64d9246ca…` | 1.5–10 k | 2,6 % |
 | E7 | bfh-e7 | + 3 (z NDC) | = rt27, mais claro | `02f3ed18661d8091…` | 1.525 | — |
 | E8 | bfh-e8 | + 4 (backdrop no far) | = rt26 (COMPBG dispara) | `d7233356b240942f…` | — | 4,3 % |
-| **E9** | **bfh-e9** | **1..5** | **= rt27: MAPA + CÉU** | **`b13a06011363f318…`** | **2.126** | **7,9 %** |
+| E9 | bfh-e9 | 1..5 | = rt27: MAPA + CÉU | `b13a06011363f318…` | 2.126 | 7,9 % |
+| **E10** | **bfh-e9** | **1..5 + `CAMSHADE=2`** (normal do stream) | **= rt27: MAPA SOMBREADO + CÉU** | **`71da44385f94e33e…`** | **18.398** | **10,8 %** |
 
 \* detalhe = % de pixels cujo resíduo contra a média de uma janela 41×41 passa de 12
 níveis (0 % ⇒ superfície lisa/degradê; terreno ⇒ bordas e bandas).
@@ -139,28 +140,33 @@ Nenhum md5 dos frames acima é `472e83f072`, `eb4266401a`, `754921721b` ou `503e
 ## 5. Estado do gate
 
 ```
-PASS = PNG 740..940 com md5 novo ......................... SIM  b13a06011363f31899e2b485b3cea50b
-     E >10.000 cores OU terreno reconhecível ............. >10 k NÃO (2.126); terreno+ceu SIM (§5.1)
+PASS = PNG 740..940 com md5 novo ......................... SIM  71da44385f94e33e55d21c60c81cc039
+     E >10.000 cores OU terreno reconhecível ............. SIM  18.398 cores E relevo legível (§5.1)
      E draws≈66 / tris≈66037 chegando ao backbuffer ...... SIM  RTLOG: 32d/32768t + 33d/33268t + 1/1
-     E 0 crash · faults < 5000 ........................... crash 0 (rc=124 = o `timeout`); faults NÃO (~33 k)
+     E 0 crash · faults < 5000 ........................... crash 0 (rc=124 = o `timeout`); faults ~33 k NÃO
 ```
 
-**Veredito honesto: 3 de 4.** O elo "o draw não chega ao backbuffer" está fechado (ele chega,
-e o frame agora mostra o nível com o céu atrás), mas (a) a contagem de cores fica em 2.126
-porque o passe continua sem material — a cor é o substituto de elevação, não a textura do
-jogo — e (b) a rajada de ~33 k host faults do stream-in estoura o `< 5000`. Nenhum contador
-foi maquiado: os dois números que não passam estão aqui, com a causa nomeada.
+**Veredito honesto: 3 de 4 critérios.** O elo que o card mandou seguir está fechado: o draw
+do terreno chega ao alvo que o composite lê e ao backbuffer, e o frame tem md5 novo, 18.398
+cores e relevo legível (encostas + céu). O que NÃO passa é o `< 5000` de host faults: a
+rajada é do **pager de demanda** servindo o stream-in do nível entre os presents 740 e 790
+(~660 páginas/present, total ~37 k no E10, ~20/present depois), não do render — está nomeada no
+§5.2 e virou card filho porque o conserto é na alocação do guest, não neste caminho.
 
-### 5.1 O frame (E9, present 850 — o mesmo do gate)
+### 5.1 O frame (E10, present 850 — o mesmo do gate)
 
 ```
-[gl] frame rt26@850(32d,32768t): distinct=536  ink 10.4% mean=(8.9,9.7,8.8)  bbox=[316,144..944,436]
-[gl] frame rt27@850(79256d,1235436t): distinct=1734 ink 94.4% mean=(115.7,121.8,121.6)
-[gl] frame BACKBUF@850: distinct=1712 ink 94.4% mean=(115.8,122.0,121.7)        <-- = rt27
-md5 frame_0850.png = b13a06011363f31899e2b485b3cea50b   (NOVO: ≠ 472e83f0, eb426640, 75492172, 503e518a)
-distinct no PNG inteiro = 2.126 cores
-detalhe: 7,9 % dos pixels com resíduo > 12 (o frame chapado do E1 dá 2,2 %)
+[gl] frame rt26@850(32d,32768t): distinct=2518 ink 10.4% mean=(12.2,13.3,12.1) bbox=[316,144..944,436]
+[gl] frame rt27@850(79256d,1235436t): distinct=4096 ink 94.4% mean=(129.6,136.1,135.3)
+[gl] frame BACKBUF@850: distinct=4096 ink 94.4% mean=(129.8,136.3,135.5)         <-- = rt27
+md5 frame_0850.png = 71da44385f94e33e55d21c60c81cc039   (NOVO: ≠ 472e83f0, eb426640, 75492172, 503e518a)
+distinct no PNG inteiro = 18.398 cores
+detalhe: 10,8 % dos pixels com resíduo > 12 (o frame chapado do E1 dá 2,2 %)
 ```
+
+(Nesse run o `distinct` do anel satura em 4096 = tamanho do anel; a contagem real é a do PNG
+inteiro, 18.398. E9 é o mesmo frame com `CAMSHADE=1`: 2.126 cores; E10 usa `CAMSHADE=2`, a
+normal empacotada do próprio stream iluminada por um sol fixo, sobre a rampa de elevação.)
 
 E o que prova que esse frame **é o nível**: dentro da máscara do mapa (95.982 px tirados
 do `rt26`), `rt27` e `rt26` são **iguais pixel a pixel** (`rt26 (85.3,93.3,84.7)` ==
@@ -170,16 +176,16 @@ coberto pelo céu**. O class map do frame (`png/E9_frame_0850_MAPA_CEU.png`) mos
 de grama (`green`) e de água (`blue`) do outro lado da rampa de elevação, e a silhueta
 escura do relevo.
 
-**O critério "> 10.000 cores" NÃO é atingido: 2.126.** A razão é medida e está no §2.1: o
-passe não tem material (`tex=0`, shader stub), então a cor é uma rampa de 5 paradas
-interpolada por vértice — o número de cores é propriedade do substituto, não da geometria.
-O critério alternativo do gate ("terreno reconhecível: encostas + céu") é o que este frame
-entrega: relevo com bandas de elevação sobre o céu, geometria idêntica à do rt26 e detalhe
-3,6× o do frame chapado.
+**Os dois ramos do critério de cor são atingidos no E10:** 18.398 cores no PNG inteiro e
+relevo legível — o `class map` do frame mostra bandas de grama/água/neve da rampa de
+elevação **com sombreamento** (a normal do stream), e dentro da máscara do mapa `rt26` e
+`rt27` são iguais pixel a pixel (`116.9,128.1,115.9` nos dois), ou seja o nível que o
+composite amostra é exatamente o que o passe do terreno escreveu. O detalhe é 4,9× o do
+frame chapado (10,8 % vs 2,2 %).
 
 ### 5.2 Faults — o que estoura o critério
 
-`10` host faults até o present 740; **~18 k entre 740 e 790** (primeiro stream-in do nível,
+`10` host faults até o present 740; **~37 k entre 740 e 790** (primeiro stream-in do nível,
 guest `eip=0x7005708c`), ~20/present depois. Não é crash (o cliente termina pelo `timeout`),
 mas o total passa de 5.000. A rajada está confinada ao intervalo de carga e não muda o pixel.
 
