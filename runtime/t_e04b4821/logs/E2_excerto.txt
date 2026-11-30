@@ -1,0 +1,909 @@
+########## runtime/t_e04b4821/logs/E2_client.log
+  [census] present 1: draws=2 shader=0 ff=2 ui=1 lines=0 rt=0 tris=2 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 2: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=264 | vsc=0 mat=0 | fx mat=21 vec=21 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 3: draws=11 shader=0 ff=11 ui=9 lines=0 rt=0 tris=290 | vsc=0 mat=0 | fx mat=21 vec=21 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 20: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 40: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 60: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 80: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 100: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 120: draws=9 shader=0 ff=9 ui=9 lines=0 rt=0 tris=298 | vsc=0 mat=0 | fx mat=11 vec=24 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 140: draws=10 shader=0 ff=10 ui=10 lines=0 rt=0 tris=312 | vsc=0 mat=0 | fx mat=12 vec=27 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 160: draws=10 shader=0 ff=10 ui=10 lines=0 rt=0 tris=312 | vsc=0 mat=0 | fx mat=12 vec=27 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 180: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 200: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 220: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 240: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 260: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 280: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 300: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 320: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=14 vec=30 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 340: draws=11 shader=0 ff=11 ui=10 lines=0 rt=0 tris=332 | vsc=0 mat=0 | fx mat=21 vec=21 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 360: draws=46 shader=0 ff=46 ui=45 lines=1 rt=0 tris=980 | vsc=0 mat=0 | fx mat=52 vec=127 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 380: draws=46 shader=0 ff=46 ui=45 lines=1 rt=0 tris=980 | vsc=0 mat=0 | fx mat=52 vec=127 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 400: draws=46 shader=0 ff=46 ui=45 lines=1 rt=0 tris=980 | vsc=0 mat=0 | fx mat=52 vec=127 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 420: draws=46 shader=0 ff=46 ui=45 lines=1 rt=0 tris=980 | vsc=0 mat=0 | fx mat=52 vec=127 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 440: draws=48 shader=0 ff=48 ui=47 lines=1 rt=0 tris=1008 | vsc=0 mat=0 | fx mat=54 vec=133 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 460: draws=48 shader=0 ff=48 ui=47 lines=1 rt=0 tris=1008 | vsc=0 mat=0 | fx mat=54 vec=133 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 480: draws=49 shader=0 ff=49 ui=48 lines=1 rt=0 tris=1022 | vsc=0 mat=0 | fx mat=55 vec=136 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 500: draws=50 shader=0 ff=50 ui=49 lines=1 rt=0 tris=1036 | vsc=0 mat=0 | fx mat=56 vec=139 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 520: draws=50 shader=0 ff=50 ui=49 lines=1 rt=0 tris=1036 | vsc=0 mat=0 | fx mat=56 vec=139 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 540: draws=51 shader=0 ff=51 ui=50 lines=1 rt=0 tris=1050 | vsc=0 mat=0 | fx mat=57 vec=142 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 560: draws=51 shader=0 ff=51 ui=50 lines=1 rt=0 tris=1050 | vsc=0 mat=0 | fx mat=57 vec=142 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 580: draws=51 shader=0 ff=51 ui=50 lines=1 rt=0 tris=1050 | vsc=0 mat=0 | fx mat=57 vec=142 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 600: draws=51 shader=0 ff=51 ui=50 lines=1 rt=0 tris=1050 | vsc=0 mat=0 | fx mat=57 vec=142 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 620: draws=51 shader=0 ff=51 ui=50 lines=1 rt=0 tris=1050 | vsc=0 mat=0 | fx mat=57 vec=142 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 640: draws=52 shader=0 ff=52 ui=51 lines=1 rt=0 tris=1064 | vsc=0 mat=0 | fx mat=58 vec=145 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 660: draws=52 shader=0 ff=52 ui=51 lines=1 rt=0 tris=1064 | vsc=0 mat=0 | fx mat=58 vec=145 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 680: draws=52 shader=0 ff=52 ui=51 lines=1 rt=0 tris=1064 | vsc=0 mat=0 | fx mat=58 vec=145 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 700: draws=56 shader=0 ff=56 ui=55 lines=1 rt=0 tris=1120 | vsc=0 mat=0 | fx mat=62 vec=157 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+[fovfix] present=704 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [camreal] use rv=0x105ad690 vt=0x7035c304 mode[+18]=0x00000000 fov[+24]=1.0472 zn[+28]=0.25000 zf[+2c]=4000.00000 +30=0.5625 +34=1.0000 +38=1.0000
+  [camreal]        basis +3c=(nan nan nan) +4c=(nan nan nan) +5c=(nan nan nan) +6c=(0.0000 0.0000 0.0000)
+  [camreal]        flags[+420]=00000002 [+424]=0000000e
+  [camreal] CAMZFAR=4000.0 fov=1.0472 zn=0.2500 (rv zf era 4000.0000)
+  [camreal] present=704 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=0
+  [camreal] at rv=0x105ad690 vt=0x7035c304 mode[+18]=0x00000000 fov[+24]=1.0472 zn[+28]=0.25000 zf[+2c]=4000.00000 +30=0.5625 +34=1.0000 +38=1.0000
+  [camreal]        basis +3c=(nan nan nan) +4c=(nan nan nan) +5c=(nan nan nan) +6c=(0.0000 0.0000 0.0000)
+  [camreal]        flags[+420]=00000002 [+424]=0000000e
+  [camreal] view[0] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[1] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[2] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[3] =       -nan       -nan       -nan   +1.00000
+  [camreal] proj[0] =    0.97428    0.00000    0.00000    0.00000
+  [camreal] proj[1] =    0.00000    1.73205    0.00000    0.00000
+  [camreal] proj[2] =    0.00000    0.00000    1.00006    1.00000
+  [camreal] proj[3] =    0.00000    0.00000   -0.25002    0.00000
+  [camreal] M[0]   =       +nan       +nan       +nan       +nan
+  [camreal] M[1]   =       +nan       +nan       +nan       +nan
+  [camreal] M[2]   =       +nan       +nan       +nan       +nan
+  [camreal] M[3]   =       -nan       -nan       -nan       -nan
+  [comp] present=704 idx=206 nv=3 pt=5 stride=24 tex=27 p_off=0 p_type=3 t_off=16 t_type=1 depth=0x11 blend=0x0
+  [comp]   raw v0: bf80199a(-1.00078) 3f802d83(1.00139) 00000000(0) 3f800000(1) 00000000(0) 00000000(0)
+  [comp]   raw v1: 403ff333(2.99922) 3f802d83(1.00139) 00000000(0) 3f800000(1) 40000000(2) 00000000(0)
+  [comp]   raw v2: bf80199a(-1.00078) c03fe93f(-2.99861) 00000000(0) 3f800000(1) 00000000(0) 40000000(2)
+  [comp]   v0 clip=(-1.0008 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 0.0000)
+  [comp]   v1 clip=(2.9992 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(2.0000 0.0000)
+  [comp]   v2 clip=(-1.0008 -2.9986 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 2.0000)
+[fovfix] present=705 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [camreal] CAMZFAR=4000.0 fov=1.0472 zn=0.2500 (rv zf era 4000.0000)
+  [camreal] present=705 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=0
+  [camreal] at rv=0x105ad690 vt=0x7035c304 mode[+18]=0x00000000 fov[+24]=1.0472 zn[+28]=0.25000 zf[+2c]=4000.00000 +30=0.5625 +34=1.0000 +38=1.0000
+  [camreal]        basis +3c=(nan nan nan) +4c=(nan nan nan) +5c=(nan nan nan) +6c=(0.0000 0.0000 0.0000)
+  [camreal]        flags[+420]=00000002 [+424]=0000000e
+  [camreal] view[0] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[1] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[2] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[3] =       -nan       -nan       -nan   +1.00000
+  [camreal] proj[0] =    0.97428    0.00000    0.00000    0.00000
+  [camreal] proj[1] =    0.00000    1.73205    0.00000    0.00000
+  [camreal] proj[2] =    0.00000    0.00000    1.00006    1.00000
+  [camreal] proj[3] =    0.00000    0.00000   -0.25002    0.00000
+  [camreal] M[0]   =       +nan       +nan       +nan       +nan
+  [camreal] M[1]   =       +nan       +nan       +nan       +nan
+  [camreal] M[2]   =       +nan       +nan       +nan       +nan
+  [camreal] M[3]   =       -nan       -nan       -nan       -nan
+  [comp] present=705 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [comp] present=705 idx=66 nv=3 pt=5 stride=24 tex=26 p_off=0 p_type=3 t_off=16 t_type=1 depth=0x11 blend=0x0
+  [comp]   raw v0: bf80199a(-1.00078) 3f802d83(1.00139) 00000000(0) 3f800000(1) 00000000(0) 00000000(0)
+  [comp]   raw v1: 403ff333(2.99922) 3f802d83(1.00139) 00000000(0) 3f800000(1) 40000000(2) 00000000(0)
+  [comp]   raw v2: bf80199a(-1.00078) c03fe93f(-2.99861) 00000000(0) 3f800000(1) 00000000(0) 40000000(2)
+  [comp]   v0 clip=(-1.0008 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 0.0000)
+  [comp]   v1 clip=(2.9992 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(2.0000 0.0000)
+  [comp]   v2 clip=(-1.0008 -2.9986 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 2.0000)
+[fovfix] present=706 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [scnlvl] present=706 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [camreal] CAMZFAR=4000.0 fov=1.0472 zn=0.2500 (rv zf era 4000.0000)
+  [camreal] present=706 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=0
+  [camreal] at rv=0x105ad690 vt=0x7035c304 mode[+18]=0x00000000 fov[+24]=1.0472 zn[+28]=0.25000 zf[+2c]=4000.00000 +30=0.5625 +34=1.0000 +38=1.0000
+  [camreal]        basis +3c=(nan nan nan) +4c=(nan nan nan) +5c=(nan nan nan) +6c=(0.0000 0.0000 0.0000)
+  [camreal]        flags[+420]=00000002 [+424]=0000000e
+  [camreal] view[0] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[1] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[2] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[3] =       -nan       -nan       -nan   +1.00000
+  [camreal] proj[0] =    0.97428    0.00000    0.00000    0.00000
+  [camreal] proj[1] =    0.00000    1.73205    0.00000    0.00000
+  [camreal] proj[2] =    0.00000    0.00000    1.00006    1.00000
+  [camreal] proj[3] =    0.00000    0.00000   -0.25002    0.00000
+  [camreal] M[0]   =       +nan       +nan       +nan       +nan
+  [camreal] M[1]   =       +nan       +nan       +nan       +nan
+  [camreal] M[2]   =       +nan       +nan       +nan       +nan
+  [camreal] M[3]   =       -nan       -nan       -nan       -nan
+  [comp] present=706 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [comp] present=706 idx=66 nv=3 pt=5 stride=24 tex=26 p_off=0 p_type=3 t_off=16 t_type=1 depth=0x11 blend=0x0
+  [comp]   raw v0: bf80199a(-1.00078) 3f802d83(1.00139) 00000000(0) 3f800000(1) 00000000(0) 00000000(0)
+  [comp]   raw v1: 403ff333(2.99922) 3f802d83(1.00139) 00000000(0) 3f800000(1) 40000000(2) 00000000(0)
+  [comp]   raw v2: bf80199a(-1.00078) c03fe93f(-2.99861) 00000000(0) 3f800000(1) 00000000(0) 40000000(2)
+  [comp]   v0 clip=(-1.0008 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 0.0000)
+  [comp]   v1 clip=(2.9992 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(2.0000 0.0000)
+  [comp]   v2 clip=(-1.0008 -2.9986 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 2.0000)
+[fovfix] present=707 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [scnlvl] present=707 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [camreal] CAMZFAR=4000.0 fov=1.0472 zn=0.2500 (rv zf era 4000.0000)
+  [camreal] present=707 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=0
+  [camreal] at rv=0x105ad690 vt=0x7035c304 mode[+18]=0x00000000 fov[+24]=1.0472 zn[+28]=0.25000 zf[+2c]=4000.00000 +30=0.5625 +34=1.0000 +38=1.0000
+  [camreal]        basis +3c=(nan nan nan) +4c=(nan nan nan) +5c=(nan nan nan) +6c=(0.0000 0.0000 0.0000)
+  [camreal]        flags[+420]=00000002 [+424]=0000000e
+  [camreal] view[0] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[1] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[2] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[3] =       -nan       -nan       -nan   +1.00000
+  [camreal] proj[0] =    0.97428    0.00000    0.00000    0.00000
+  [camreal] proj[1] =    0.00000    1.73205    0.00000    0.00000
+  [camreal] proj[2] =    0.00000    0.00000    1.00006    1.00000
+  [camreal] proj[3] =    0.00000    0.00000   -0.25002    0.00000
+  [camreal] M[0]   =       +nan       +nan       +nan       +nan
+  [camreal] M[1]   =       +nan       +nan       +nan       +nan
+  [camreal] M[2]   =       +nan       +nan       +nan       +nan
+  [camreal] M[3]   =       -nan       -nan       -nan       -nan
+  [comp] present=707 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [comp] present=707 idx=66 nv=3 pt=5 stride=24 tex=26 p_off=0 p_type=3 t_off=16 t_type=1 depth=0x11 blend=0x0
+  [comp]   raw v0: bf80199a(-1.00078) 3f802d83(1.00139) 00000000(0) 3f800000(1) 00000000(0) 00000000(0)
+  [comp]   raw v1: 403ff333(2.99922) 3f802d83(1.00139) 00000000(0) 3f800000(1) 40000000(2) 00000000(0)
+  [comp]   raw v2: bf80199a(-1.00078) c03fe93f(-2.99861) 00000000(0) 3f800000(1) 00000000(0) 40000000(2)
+  [comp]   v0 clip=(-1.0008 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 0.0000)
+  [comp]   v1 clip=(2.9992 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(2.0000 0.0000)
+  [comp]   v2 clip=(-1.0008 -2.9986 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 2.0000)
+[fovfix] present=708 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [scnlvl] present=708 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [camreal] CAMZFAR=4000.0 fov=1.0472 zn=0.2500 (rv zf era 4000.0000)
+  [camreal] present=708 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=0
+  [camreal] at rv=0x105ad690 vt=0x7035c304 mode[+18]=0x00000000 fov[+24]=1.0472 zn[+28]=0.25000 zf[+2c]=4000.00000 +30=0.5625 +34=1.0000 +38=1.0000
+  [camreal]        basis +3c=(nan nan nan) +4c=(nan nan nan) +5c=(nan nan nan) +6c=(0.0000 0.0000 0.0000)
+  [camreal]        flags[+420]=00000002 [+424]=0000000e
+  [camreal] view[0] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[1] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[2] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[3] =       -nan       -nan       -nan   +1.00000
+  [camreal] proj[0] =    0.97428    0.00000    0.00000    0.00000
+  [camreal] proj[1] =    0.00000    1.73205    0.00000    0.00000
+  [camreal] proj[2] =    0.00000    0.00000    1.00006    1.00000
+  [camreal] proj[3] =    0.00000    0.00000   -0.25002    0.00000
+  [camreal] M[0]   =       +nan       +nan       +nan       +nan
+  [camreal] M[1]   =       +nan       +nan       +nan       +nan
+  [camreal] M[2]   =       +nan       +nan       +nan       +nan
+  [camreal] M[3]   =       -nan       -nan       -nan       -nan
+  [comp] present=708 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [comp] present=708 idx=66 nv=3 pt=5 stride=24 tex=26 p_off=0 p_type=3 t_off=16 t_type=1 depth=0x11 blend=0x0
+  [comp]   raw v0: bf80199a(-1.00078) 3f802d83(1.00139) 00000000(0) 3f800000(1) 00000000(0) 00000000(0)
+  [comp]   raw v1: 403ff333(2.99922) 3f802d83(1.00139) 00000000(0) 3f800000(1) 40000000(2) 00000000(0)
+  [comp]   raw v2: bf80199a(-1.00078) c03fe93f(-2.99861) 00000000(0) 3f800000(1) 00000000(0) 40000000(2)
+  [comp]   v0 clip=(-1.0008 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 0.0000)
+  [comp]   v1 clip=(2.9992 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(2.0000 0.0000)
+  [comp]   v2 clip=(-1.0008 -2.9986 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 2.0000)
+[fovfix] present=709 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [scnlvl] present=709 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [camreal] CAMZFAR=4000.0 fov=1.0472 zn=0.2500 (rv zf era 4000.0000)
+  [camreal] present=709 CAMV2 rv=0x105ad690 view@0x105ad70c proj@0x105ad7cc ok=0
+  [camreal] at rv=0x105ad690 vt=0x7035c304 mode[+18]=0x00000000 fov[+24]=1.0472 zn[+28]=0.25000 zf[+2c]=4000.00000 +30=0.5625 +34=1.0000 +38=1.0000
+  [camreal]        basis +3c=(nan nan nan) +4c=(nan nan nan) +5c=(nan nan nan) +6c=(0.0000 0.0000 0.0000)
+  [camreal]        flags[+420]=00000002 [+424]=0000000e
+  [camreal] view[0] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[1] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[2] =       +nan       +nan       +nan   +0.00000
+  [camreal] view[3] =       -nan       -nan       -nan   +1.00000
+  [camreal] proj[0] =    0.97428    0.00000    0.00000    0.00000
+  [camreal] proj[1] =    0.00000    1.73205    0.00000    0.00000
+  [camreal] proj[2] =    0.00000    0.00000    1.00006    1.00000
+  [camreal] proj[3] =    0.00000    0.00000   -0.25002    0.00000
+  [camreal] M[0]   =       +nan       +nan       +nan       +nan
+  [camreal] M[1]   =       +nan       +nan       +nan       +nan
+  [camreal] M[2]   =       +nan       +nan       +nan       +nan
+  [camreal] M[3]   =       -nan       -nan       -nan       -nan
+  [comp] present=709 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [comp] present=709 idx=66 nv=3 pt=5 stride=24 tex=26 p_off=0 p_type=3 t_off=16 t_type=1 depth=0x11 blend=0x0
+  [comp]   raw v0: bf80199a(-1.00078) 3f802d83(1.00139) 00000000(0) 3f800000(1) 00000000(0) 00000000(0)
+  [comp]   raw v1: 403ff333(2.99922) 3f802d83(1.00139) 00000000(0) 3f800000(1) 40000000(2) 00000000(0)
+  [comp]   raw v2: bf80199a(-1.00078) c03fe93f(-2.99861) 00000000(0) 3f800000(1) 00000000(0) 40000000(2)
+  [comp]   v0 clip=(-1.0008 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 0.0000)
+  [comp]   v1 clip=(2.9992 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(2.0000 0.0000)
+  [comp]   v2 clip=(-1.0008 -2.9986 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 2.0000)
+[fovfix] present=710 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [scnlvl] present=710 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=710 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [comp] present=710 idx=66 nv=3 pt=5 stride=24 tex=26 p_off=0 p_type=3 t_off=16 t_type=1 depth=0x11 blend=0x0
+  [comp]   raw v0: bf80199a(-1.00078) 3f802d83(1.00139) 00000000(0) 3f800000(1) 00000000(0) 00000000(0)
+  [comp]   raw v1: 403ff333(2.99922) 3f802d83(1.00139) 00000000(0) 3f800000(1) 40000000(2) 00000000(0)
+  [comp]   raw v2: bf80199a(-1.00078) c03fe93f(-2.99861) 00000000(0) 3f800000(1) 00000000(0) 40000000(2)
+  [comp]   v0 clip=(-1.0008 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 0.0000)
+  [comp]   v1 clip=(2.9992 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(2.0000 0.0000)
+  [comp]   v2 clip=(-1.0008 -2.9986 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 2.0000)
+[fovfix] present=711 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [scnlvl] present=711 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=711 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [comp] present=711 idx=66 nv=3 pt=5 stride=24 tex=26 p_off=0 p_type=3 t_off=16 t_type=1 depth=0x11 blend=0x0
+  [comp]   raw v0: bf80199a(-1.00078) 3f802d83(1.00139) 00000000(0) 3f800000(1) 00000000(0) 00000000(0)
+  [comp]   raw v1: 403ff333(2.99922) 3f802d83(1.00139) 00000000(0) 3f800000(1) 40000000(2) 00000000(0)
+  [comp]   raw v2: bf80199a(-1.00078) c03fe93f(-2.99861) 00000000(0) 3f800000(1) 00000000(0) 40000000(2)
+  [comp]   v0 clip=(-1.0008 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 0.0000)
+  [comp]   v1 clip=(2.9992 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(2.0000 0.0000)
+  [comp]   v2 clip=(-1.0008 -2.9986 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 2.0000)
+[fovfix] present=712 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [scnlvl] present=712 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=712 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [comp] present=712 idx=66 nv=3 pt=5 stride=24 tex=26 p_off=0 p_type=3 t_off=16 t_type=1 depth=0x11 blend=0x0
+  [comp]   raw v0: bf80199a(-1.00078) 3f802d83(1.00139) 00000000(0) 3f800000(1) 00000000(0) 00000000(0)
+  [comp]   raw v1: 403ff333(2.99922) 3f802d83(1.00139) 00000000(0) 3f800000(1) 40000000(2) 00000000(0)
+  [comp]   raw v2: bf80199a(-1.00078) c03fe93f(-2.99861) 00000000(0) 3f800000(1) 00000000(0) 40000000(2)
+  [comp]   v0 clip=(-1.0008 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 0.0000)
+  [comp]   v1 clip=(2.9992 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(2.0000 0.0000)
+  [comp]   v2 clip=(-1.0008 -2.9986 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 2.0000)
+[fovfix] present=713 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [scnlvl] present=713 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=713 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [comp] present=713 idx=66 nv=3 pt=5 stride=24 tex=26 p_off=0 p_type=3 t_off=16 t_type=1 depth=0x11 blend=0x0
+  [comp]   raw v0: bf80199a(-1.00078) 3f802d83(1.00139) 00000000(0) 3f800000(1) 00000000(0) 00000000(0)
+  [comp]   raw v1: 403ff333(2.99922) 3f802d83(1.00139) 00000000(0) 3f800000(1) 40000000(2) 00000000(0)
+  [comp]   raw v2: bf80199a(-1.00078) c03fe93f(-2.99861) 00000000(0) 3f800000(1) 00000000(0) 40000000(2)
+  [comp]   v0 clip=(-1.0008 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 0.0000)
+  [comp]   v1 clip=(2.9992 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(2.0000 0.0000)
+  [comp]   v2 clip=(-1.0008 -2.9986 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 2.0000)
+[fovfix] present=714 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [scnlvl] present=714 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=714 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [comp] present=714 idx=66 nv=3 pt=5 stride=24 tex=26 p_off=0 p_type=3 t_off=16 t_type=1 depth=0x11 blend=0x0
+  [comp]   raw v0: bf80199a(-1.00078) 3f802d83(1.00139) 00000000(0) 3f800000(1) 00000000(0) 00000000(0)
+  [comp]   raw v1: 403ff333(2.99922) 3f802d83(1.00139) 00000000(0) 3f800000(1) 40000000(2) 00000000(0)
+  [comp]   raw v2: bf80199a(-1.00078) c03fe93f(-2.99861) 00000000(0) 3f800000(1) 00000000(0) 40000000(2)
+  [comp]   v0 clip=(-1.0008 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 0.0000)
+  [comp]   v1 clip=(2.9992 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(2.0000 0.0000)
+  [comp]   v2 clip=(-1.0008 -2.9986 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 2.0000)
+[fovfix] present=715 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [scnlvl] present=715 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=715 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [comp] present=715 idx=66 nv=3 pt=5 stride=24 tex=26 p_off=0 p_type=3 t_off=16 t_type=1 depth=0x11 blend=0x0
+  [comp]   raw v0: bf80199a(-1.00078) 3f802d83(1.00139) 00000000(0) 3f800000(1) 00000000(0) 00000000(0)
+  [comp]   raw v1: 403ff333(2.99922) 3f802d83(1.00139) 00000000(0) 3f800000(1) 40000000(2) 00000000(0)
+  [comp]   raw v2: bf80199a(-1.00078) c03fe93f(-2.99861) 00000000(0) 3f800000(1) 00000000(0) 40000000(2)
+  [comp]   v0 clip=(-1.0008 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 0.0000)
+  [comp]   v1 clip=(2.9992 1.0014 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(2.0000 0.0000)
+  [comp]   v2 clip=(-1.0008 -2.9986 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.0000 2.0000)
+[fovfix] present=716 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [scnlvl] present=716 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=716 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+[fovfix] present=717 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [scnlvl] present=717 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=717 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+[fovfix] present=718 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [scnlvl] present=718 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=718 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+[fovfix] present=719 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [scnlvl] present=719 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=719 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [census] present 720: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=1180/3384768 comp=16
+[fovfix] present=720 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [scnlvl] present=720 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=720 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+[fovfix] present=721 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [scnlvl] present=721 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=721 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+[fovfix] present=722 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [scnlvl] present=722 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=722 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+[fovfix] present=723 rv=105ad690 fov era 1.40129846e-45 (bits 00000001) zf era 18 -> fov=1.04720 rad zf=4000.0 zn=0.250; +429=1
+  [scnlvl] present=723 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=723 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=724 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=724 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=725 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=725 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=726 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=726 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=727 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=727 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=728 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=728 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=729 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=729 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=730 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=730 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=731 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=731 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=732 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=732 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=733 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=733 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=734 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=734 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=735 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=735 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=736 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=736 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=737 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=737 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=738 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=738 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=739 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=739 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [census] present 740: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=2480/7346928 comp=36
+[gl] present 740: 66 draws, 66037 tris, PNG written (1280x720)
+[gl] frame #740: 1280x720 sampled=57600 distinct=21 nonuniform_px=231/57600 (0.4%) mean=(0.3,0.4,0.3) bbox=[532,20..744,108]
+  [scnlvl] present=740 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=740 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=741 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=741 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=742 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=742 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=743 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=743 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=744 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=744 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=745 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=745 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=746 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=746 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=747 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=747 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=748 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=748 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=749 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=749 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [census] present 750: 2 offscreen target(s) written this frame: id26=32d/32768t id27=33d/33268t
+  [rtdump] present 750: 2 offscreen target(s) written
+[gl] frame rt26@750(32d,32768t): 1280x720 sampled=57600 distinct=24 nonuniform_px=232/57600 (0.4%) mean=(0.3,0.4,0.3) bbox=[532,20..736,108]
+[gl] frame rt27@750(33d,33268t): 1280x720 sampled=57600 distinct=2198 nonuniform_px=57509/57600 (99.8%) mean=(98.2,106.2,95.4) bbox=[0,0..1276,716]
+[gl] frame BACKBUF@750: 1280x720 sampled=57600 distinct=21 nonuniform_px=231/57600 (0.4%) mean=(0.3,0.4,0.3) bbox=[532,20..744,108]
+[gl] present 750: 66 draws, 66037 tris, PNG written (1280x720)
+[gl] frame #750: 1280x720 sampled=57600 distinct=21 nonuniform_px=231/57600 (0.4%) mean=(0.3,0.4,0.3) bbox=[532,20..744,108]
+  [drawlog] SetRenderTarget idx=0 surf=0x30009b20 tid=27 type=2 1280x720 rt=0 eip=0x70049580
+  [drawlog] Clear count=0 flags=0x7 color=0x00000000 rt=27 zid=1 1280x720 eip=0x7001e3af
+  [drawlog] SetRenderTarget idx=0 surf=0x30007780 tid=26 type=2 1280x720 rt=27 eip=0x70049580
+  [drawlog] Clear count=0 flags=0x1 color=0x00000000 rt=26 zid=1 1280x720 eip=0x7001e3af
+  [scnlvl] present=750 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [scnbb] present=750 draw#0 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(128 138.42 128) scn=1
+  [decl] 0x30016a70 stride=24 vs=1 prog=yes ninstr=0 nel=0 p_off=0 p_type=4 t_off=16 t_type=1
+  [drawlog] #1 rt=26 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [tri] present=750 draw#1 rt=26 scn=1 pt=4 nv=4095 stride=24 nt=1365 zero=0 sub1px=1 gt1px=1364 behindv=0 sum_px=13509.9 ndc=[-0.175..0.231]x[-0.980..-0.679]
+  [scnbb] present=750 draw#1 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(128 162.45 128) scn=1
+  [drawlog] #2 rt=26 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#2 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(128 162.45 256) scn=1
+  [drawlog] #3 rt=26 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#3 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(128 162.45 256) scn=1
+  [drawlog] #4 rt=26 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#4 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(256 189.25 256) scn=1
+  [drawlog] #5 rt=26 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#5 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(256 189.25 256) scn=1
+  [drawlog] #6 rt=26 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#6 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(256 194.89 256) scn=1
+  [drawlog] #7 rt=26 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#7 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(256 194.89 256) scn=1
+  [drawlog] #8 rt=26 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#8 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(256 194.89 384) scn=1
+  [drawlog] #9 rt=26 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#9 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(256 194.89 384) scn=1
+  [drawlog] #10 rt=26 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#10 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(256 194.89 512) scn=1
+  [drawlog] #11 rt=26 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#11 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(256 194.89 512) scn=1
+  [drawlog] #12 rt=26 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#12 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(256 194.89 512) scn=1
+  [drawlog] #13 rt=26 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#13 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(256 194.89 512) scn=1
+  [drawlog] #14 rt=26 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#14 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(256 194.89 512) scn=1
+  [drawlog] #15 rt=26 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#15 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(256 202.32 512) scn=1
+  [drawlog] #16 rt=26 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#16 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(384 208.57 512) scn=1
+  [drawlog] #17 rt=26 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#17 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(384 210.58 512) scn=1
+  [drawlog] #18 rt=26 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#18 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(384 210.58 512) scn=1
+  [drawlog] #19 rt=26 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#19 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(384 210.58 512) scn=1
+  [drawlog] #20 rt=26 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#20 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 211.94 512) scn=1
+  [drawlog] #21 rt=26 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#21 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 211.94 512) scn=1
+  [drawlog] #22 rt=26 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#22 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 211.94 512) scn=1
+  [drawlog] #23 rt=26 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#23 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 211.94 512) scn=1
+  [drawlog] #24 rt=26 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#24 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 216.04 512) scn=1
+  [drawlog] #25 rt=26 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#25 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 216.04 512) scn=1
+  [drawlog] #26 rt=26 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#26 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 216.04 512) scn=1
+  [drawlog] #27 rt=26 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#27 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.02 512) scn=1
+  [drawlog] #28 rt=26 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#28 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.02 512) scn=1
+  [drawlog] #29 rt=26 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#29 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.02 512) scn=1
+  [drawlog] #30 rt=26 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#30 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #31 rt=26 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#31 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #32 rt=26 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [drawlog] SetRenderTarget idx=0 surf=0x30009b20 tid=27 type=2 1280x720 rt=26 eip=0x70049580
+  [scnbb] present=750 draw#32 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #33 rt=27 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#33 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #34 rt=27 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#34 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #35 rt=27 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#35 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #36 rt=27 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#36 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #37 rt=27 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#37 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #38 rt=27 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#38 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #39 rt=27 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#39 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #40 rt=27 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#40 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #41 rt=27 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#41 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #42 rt=27 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#42 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #43 rt=27 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#43 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #44 rt=27 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#44 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #45 rt=27 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#45 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #46 rt=27 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#46 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #47 rt=27 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#47 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #48 rt=27 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#48 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #49 rt=27 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#49 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #50 rt=27 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#50 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #51 rt=27 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#51 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #52 rt=27 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#52 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #53 rt=27 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#53 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #54 rt=27 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#54 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #55 rt=27 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#55 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #56 rt=27 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#56 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #57 rt=27 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#57 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #58 rt=27 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#58 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #59 rt=27 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#59 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #60 rt=27 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#60 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #61 rt=27 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#61 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #62 rt=27 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#62 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #63 rt=27 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#63 decl=0x30016a70 n=1 mn=(0 113.93 0) mx=(512 217.04 512) scn=1
+  [drawlog] #64 rt=27 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x30016a70 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [scnbb] present=750 draw#64 decl=0x300029c0 n=1 mn=(-780.59 -960.28 -779) mx=(774.33 795.66 779) scn=1
+  [drawlog] #65 rt=27 tex=0 pt=4 nv=1500 tris=500 stride=32 vs=1 decl=0x300029c0 nel=0 fvf=0x00000000 eip=0x7001e3e9
+  [tri] present=750 draw#65 rt=27 scn=1 pt=4 nv=1500 stride=32 nt=500 zero=0 sub1px=0 gt1px=15 behindv=2864 sum_px=11299665.8 ndc=[-4.886..3.349]x[-5.152..9.295]
+  [drawlog] Clear count=0 flags=0x2 color=0x00000000 rt=27 zid=1 1280x720 eip=0x7001e3af
+  [drawlog] SetRenderTarget idx=0 surf=0x30003ea0 tid=0 type=1 1280x720 rt=27 eip=0x70049580
+  [comp] present=750 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [drawlog] #66 rt=0 tex=26 pt=5 nv=3 tris=1 stride=24 vs=1 decl=0x30003c60 nel=0 fvf=0x00000000 eip=0x7001e428
+  [tri] present=750 draw#66 rt=0 scn=0 pt=5 nv=3 stride=24 nt=1 zero=0 sub1px=0 gt1px=1 behindv=0 sum_px=1843200.1 ndc=[-1.001..2.999]x[-2.999..1.001]
+  [scnlvl] present=751 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=751 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=752 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=752 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=753 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=753 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=754 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=754 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=755 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=755 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=756 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=756 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=757 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=757 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=758 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=758 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [scnlvl] present=759 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=759 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [census] present 760: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=3780/11309088 comp=56
+[gl] present 760: 66 draws, 66037 tris, PNG written (1280x720)
+[gl] frame #760: 1280x720 sampled=57600 distinct=21 nonuniform_px=231/57600 (0.4%) mean=(0.3,0.4,0.3) bbox=[532,20..744,108]
+  [scnlvl] present=760 camera = level union (background excluded) mn=(0 113.9 0) mx=(512 217 512)
+  [comp] present=760 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [comp] present=760 composite source: rt26 (last_scn_rt=rt27 is the background target) COMPBG
+  [comp] present=760 idx=71 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=761 camera = level union (background excluded) mn=(-23.27 -23.27 -5.166e-15) mx=(512 217 512)
+  [camreal] present=761 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=761 idx=1552 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=762 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=762 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=762 idx=1511 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=763 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=763 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=763 idx=2405 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=764 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=764 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=764 idx=3299 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=765 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=765 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=765 idx=4193 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=766 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=766 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=766 idx=5087 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=767 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=767 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=767 idx=5981 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=768 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=768 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[faulttotal] 1000 host faults ate agora, 23 rip(s) distintos: 0x61ea37083915 x1 0x61ea1b06b594 x1 0x61ea31feb585 x1 0x61ea2a5ef399 x1
+  [comp] present=768 idx=6875 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=769 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=769 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=769 idx=7769 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=770 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=770 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=770 idx=8663 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=771 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=771 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=771 idx=9557 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=772 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=772 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[faultsum] rip=0x61ea2d779b4c bateu o teto de 1200 linhas: guest eip=0x70124b25 esp=0x05fee8d0 ebp=0x05fee998 | addrs 0x126b93ac0080..0x126b9408a020 | este rip fica em silencio, o fault segue servido
+[faultsum] host backtrace:
+  [comp] present=772 idx=10451 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=773 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=773 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=773 idx=11345 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=774 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=774 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=774 idx=12239 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=775 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=775 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[faulttotal] 2000 host faults ate agora, 23 rip(s) distintos: 0x61ea37083915 x1 0x61ea1b06b594 x1 0x61ea31feb585 x1 0x61ea2a5ef399 x1
+  [comp] present=775 idx=13133 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=776 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=776 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=776 idx=14027 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=777 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=777 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=777 idx=14921 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=778 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=778 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=778 idx=15815 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=779 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=779 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=779 idx=16709 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [census] present 780: draws=16710 shader=0 ff=16710 ui=0 lines=0 rt=16708 tris=570587 | vsc=0 mat=0 | fx mat=8 vec=4 | xform V=0 P=0 W=0 | scene=5655/17446230 comp=96
+  [scnlvl] present=780 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=780 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=780 idx=17603 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=781 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=781 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[faulttotal] 3000 host faults ate agora, 23 rip(s) distintos: 0x61ea37083915 x1 0x61ea1b06b594 x1 0x61ea31feb585 x1 0x61ea2a5ef399 x1
+  [comp] present=781 idx=18497 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=782 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=782 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=782 idx=19391 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=783 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=783 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=783 idx=20285 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=784 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=784 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=784 idx=21179 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=785 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=785 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=785 idx=22073 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=786 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=786 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=786 idx=22967 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=787 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=787 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=787 idx=23861 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=788 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=788 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[faulttotal] 4000 host faults ate agora, 24 rip(s) distintos: 0x61ea37083915 x1 0x61ea1b06b594 x1 0x61ea31feb585 x1 0x61ea2a5ef399 x1
+  [comp] present=788 idx=24755 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=789 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=789 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=789 idx=25649 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=790 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=790 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=790 idx=26543 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=791 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=791 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=791 idx=27437 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=792 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=792 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=792 idx=28331 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=793 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=793 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=793 idx=29225 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=794 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=794 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=794 idx=30119 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=795 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=795 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[faulttotal] 5000 host faults ate agora, 24 rip(s) distintos: 0x61ea37083915 x1 0x61ea1b06b594 x1 0x61ea31feb585 x1 0x61ea2a5ef399 x1
+  [comp] present=795 idx=31013 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=796 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=796 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=796 idx=31907 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=797 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=797 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=797 idx=32801 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=798 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=798 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=798 idx=33695 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=799 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=799 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=799 idx=34589 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [census] present 800: draws=34590 shader=0 ff=34590 ui=0 lines=0 rt=34588 tris=769907 | vsc=0 mat=0 | fx mat=8 vec=4 | xform V=0 P=0 W=0 | scene=7555/23681670 comp=136
+  [scnlvl] present=800 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=800 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=800 idx=35483 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=801 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=801 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[faulttotal] 6000 host faults ate agora, 24 rip(s) distintos: 0x61ea37083915 x1 0x61ea1b06b594 x1 0x61ea31feb585 x1 0x61ea2a5ef399 x1
+  [comp] present=801 idx=36377 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=802 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=802 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=802 idx=37271 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=803 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=803 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=803 idx=38165 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=804 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=804 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=804 idx=39059 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=805 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=805 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=805 idx=39953 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=806 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=806 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=806 idx=40847 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=807 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=807 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=807 idx=41741 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=808 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=808 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[faulttotal] 7000 host faults ate agora, 24 rip(s) distintos: 0x61ea37083915 x1 0x61ea1b06b594 x1 0x61ea31feb585 x1 0x61ea2a5ef399 x1
+  [comp] present=808 idx=42635 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=809 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=809 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=809 idx=43529 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=810 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=810 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=810 idx=44423 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=811 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=811 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=811 idx=45317 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=812 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=812 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=812 idx=46211 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=813 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=813 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=813 idx=47105 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=814 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=814 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=814 idx=47999 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=815 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=815 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[faulttotal] 8000 host faults ate agora, 24 rip(s) distintos: 0x61ea37083915 x1 0x61ea1b06b594 x1 0x61ea31feb585 x1 0x61ea2a5ef399 x1
+  [comp] present=815 idx=48893 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=816 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=816 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=816 idx=49787 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=817 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=817 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=817 idx=50681 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=818 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=818 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=818 idx=51575 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=819 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=819 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=819 idx=52469 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [census] present 820: draws=52470 shader=0 ff=52470 ui=0 lines=0 rt=52468 tris=969227 | vsc=0 mat=0 | fx mat=8 vec=4 | xform V=0 P=0 W=0 | scene=9455/29917110 comp=176
+  [scnlvl] present=820 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=820 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=820 idx=53363 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=821 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=821 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[faulttotal] 9000 host faults ate agora, 24 rip(s) distintos: 0x61ea37083915 x1 0x61ea1b06b594 x1 0x61ea31feb585 x1 0x61ea2a5ef399 x1
+  [comp] present=821 idx=54257 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=822 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=822 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=822 idx=55151 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=823 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=823 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=823 idx=56045 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=824 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=824 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=824 idx=56939 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=825 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=825 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=825 idx=57833 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=826 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=826 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=826 idx=58727 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=827 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=827 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=827 idx=59621 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=828 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=828 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[faulttotal] 10000 host faults ate agora, 24 rip(s) distintos: 0x61ea37083915 x1 0x61ea1b06b594 x1 0x61ea31feb585 x1 0x61ea2a5ef399 x1
+  [comp] present=828 idx=60515 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=829 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=829 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=829 idx=61409 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=830 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=830 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=830 idx=62303 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=831 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=831 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=831 idx=63197 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=832 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=832 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=832 idx=64091 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=833 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=833 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=833 idx=64985 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=834 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=834 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=834 idx=65879 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=835 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=835 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[faulttotal] 11000 host faults ate agora, 24 rip(s) distintos: 0x61ea37083915 x1 0x61ea1b06b594 x1 0x61ea31feb585 x1 0x61ea2a5ef399 x1
+  [comp] present=835 idx=66773 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=836 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=836 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=836 idx=67667 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=837 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=837 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=837 idx=68561 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=838 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=838 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=838 idx=69455 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=839 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=839 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=839 idx=70349 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [census] present 840: draws=70350 shader=0 ff=70350 ui=0 lines=0 rt=70348 tris=1168547 | vsc=0 mat=0 | fx mat=8 vec=4 | xform V=0 P=0 W=0 | scene=11355/36152550 comp=216
+  [scnlvl] present=840 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=840 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=840 idx=71243 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=841 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=841 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[faulttotal] 12000 host faults ate agora, 24 rip(s) distintos: 0x61ea37083915 x1 0x61ea1b06b594 x1 0x61ea31feb585 x1 0x61ea2a5ef399 x1
+  [comp] present=841 idx=72137 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=842 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=842 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=842 idx=73031 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=843 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=843 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=843 idx=73925 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=844 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=844 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=844 idx=74819 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=845 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=845 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=845 idx=75713 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=846 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=846 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[faultsum] rip=0x61ea31fe1075 bateu o teto de 1200 linhas: guest eip=0x70124af1 esp=0x05fee8ac ebp=0x05fee8b4 | addrs 0x126b93ac3014..0x126b96bfb014 | este rip fica em silencio, o fault segue servido
+[faultsum] host backtrace:
+[faultsum] rip=0x61ea31fe129d bateu o teto de 1200 linhas: guest eip=0x70057080 esp=0x05fee8ac ebp=0x05fee8b4 | addrs 0x126b93ac4000..0x126b96bfc000 | este rip fica em silencio, o fault segue servido
+[faultsum] host backtrace:
+  [comp] present=846 idx=76607 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=847 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=847 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=847 idx=77501 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=848 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=848 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[faulttotal] 13000 host faults ate agora, 24 rip(s) distintos: 0x61ea37083915 x1 0x61ea1b06b594 x1 0x61ea31feb585 x1 0x61ea2a5ef399 x1
+  [comp] present=848 idx=78395 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=849 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=849 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=849 idx=79289 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=850 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=850 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=850 idx=80183 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=851 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=851 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=851 idx=81077 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=852 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=852 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=852 idx=81971 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=853 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=853 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=853 idx=82865 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=854 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=854 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=854 idx=83759 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=855 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=855 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[faulttotal] 14000 host faults ate agora, 24 rip(s) distintos: 0x61ea37083915 x1 0x61ea1b06b594 x1 0x61ea31feb585 x1 0x61ea2a5ef399 x1
+  [comp] present=855 idx=84653 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=856 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=856 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=856 idx=85547 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=857 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=857 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=857 idx=86441 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=858 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=858 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=858 idx=87335 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=859 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=859 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=859 idx=88229 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [census] present 860: draws=88230 shader=0 ff=88230 ui=0 lines=0 rt=88228 tris=1367867 | vsc=0 mat=0 | fx mat=8 vec=4 | xform V=0 P=0 W=0 | scene=13255/42387990 comp=256
+  [scnlvl] present=860 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=860 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=860 idx=89123 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=861 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=861 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[faulttotal] 15000 host faults ate agora, 24 rip(s) distintos: 0x61ea37083915 x1 0x61ea1b06b594 x1 0x61ea31feb585 x1 0x61ea2a5ef399 x1
+  [comp] present=861 idx=90017 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=862 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=862 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=862 idx=90911 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=863 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=863 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=863 idx=91805 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=864 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=864 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=864 idx=92699 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=865 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=865 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=865 idx=93593 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=866 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=866 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=866 idx=94487 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=867 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=867 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=867 idx=95381 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=868 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=868 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[faulttotal] 16000 host faults ate agora, 24 rip(s) distintos: 0x61ea37083915 x1 0x61ea1b06b594 x1 0x61ea31feb585 x1 0x61ea2a5ef399 x1
+  [comp] present=868 idx=96275 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=869 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=869 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=869 idx=97169 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=870 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=870 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=870 idx=98063 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=871 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=871 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=871 idx=98957 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=872 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=872 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=872 idx=99851 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=873 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=873 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=873 idx=100745 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=874 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=874 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[faulttotal] 17000 host faults ate agora, 24 rip(s) distintos: 0x61ea37083915 x1 0x61ea1b06b594 x1 0x61ea31feb585 x1 0x61ea2a5ef399 x1
+  [comp] present=874 idx=101639 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=875 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=875 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=875 idx=102533 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=876 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=876 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=876 idx=103427 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=877 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=877 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=877 idx=104321 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=878 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=878 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=878 idx=105215 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=879 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=879 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=879 idx=106109 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [census] present 880: draws=106110 shader=0 ff=106110 ui=0 lines=0 rt=106108 tris=1567187 | vsc=0 mat=0 | fx mat=8 vec=4 | xform V=0 P=0 W=0 | scene=15155/48623430 comp=296
+  [scnlvl] present=880 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=880 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+  [comp] present=880 idx=107003 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [scnlvl] present=881 camera = level union (background excluded) mn=(0 0 0) mx=(512 217 512)
+  [camreal] present=881 first draw decl=0x30016a70 bbox mn=(0 113.9 0) mx=(128 138.4 128)
+[faulttotal] 18000 host faults ate agora, 24 rip(s) distintos: 0x61ea37083915 x1 0x61ea1b06b594 x1 0x61ea31feb585 x1 0x61ea2a5ef399 x1

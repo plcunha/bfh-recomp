@@ -1,0 +1,55 @@
+card t_e04b4821 — mudancas em com.c (bfh-runtime/com.c), todas medidas
+=========================================================================
+
+O binario desta rodada e' /tmp/bfh-e8, construido assim (nada mais muda):
+
+  cd /root/bfh-work/bfh-runtime
+  RT=/tmp/bfhrt_d5f6 OBJ=/tmp/bfhobj4 RDXOBJ=/tmp/rdxobj_g2 \
+  DPOBJ=/tmp/dpobj_dpjt OUT=/tmp/bfh-e8 ./build_f3d.sh
+
+(1) camshade_on(): a cor do passe SEM MATERIAL passa a ser a rampa de elevacao
+    por default (CAMSHADE=0 volta ao sh de profundidade; CAMSHADE=2 usa a
+    normal empacotada do stream).
+    MOTIVO MEDIDO: `sh = 1.20 - 0.85*zc` com zf=4000/zn=0.25 varia 0.0007 em
+    zc sobre todo o nivel (z 300..1500) = MENOS de 1 LSB em 8 bits -> terreno,
+    encostas e ceu TODOS (73,77,85). E1: rt26/rt27/frame com 2 cores exatas,
+    md5 472e83f07213d260a69a43088e88e4ad.
+
+(2) A rampa de elevacao usa a uniao do NIVEL (g_scn_lmn/lmx, sem a declaracao
+    de fundo) em vez de g_cam_mn/mx (que inclui o ceu, raio ~900).
+    MOTIVO MEDIDO: E3 (so' o item 1) -> o mapa inteiro caia em ~12 % da rampa,
+    quadro = degrade liso de 4.355 cores.
+
+(3) `dn = 2*z_clip - w` era clampado ANTES da divisao por w:
+        float dn = 2.f*o4[2] - o4[3];  if (dn > 1) dn = 1;  out->z = dn;
+    dn escala com w (ceu: w ~ 2000 -> dn ~ 2000) -> para TODO vertice com
+    w > 1 o z saia 1 e o NDC z = 1/w ~ 0 = plano NEAR: o passe pintava em
+    ORDEM DE SUBMISSAO.
+    Agora: out->z = clampar((2*o4[2]-w)/w) * w  (NDC z correto, w preservado).
+    MOTIVO MEDIDO: E5 -> rt27 94,4 % de ceu (mean 55,4/73,1/95,0), o mapa do
+    rt26 (10,4 % de ink, 533 cores) NAO aparece no frame; e no 840 o mesmo
+    passe com depth correto muda o frame (E7 mean 126,0/131,2/131,9).
+
+(4) O CONTAINER de fundo (o draw que contem todos os outros e e' o ultimo 3D)
+    volta a ir para o plano FAR mesmo com CAMREAL=1 (antes: `int pv = camreal
+    ? 0 : scn_persp_on()` desligava o teste inteiro, e com isso o hemisferio
+    PROXIMO do ceu, d ~ 207 -> z 0,9975, ganhava do terreno, d >= 250 ->
+    z 0,9985, no teste de profundidade).
+    Com CAMREAL a MATRIZ continua sendo a do jogo (scn_fit_persp so' roda no
+    ramo !camreal); o que muda e' so' o z do backdrop, que e' o que o D3D faz
+    com ceu (z = far de proposito).
+
+(5) O composite do jogo passa a ser reconhecido tambem quando o convidado LIGA
+    a textura (antes o gate exigia !g_cur_tex, e por isso o COMPBG nunca
+    disparava: `grep -c '[comp]'` = 0 em todos os logs).
+    A escolha do alvo agora e' MEDIDA (scn_ink_note/scn_ink_best): soma da area
+    NDC que cada target cobriu com draws de cena, ignorando draws com area
+    >= 1.5 telas (o backdrop). Se o alvo que o convidado amostra cobriu menos
+    da metade do que outro target cobriu com o nivel, o composite le o outro.
+    COMPINK=0 desliga (A/B); COMPSRC=<rt> continua overriding manual.
+    MOTIVO MEDIDO: no present 840 o composite chega com tex=27 (sliver 0.08 +
+    backdrop 4.0 telas) e o mapa esta no rt26 (95.982 px).
+
+Nenhuma matriz de camera e' injetada e nenhum draw e' sintetizado: as 4
+primeiras mudam COMO o fallback do HLE mapeia z/cor e qual target o composite
+do proprio jogo le; o draw do terreno continua sendo o do jogo.
