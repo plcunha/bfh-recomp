@@ -210,6 +210,21 @@ heightfield. Os dois passes do terreno vão para `rt=26` **e** `rt=27` com a
 **mesma** decl `0x300168f0` (102 draws em rt26, 98 em rt27, 65 no frame), e o
 composite (`comp=54`) existe — falta provar qual textura/viewport ele amostra.
 
+**Diagnóstico do passe (PC21).** `GATE=760` mostra, draw a draw, que o caminho
+de cena **é** tomado para o terreno:
+```
+[anatgate] #0 pt=4 scn_on=1 prog_nel=0 rt=26 lines=0 nv=4095 stride=24
+           decl_ok=1 commit=1 decl=0x30014480 p_type=4 nel=0 nbb=2
+```
+e `SCNDEPTH=1` (PC22: depth limpo para longe por `(present,target)` + profundidade
+real por vértice) deixa o frame **byte-idêntico** ao de PC19
+(`md5 c32b353f…`) — ou seja, o depth não é o diferencial. Com o backdrop
+removido (PC20) o composite pinta um disco de céu; logo o que está DENTRO de
+`rt26/27` é céu, não o heightfield: o raster do terreno não deixa pixel. Falta
+nomear, dentro do passe de cena, por que 4095 vértices com `clip` dentro do NDC
+não produzem tinta (candidatos medidos: `scn_persp`/`scnoff`/ordem do
+`scn_matrix` por draw).
+
 **b) O `mode 6` puxa a câmera para o alvo.** Medido: `pos = olho + quat.xyz *
 f(ctrl+0x2fc, ctrl+0x31c)` com `quat = -olho*0.1` (o jogo aponta a câmera para
 a **origem** quando não há input) — no 1º frame de render a posição saiu de

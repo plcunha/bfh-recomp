@@ -1,0 +1,2 @@
+82681:  [anatgate] #0 pt=4 scn_on=1 printf=(unset) prog_nel=0 rt=26 lines=0 nv=4095 stride=24 decl_ok=1 commit=1 decl=0x30014480 p_type=4 nel=0 nbb=2
+81911:  [census] present 740: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=4365/13092060 comp=65
