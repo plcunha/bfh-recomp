@@ -1,0 +1,78 @@
+--- com.c.orig	2026-11-30 10:46:10.064999264 -0300
++++ com.c.new	2026-11-30 10:46:10.066999261 -0300
+@@ -2703,6 +2703,59 @@
+     fprintf(stderr, "\n");
+ }
+ 
++/* card t_3d412960 — DBT: cadeia de retorno VALIDADA no draw.
++ * O guestbt antigo listava qualquer palavra da pilha que caisse em faixa de
++ * codigo (foi por isso que a cadeia do card anterior tinha frames falsos).  Aqui
++ * cada candidato so' entra se os bytes IMEDIATAMENTE antes dele forem um `call`
++ * (E8 rel32, FF15 abs, FF50..FF57 reg, FF90 disp32, FFD0..FFD7 reg), e a cadeia
++ * EBP e' seguida separadamente.  DBT=<presents> DBT_N=<max draws> DBT_STRIDE=<s>
++ */
++extern uint32_t module_nearest_fn(uint32_t a, const char **mod);
++static int dbt_ret(uint32_t ra, uint32_t *tgt, const char **kind){
++    *tgt = 0; *kind = 0;
++    if (ra >= 6 && ra < 0xff000000u && mem_is_committed(ra - 6)){
++        uint8_t b6 = MR8(ra - 6), b5 = MR8(ra - 5);
++        if (b5 == 0xE8){ *tgt = ra + (uint32_t)(int32_t)MR32(ra - 4); *kind = "call"; return 1; }
++        if (b6 == 0xFF){
++            if (MR8(ra - 5) == 0x15){ *tgt = MR32(ra - 4); *kind = "call[]"; return 1; }
++        }
++    }
++    if (ra >= 2 && mem_is_committed(ra - 2)){
++        uint8_t b2 = MR8(ra - 2), b1 = MR8(ra - 1);
++        if (b2 == 0xFF && ((b1 >= 0x50u && b1 <= 0x57u) || (b1 >= 0xD0u && b1 <= 0xD7u))){
++            *kind = "callr"; return 1; }
++        if (b2 == 0xE8){ *tgt = ra + (uint32_t)(int32_t)MR32(ra - 1); *kind = "call"; return 1; }
++    }
++    return 0;
++}
++static void dbt_draw(char tag, int slot){
++    uint32_t sp = g_com_cpu ? g_com_cpu->esp : 0;
++    uint32_t bp = g_com_cpu ? g_com_cpu->ebp : 0;
++    if (!sp) return;
++    fprintf(stderr, "  [dbt] draw%c#%d eip=0x%08x esp=0x%08x ebp=0x%08x\n", tag, slot,
++            g_com_cpu->eip, sp, bp);
++    { uint32_t b = bp; int n = 0;
++      while (b && n < 20 && mem_is_committed(b + 7)){
++          uint32_t ra = MR32(b + 4), prev = MR32(b), t = 0; const char *k = 0, *mod = 0;
++          uint32_t fn = module_nearest_fn(ra, &mod);
++          fprintf(stderr, "  [dbt]   ebp=%08x ra=%08x %s", b, ra, dbt_ret(ra, &t, &k) ? k : "--");
++          if (t) fprintf(stderr, " ->%08x", t);
++          fprintf(stderr, " mod=%s fn=%08x\n", mod ? mod : "-", fn);
++          if (prev <= b) break;
++          b = prev; n++; } }
++    { int shown = 0;
++      for (unsigned off = 0; off <= 0x400u && shown < 20; off += 4){
++          if (!mem_is_committed(sp + off)) break;
++          uint32_t v = MR32(sp + off), t = 0; const char *k = 0, *mod = 0;
++          if (!dbt_ret(v, &t, &k)) continue;
++          { uint32_t fn = module_nearest_fn(v, &mod);
++            fprintf(stderr, "  [dbt]   +%03x sp=%08x %s", off, v, k);
++            if (t) fprintf(stderr, " ->%08x", t);
++            fprintf(stderr, " mod=%s fn=%08x\n", mod ? mod : "-", fn); }
++          shown++; } }
++    fflush(stderr);
++}
++
+ static void com_census_reset(void){
+     g_cz_draw = g_cz_sh = g_cz_ff = g_cz_ui = g_cz_rt = g_cz_lines = 0;
+     g_cz_vsc = g_cz_vscm = 0;
+@@ -5697,6 +5750,15 @@
+       { const char *gb = ENVC("GUESTBT"); static int gbn = 0;
+         if (gb && *gb && envlist_has(gb, (long)g_present_no) && gbn < 6){
+             guest_bt_draw(g_cur_rt ? 'T' : 'B', ++gbn); } }
++      /* card t_3d412960: cadeia validada (ver dbt_draw) */
++      { const char *db = ENVC("DBT"); static int dbn = 0;
++        if (db && *db && envlist_has(db, (long)g_present_no)){
++            const char *ns = getenv("DBT_N");
++            long nmax = (ns && *ns) ? atol(ns) : 3, ws = 0;
++            const char *ss = getenv("DBT_STRIDE");
++            if (ss && *ss) ws = atol(ss);
++            if (dbn < (int)nmax && (!ws || ws == (long)stride))
++                dbt_draw(g_cur_rt ? 'T' : 'B', ++dbn); } }
+       /* card t_905fd3d8: the FIRST draw of a DRAWLOG frame also prints the
+        * declaration as the guest wrote it and whether each element maps to a
+        * shader input.  nel==0 is the difference between "the shader runs" and

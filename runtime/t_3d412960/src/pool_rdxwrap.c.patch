@@ -1,0 +1,67 @@
+--- pool_rdxwrap.c.orig	2026-11-30 10:46:10.067999260 -0300
++++ pool_rdxwrap.c.new	2026-11-30 10:46:10.068999259 -0300
+@@ -72,9 +72,25 @@
+ extern void sub_701bf22d_lifted(CPU *c);
+ /* demand-pager: touch a guest page so a read below cannot raise a host fault */
+ extern int  mem_is_committed(uint32_t a);
++extern unsigned long com_present_total(void);
+ 
+ static int rdx_on = -1, rdx_probe_cap = 0, rdx_kill_at = -1, rdx_zero_flag = 0;
+ static long rdx_calls = 0;
++/* card t_3d412960 — RDXAT=<presents>: um dump por call nos presents listados
++ * (R, vtable do renderable, iter, cont e n = tamanho da lista de draw entries).
++ * E' o que separa "a lista de renderaveis veio vazia" de "o walker pulou". */
++static int w_at = 0, w_at_max = 400;
++static const char *w_at_s = 0;
++static int rdx_at_has(long p){
++    const char *q = w_at_s;
++    if (!q) return 0;
++    while (*q){ char *end = 0; long x = strtol(q, &end, 10);
++        if (end == q) break;
++        if (x == p) return 1;
++        q = end; while (*q == ' ' || *q == ',') q++; }
++    return 0;
++}
++
+ /* card t_d624f20f */
+ static int  w_on = -1, w_cap = 0, w_bad_cap = 200, w_summary = 0, w_guard = 0;
+ static long w_bad_shown = 0, w_bad_n = 0, w_guard_n = 0, w_r0 = 0, w_cont_bad = 0;
+@@ -130,6 +146,8 @@
+     e = getenv("RDXWALK"); if (e && *e) w_cap = atoi(e);
+     e = getenv("RDXBADMAX"); if (e && *e) w_bad_cap = atoi(e);
+     e = getenv("RDXSUMMARY"); if (e && *e && *e != '0') w_summary = 1;
++    e = getenv("RDXAT"); if (e && *e){ w_at = 1; w_at_s = e; }
++    e = getenv("RDXAT_N"); if (e && *e) w_at_max = atoi(e);
+     e = getenv("RDXGUARD"); if (e && *e && *e != '0') w_guard = 1;
+     rdx_on = 1;
+     if (w_cap || w_guard || w_summary)
+@@ -192,7 +210,7 @@
+      * the caller's edi (the object whose +4/+8 the caller compares against). */
+     uint32_t cedi = c->edi, cfirst = 0, clast = 0;
+     int cedi_ok = 0;
+-    if (w_cap || w_guard || w_summary){
++    if (w_cap || w_guard || w_summary || w_at){
+         int ok = 0;
+         cedi_ok = cont_ok(cedi);
+         if (cedi_ok){ cfirst = MR32(cedi + 4u); clast = MR32(cedi + 8u); }
+@@ -225,6 +243,20 @@
+         }
+ 
+         long n = rdx_calls;
++        /* card t_3d412960 — RDXAT: lista de renderaveis POR CALL nos presents
++         * pedidos.  n = numero de draw entries da lista (o terreno tem 16). */
++        if (w_at){
++            static long at_p = -1; static int at_n = 0;
++            long p = (long)com_present_total();
++            if (p != at_p){ at_p = p; at_n = 0; }
++            if (at_n < w_at_max && rdx_at_has(p)){
++                at_n++;
++                fprintf(stderr, "[rdxat] present=%ld #%ld R=%08x vt=%08x iter=%08x cont=%08x"
++                                " n=%ld first=%08x last=%08x bad=%d\n",
++                        p, n, R, rvt, iter, cont, cnt, first, last, bad);
++                fflush(stderr);
++            }
++        }
+         if (w_cap && (!bad ? (n < (long)w_cap) : (w_bad_shown < w_bad_cap))) {
+             if (bad) w_bad_shown++;
+             if (bad) dump_state("BAD!", n, R, argp, iter, cont, first, last, cap, cnt, rvt, 0);

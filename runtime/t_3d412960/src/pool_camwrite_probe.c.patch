@@ -1,0 +1,190 @@
+--- ../../t_a6db9058/src/pool_camwrite_probe.c	2026-11-30 10:46:22.515983328 -0300
++++ pool_camwrite_probe.c	2026-11-30 10:46:16.269991317 -0300
+@@ -1560,6 +1560,179 @@
+           fprintf(stderr, "[sptr]   glob[0x1043ebe0]=%08x vt=%08x +724(agora)=%u\n",
+                   g, MR32(g), MR32(g + 0x724u)); }
+ }
++/* card t_3d412960 — SCT: readback do caminho VIVO do submit do terreno.
++ *
++ * Por que readback e nao hook: o unico caller de FUN_10120737 (o loop de
++ * celulas do terreno, 0x10120737..0x10120a39) e' um `call` DIRETO dentro da
++ * mesma DLL (0x1005165f).  O lift transforma call direto em chamada C, entao
++ * module_watch/dispatch_patch NAO interceptam -- foi por isso que o SPTR
++ * "armou" e nunca disparou (negativo honesto do card anterior).
++ *
++ * O que o loop deixa no heap, sem hook nenhum:
++ *   e' o UNICO sitio que escreve terreno+0x3a8 (andl $0 em 0x101209cb,
++ *   incl em 0x10120a1a) => o contador prova se o loop rodou e quantas celulas
++ *   passaram no par (celula+0x34/+0x38 + agora >= t0).
++ * Le tambem o terreno ([0x10444c20]), a grade (+0x40/+0x14/+0x1c/+0x38), o
++ * array de celulas (+0x310), o "agora" ([0x1043ebe0]+0x724), o t0
++ * ([0x1043ebe0]->vt[0x60]()) e, com SCT_FRUST=1, o objeto que o loop usa para
++ * transformar os 8 cantos (RenderView->vt[0x74](), 8 vec3 em +0x68).
++ *   SCT=1        liga   SCTAT=<lista>  presents (default 740,780,900)
++ *   SCT_FRUST=1  chama rv->vt[0x74]() e despeja o objeto do frustum
++ *   SCT_RV=<hex> RenderView (default 0x105ad690) */
++static int sct_at(unsigned long p){
++    const char *e = getenv("SCTAT"); static long done[16]; static int nd;
++    if (!e || !*e) e = "780,900";
++    { const char *q = e; long x;
++      while (*q){
++          char *end = 0; x = strtol(q, &end, 10);
++          if (end == q) break;
++          if ((unsigned long)x == p){
++              for (int i = 0; i < nd; i++) if (done[i] == x) return 0;
++              if (nd < 16) done[nd++] = x;
++              return 1; }
++          q = end; while (*q == ' ' || *q == ',') q++; } }
++    return 0;
++}
++static void sct_vec(const char *tag, uint32_t a, int n){
++    fprintf(stderr, "[sct]   %s:", tag);
++    for (int i = 0; i < n; i++)
++        fprintf(stderr, " %.5g", (double)(mem_is_committed(a + 4u*(uint32_t)i) ? MRF32(a + 4u*(uint32_t)i) : 0.0f));
++    fprintf(stderr, "\n");
++}
++static void sct_report(CPU *c){
++    if (!env_on("SCT")) return;
++    { unsigned long p = com_present_total();
++      if (!sct_at(p)) return;
++      { uint32_t terr = mem_is_committed(0x10444c20u) ? MR32(0x10444c20u) : 0;
++        uint32_t g = mem_is_committed(0x1043ebe0u) ? MR32(0x1043ebe0u) : 0;
++        uint32_t rv = 0, rvd = 0;
++        { const char *e = getenv("SCT_RV");
++          rv = (e && *e) ? (uint32_t)strtoul(e, 0, 0) : 0x105ad690u; }
++        /* o RenderView e' renderer->vt[0x5c](); se nao der, cai no CAMRV fixo */
++        { uint32_t r = mem_is_committed(0x1043d060u) ? MR32(0x1043d060u) : 0;
++          if (r && mem_is_committed(r)){
++              uint32_t vt = MR32(r);
++              if (vt && mem_is_committed(vt + 0x5fu)){
++                  uint32_t f = MR32(vt + 0x5cu);
++                  if (f){ uint32_t q = bfh_gcall(c, f, r, 0, 0); if (q) rv = q; } } } }
++        fprintf(stderr, "[sct] present=%lu terr[0x10444c20]=%08x", p, terr);
++        if (terr && mem_is_committed(terr + 0x3abu))
++            fprintf(stderr, " cols[+40]=%u +14=%.4g +1c=%.4g +38=%.4g arr[+310]=%08x"
++                            " subm[+3a8]=%u f[+2e8]=%u f[+2e9]=%u f[+2ec]=%u +2b4=%.4g +2b8=%.4g",
++                    MR32(terr + 0x40u), (double)MRF32(terr + 0x14u), (double)MRF32(terr + 0x1cu),
++                    (double)MRF32(terr + 0x38u),
++                    mem_is_committed(terr + 0x313u) ? MR32(terr + 0x310u) : 0u,
++                    MR32(terr + 0x3a8u), MR8(terr + 0x2e8u), MR8(terr + 0x2e9u), MR8(terr + 0x2ecu),
++                    (double)MRF32(terr + 0x2b4u), (double)MRF32(terr + 0x2b8u));
++        fprintf(stderr, "\n");
++        if (terr && mem_is_committed(terr + 0x313u)){
++            uint32_t arr = MR32(terr + 0x310u);
++            for (int i = 0; arr && i < 4 && mem_is_committed(arr + 4u*(uint32_t)i + 3u); i++){
++                uint32_t cl = MR32(arr + 4u*(uint32_t)i);
++                if (cl && mem_is_committed(cl + 0x3bu))
++                    fprintf(stderr, "[sct]   celula%d=%08x +30=%08x +34=%08x +38=%08x\n",
++                            i, cl, MR32(cl + 0x30u), MR32(cl + 0x34u), MR32(cl + 0x38u));
++            } }
++        if (g && mem_is_committed(g + 0x727u)){
++            uint32_t gvt = MR32(g), t0 = 0;
++            if (gvt && mem_is_committed(gvt + 0x63u)){
++                uint32_t f = MR32(gvt + 0x60u);
++                if (f) t0 = bfh_gcall(c, f, g, 0, 0); }
++            fprintf(stderr, "[sct]   clock=%08x vt=%08x agora[+724]=%u t0[vt+60]=%08x (%d)\n",
++                    g, gvt, MR32(g + 0x724u), t0, (int)t0); }
++        fprintf(stderr, "[sct]   rv=%08x", rv);
++        if (rv && mem_is_committed(rv + 0x12fu))
++            fprintf(stderr, " fov[+24]=%.4g zn=%.4g zf=%.4g asp=%.4g dirty+420=%u +424=%u",
++                    (double)MRF32(rv + 0x24u), (double)MRF32(rv + 0x28u),
++                    (double)MRF32(rv + 0x2cu), (double)MRF32(rv + 0x30u),
++                    MR32(rv + 0x420u), MR32(rv + 0x424u));
++        fprintf(stderr, "\n");
++        if (env_on("SCT_FRUST") && rv && mem_is_committed(rv + 3u)){
++            uint32_t vt = MR32(rv);
++            if (vt && mem_is_committed(vt + 0x77u)){
++                uint32_t f = MR32(vt + 0x74u);
++                if (f){
++                    rvd = bfh_gcall(c, f, rv, 0, 0);
++                    fprintf(stderr, "[sct]   rv.vt[0x74]() = %08x\n", rvd);
++                    if (rvd && mem_is_committed(rvd + 0xcbu))
++                        for (int i = 0; i < 8; i++){
++                            char t[24]; snprintf(t, sizeof t, "f+68[%d]", i);
++                            sct_vec(t, rvd + 0x68u + 0xcu*(uint32_t)i, 3); }
++                    if (rvd && mem_is_committed(rvd + 0xcbu))
++                        sct_vec("rvd+60", rvd + 0x60u, 3);
++                } } }
++        fflush(stderr); } }
++}
++/* card t_3d412960 — TRH: hook do LOOP DE CELULAS do terreno (RendDX9
++ * 0x10120737..0x10120a39) por RENOMEACAO DE SIMBOLO.
++ *
++ * Por que assim: o unico caller (0x1005165f, dentro de FUN_10051465) faz um
++ * `call` DIRETO rel32; o lift o transforma em chamada C, entao module_watch e
++ * dispatch_patch NAO o interceptam (foi o negativo honesto do SPTR).  O build
++ * faz `objcopy --redefine-sym sub_70120737=sub_70120737_lifted` no shard que o
++ * contem e este wrapper fica no lugar do simbolo -- chamada direta E fntab
++ * passam por aqui.
++ *
++ * Mede, por chamada: `this` (o objeto com +0x40 colunas e +0x310 array de
++ * celulas), o arg (8 cantos em +0x60) e, DEPOIS do corpo, +0x3a8 = numero de
++ * celulas submetidas no laco, mais os campos das primeiras celulas e
++ * ([0x1043ebe0], +0x724, vt[0x60]()).
++ *   TRH=1              liga
++ *   TRHAT=<lista>      presents a despejar (default 740,780,900)
++ *   TRH_CAP=<n>        maximo de despejos (default 6) */
++void sub_70120737_lifted(CPU *c);
++static void trh_dump(CPU *c, const char *tag, uint32_t terr, uint32_t arg);
++void sub_70120737(CPU *c){
++    static int done[8]; static int nd; static long shots;
++    uint32_t terr = c->ecx, arg = (c->esp && mem_is_committed(c->esp + 4u)) ? MR32(c->esp + 4u) : 0;
++    int show = 0;
++    if (env_on("TRH")){
++        const char *e = getenv("TRHAT"); if (!e || !*e) e = "740,780,900";
++        long cur = (long)com_present_total();
++        { const char *q = e; long x;
++          while (*q){ char *end = 0; x = strtol(q, &end, 10);
++              if (end == q) break;
++              if (x == cur){ show = 1; break; }
++              q = end; while (*q == ' ' || *q == ',') q++; } }
++        if (show){ for (int i = 0; i < nd; i++) if (done[i] == (int)cur) show = 0; }
++        if (show && nd < 8 && shots < env_l("TRH_CAP", 6)){
++            done[nd++] = (int)cur; shots++; }
++        else show = 0;
++        if (show) trh_dump(c, "in", terr, arg);
++    }
++    sub_70120737_lifted(c);
++    if (show) trh_dump(c, "out", terr, arg);
++}
++static void trh_dump(CPU *c, const char *tag, uint32_t terr, uint32_t arg){
++    fprintf(stderr, "[trh] %s present=%lu terr=%08x arg=%08x", tag, com_present_total(), terr, arg);
++    if (terr && mem_is_committed(terr + 0x3abu))
++        fprintf(stderr, " cols[+40]=%d +14=%.5g +1c=%.5g +38=%d arr[+310]=%08x subm[+3a8]=%u"
++                        " f2e8=%u f2e9=%u f2ec=%u",
++                (int)MR32(terr + 0x40u), (double)MRF32(terr + 0x14u), (double)MRF32(terr + 0x1cu),
++                (int)MR32(terr + 0x38u),
++                mem_is_committed(terr + 0x313u) ? MR32(terr + 0x310u) : 0u,
++                MR32(terr + 0x3a8u), MR8(terr + 0x2e8u), MR8(terr + 0x2e9u), MR8(terr + 0x2ecu));
++    fprintf(stderr, "\n");
++    if (arg && mem_is_committed(arg + 0xcbu)){
++        for (int i = 0; i < 8; i++)
++            fprintf(stderr, "[trh]    arg+%02x: %.6g %.6g %.6g\n", 0x60 + 0xc*i,
++                    (double)MRF32(arg + 0x60u + 0xcu*(uint32_t)i),
++                    (double)MRF32(arg + 0x64u + 0xcu*(uint32_t)i),
++                    (double)MRF32(arg + 0x68u + 0xcu*(uint32_t)i));
++    }
++    if (terr && mem_is_committed(terr + 0x313u)){
++        uint32_t arr = MR32(terr + 0x310u);
++        for (int i = 0; arr && i < 8 && mem_is_committed(arr + 4u*(uint32_t)i + 3u); i++){
++            uint32_t cl = MR32(arr + 4u*(uint32_t)i);
++            if (cl && mem_is_committed(cl + 0x3bu))
++                fprintf(stderr, "[trh]    cel%02d=%08x +30=%d +34=%d +38=%d\n", i, cl,
++                        (int)MR32(cl + 0x30u), (int)MR32(cl + 0x34u), (int)MR32(cl + 0x38u));
++        } }
++    { uint32_t g = mem_is_committed(0x1043ebe0u) ? MR32(0x1043ebe0u) : 0;
++      if (g && mem_is_committed(g + 0x727u))
++          fprintf(stderr, "[trh]    clock=%08x agora[+724]=%u\n", g, MR32(g + 0x724u)); }
++    fflush(stderr);
++}
+ /* card t_c987ca72 — SPHOOK: reaplica o estado da camera TODO frame (o nivel
+  * recria a camera na carga; um ajuste one-shot em LRAT se perde).  O que e'
+  * reaplicado e' ESTADO (modo 1, parent = PCO colocado, local = identidade,
+@@ -1573,6 +1746,7 @@
+     spvt_install();
+     tr_install();
+     tr_report();
++    sct_report(c);            /* card t_3d412960: readback do submit do terreno */
+     if (!pvt) return;
+     if (!g_hk_ready){
+         uint32_t f1e8 = cw_get(pvt + 0x1e8u);

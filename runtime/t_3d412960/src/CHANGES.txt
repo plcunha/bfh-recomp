@@ -1,0 +1,55 @@
+card t_3d412960 — mudancas de fonte (bfh-runtime) sobre o t_a6db9058:
+  * pool_camwrite_probe.c  (TRH + SCT)          -> diff em pool_camwrite_probe.c.patch
+  * com.c                  (DBT)                -> diff em com.c.patch
+  * pool_rdxwrap.c         (RDXAT)              -> diff em pool_rdxwrap.c.patch
+
+Build:
+  DPOBJ=/tmp/dpobj_dpjt RDXOBJ=/tmp/rdxobj_t3d41 OUT=/tmp/bfh-pcXX bash build_f3d.sh
+  (/tmp/rdxobj_t3d41 = copia de /tmp/rdxobj com
+   `objcopy --redefine-sym sub_70120737=sub_70120737_lifted` em shard_0000.o —
+   ver secao TRH.  O binario sem TRH tambem funciona: o wrapper e' passthrough.)
+
+1) TRH — hook do laco de celulas do terreno (RendDX9 0x10120737) por RENOMEACAO
+   de simbolo.  Por que nao `module_watch`: o unico caller (0x1005165f, dentro de
+   FUN_10051465) e' um `call` DIRETO rel32; o lift o vira chamada C e
+   module_fn_at/dispatch_patch nao o veem (mesmo motivo ja documentado no
+   build_f3d.sh para sub_0082bfa5 / sub_0040a615 / sub_004b3dfd).
+   O build tem que fazer, no shard que DEFINE o simbolo (shard_0000.o do
+   RendDX9):  objcopy --redefine-sym sub_70120737=sub_70120737_lifted
+   e o wrapper `void sub_70120737(CPU*)` aqui satisfaz a referencia `U` que
+   esta' em OUTRO shard (shard_0001.o) — chamada direta e fntab passam por ele.
+
+   Knobs: TRH=1 TRHAT=<presents> TRH_CAP=<n>
+   Mede por chamada: `this` (terreno), `arg` (8 cantos em +0x60), e depois do
+   corpo terreno+0x3a8 (celulas submetidas), campos das celulas, clock/agora.
+
+   MEDIDO (PC77 view finita / PC78 view NaN): o laco roda em TODO frame nos dois
+   modos e submete 0 celulas nos dois (+0x3a8 = 0).  O `arg` sai com fov 0
+   (4 cantos no olho + 4 a 42,8 unidades) na camera sintetica e NaN no controle.
+   => o laco de celulas NAO e' o caminho vivo do submit do terreno.
+
+2) SCT — readback do estado do terreno/frustum no tick de camera, sem hook:
+   terreno por [0x10444c20] (nao e' o terreno nesta topologia), clock
+   [0x1043ebe0] (+0x724 = 45, vt[0x60]() = 0x7801), e com SCT_FRUST=1 o objeto
+   RenderView->vt[0x74]() (= rv+0x23c) com os 8 cantos em +0x68: NaN com a view
+   NaN, finitos (perto do olho) com a view finita.
+   Knobs: SCT=1 SCTAT=<presents> SCT_FRUST=1 SCT_RV=<hex>
+
+3) DBT (com.c) — cadeia de retorno VALIDADA no draw (substitui o GUESTBT, que
+   aceitava qualquer palavra em faixa de codigo e por isso deu a cadeia errada no
+   card anterior).  So aceita candidato se os bytes anteriores forem `call`
+   (E8 rel32 / FF15 / FF50..FF57 / FF90 / FFD0..FFD7), e segue a cadeia EBP.
+   Knobs: DBT=<presents> DBT_N=<n> DBT_STRIDE=<s>
+
+   MEDIDO (PC79, view NaN, draws de terreno stride=24):
+     DIP 0x7001e3e9 <- 0x701bf7a1 <- 0x701bf2e5 (sub_701bf22d, walker)
+         <- 0x7019451d <- 0x007c0ead (EXE) <- 0x701262bb (sub_70125f2e)
+         <- 0x701269ec (sub_701269c0)
+   => o submit do terreno passa pelo walker de renderaveis (lista de draw entries
+   em [[R+4]+0x34c]+0x38, n = (last-first)/4).
+
+4) RDXAT (pool_rdxwrap.c) — por call do walker, nos presents pedidos:
+   R, vtable, iter, cont, n (tamanho da lista), first/last, bad.
+   Knobs: RDXAT=<presents> RDXAT_N=<max por present>.
+   (Rodadas PC81/PC82 com NILFIX=1 nao fecharam: sem mundo em PC81 — ui=53,
+   rt=0 — o walker nao e' chamado nenhuma vez; ver evidencia, secao 5.)
