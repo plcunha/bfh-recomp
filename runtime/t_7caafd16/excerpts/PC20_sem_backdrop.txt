@@ -1,0 +1,2 @@
+81187:  [census] present 760: draws=65 shader=0 ff=65 ui=0 lines=0 rt=64 tris=65537 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=3596/10831872 comp=54
+79013:  [skip] decl=0x300029c0 skipped (SKIPDECL) present=706

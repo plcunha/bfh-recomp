@@ -197,8 +197,18 @@ buffer não os mostra:
 
 O mesmo sintoma existe **sem** esta sonda: `FRAME_0700_CLIENTE_NIVEL_66draws.png`
 (66 draws / 66037 tris) também tem **303 cores e nenhum terreno**, e o efeito do
-mundo recebe `WorldView` com escala `1e-4` (`0.0001 0 0 0 / 0 -0.0001 …`). O elo
-que falta é o **composite dos RTs 26/27** (card de render, não de câmera).
+mundo recebe `WorldView` com escala `1e-4` (`0.0001 0 0 0 / 0 -0.0001 …`).
+O elo que falta é o **composite dos RTs 26/27** (card de render, não de câmera).
+
+**A/B do composite (PC20).** `SKIPDECL=0x300029c0` (a esfera "container", bbox
+`-780..780`, 8 draws) tira o backdrop do frame: `draws 66→65`, `rt 65→64`,
+`tris 66037→65537`, e o PNG vira **186 cores, 59% preto puro**, com uma mancha
+lisa de céu `(183,192,212)→(226,237,255)` no meio — **sem nenhuma estrutura de
+terreno** (gradiente suave, desvio de R = 24 numa janela de 600×300). Ou seja:
+mesmo sem o backdrop por cima, o que chega ao back buffer é céu, não o
+heightfield. Os dois passes do terreno vão para `rt=26` **e** `rt=27` com a
+**mesma** decl `0x300168f0` (102 draws em rt26, 98 em rt27, 65 no frame), e o
+composite (`comp=54`) existe — falta provar qual textura/viewport ele amostra.
 
 **b) O `mode 6` puxa a câmera para o alvo.** Medido: `pos = olho + quat.xyz *
 f(ctrl+0x2fc, ctrl+0x31c)` com `quat = -olho*0.1` (o jogo aponta a câmera para
