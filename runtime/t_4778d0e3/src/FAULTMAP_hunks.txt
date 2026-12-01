@@ -1,0 +1,171 @@
+=== main.c: card t_4778d0e3 (FAULTMAP/FAULTBATCH) ===
+/* ===================== card t_4778d0e3: FAULTMAP ==========================
+ * A rajada de ~37 k faults entre os presents 740 e 790 vem do pager de
+ * demanda: o handler serve UMA pagina de 4 KB por fault.  Para dizer se isso
+ * e' page-in legitimo (o guest varre uma faixa que ele mesmo alocou) ou um
+ * ponteiro invalido sendo varrido, este probe responde duas perguntas com
+ * medida, nao com leitura de codigo:
+ *
+ *   FAULTMAP=1  -> histograma de 1 MB do endereco GUEST (= si_addr - g_mem)
+ *                  de todo fault servido dentro do arena; total, min/max,
+ *                  buckets distintos e os ultimos passos (delta entre faults
+ *                  seguidos, que mostra o passo da varredura).  Sai resumido
+ *                  a cada 1000 faults ([fmap]) e inteiro no atexit.
+ *   FAULTBATCH=<bytes> (0/ausente = off)
+ *               -> em vez de commitar a pagina do fault, commita o bloco
+ *                  alinhado de <bytes> QUE ESTA DENTRO DA MESMA REGIAO do
+ *                  gerenciador de VA do guest (heap.c), nunca atravessando
+ *                  para a regiao vizinha.  E' o "commit em bloco" do card:
+ *                  muda o custo, nao o conteudo (as paginas extras sao
+ *                  anonimas e leem zero, exatamente o que o fault daria).
+ *
+ * Nada aqui muda o comportamento do guest com FAULTBATCH=0: so' mede. */
+#define FM_NB ((unsigned)(0x100000000ull >> 20))   /* 4 GB / 1 MB = 4096 buckets */
+static uint32_t g_fm_b[FM_NB];
+static uint8_t  g_fm_done[FM_NB];
+static unsigned long long g_fm_n = 0, g_fm_distinct = 0;
+static uint32_t g_fm_min = 0xFFFFFFFFu, g_fm_max = 0;
+static uint32_t g_fm_ring[8]; static unsigned g_fm_ri = 0;
+static long g_fb_bytes = -1;
+int heap_va_bounds(uint32_t a, uint32_t *lo, uint32_t *hi, char *kind, unsigned *np, unsigned *npc);
+void faultmap_note(uintptr_t a){
+    if (!g_mem || a < (uintptr_t)g_mem || a >= (uintptr_t)g_mem + (uintptr_t)GSZ) return;
+    uint32_t g = (uint32_t)(a - (uintptr_t)g_mem);
+    if (g < g_fm_min) g_fm_min = g;
+    if (g > g_fm_max) g_fm_max = g;
+    unsigned b = g >> 20;
+    if (b >= FM_NB) return;
+    if (!g_fm_b[b]){
+        g_fm_distinct++;
+        /* primeiro fault deste MB: imprime o tipo de REGIAO do VA manager
+         * agora, porque e' isso que separa "page-in de faixa alocada" de
+         * "escrita em regiao nao commitada / fora de regiao" -- e este dado
+         * nao pode depender de a rodada chegar ao fim. */
+        uint32_t lo = 0, hi = 0; char kind[32] = "?"; unsigned np = 0, npc = 0;
+        int in = heap_va_bounds(b << 20, &lo, &hi, kind, &np, &npc);
+        /* o discriminador decisivo: a pagina do fault esta' marcada como
+         * COMMITADA no bitmap do proprio runtime (g_cbits)?  Sim = o runtime
+         * sabe da faixa mas esqueceu o mprotect (bug de contabilidade);
+         * Nao = ninguem pediu essa pagina (escrita fora da alocacao, ou
+         * caminho de alocacao que nao chama mem_commit). */
+        int rc_ = mem_is_committed(b << 20);
+        if (in)
+            fprintf(stderr, "[fmap+] novo 1MB@0x%08x | %s regiao 0x%08x..0x%08x (%.2f MB) commitadas %u/%u pag"
+                            " | bitmap(committed)=%s\n",
+                    b << 20, kind, lo, hi, (hi - lo) / 1048576.0, npc, np, rc_ ? "SIM" : "NAO");
+        else
+            fprintf(stderr, "[fmap+] novo 1MB@0x%08x | FORA de regiao do VA manager | bitmap(committed)=%s\n",
+                    b << 20, rc_ ? "SIM" : "NAO");
+    }
+    g_fm_b[b]++;
+    g_fm_n++;
+    g_fm_ring[g_fm_ri++ & 7u] = g;
+}
+static void faultmap_ring_deltas(void){
+    if (g_fm_n < 9) return;
+    fprintf(stderr, "  [fmap] ultimos 1 MB-buckets/passos:");
+    for (unsigned i = 0; i < 7; i++){
+        uint32_t p = g_fm_ring[(g_fm_ri + i) & 7u], q = g_fm_ring[(g_fm_ri + i + 1u) & 7u];
+        fprintf(stderr, " 0x%08x(+%d)", q, (int)(q - p));
+    }
+    fprintf(stderr, "\n");
+}
+void faultmap_dump(const char *why){
+    if (!g_fm_n){ fprintf(stderr, "[fmap] %s: nenhum fault dentro do arena do guest\n", why); return; }
+    fprintf(stderr, "\n[fmap] %s: %llu faults no arena, guest 0x%08x..0x%08x (= %.1f MB de faixa),"
+                    " %llu bucket(s) de 1 MB com fault\n",
+            why, g_fm_n, g_fm_min, g_fm_max, (g_fm_max - g_fm_min) / 1048576.0, g_fm_distinct);
+    { unsigned shown = 0; unsigned long long rest = 0; unsigned restb = 0;
+      for (unsigned b = 0; b < FM_NB; b++){
+          if (!g_fm_b[b]) continue;
+          if (shown < 40){
+              uint32_t ga = b << 20; uint32_t lo, hi; char kind[32]; unsigned np = 0, npc = 0;
+              if (heap_va_bounds(ga, &lo, &hi, kind, &np, &npc))
+                  fprintf(stderr, "  %2u) 0x%08x x%-6u | regiao %s 0x%08x..0x%08x (%.2f MB) commitadas %u/%u paginas\n",
+                          ++shown, ga, g_fm_b[b], kind, lo, hi, (hi - lo) / 1048576.0, npc, np);
+              else
+                  fprintf(stderr, "  %2u) 0x%08x x%-6u | FORA de qualquer regiao do VA manager\n",
+                          ++shown, ga, g_fm_b[b]);
+          } else { rest += g_fm_b[b]; restb++; }
+      }
+      if (restb) fprintf(stderr, "  ... +%u bucket(s), %llu faults\n", restb, rest); }
+    faultmap_ring_deltas();
+}
+static void faultmap_atexit(void){ faultmap_dump("fim da rodada"); }
+/* resumo a cada 1000 faults: a faixa e' a mesma? quantos buckets? e os 6
+ * buckets que mais receberam fault, com a REGIAO do VA manager a que pertencem
+ * (segredo do card: e' page-in de faixa alocada, ou escrita em regiao nao
+ * commitada / fora de regiao?). */
+void faultmap_periodic(void){
+    if (!g_fm_n) return;
+    fprintf(stderr, "  [fmap] n=%llu arena 0x%08x..0x%08x (%.1f MB) buckets=%llu\n",
+            g_fm_n, g_fm_min, g_fm_max, (g_fm_max - g_fm_min) / 1048576.0, g_fm_distinct);
+    for (int k = 0; k < 6; k++){
+        unsigned bb = 0; uint32_t bc = 0;
+        for (unsigned b = 0; b < FM_NB; b++){
+            if (g_fm_done[b]) continue;
+            if (g_fm_b[b] > bc){ bc = g_fm_b[b]; bb = b; }
+        }
+        if (!bc) break;
+        g_fm_done[bb] = 1;
+        { uint32_t ga = bb << 20, lo = 0, hi = 0; char kind[32] = "?"; unsigned np = 0, npc = 0;
+          int in = heap_va_bounds(ga, &lo, &hi, kind, &np, &npc);
+          fprintf(stderr, "    top%d 1MB@0x%08x x%u | %s", k + 1, ga, bc,
+                  in ? kind : "FORA-do-VA-manager");
+          if (in && ga >= lo && ga < hi)
+              fprintf(stderr, " regiao 0x%08x..0x%08x (%.2f MB) commitadas %u/%u pag",
+                      lo, hi, (hi - lo) / 1048576.0, npc, np);
+          fprintf(stderr, "\n"); }
+    }
+    faultmap_ring_deltas();
+}
+
+static void bfh_segv(int sig, siginfo_t *si, void *uc){
+
+=== main.c: hook dentro de bfh_segv ===
+        { static int fm = -1;
+          if (fm < 0){ const char *e = getenv("FAULTMAP"); fm = (e && *e) ? atoi(e) : 0;
+                       if (fm) atexit(faultmap_atexit); }
+          if (fm) faultmap_note(a); }
+        /* FAULTBATCH=<bytes>: commita o bloco alinhado que cabe na MESMA
+         * regiao do guest, em vez de uma pagina por fault. */
+        if (g_fb_bytes < 0){ const char *e = getenv("FAULTBATCH"); g_fb_bytes = (e && *e) ? atol(e) : 0; }
+        if (g_fb_bytes > 4096 && g_ww_n == 0){
+            uint32_t lo32 = 0, hi32 = 0; char kind[32]; unsigned np = 0, npc = 0;
+            uintptr_t bs = (uintptr_t)g_fb_bytes;
+            uintptr_t lo = a & ~(bs - 1), hi = lo + bs;
+            int clipped = 0;
+            if (heap_va_bounds((uint32_t)(a - base), &lo32, &hi32, kind, &np, &npc)){
+                uintptr_t rl = base + lo32, rh = base + hi32;
+                if (lo < rl){ lo = rl; clipped = 1; }
+                if (hi > rh){ hi = rh; clipped = 1; }
+            } else { lo = pg; hi = pg + 4096; clipped = 1; }   /* fora do VA manager: so' a pagina */
+            (void)clipped;
+            if (hi > base + GSZ) hi = base + GSZ;
+            if (lo < base) lo = base;
+            if (hi > lo && mprotect((void*)lo, hi - lo, PROT_READ|PROT_WRITE) == 0) return;
+        }
+        if (mprotect((void*)pg, 4096, PROT_READ|PROT_WRITE) == 0) return;
+
+=== heap.c: heap_va_bounds ===
+/* (card t_4778d0e3) Para o FAULTMAP do main.c: a regiao do VA manager que
+ * CONTEM `a`, seus limites, o tipo e quantas das suas paginas de 4 KB estao
+ * marcadas como commitadas.  Leitura pura (roda dentro do handler de SIGSEGV).
+ * 0 = `a` nao esta em regiao nenhuma (nem no intervalo gerenciado). */
+int heap_va_bounds(uint32_t a, uint32_t *lo, uint32_t *hi, char *kind, unsigned *np, unsigned *npc){
+    int64_t g0 = va_region(a);
+    if (g0 < 0) return 0;
+    VaReg *R = &g_va[g0];
+    uint32_t base = GH_BASE + (uint32_t)g0 * VA_GRAN, len = R->ng * VA_GRAN;
+    unsigned n = 0, c = 0;
+    for (uint32_t p = base; p + GPAGE <= base + len; p += GPAGE){ n++; if (R->kind == VK_VIRTUAL && pcbit(p)) c++; }
+    if (lo) *lo = base;
+    if (hi) *hi = base + len;
+    if (kind) snprintf(kind, 32, "%s", R->kind == VK_SEG ? "SEG(heap)" :
+                                     R->kind == VK_LARGE ? "LARGE(heap)" :
+                                     R->kind == VK_VIRTUAL ? "VIRTUAL" : "?");
+    if (np) *np = n;
+    if (npc) *npc = (R->kind == VK_VIRTUAL) ? c : n;   /* SEG/LARGE: commitadas no caminho de alocacao */
+    return 1;
+}
+static void va_free_region(uint32_t g0){
