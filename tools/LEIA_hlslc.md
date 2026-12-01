@@ -248,3 +248,30 @@ Sem o attachment de depth o mesmo alvo mostra conteudo; com ele, nada passa.
 Proximo passo: rodar b27 com RTDUMP=780 e ler o histograma de depth do id27.
 Se z=1 dominar, o clear do jogo nao chega no target; se z=0 dominar com
 depthmask=0, o fix do mask e' o que faltava.
+
+## RESOLVIDO: o rt27 voltou a desenhar (fix do mask no Clear)
+
+Medido com o b27, depth LIGADO, mesma rodada (F1, present 860 e 900):
+
+    antes do fix   rt27 = 1 cor             0,0% de tinta
+    depois do fix  rt27 = 2857 cores       11,6% de tinta   (88196 draws / 1,3M tris)
+                   rt27 = 2857 cores       11,6% de tinta   (123956 draws / 1,7M tris)
+
+E a geometria que aparece e' terreno, nao ruido: conteudo em x 0..790, y 18..530,
+alargando para baixo (horizonte no topo, chao abrindo embaixo), cor dominante
+(18,29,14) = verde escuro de terreno. 26.714 pixels escritos por frame.
+
+O depth confirma o mecanismo: com o clear honrando o mask, o depth do id27 sai
+TODO em 1.0 (limpo = longe) e os fragmentos passam. Antes ficava em 0.0 do
+passe anterior e o LESSEQUAL rejeitava tudo.
+
+    [depth] rtdump id27: z=1 em 4224/4224 amostras, min=max=1.0000
+
+### O que falta agora (problema seguinte, ja e' outro)
+
+O rt27 desenha, mas o FRAME final nao o mostra: frame_0900 continua sendo o rt26
+(cor dominante (78,105,68), a mesma do menu). Ou seja, falta a composicao do
+alvo do mundo para a tela. Ate' 30% de tinta o alvo tambem esta' incompleto
+(11,6%), provavelmente porque a camera/passe so cobre parte da tela.
+
+Ordem de ataque: primeiro a composicao (o que o usuario ve), depois o ink do alvo.
