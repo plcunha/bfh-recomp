@@ -611,6 +611,9 @@ static uint32_t g_present_no;
 static int envlist_has(const char *v, long f);
 static float g_fx_w[16], g_fx_v[16], g_fx_p[16];
 static int   g_fx_w_ok, g_fx_v_ok, g_fx_p_ok;
+/* matriz "WorldView" do efeito do terreno (42 SetMatrix por frame no mundo) */
+static float g_fx_wv[16];
+static int   g_fx_wv_ok;
 static unsigned long g_fx_stamp;
 static unsigned g_fx_dumps;
 static int fx_is(const char *a, const char *b){
@@ -950,7 +953,25 @@ static uint32_t fx_call(CPU *c, uint32_t iface, int m){
                       if (fx_is(hn2, "mView")){ for (int q5 = 0; q5 < 16; q5++) g_fx_v[q5] = mm[q5]; g_fx_v_ok = 1; }
                       else if (fx_is(hn2, "mProj")){ for (int q5 = 0; q5 < 16; q5++) g_fx_p[q5] = mm[q5]; g_fx_p_ok = 1; }
                       else if (fx_is(hn2, "mWorld")){ for (int q5 = 0; q5 < 16; q5++) g_fx_w[q5] = mm[q5]; g_fx_w_ok = 1; }
+                      /* O mundo NAO usa os nomes acima.  Medido em FXSITE: o
+                       * terreno chama SetMatrix com pname="WorldView" 42x por
+                       * frame (uma por chunk) e o codigo antigo nao casava com
+                       * nenhum nome, entao a matriz era lida e jogada fora —
+                       * dai `xform V=0 P=0 W=0` no censo e o mundo sem
+                       * transformacao.  Aqui ela e' guardada. */
+                      else if (fx_is(hn2, "WorldView") || fx_is(hn2, "WorldViewProj")){
+                          for (int q5 = 0; q5 < 16; q5++) g_fx_wv[q5] = mm[q5];
+                          g_fx_wv_ok = 1; }
                   }
+                  { static int fw = -1; static int fwn = 0;
+                    if (fw < 0){ const char *e3 = ENVC("FXWVLOG"); fw = (e3 && *e3) ? atoi(e3) : 0; }
+                    if (fw && g_present_no >= (unsigned)fw && fwn < 24 &&
+                        (fx_is(hn2, "WorldView") || fx_is(hn2, "WorldViewProj"))){
+                        fwn++;
+                        fprintf(stderr, "  [fxwv] present=%u \"%s\":", g_present_no, hn2);
+                        for (int q5 = 0; q5 < 16; q5++) fprintf(stderr, " %.6g", (double)mm[q5]);
+                        fprintf(stderr, "\n"); fflush(stderr);
+                    } }
                   g_fx_stamp = (unsigned long)g_present_no;
                   { static int fa = -1;
                     if (fa < 0){ const char *e2 = ENVC("FXMATALL"); fa = (e2 && *e2) ? 1 : 0; }

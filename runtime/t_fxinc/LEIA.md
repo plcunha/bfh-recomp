@@ -111,3 +111,34 @@ Comparar dois builds "no present 760" e' invalido. Prova, do proprio censo:
 Mesmo numero de presente, estados de carga diferentes. Regressao tem que ser
 comparada por CONTADOR DE CENA (scene/tris) ou pelo mesmo artefato pos-carga,
 nunca por numero de frame.
+
+## Por que o mundo continua preto: nao ha matriz 3D para usar
+
+Medido com FXMATALL nos presentes 760/780/800 (frame do mundo), as UNICAS
+matrizes que o jogo envia ao efeito sao:
+
+    mWorld = [1 0 0 0 | 0 -1 -8.7e-08 0 | 0 8.7e-08 -1 0 | 0 0.02 1]   (flip Y, z=0.02)
+    mView  = IDENTIDADE
+    mProj  = [0.0025 0 0 0 | 0 0.0033333 0 0 | 0 0 0.005 0 | 0 0 -5e-05 1]
+
+mProj e' 1/400 x 1/300 -- ortografica de TELA.  Nao existe camera 3D ali:
+esse efeito e' o plano de fundo em espaco de tela, nao o terreno.
+
+A matriz do terreno nao passa por SetMatrix: ela vive na TABELA DE CONSTANTES
+do shader compilado.  Como `D3DXCompileShader` neste runtime devolve um stub
+vazio (vs_3_0 + END, sem nenhum registrador), o SetMatrix do efeito nao tem
+destino — nao existe mapeamento nome->registrador.  Logo, nenhuma matriz
+chega ao desenho, e o mundo sai preto mesmo com textura 100% correta.
+
+`xform V=0 P=0 W=0` no censo NAO significa "sem matriz": esse contador mede
+`SetTransform` do DEVICE, que o mundo nunca chama.  As matrizes do efeito sao
+capturadas em g_fx_w/g_fx_v/g_fx_p.  Sao coisas diferentes, e confundi-las
+custou varias rodadas.
+
+Conclusao: o bloqueio do mundo e' o compilador Cg->SM1, e isso agora esta
+provado por medicao, nao por suposicao.
+
+## Nomes de parametro: o menu usa WorldView, o mundo nao
+O menu (SwiffMenu.fx) chama SetMatrix com pname="WorldView" (medido em FXSITE,
+present 170-190, 42x por frame) e TexGenS/TexGenT.  O efeito do terreno NAO usa
+esse nome.  Captura-lo e' correto, mas nao resolve o mundo.
