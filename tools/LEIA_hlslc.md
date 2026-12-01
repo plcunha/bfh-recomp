@@ -179,3 +179,38 @@ Compare sempre pelo mesmo CONTEUDO, e quando puder, no mesmo processo.
 
 O fix `c_type=99` fica (ler a normal como D3DCOLOR esta errado de qualquer
 forma), mas esta' NAO VERIFICADO como correcao do mundo preto.
+
+## ONDE O MUNDO MORRE: medidas por target (present 880, mesmo processo)
+
+    frame_0880  3280 cores   89,6% preto   <- e' o rt26, e' o que aparece na tela
+    rt26_0880   3264 cores   89,6% preto
+    rt27_0880      1 cor    100,0% preto   <- 20.112 draws / 577.400 tris, ZERO pixel
+
+O mundo nao "nao e' desenhado": ele entra no rt27 e nao produz fragmento.
+
+Sonda [scene] restrita a rt27, draw#1 (terreno, decl=0x30016b30, nv=4095):
+
+    M[3] = 0.0423 -2.5371 0.2341 1.0000        <- matriz VALIDA
+    v0 obj=(16 114 12) clip=(0.0590 -0.8003 0.1141 1.0000)   <- dentro do NDC
+    tex=26                                     <- amostra o rt26
+
+Vertex e matriz estao corretos. O que decide e' o DEPTH:
+
+    padrao (depth attach, SCNDEPTH off)  rt27 = 1 cor      100% preto
+    GLRTNODEPTH=1 (sem depth attach)     rt27 = 3.703 cores 88,4% preto  (11,6% tinta)
+    SCNDEPTH=1 + GLRTDEPTH=1             rt27 = 1 cor      100% preto
+
+Duas conclusoes:
+1. O depth test e' o que rejeita o mundo: sem ele, 11,6% de tinta aparece.
+2. O z que emitimos com SCNDEPTH=1 esta' ERRADO (piora para 0%). A conversao
+   depth D3D [0,1] -> NDC GL [z=2d-1] em com.c precisa ser revista; hoje ela
+   produz valores que falham LESSEQUAL contra o depth limpo em 1.0.
+
+Achado lateral, ainda sem tratamento: decl 0x300029c0 chega com matriz
+INTEIRA NaN (`M[0..3] = nan`), e `[camreal]` sai NaN em 55 de 105 amostras.
+Hoje isso descarta ~3 dos 42 vertices amostrados; se generalizar, e' um
+segundo bloqueio independente.
+
+Proximo passo (nao feito): corrigir a conversao de z em SCNDEPTH e medir de
+novo o ink do rt27. Criterio de sucesso: rt27 acima de 30% de tinta com o
+depth LIGADO (o numero documentado como bom e' 36,2%).
