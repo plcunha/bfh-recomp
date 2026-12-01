@@ -394,6 +394,7 @@ static uint32_t fx_handle(uint32_t self, const char *name){
     return rec;
 }
 /* the name behind a handle ("" for NULL/unknown) */
+static unsigned long long g_scn_draws = 0, g_scn_verts = 0, g_scn_comp = 0;
 static const char *fx_hname(uint32_t h){
     if (h < 0x1000u || !mem_is_committed(h + 7u)) return "";
     uint32_t s = MR32(h + 4u);
@@ -764,7 +765,12 @@ static uint32_t fx_call(CPU *c, uint32_t iface, int m){
      * 52 = SetTexture, 34/36 = SetVector...). */
     { static int fsite = -1; static long fn = 0;
       if (fsite < 0){ const char *e9 = ENVC("FXSITE"); fsite = (e9 && *e9) ? 1 : 0; }
-      if (fsite && envlist_has(ENVC("FXSITE"), (long)g_present_no) && fn < 400){
+      /* TERRAIN: amostrar por PRESENTE nao funciona — a carga do mundo e'
+       * assincrona e varia 2x entre rodadas (medido: present 340 e 700 no
+       * mesmo tempo de execucao). O criterio util e' a cena existir:
+       * g_scn_draws > 2000 so' acontece quando os chunks do mundo entram. */
+      if (fsite && (envlist_has(ENVC("FXSITE"), (long)g_present_no)
+                    || g_scn_draws > 2000) && fn < 400){
           fn++;
           fprintf(stderr, "  [fxsite] present=%u m=%d %s::%s self=0x%08x a1=0x%08x"
                           " a2=0x%08x a3=%u site=0x%08x",
@@ -1050,6 +1056,26 @@ static uint32_t fx_call(CPU *c, uint32_t iface, int m){
               for (int q = 0; a2 && q < 8 && mem_is_committed(a2 + 4u*(unsigned)q); q++)
                   fprintf(stderr, " %.4g", (double)MRF32(a2 + 4u*(unsigned)q));
               fprintf(stderr, "\n"); } }
+          /* ESTADO DE RENDER VIA EFEITO.
+           * O efeito dos objetos do mundo NAO usa SetRenderState: ele
+           * configura z e blend por parametros D3DXEffect (medido no present
+           * 756, self=0x30034b40): dwZFunc=8 (D3DCMP_ALWAYS),
+           * bZWriteEnable=0, bAlphaBlend=1, dwSrcBlend=5, dwDestBlend=6.
+           * Sem este mapeamento o GL fica com o default do device
+           * (ZENABLE=1, ZFUNC=LESSEQUAL, ZWRITE=1) e rejeita os fragmentos
+           * do mundo no depth buffer. */
+          if ((m == 26 || m == 22) && a1){
+              extern uint32_t g_rs[256];
+              const char *pn = fx_hname(a1);
+              unsigned v = a2;
+              if      (!strcmp(pn, "dwZFunc"))      g_rs[23] = v;   /* D3DRS_ZFUNC */
+              else if (!strcmp(pn, "bZWriteEnable")) g_rs[14] = v;  /* D3DRS_ZWRITEENABLE */
+              else if (!strcmp(pn, "bZEnable"))      g_rs[7]  = v;  /* D3DRS_ZENABLE */
+              else if (!strcmp(pn, "dwSrcBlend"))    g_rs[19] = v;  /* D3DRS_SRCBLEND */
+              else if (!strcmp(pn, "dwDestBlend"))   g_rs[20] = v;  /* D3DRS_DESTBLEND */
+              else if (!strcmp(pn, "bAlphaBlend"))   g_rs[27] = v;  /* D3DRS_ALPHABLENDENABLE */
+              else if (!strcmp(pn, "bAlphaTest"))    g_rs[15] = v;  /* D3DRS_ALPHATESTENABLE */
+          }
         return 0;
     case 50: return 0;                                           /* SetString */
     case 51: if (a2){ mem_commit(a2, 4); MR32(a2) = 0; } return 0; /* GetString(h, &pStr)
@@ -2034,7 +2060,7 @@ static int g_scn_bg_far = 0;
 static int COMPDBG_ON(void){ static int v = -1; if (v < 0){ const char *e = getenv("COMPDBG"); v = (e && *e && *e != '0'); } return v; }
 /* card t_0f2b6f29: world vertex pipeline counters (defined here because
  * com_census_frame, above draw_up, reports them) */
-static unsigned long long g_scn_draws = 0, g_scn_verts = 0, g_scn_comp = 0;
+/* g_scn_* declarados no topo (o FXSITE, mais acima, precisa deles) */
 /* D3DRENDERSTATETYPE values; the defaults are D3D9's initial state */
 /* Resolutions offered in the game's settings menu (desktop last). */
 /* The game's OWN internal resolution table.  Measured experimentally:

@@ -94,3 +94,39 @@ pelas matrizes certas.
 
 O `SHADERCACHE` em com.c fica: esta' correto e passa a valer no dia em que o
 jogo (ou um caminho nosso) chamar D3DXCompileShader.
+
+## MEDICAO DECISIVA: o que o efeito do mundo realmente recebe
+
+Run TER5/TER6, present 756+, cena carregada (`scene=13595/43.8M`,
+119k draws, 1.7M tris). Seis objetos de efeito distintos; o dos objetos do
+mundo e' `self=0x30034b40` e ele seta, por OBJETO:
+
+    SetBool  bAlphaBlend  = 1
+    SetInt   dwSrcBlend   = 5      (D3DBLEND_SRCALPHA)
+    SetInt   dwDestBlend  = 6      (D3DBLEND_INVSRCALPHA)
+    SetBool  bAlphaTest   = 0
+    SetInt   dwZFunc      = 8      (D3DCMP_ALWAYS)
+    SetBool  bZWriteEnable= 0
+    SetMatrix mWorld / mView / mProj   (mView identidade, mProj ortografica 1/400 x 1/300)
+    SetTexture texture0
+
+Duas conclusoes que derrubam teorias anteriores:
+
+1. **Nao falta tabela de constantes.** O mundo nao usa `SetVertexShaderConstantF`
+   (vsc=0), nao chama `SetTransform` (xform V=P=W=0) e nao tem camera 3D:
+   `mProj` e' ortografica de tela. O motor transforma no CPU e entrega os
+   vertices em espaco de tela — exatamente o que `VS_TV` do bfh_gl.c espera.
+2. **O estado de render vem por parametro de EFEITO**, nao por
+   `SetRenderState`, e o runtime lia so' `g_rs[]`. Mapeado em com.c
+   (dwZFunc->g_rs[23], bZWriteEnable->g_rs[14], blend->g_rs[19/20/27]).
+
+**Medido depois do patch: NENHUMA diferenca.** `frame_0800.png` tem o mesmo
+MD5 (10406887f388) do frame do build anterior sem o patch. O conteudo visivel
+sao ~24k pixels visiveis numa caixa central 334..962 x 282..574, identico em
+todas as rodadas — um elemento estatico (splash/carregamento), nao o mundo.
+O patch de estado nao e' a causa do preto; fica no codigo porque o mapeamento
+esta' correto, mas nao deve ser apresentado como correcao.
+
+Pendente: 119k draws e 1.7M tris sao submetidos e nao produzem pixel. O
+proximo passo e' seguir UM desses draws com DRAWLOG/TRIDBG e ver onde ele
+morre (vertex buffer, indice, viewport, ou descarte por estado).
