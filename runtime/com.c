@@ -6208,7 +6208,7 @@ static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
         static int nsl = 0;
         /* g_scn_draws so' passa de zero quando os chunks do mundo entram:
          * sem isso os 200 registros sao gastos no menu antes de existir cena. */
-        if (nsl < 200 && g_cur_rt == 27){ nsl++;
+        if (nsl < 200 && g_cur_tex == 27 && g_cur_rt != 27){ nsl++;
             fprintf(stderr, "  [scene] draw#%d rt=%u pt=%u nv=%u decl=0x%08x tidy: zwrite=%u zfunc=%u zmask=%u"
                             " blend=%u cull=%u cw=0x%x atest=%u tex=%u\n",
                     nsl, g_cur_rt, pt, nv, g_cur_decl, g_rs[14], g_rs[23], g_rs[7], g_rs[27],

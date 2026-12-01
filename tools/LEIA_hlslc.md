@@ -275,3 +275,28 @@ alvo do mundo para a tela. Ate' 30% de tinta o alvo tambem esta' incompleto
 (11,6%), provavelmente porque a camera/passe so cobre parte da tela.
 
 Ordem de ataque: primeiro a composicao (o que o usuario ve), depois o ink do alvo.
+
+## Crash das rodadas longas: acesso 1 byte FORA da arena de 4 GB
+
+    [fatal] SIGSEGV addr=0xb1937c00000  g_mem=0xb1837c00000 GSZ=0x100000000
+
+`addr - g_mem = 0x100000000` = exatamente o tamanho da arena. O guest nao esta'
+lendo memoria corrompida qualquer: ele escreve/le no primeiro byte DEPOIS do fim
+dos 4 GB. Nao ha OOM nem SIGKILL externo nesse caso — e' falha do proprio guest
+(ou do nosso `mem_commit`/`mem_is_committed`, que deve recusar endereco >= fim).
+
+Isso explica por que rodadas morrem em presents diferentes (760, 784, 1000):
+depende de quanto o guest alocou ate' ali. E' frente separada do render.
+
+## rt27 desenha, mas ninguem o amostra
+
+Com a sonda restrita a `tex==27 && rt!=27`, ZERO draws em toda a rodada ate'
+present 760. Ou seja: o alvo do mundo recebe 100k+ draws e nenhum draw posterior
+o le para compor na tela. O frame final continua sendo o rt26 (mesmas cores).
+
+Isso muda a pergunta: nao e' "por que o rt27 esta' preto" (ja' nao esta'), e'
+"quem deveria compor o rt27 e por que nao acontece". Duas possibilidades ainda
+nao distinguidas:
+  a) o jogo le o rt27 por outro caminho que nao SetTexture stage 0
+     (StretchRect, D3DXLoadSurface, Present com source);
+  b) o rt27 e' alvo auxiliar (shadow/nivel) e a metade visivel e' so' o rt26.
