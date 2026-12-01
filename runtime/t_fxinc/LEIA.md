@@ -95,3 +95,19 @@ Progressao final do contador:
   carga completa 70350/70350 (present 840)
 
 Zero linhas `[notex]` com `rt!=0` depois da correcao.
+
+## Quarta correção: nao amostrar o proprio render target
+O fallback de estagio (material do mundo no estagio 1) ligou o id 26 — que e' o
+PROPRIO rt26 sendo desenhado. Amostrar o alvo enquanto escreve nele e' feedback:
+o GL devolve preto. Medido na regressao contra o build anterior:
+  rt26 antigo ec4b21be (1117 cores) / com o bug 14b1f2c7 (1 cor)
+Corrigido com guarda `mm == g_cur_rt -> descarta`; depois disso rt26 voltou a
+ec4b21be, **identico** ao antigo.
+
+## METODO: numero de presente NAO e' referencia de tempo
+Comparar dois builds "no present 760" e' invalido. Prova, do proprio censo:
+  OLD  760: scene=1960/5762064 comp=28
+  FIX  760: scene=465/1205580  comp=5
+Mesmo numero de presente, estados de carga diferentes. Regressao tem que ser
+comparada por CONTADOR DE CENA (scene/tris) ou pelo mesmo artefato pos-carga,
+nunca por numero de frame.

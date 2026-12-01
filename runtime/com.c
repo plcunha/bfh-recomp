@@ -6163,17 +6163,20 @@ static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
             }
         } }
       /* MEDIDO (notex, present 740): os 66 draws do mundo chegam com o material
-       * no ESTAGIO 1 (st=0,26,0,0 raw=0,0x30006200,0,0) e o renderer lia so' o
-       * estagio 0 — por isso texd=2/66 com textura existindo.  Recalcula o
-       * efetivo no instante do draw: estagio 0 se houver, senao o primeiro
-       * estagio com textura.  Nao e' palpite: e' o estado que o device tem. */
+       * no ESTAGIO 1 (st=0,26,0,0 raw=0,0x30006200,0,0).  MAS o id 26 daquele
+       * estagio e' o PROPRIO render target que esta sendo desenhado (rt26):
+       * liga-lo como textura cria feedback (amostra o alvo enquanto escreve) e
+       * o GL devolve preto.  Foi exatamente a regressao medida contra o build
+       * anterior: rt26/rt27 saiam com 1 cor em vez de ~1.1k/4.7k.  Entao o
+       * estagio 0 continua preferido e o fallback descarta auto-referencia. */
       { uint32_t m0 = (g_raw_tex[0] && mem_is_committed(g_raw_tex[0] + 28u))
                       ? MR32(g_raw_tex[0] + 28u) : 0u;
-        g_cur_tex = m0;
-        if (!m0) for (int s = 1; s < 4; s++){
+        g_cur_tex = (m0 && m0 != g_cur_rt) ? m0 : 0u;
+        if (!g_cur_tex) for (int s = 1; s < 4; s++){
             uint32_t tt = g_raw_tex[s];
             uint32_t mm = (tt && mem_is_committed(tt + 28u)) ? MR32(tt + 28u) : 0u;
-            if (mm){ g_cur_tex = mm; break; } } }
+            if (!mm || mm == g_cur_rt) continue;      /* nao amostrar o proprio alvo */
+            g_cur_tex = mm; break; } }
       { extern unsigned long long g_tex_drawn, g_draw_total;
         g_draw_total++; if (g_cur_tex) g_tex_drawn++; }
       if (!g_cur_tex && g_cur_rt){ static int nx = -1; static unsigned nl = 0;
