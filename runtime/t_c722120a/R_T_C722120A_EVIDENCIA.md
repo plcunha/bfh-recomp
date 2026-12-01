@@ -252,7 +252,19 @@ Contraste FAULTBATCH=0 .............. PASS  (31.000+ faults, frame byte-idêntic
 ```
 
 Artefatos: `frame_0850_CL5_sem_env_71da44385f.png`, `frame_0850_CL6_batch0.png`,
-`excerpts/CL5_excerpt.txt`, `excerpts/CL6_excerpt.txt`, `src/com.c` (build source exato).
+`frame_0850_CL7_DECLMS1_53a29ffa.png`, `excerpts/CL5_excerpt.txt`,
+`excerpts/CL6_excerpt.txt`, `excerpts/CL7_excerpt.txt`, `src/com.c` (build source exato).
+
+### 9.5 O knob funciona (não é código morto)
+
+Mesmo binário `/tmp/bfh-c730`, só com `DECLMS=1` (`CL7`):
+
+| run | env | presents | frame_0850 | cores | crash |
+|---|---|---|---|---|---|
+| CL7 | `DECLMS=1` | 1017 | `53a29ffaf331215e8e317aadeb28a394` | 15.397 | 0 |
+
+⇒ desligar por default entrega `71da`/18.398; religar por env devolve `53a2`/15.397, exatamente
+o par medido em §6. O default OFF é uma decisão de produto, não um branch quebrado.
 
 ## 8. Como reproduzir
 

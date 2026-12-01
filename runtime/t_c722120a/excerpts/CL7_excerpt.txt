@@ -1,0 +1,12 @@
+# CL7 — MESMO bin /tmp/bfh-c730 com DECLMS=1 (knob re-ligado: prova de que o default OFF nao e' codigo morto)
+
+  [census] present 840: draws=70350 shader=0 ff=70350 ui=0 lines=0 rt=70348 tris=1168547 | vsc=0 mat=0 | fx mat=8 vec=4 | xform V=0 P=0 W=0 | scene=11290/35954442 comp=215
+  [census] present 860: draws=88230 shader=0 ff=88230 ui=0 lines=0 rt=88228 tris=1367867 | vsc=0 mat=0 | fx mat=8 vec=4 | xform V=0 P=0 W=0 | scene=13190/42189882 comp=255
+[gl] frame 850 -> /tmp/matchCL7/frame_0850.png
+
+[pp] HB t=916.4s presents=1017 swap=1017 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x0040facb | SG st=0x105ac0f0 fxc=0x105ac410 fxm=0x105ac5a0 | tid1660045 sw=1017 dev=0
+host fault lines: 806
+md5 frame_0850: 53a29ffaf331215e8e317aadeb28a394  /tmp/matchCL7/frame_0850.png
+cores: 15397 (1280x720)
+crash markers: 0
+client rc=124 (timeout do runner)
