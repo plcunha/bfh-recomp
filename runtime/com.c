@@ -5593,7 +5593,12 @@ static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
     }
     /* without a declaration, NFSU2's standard layout: pos@0 color@12 uv@16 */
     if (p_off < 0){ p_off = 0;  p_type = 2; }
-    if (c_off < 0){ c_off = 12; c_type = 4; }
+    /* SEM elemento de cor (c_off ficou -1 = nenhum USAGE=10 achado): nao ha
+     * cor no stream. O fallback do NFSU2 (offset 12) so' vale quando a
+     * declaracao realmente tem esse layout; num decl pos+normal (stride 24)
+     * o offset 12 e' a NORMAL, e le-la como D3DCOLOR devolve bytes quase
+     * zero => preto. Marca c_type=99 ("sem cor") para o draw usar identidade. */
+    if (c_off < 0){ c_off = 12; c_type = 99; }
     if (t_off < 0){ t_off = 16; t_type = 1; }
     dcc[dci].decl = d; dcc[dci].prog = prog; dcc[dci].nel = nel;
     dcc[dci].p_off = p_off; dcc[dci].p_type = p_type; dcc[dci].c_off = c_off;
@@ -6196,7 +6201,9 @@ static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
     if (scn && scn_log()){
         static uint32_t shown[SCN_MAXDECL]; static int nsh = 0;
         static int nsl = 0;
-        if (nsl < 200){ nsl++;
+        /* g_scn_draws so' passa de zero quando os chunks do mundo entram:
+         * sem isso os 200 registros sao gastos no menu antes de existir cena. */
+        if (nsl < 200 && g_scn_draws > 0){ nsl++;
             fprintf(stderr, "  [scene] draw#%d rt=%u pt=%u nv=%u decl=0x%08x tidy: zwrite=%u zfunc=%u zmask=%u"
                             " blend=%u cull=%u cw=0x%x atest=%u tex=%u\n",
                     nsl, g_cur_rt, pt, nv, g_cur_decl, g_rs[14], g_rs[23], g_rs[7], g_rs[27],
@@ -6491,7 +6498,8 @@ static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
         } else {
             float pos[4], col[4], uv[4];
             decl_fetch(o + (unsigned)p_off, (unsigned)p_type, pos);
-            decl_fetch(o + (unsigned)c_off, (unsigned)c_type, col);
+            if (c_type == 99){ col[0] = col[1] = col[2] = col[3] = 1.f; }
+            else decl_fetch(o + (unsigned)c_off, (unsigned)c_type, col);
             decl_fetch(o + (unsigned)t_off, (unsigned)t_type, uv);
             if (comp){
                 /* scene blit: the colour is the sampler's, and the stream

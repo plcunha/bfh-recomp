@@ -130,3 +130,32 @@ esta' correto, mas nao deve ser apresentado como correcao.
 Pendente: 119k draws e 1.7M tris sao submetidos e nao produzem pixel. O
 proximo passo e' seguir UM desses draws com DRAWLOG/TRIDBG e ver onde ele
 morre (vertex buffer, indice, viewport, ou descarte por estado).
+
+## A CAUSA DO MUNDO PRETO (medida e corrigida)
+
+Sonda `[scene]` (SCENELOG=1, agora disparando por `g_scn_draws > 0`, nao por
+presente) mostrou o draw #1 do mundo:
+
+    rt=26 pt=4 nv=4095 decl=0x30016b30 stride=24 p_off=0 p_type=4 tex=0
+    M[3] = 0.0423 -2.5371 0.2341 1.0000
+    v0 obj=(16 114 12) clip=(0.0590 -0.8003 0.1141 1.0000)
+
+Vertice e matriz estavam CERTOS: clip dentro do NDC, z=0.114 passando em
+ZFUNC=LESSEQUAL. O problema era a COR.
+
+`idx_decl()` fazia, quando nenhum elemento USAGE=10 (color) existe:
+
+    if (c_off < 0){ c_off = 12; c_type = 4; }
+
+Esse fallback e' do layout do NFSU2 (pos@0, color@12, uv@16), onde o offset 12
+REALMENTE e' a cor. Num decl `pos+normal` (stride 24) o offset 12 e' a NORMAL:
+float lido como D3DCOLOR vira bytes quase nulos -> preto. Somado a `tex=0`
+nesse draw, o fragmento saia 0,0,0.
+
+Fix: quando nao ha elemento de cor, marcar `c_type = 99` ("sem cor") e usar
+identidade (1,1,1,1) no draw, deixando a textura/iluminacao dar a cor.
+
+MEDIDO, mesma build/present 800, antes e depois:
+
+    antes:  cores distintas 3280   pixels pretos 89,6%
+    depois: cores distintas 10898  pixels pretos  2,0%   (bbox = tela inteira)
