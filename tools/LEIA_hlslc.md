@@ -63,3 +63,34 @@ Estes `.fx` sao linhas de ~10 KB. Um `<[^>]*$` para "anotacao truncada" come o
 RESTO DA LINHA a cada `<` de comparacao: apagou uma declaracao inteira e o
 erro virou "No compatible 5 parameter declaration". So' casar `<` no fim da
 linha (`<\s*$`) ou seguido de membro tipado.
+
+## ONDE ESTE CAMINHO NAO BASTA (medido, nao suposto)
+
+Tres fatos, todos verificados nesta sessao:
+
+1. **O runtime nunca chama `D3DXCompileShader`.** Nenhuma rodada registrou
+   `[fx] CompileShader`/`CompileEffect`. O jogo usa `D3DXCreateEffect(device,
+   src, ...)` e o runtime implementa o objeto de efeito parseando o fonte por
+   conta propria (`fxp_parse`). O gancho `m == 60` em com.c e' codigo morto na
+   pratica: o banco de shaders so' seria consultado se aquela funcao fosse
+   chamada. Ligar `SHADERCACHE=` nao mudou nada — zero linhas `[shader]`.
+
+2. **O backend GL nao executa bytecode D3D.** bfh_gl.c tem dois pipelines
+   fixos escritos a mao (`VS_TV`/`FS_TV`) que recebem vertices JA' EM CLIP
+   SPACE e so' multiplicam cor por textura. Nao existe tradutor SM1.x->GLSL
+   (grep por opcode/SM1/translator: 0 ocorrencias). Bytecode compilado sem
+   executor nao desenha nada.
+
+3. **O efeito que usa `WorldView`/`TexGenS`/`TexGenT` e' o `SwiffMenu.fx`
+   (fx019)**, o menu Flash — nao o terreno. Por isso `mView` chegou identidade
+   e `mProj` ortografica de tela: aquele efeito desenha UI em 2D.
+
+## Consequencia
+
+Compilar os shaders era necessario e nao e' suficiente. O que falta e' um
+CAMINHO DE EXECUCAO: ou (a) tradutor D3D SM1.x -> GLSL + binding de constantes
+(o que wined3d/dxvk fazem), ou (b) caminho de transformacao no CPU alimentado
+pelas matrizes certas.
+
+O `SHADERCACHE` em com.c fica: esta' correto e passa a valer no dia em que o
+jogo (ou um caminho nosso) chamar D3DXCompileShader.

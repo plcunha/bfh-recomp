@@ -809,6 +809,57 @@ static uint32_t fx_call(CPU *c, uint32_t iface, int m){
                     fprintf(stderr, "  [fx] CompileShader -> E_FAIL (D3DXFAIL): target=0x%08x\n", a2);
                 return E_FAIL_FX;
             }
+            /* BANCO DE SHADERS COMPILADOS.
+             * O compilador de verdade existe fora do runtime (ver
+             * tools/LEIA_hlslc.md: wine + d3dcompiler_43 -> vkd3d-shader 1.10).
+             * Aqui so' procuramos o bytecode ja' compilado por (entry, target).
+             * Sem isso a funcao devolve um programa VAZIO: zero registradores,
+             * nenhuma matriz chega ao desenho e o mundo sai preto. */
+            { static int sc = -1;
+              if (sc < 0){ const char *d = ENVC("SHADERCACHE");
+                           sc = (d && *d) ? 0 : 0; }
+              const char *cdir = ENVC("SHADERCACHE");
+              if (cdir && *cdir && a1 && a2 &&
+                  mem_is_committed(a1) && mem_is_committed(a2)){
+                  const char *fn = (const char *)(g_mem + a1);
+                  const char *tg = (const char *)(g_mem + a2);
+                  /* copia com limite: as strings vem da memoria do jogo */
+                  char key[192]; int kn = 0;
+                  for (const char *p = fn; *p && kn < 150; p++, kn++){
+                      char ch = *p; if (ch == '/' || ch == '\\' || ch == ':') ch = '_';
+                      key[kn] = ch;
+                  }
+                  key[kn++] = '_';
+                  for (const char *p = tg; *p && kn < 186; p++) key[kn++] = *p;
+                  key[kn] = 0;
+                  char path[320];
+                  snprintf(path, sizeof path, "%s/%s.cso", cdir, key);
+                  FILE *sf = fopen(path, "rb");
+                  if (!sf){
+                      /* alguns efeitos declaram o entry com sufixo de tecnica */
+                      snprintf(path, sizeof path, "%s/%s.cso", cdir, key);
+                  }
+                  if (sf){
+                      fseek(sf, 0, SEEK_END); long sl = ftell(sf); fseek(sf, 0, SEEK_SET);
+                      if (sl > 0 && sl < (1 << 20)){
+                          unsigned char *b = (unsigned char *)malloc((size_t)sl);
+                          if (b && fread(b, 1, (size_t)sl, sf) == (size_t)sl){
+                              uint32_t shb = com_d3dxbuf_new(b, (uint32_t)sl);
+                              free(b); fclose(sf);
+                              if (shb){
+                                  static int scn = 0;
+                                  if (scn++ < 12)
+                                      fprintf(stderr, "  [shader] %s -> %ld bytes (bytecode real)\n",
+                                              key, sl);
+                                  if (A(c,4)){ mem_commit(A(c,4), 4); MR32(A(c,4)) = shb; }
+                                  if (A(c,5)){ mem_commit(A(c,5), 4); MR32(A(c,5)) = 0; }
+                                  if (A(c,6)){ mem_commit(A(c,6), 4); MR32(A(c,6)) = 0; }
+                                  return 0u;
+                              }
+                          } else { if (b) free(b); fclose(sf); }
+                      } else fclose(sf);
+                  }
+              } }
             uint32_t tok[2] = { 0xFFFE0300u, 0x0000FFFFu };   /* vs_3_0 + END */
             if (a2 >= 0x1000u && mem_is_committed(a2) && MR8(a2) == 'p') tok[0] = 0xFFFF0300u;
             uint32_t sh = com_d3dxbuf_new(tok, sizeof tok);
