@@ -214,3 +214,37 @@ segundo bloqueio independente.
 Proximo passo (nao feito): corrigir a conversao de z em SCNDEPTH e medir de
 novo o ink do rt27. Criterio de sucesso: rt27 acima de 30% de tinta com o
 depth LIGADO (o numero documentado como bom e' 36,2%).
+
+## Bug real encontrado: glClear respeita mascara, Clear do D3D NAO
+
+`clear_now()` em bfh_gl.c fazia `glClear(m)` direto. Na API do D3D, Clear
+IGNORA as write masks; no GL, `glClear` HONRA `glDepthMask`/`glColorMask`.
+O passe do mundo deixa `depthmask=0` (medido: `[depth] estado no presente:
+depthtest=off func=8 zmask=0`), entao o `Clear(ZBUFFER)` do jogo era no-op e
+o depth do target ficava com os zeros do passe anterior. Com `zfunc=4`
+(LESSEQUAL) isso rejeita todo fragmento que nao esteja em 0.0.
+
+Corrigido: as mascaras sao lidas, forcadas para TRUE em volta do glClear e
+restauradas depois.
+
+### Numeros que sustentam o diagnostico (mesmo present, mesmo processo)
+
+    nd@880  rt27 = 16155 draws / 250544 tris  -> 2857 cores, tinta visivel
+    dp@880  rt27 = 103208 draws / 1512324 tris -> 1 cor, 0% de tinta
+
+Seis vezes mais geometria e MENOS pixel: nao e falta de draw, e' rejeicao.
+Sem o attachment de depth o mesmo alvo mostra conteudo; com ele, nada passa.
+
+### O que ainda NAO esta provado
+
+- Se o fix do mask resolve: medido so ate' present 760, onde o rt27 tem
+  apenas 33 draws (inicio da carga). O ponto de medida util e' ~780.
+- `[depth]` readback ainda invalido: com GL_FLOAT todos os 4224 samples saiam
+  -1 (valor inicial). Trocado para GL_UNSIGNED_SHORT + glGetError diagnostico;
+  build b27 feito, rodada interrompida por lentidao antes de chegar ao dump.
+- Runs morrem em ~760-790 por dois caminhos distintos: SIGKILL -9 (externo)
+  e `0xc0000409` (stack overrun do guest).
+
+Proximo passo: rodar b27 com RTDUMP=780 e ler o histograma de depth do id27.
+Se z=1 dominar, o clear do jogo nao chega no target; se z=0 dominar com
+depthmask=0, o fix do mask e' o que faltava.

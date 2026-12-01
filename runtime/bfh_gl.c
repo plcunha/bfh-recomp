@@ -634,7 +634,23 @@ static void clear_now(unsigned argb, unsigned flags, float z, float stencil)
     glClearDepthf(z);
     glClearStencil((GLint)stencil);
     glDisable(GL_SCISSOR_TEST);
-    glClear(m);
+    /* D3D's Clear ignores the write masks; glClear does NOT.  The world's pass
+     * leaves depthmask=0, so Clear(ZBUFFER) was a no-op and the depth kept the
+     * previous pass's zeros -- which is exactly what makes the terrain's
+     * LESSEQUAL reject every fragment (measured: rt27 receives 103.208 draws /
+     * 1.5M tris and produces ONE colour; with the depth attachment removed the
+     * same target shows 2.857 colours from 16.155 draws).  Force the masks on
+     * for the clear and put them back afterwards. */
+    { GLboolean dm = GL_TRUE, cm[4] = {1,1,1,1}, sm = 0;
+      int need_d = (m & GL_DEPTH_BUFFER_BIT) != 0, need_c = (m & GL_COLOR_BUFFER_BIT) != 0;
+      if (need_d){ glGetBooleanv(GL_DEPTH_WRITEMASK, &dm); glDepthMask(GL_TRUE); }
+      if (need_c){ glGetBooleanv(GL_COLOR_WRITEMASK, cm); glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE); }
+      if (m & GL_STENCIL_BUFFER_BIT){ glGetBooleanv(GL_STENCIL_WRITEMASK, &sm); glStencilMask(0xFFu); }
+      glClear(m);
+      if (need_d) glDepthMask(dm);
+      if (need_c) glColorMask(cm[0], cm[1], cm[2], cm[3]);
+      if (m & GL_STENCIL_BUFFER_BIT) glStencilMask(sm);
+    }
     if (gl_env_on("GLRTDBG") && (flags & 1u)){
         GLint fb2 = 0; glGetIntegerv(GL_FRAMEBUFFER_BINDING, &fb2);
         static int ncl = 0;
@@ -654,6 +670,8 @@ void metal_clear_target_ex(unsigned c, unsigned d, float z){ clear_now(c, d, z, 
  * render target gets a new name through glGenTextures), and every draw path
  * calls this again before drawing so a stray bind cannot redirect the pass
  * into the back buffer. */
+static GLuint g_fbo_rt[4096];
+static GLuint g_drb[4096]; static int g_drb_w[4096], g_drb_h[4096];
 static void metal_bind_rt(unsigned id)
 {
     static GLuint rt_fbo = 0, rt_drb = 0, rt_gl = 0;
@@ -666,7 +684,6 @@ static void metal_bind_rt(unsigned id)
      * 36.2% to 11.5% ink.  GLRTDEPTH=1 gives each target its own depth buffer
      * (and clears a freshly created one to 1.0 = far, since D3D leaves a new
      * depth surface undefined); SCNPERSP implies it (card t_749cec8e). */
-    static GLuint drb[4096]; static int drb_w[4096], drb_h[4096];
     static int perrt = -1;
     /* card t_749cec8e: the perspective sky reaches the frame's lateral bands only
      * if it can sit BEHIND the terrain, i.e. through a depth buffer that actually
@@ -682,25 +699,24 @@ static void metal_bind_rt(unsigned id)
         perrt = (gl_env_on("GLRTDEPTH") || spon) ? 1 : 0;
     }
     if (perrt && id < 4096u){
-        static GLuint fbo_rt[4096];
-        if (!fbo_rt[id]) glGenFramebuffers(1, &fbo_rt[id]);
-        glBindFramebuffer(GL_FRAMEBUFFER, fbo_rt[id]);
+        if (!g_fbo_rt[id]) glGenFramebuffers(1, &g_fbo_rt[id]);
+        glBindFramebuffer(GL_FRAMEBUFFER, g_fbo_rt[id]);
         if (rt_id != id || rt_gl != g_tex[id].gl ||
-            drb_w[id] != (int)g_tex[id].w || drb_h[id] != (int)g_tex[id].h){
+            g_drb_w[id] != (int)g_tex[id].w || g_drb_h[id] != (int)g_tex[id].h){
             glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0,
                                    GL_TEXTURE_2D, g_tex[id].gl, 0);
-            if (!drb[id]) glGenRenderbuffers(1, &drb[id]);
-            int fresh = (drb_w[id] != (int)g_tex[id].w || drb_h[id] != (int)g_tex[id].h);
-            glBindRenderbuffer(GL_RENDERBUFFER, drb[id]);
+            if (!g_drb[id]) glGenRenderbuffers(1, &g_drb[id]);
+            int fresh = (g_drb_w[id] != (int)g_tex[id].w || g_drb_h[id] != (int)g_tex[id].h);
+            glBindRenderbuffer(GL_RENDERBUFFER, g_drb[id]);
             glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT16,
                                   (GLsizei)g_tex[id].w, (GLsizei)g_tex[id].h);
             if (!gl_env_on("GLRTNODEPTH"))
                 glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT,
-                                          GL_RENDERBUFFER, drb[id]);
+                                          GL_RENDERBUFFER, g_drb[id]);
             if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
                 fprintf(stderr, "[gl] RT fbo incomplete for tex %u (per-rt depth)\n", id);
             rt_id = id; rt_gl = g_tex[id].gl;
-            drb_w[id] = (int)g_tex[id].w; drb_h[id] = (int)g_tex[id].h;
+            g_drb_w[id] = (int)g_tex[id].w; g_drb_h[id] = (int)g_tex[id].h;
             if (fresh && !gl_env_on("GLRTNODEPTH")){
                 glDepthMask(GL_TRUE);
                 glClearDepthf(1.f);
@@ -969,6 +985,43 @@ void metal_fbo_stats(const char *tag)
     free(px);
     if (g_cur_rt) metal_set_render_target(g_cur_rt); else glBindFramebuffer(GL_FRAMEBUFFER, g_fbo);
 }
+/* pooL: leitura do DEPTH do target offscreen para descobrir contra qual valor
+ * o teste rejeita.  Le uma grade de pixels e imprime histograma grosso. */
+void metal_rt_depth_stats(unsigned id, const char *tag)
+{
+    if (id >= 4096u || !g_fbo_rt[id] || !g_drb[id]) {
+        fprintf(stderr, "  [depth] %s id%u: sem fbo/drb\n", tag, id);
+        return;
+    }
+    GLint prev = 0; glGetIntegerv(GL_FRAMEBUFFER_BINDING, &prev);
+    glBindFramebuffer(GL_FRAMEBUFFER, g_fbo_rt[id]);
+    int w = g_tex[id].w, h = g_tex[id].h;
+    if (w <= 0 || h <= 0) { glBindFramebuffer(GL_FRAMEBUFFER, (GLuint)prev); return; }
+    int sx = w / 64, sy = h / 64; if (sx < 1) sx = 1; if (sy < 1) sy = 1;
+    int n = 0, near = 0, far = 0, valid = 0;
+    double sum = 0, mn = 2, mx = -2;
+    for (int y = 0; y < h; y += sy)
+        for (int x = 0; x < w; x += sx) {
+            GLushort u16 = 1; float d = 999.f;
+            glReadPixels(x, y, 1, 1, GL_DEPTH_COMPONENT, GL_UNSIGNED_SHORT, &u16);
+            d = (float)u16 / 65535.f;
+            n++;
+            if (!(d == d)) continue;
+            if (d < mn) mn = d;
+            if (d > mx) mx = d;
+            sum += d;
+            if (d <= 0.001f) near++;
+            else if (d >= 0.999f) far++;
+            else valid++;
+        }
+    { GLenum ge = glGetError(); if (ge) fprintf(stderr, "  [depth] glGetError=0x%x no readback\n", ge); }
+    glBindFramebuffer(GL_FRAMEBUFFER, (GLuint)prev);
+    fprintf(stderr,
+            "  [depth] %s id%u %dx%d amostras=%d z=0:%d z=1:%d meio(%d):%d min=%.4f max=%.4f avg=%.4f\n",
+            tag, id, w, h, n, near, far, valid,
+            (double)mn, (double)mx, n ? sum / n : 0.0);
+}
+
 void metal_tex_stats_at(unsigned id, const char *tag, long frame)
 {
     ensure_init();
