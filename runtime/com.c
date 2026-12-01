@@ -1478,10 +1478,16 @@ uint32_t com_d3dxtex_from_mem(uint32_t dev, uint32_t w, uint32_t h, uint32_t lev
     uint32_t t = com_new(IF_TEX, 160u);
     if (!t) return 0;
     MR32(t + 4u) = w; MR32(t + 8u) = h; MR32(t + 20u) = fmt; MR32(t + 24u) = levels;
-    if (metal_available() && (iff == 4u || iff == 2u)){
+    /* MEDIDO (notex): o guard `iff==4||2` servia para decidir se havia PIXELS
+     * para subir (DDS), mas estava barrando tambem a CRIACAO da textura no back
+     * end.  Toda textura vinda de D3DXCreateTexture (bitmaps do SwiffPlayer)
+     * saia com +28==0: o objeto existia, o SetTexture chegava, e o draw ficava
+     * sem textura (texd contava o buraco).  Criar sempre; o upload dos pixels
+     * continua condicionado a existir blob DDS. */
+    if (metal_available()){
         uint32_t tid = metal_create_texture_ex(w, h, levels, fmt, 0u);
         MR32(t + 28u) = tid;
-        if (tid && pix && pixlen){
+        if (tid && pix && pixlen && (iff == 4u || iff == 2u)){
             /* DDS level 0: the surface the header declares; the pitch comes
              * from the format, not from the blob length. */
             unsigned pitch = metal_level_pitch(w, 0u, fmt);
@@ -6151,6 +6157,14 @@ static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
         } }
       { extern unsigned long long g_tex_drawn, g_draw_total;
         g_draw_total++; if (g_cur_tex) g_tex_drawn++; }
+      if (!g_cur_tex){ static int nx = -1; static unsigned nl = 0;
+        if (nx < 0){ const char *e = ENVC("NOTEXLOG"); nx = (e && *e) ? 1 : 0; }
+        if (nx && nl < 40){ nl++;
+          fprintf(stderr, "  [notex] present=%u #%llu rt=%u pt=%u nv=%u stride=%u"
+                          " vs=%u decl=0x%08x eip=0x%08x st0=%u raw0=0x%08x\n",
+                  g_present_no, (unsigned long long)g_cz_draw, g_cur_rt, pt, nv, stride,
+                  g_cur_vs, g_cur_decl, g_com_cpu ? g_com_cpu->eip : 0u,
+                  g_tex_stage[0], g_raw_tex[0]); } }
       if (drawlog_here())
           fprintf(stderr, "  [drawlog] #%llu rt=%u tex=%u pt=%u nv=%u tris=%lu stride=%u"
                           " vs=%u decl=0x%08x nel=%d fvf=0x%08x eip=0x%08x%s\n",

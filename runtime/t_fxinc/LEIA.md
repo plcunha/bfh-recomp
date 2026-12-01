@@ -53,3 +53,20 @@ sem textura tinha 18.398), horizonte nitido a 66% da altura, terreno vegetal
 ## Pendencias
 - 5 dos 12 draws ainda sem textura (provavelmente estagios != 0 / passes de UI).
 - O gate antigo (md5 71da44385f) fica invalido: a imagem muda de proposito.
+
+## O segundo defeito: D3DXCreateTexture sem back end
+`com_d3dxtex_from_mem` criava a textura no GL so' quando `iff==4||2` (DDS).  Esse
+guard existia para decidir se havia PIXELS a subir, mas barrava tambem a
+CRIACAO.  Resultado: toda textura de `D3DXCreateTexture` (bitmaps do SwiffPlayer)
+nascia com `+28==0` — objeto valido, `SetTexture` chegava, draw sem textura.
+Agora cria sempre; o upload dos pixels continua condicionado ao blob DDS.
+
+Contador `texd` (draws com textura ligada no instante do draw), por etapa:
+
+  32 slots, sem ring, +28 nunca criado   texd=0/12
+  slots 256 + ring                       texd=7/12
+  + D3DXCreateTexture cria no back end   texd=11/12
+  frame do mundo (present 440)           texd=47/48
+
+Frame do mundo: md5 08a5ea979d, 31.931 cores.  Os 1-2 draws restantes sem
+textura tem `raw0=0` (draws solidos por desenho, nao por falta de material).
