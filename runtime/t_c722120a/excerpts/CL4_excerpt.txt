@@ -1,0 +1,16 @@
+### CL4 — trechos de CL4_client.log
+## md5 dos dumps
+71da44385f94e33e55d21c60c81cc039  frame_0850.png
+27eab8ad2ac9ecfaab5dd73f42ddb6f5  rt26_0850.png
+888a5d8ada0a5ad25bb80fdcc55926ff  rt27_0850.png
+## presents (ultimo)
+presents=974
+## [faulttotal] milestones
+[faulttotal] 1000
+## rips silenciados pelo teto
+## marcadores de crash (0 = limpo)
+0
+## ultimas linhas
+[pp] HB t=916.2s presents=974 swap=974 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x70076ccd | SG st=0x105ac0f0 fxc=0x105ac410 fxm=0x105ac5a0 | tid1520084 sw=974 dev=0
+[ter9] hb n9cd=292 ultimo={fn=0x009cd7a7 esp=0x05feeaec ebp=0x05feec90 this=0x10a3bc90} agora esp=0x05fedd38 ebp=0x05fedd68 eip=0x70076ccd v_a4=0
+[ter9] hb n9cd=292 ultimo={fn=0x009cd7a7 esp=0x05feeaec ebp=0x05feec90 this=0x10a3bc90} agora esp=0x05fedce4 ebp=0x05fedd14 eip=0x70076ccd v_a4=0

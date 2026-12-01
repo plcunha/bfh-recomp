@@ -1,0 +1,20 @@
+### CL1 — trechos de CL1_client.log
+## md5 dos dumps
+53a29ffaf331215e8e317aadeb28a394  frame_0850.png
+27eab8ad2ac9ecfaab5dd73f42ddb6f5  rt26_0850.png
+4c2759010f805e539521a1f78efc6926  rt27_0850.png
+## presents (ultimo)
+presents=903
+## [faulttotal] milestones
+[faulttotal] 1000
+[faulttotal] 2000
+[faulttotal] 3000
+[faulttotal] 4000
+## rips silenciados pelo teto
+[faultsum] rip=0x5e82c9d0c8f2 bateu o teto de 1200 linhas: guest eip=0x70063be2 esp=0x01c6fff8 ebp=0x01c70094 | addrs 0x709137ffff8..0x7091046fff8 | este rip fica em silencio, o fault segue servido
+## marcadores de crash (0 = limpo)
+0
+## ultimas linhas
+[fatal] host fault rip=0x5e82c250d033 rdi=0x2a46888e rsi=0x5e82c250ce32 addr=0x7090e9abffc
+[fatal] host fault rip=0x5e82c6b3cc60 rdi=0x5e82d2b06e60 rsi=0x5e82c250ce32 addr=0x7090e9a7ffc
+[fatal] host fault rip=0x5e82c6b3cd23 rdi=0x5e82d2b06e60 rsi=0x5e82c250ce32 addr=0x7090e9a3ffc

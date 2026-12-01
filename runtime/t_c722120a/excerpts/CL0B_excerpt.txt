@@ -1,0 +1,80 @@
+### CL0B — trechos de CL0B_client.log
+## md5 dos dumps
+53a29ffaf331215e8e317aadeb28a394  frame_0850.png
+27eab8ad2ac9ecfaab5dd73f42ddb6f5  rt26_0850.png
+4c2759010f805e539521a1f78efc6926  rt27_0850.png
+## presents (ultimo)
+presents=1183
+## [faulttotal] milestones
+[faulttotal] 1000
+[faulttotal] 2000
+[faulttotal] 3000
+[faulttotal] 4000
+[faulttotal] 5000
+[faulttotal] 6000
+[faulttotal] 7000
+[faulttotal] 8000
+[faulttotal] 9000
+[faulttotal] 10000
+[faulttotal] 11000
+[faulttotal] 12000
+[faulttotal] 13000
+[faulttotal] 14000
+[faulttotal] 15000
+[faulttotal] 16000
+[faulttotal] 17000
+[faulttotal] 18000
+[faulttotal] 19000
+[faulttotal] 20000
+[faulttotal] 21000
+[faulttotal] 22000
+[faulttotal] 23000
+[faulttotal] 24000
+[faulttotal] 25000
+[faulttotal] 26000
+[faulttotal] 27000
+[faulttotal] 28000
+[faulttotal] 29000
+[faulttotal] 30000
+[faulttotal] 31000
+[faulttotal] 32000
+[faulttotal] 33000
+[faulttotal] 34000
+[faulttotal] 35000
+[faulttotal] 36000
+[faulttotal] 37000
+[faulttotal] 38000
+[faulttotal] 39000
+[faulttotal] 40000
+[faulttotal] 41000
+[faulttotal] 42000
+[faulttotal] 43000
+[faulttotal] 44000
+[faulttotal] 45000
+[faulttotal] 46000
+[faulttotal] 47000
+[faulttotal] 48000
+[faulttotal] 49000
+[faulttotal] 50000
+[faulttotal] 51000
+[faulttotal] 52000
+[faulttotal] 53000
+[faulttotal] 54000
+[faulttotal] 55000
+[faulttotal] 56000
+[faulttotal] 57000
+[faulttotal] 58000
+[faulttotal] 59000
+[faulttotal] 60000
+[faulttotal] 61000
+[faulttotal] 62000
+## rips silenciados pelo teto
+[faultsum] rip=0x5dc9ed011acf bateu o teto de 1200 linhas: guest eip=0x70124b25 esp=0x05fee8d0 ebp=0x05fee998 | addrs 0xb3824918000..0xb3824ee41c0 | este rip fica em silencio, o fault segue servido
+[faultsum] rip=0x5dc9f187896b bateu o teto de 1200 linhas: guest eip=0x70057080 esp=0x05fee8ac ebp=0x05fee8b4 | addrs 0xb382491a000..0xb3827a52000 | este rip fica em silencio, o fault segue servido
+[faultsum] rip=0x5dc9f1878743 bateu o teto de 1200 linhas: guest eip=0x70124af1 esp=0x05fee8ac ebp=0x05fee8b4 | addrs 0xb3824919014..0xb3827a5b034 | este rip fica em silencio, o fault segue servido
+## marcadores de crash (0 = limpo)
+0
+## ultimas linhas
+[ter9] hb n9cd=468 ultimo={fn=0x009cd7a7 esp=0x05feeaec ebp=0x05feec90 this=0x10a3bc90} agora esp=0x05feca10 ebp=0x05feca40 eip=0x70076ccd v_a4=0
+[ter9] hb n9cd=468 ultimo={fn=0x009cd7a7 esp=0x05feeaec ebp=0x05feec90 this=0x10a3bc90} agora esp=0x05feb7b0 ebp=0x05feb7e0 eip=0x70076ccd v_a4=0
+[ter9] hb n9cd=468 ultimo={fn=0x009cd7a7 esp=0x05feeaec ebp=0x05feec90 this=0x10a3bc90} agora esp=0x05fea588 ebp=0x05fea5b8 eip=0x70076ccd v_a4=0

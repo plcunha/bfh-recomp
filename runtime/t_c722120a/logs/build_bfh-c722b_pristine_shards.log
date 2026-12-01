@@ -1,0 +1,61 @@
+  objcopy /tmp/bfhobj4/shard_0059.o: sub_0082b363 -> sub_0082b363_lifted (resposta hook)
+  objcopy /tmp/bfhobj4/shard_0040.o: sub_008c2c8f -> sub_008c2c8f_lifted (dispatchTypeRead)
+  objcopy /tmp/bfhobj4/shard_0018.o: sub_008e66b8 -> sub_008e66b8_lifted (dispatchThunk)
+  objcopy /tmp/bfhobj4/shard_0059.o: sub_008edcc7 -> sub_008edcc7_lifted (transportCreator)
+  objcopy /tmp/bfhobj4/shard_0044.o: sub_0048f20f -> sub_0048f20f_lifted (maplist elem copy hook)
+  objcopy /tmp/bfhobj4/shard_0061.o: sub_0080c2c1 -> sub_0080c2c1_lifted (console loadScript FORCEHOST hook)
+  objcopy /tmp/bfhobj4/shard_0061.o: sub_008adfff -> sub_008adfff_lifted (EH epilogue probe)
+  objcopy /tmp/bfhobj4/shard_0062.o: sub_0081397d -> sub_0081397d_lifted (dtor callee probe)
+  objcopy /tmp/bfhobj4/shard_0059.o: sub_0069a970 -> sub_0069a970_lifted (container dtor probe)
+  objcopy /tmp/bfhobj4/shard_0062.o: sub_0040329c -> sub_0040329c_lifted (R3 alloc callee probe)
+  objcopy /tmp/bfhobj4/shard_0044.o: sub_0059e69a -> sub_0059e69a_lifted (R3 callee probe)
+  objcopy /tmp/rdxobj/shard_0013.o: sub_701f6d98 -> sub_701f6d98_lifted (mapwrap probe)
+  objcopy /tmp/bfhobj4/shard_0059.o: sub_00839d22 -> sub_00839d22_lifted (scope push/pop hook)
+  objcopy /tmp/bfhobj4/shard_0062.o: sub_0075163f -> sub_0075163f_lifted (camwrite hook)
+  objcopy /tmp/bfhobj4/shard_0055.o: sub_00750da2 -> sub_00750da2_lifted (camwrite hook)
+  objcopy /tmp/bfhobj4/shard_0059.o: sub_00850ef1 -> sub_00850ef1_lifted (camwrite hook)
+  objcopy /tmp/bfhobj4/shard_0044.o: sub_006b3c0b -> sub_006b3c0b_lifted (camwrite hook)
+  objcopy /tmp/bfhobj4/shard_0040.o: sub_00465d6f -> sub_00465d6f_lifted (camwrite hook)
+  objcopy /tmp/bfhobj4/shard_0018.o: sub_00758630 -> sub_00758630_lifted (camwrite hook)
+  objcopy /tmp/bfhobj4/shard_0061.o: sub_007515a0 -> sub_007515a0_lifted (camwrite hook)
+  objcopy /tmp/bfhobj4/shard_0040.o: sub_007501fe -> sub_007501fe_lifted (camwrite hook)
+  objcopy /tmp/rdxobj/shard_0014.o: sub_70125f2e -> sub_70125f2e_lifted (camwrite hook)
+  objcopy /tmp/rdxobj/shard_0003.o: sub_70192b63 -> sub_70192b63_lifted (camwrite hook)
+  objcopy /tmp/rdxobj/shard_0014.o: sub_70196825 -> sub_70196825_lifted (camwrite hook)
+  objcopy /tmp/rdxobj/shard_0013.o: sub_700c126f -> sub_700c126f_lifted (camwrite hook)
+  objcopy /tmp/rdxobj/shard_0000.o: sub_70120737 -> sub_70120737_lifted (camwrite hook)
+  objcopy /tmp/rdxobj/shard_0001.o: sub_70120a39 -> sub_70120a39_lifted (camwrite hook)
+  objcopy /tmp/rdxobj/shard_0007.o: sub_70195573 -> sub_70195573_lifted (camwrite hook)
+  objcopy /tmp/rdxobj/shard_0000.o: sub_7020fab2 -> sub_7020fab2_lifted (camwrite hook)
+built /tmp/bfh-c722b 595939656 bytes
+[linkholes] /tmp/bfh-c722b: 102 símbolos indefinidos (chamada neles = slot .plt.sec zerado)
+[linkholes] ATENÇÃO: 29 símbolos de MÓDULO indefinidos (arquivo .c fora do build?):
+  - audio_device_changed
+  - autopilot_vehicle
+  - career_cmd
+  - career_is_cmd
+  - coop_fe_top
+  - f2_stop_hook
+  - gamepad_axis_by_name
+  - gamepad_button_by_name
+  - gamepad_synth_axis
+  - gamepad_synth_button
+  - gamepad_synth_connect
+  - headlights_set
+  - heap_api
+  - heap_report
+  - heap_totals
+  - heap_va_bounds
+  - lightkey_road_vector
+  - lightkey_script
+  - memstat_line
+  - photo_script
+  - photo_stands
+  - photo_weather
+  - plates_model
+  - res_report
+  - roam_cmd
+  - roam_game_shared_weather
+  - split_guest_addr
+  - split_rain_begin
+  - split_rain_end

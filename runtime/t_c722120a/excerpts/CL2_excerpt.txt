@@ -1,0 +1,15 @@
+### CL2 — trechos de CL2_client.log
+## md5 dos dumps
+53a29ffaf331215e8e317aadeb28a394  frame_0850.png
+27eab8ad2ac9ecfaab5dd73f42ddb6f5  rt26_0850.png
+4c2759010f805e539521a1f78efc6926  rt27_0850.png
+## presents (ultimo)
+presents=1001
+## [faulttotal] milestones
+## rips silenciados pelo teto
+## marcadores de crash (0 = limpo)
+0
+## ultimas linhas
+[pp] HB t=916.3s presents=1001 swap=1001 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x70076ccd | SG st=0x105ac0f0 fxc=0x105ac410 fxm=0x105ac5a0 | tid1472854 sw=1001 dev=0
+[ter9] hb n9cd=296 ultimo={fn=0x009cd7a7 esp=0x05feeaec ebp=0x05feec90 this=0x10a3bc90} agora esp=0x05fed5a4 ebp=0x05fed5d4 eip=0x70076ccd v_a4=0
+[ter9] hb n9cd=296 ultimo={fn=0x009cd7a7 esp=0x05feeaec ebp=0x05feec90 this=0x10a3bc90} agora esp=0x05fec4d0 ebp=0x05fec4fc eip=0x70076cb5 v_a4=0

@@ -1,0 +1,52 @@
+### CL0 — trechos de CL0_client.log
+## md5 dos dumps
+## presents (ultimo)
+presents=788
+## [faulttotal] milestones
+[faulttotal] 1000
+[faulttotal] 2000
+[faulttotal] 3000
+[faulttotal] 4000
+[faulttotal] 5000
+[faulttotal] 6000
+[faulttotal] 7000
+[faulttotal] 8000
+[faulttotal] 9000
+[faulttotal] 10000
+[faulttotal] 11000
+[faulttotal] 12000
+[faulttotal] 13000
+[faulttotal] 14000
+[faulttotal] 15000
+[faulttotal] 16000
+[faulttotal] 17000
+[faulttotal] 18000
+[faulttotal] 19000
+[faulttotal] 20000
+[faulttotal] 21000
+[faulttotal] 22000
+[faulttotal] 23000
+[faulttotal] 24000
+[faulttotal] 25000
+[faulttotal] 26000
+[faulttotal] 27000
+[faulttotal] 28000
+[faulttotal] 29000
+[faulttotal] 30000
+[faulttotal] 31000
+[faulttotal] 32000
+[faulttotal] 33000
+[faulttotal] 34000
+[faulttotal] 35000
+[faulttotal] 36000
+[faulttotal] 37000
+[faulttotal] 38000
+## rips silenciados pelo teto
+[faultsum] rip=0x5ec32295aacf bateu o teto de 1200 linhas: guest eip=0x70124b25 esp=0x05fee8d0 ebp=0x05fee998 | addrs 0xe7554bc4180..0xe755518e120 | este rip fica em silencio, o fault segue servido
+[faultsum] rip=0x5ec32903c8f2 bateu o teto de 1200 linhas: guest eip=0x70063be2 esp=0x0200bfec ebp=0x0200c088 | addrs 0xe75003ffff8..0xe74fd40bfec | este rip fica em silencio, o fault segue servido
+## marcadores de crash (0 = limpo)
+0
+## ultimas linhas
+[fatal] host fault rip=0x5ec31eb21791 rdi=0x5ec32c49e2c4 rsi=0x5ec32c49e898 addr=0xe75f3c32ffc
+[ter9] hb n9cd=46 ultimo={fn=0x009cd7a7 esp=0x05feeaec ebp=0x05feec90 this=0x10a3bc90} agora esp=0xf8831ffc ebp=0x862b0000 eip=0x70063c17 v_a4=0
+[fatal] host fault rip=0x5ec31eb21791 rdi=0x5ec32c49e2c4 rsi=0x5ec32c49e898 addr=0xe75f3c31ffc

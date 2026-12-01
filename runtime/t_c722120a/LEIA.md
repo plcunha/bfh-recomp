@@ -1,11 +1,21 @@
-# t_c722120a — contexto do default FAULTBATCH
+# t_c722120a — build limpo + certificação do default FAULTBATCH=262144
 
-`main.c.faultbatch-patch` é o main.c com o default 262144 (patch do owner).
-`R_E11.sh` é a receita que rodou E11 (default, crash na árvore), E11B (FAULTBATCH=0,
-mesmo crash) e E11C (bfh-e9 + FAULTBATCH=262144 → parou em [ms-badthis] bf_malloc this=0xc).
+O que tem aqui:
 
-Conclusão das três: a árvore /tmp/bfhrt4 está contaminada. O crash E11/E11B com
-addr=0x10102464c457f (magic ELF lido como ponteiro) acontece com e sem o default,
-logo não é o default.
+- `R_T_C722120A_EVIDENCIA.md` — a evidência completa (build limpo, objcopy dentro do
+  script, rodadas sem env / com 262144 / com 0, e por que o md5 `71da44385f` do card é
+  do build PRÉ-conserto multi-stream).
+- `src/` — cópia dos arquivos desta árvore que o card tocou: `build_f3d.sh`,
+  `rebuild_objs.sh`, `main.c` (default 262144), `R_CL_t_c722120a.sh` (gate) e
+  `R_C722_seq.sh` (as três rodadas em série).
+- `logs/` — log do build limpo, log do rebuild a partir de shards pristinos (prova do
+  bloco `objcopy`), e o driver das rodadas.
+- `excerpts/` — presents, milestones de `[faulttotal]`, rips silenciados e md5 dos dumps
+  de cada rodada (CL2 default, CL3 262144, CL0B =0, CL4 variante pré-conserto).
+- frames: `frame_0850_CL2_sem_env.png`, `frame_0850_CL3_batch262144.png`,
+  `frame_0850_CL0B_batch0.png` (todos md5 `53a29ffa…`, o frame pós-conserto) e
+  `frame_0850_CL4_variante_pre_conserto.png` (md5 `71da44385f…`, o frame antigo).
 
-Trabalho pendente no card: build limpo + certificar.
+Binários (na VPS, fora do git): `/tmp/bfh-c722` (desta certificação),
+`/tmp/bfh-c722b` (rebuild dos shards pristinos, mesmo md5), `/tmp/bfh-c722-noms`
+(variante com `decl_pos_multistream()=0`, reproduz o `71da`).

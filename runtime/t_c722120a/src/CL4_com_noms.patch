@@ -1,0 +1,10 @@
+--- /tmp/c722var/com_noms.c	2026-12-01 01:07:45.623921698 -0300
++++ com.c	2026-11-30 22:06:06.696220587 -0300
+@@ -1828,7 +1828,6 @@
+ }
+ /* 1 = a posicao tem componente em stream != 0 (precisa da leitura conjunta) */
+ static int decl_pos_multistream(uint32_t decl, PosEl pe[4], int *npe){
+-    return 0; /* C722 VAR: comportamento pre-conserto (posicao multi-stream desligada) */
+     int n = decl_pos_elems(decl, pe);
+     *npe = n;
+     if (n <= 0) return 0;

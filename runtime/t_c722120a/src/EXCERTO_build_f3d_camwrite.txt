@@ -1,0 +1,43 @@
+  objcopy --redefine-sym sub_70003738=sub_70003738_lifted "$SHRDXE"
+  echo "  objcopy $SHRDXE: sub_70003738 -> sub_70003738_lifted (EndFrame caller hook)"
+fi
+SHREN=/tmp/bfhobj4/shard_0020.o
+# (card t_5af57d9d) Camera::vt[0x18] (0x75163f) -> 0x750da2 -> 0x850ef1: quem
+# monta a matriz de camera+0x11c.  Os tres corpos sao chamados direto (C call)
+# dentro/entre shards, entao o instrumento e' renomear a definicao e deixar
+# pool_camwrite_probe.c ocupar o simbolo.  Knob: CW=1.
+# (card t_c722120a) Cada simbolo que pool_camwrite_probe.c ocupa tem a DEFINICAO
+# renomeada no shard que a define.  Antes o indice do shard era chutado
+# (sub_0075163f:shard_0062 etc) e um rebuild de uma arvore regenerada — em que
+# um simbolo migra de shard — deixava a colisao passar; sub_70196825 tinha ficado
+# FORA da lista e era renomeado a mao em /tmp/rdxobj/shard_0014.o (nao reproduzivel).
+# Agora varre os dois diretorios de shard e renomeia onde o `T sym` estiver; e'
+# idempotente (depois de renomeado o nm nao acha mais `T sym`).
+for sym in sub_0075163f sub_00750da2 sub_00850ef1 sub_006b3c0b sub_00465d6f \
+           sub_00758630 sub_007515a0 sub_007501fe sub_70125f2e sub_70192b63 \
+           sub_70196825 sub_700c126f sub_70120737 sub_70120a39 sub_70195573 \
+           sub_7020fab2; do
+  for sh in /tmp/bfhobj4/shard_*.o "$RDXOBJ"/shard_*.o; do
+    [ -f "$sh" ] || continue
+    if nm "$sh" 2>/dev/null | grep -q " T $sym\$"; then
+      if [ ! -f "$sh.pristine" ]; then cp -p "$sh" "$sh.pristine"; fi
+      objcopy --redefine-sym "$sym=${sym}_lifted" "$sh"
+      echo "  objcopy $sh: $sym -> ${sym}_lifted (camwrite hook)"
+    fi
+  done
+done
+if [ -f "$SHREN" ] && nm "$SHREN" | grep -q ' T sub_00472c98$'; then
+  if [ ! -f "$SHREN.pristine" ]; then cp -p "$SHREN" "$SHREN.pristine"; fi
+  objcopy --redefine-sym sub_00472c98=sub_00472c98_lifted "$SHREN"
+  echo "  objcopy $SHREN: sub_00472c98 -> sub_00472c98_lifted (scene render replay hook)"
+fi
+SHRDX2=$RDXOBJ/shard_0015.o
+if [ -f "$SHRDX2" ] && nm "$SHRDX2" | grep -q ' T sub_70006fb4$'; then
+  if [ ! -f "$SHRDX2.pristine" ]; then cp -p "$SHRDX2" "$SHRDX2.pristine"; fi
+  objcopy --redefine-sym sub_70006fb4=sub_70006fb4_lifted "$SHRDX2"
+  echo "  objcopy $SHRDX2: sub_70006fb4 -> sub_70006fb4_lifted (scene-render caller hook)"
+fi
+# (card t_533e3a12) sub_70125f2e = o TICK de render do RendDX9 (o laco que
+# percorre a lista de draw entries [scene+0x34c]+0x38 e chama o walker).  O
+# unico caller e' 0x701269ec dentro de sub_701269c0 (shard_0000): `call` direto
+# intra-DLL, invisivel para module_watch.  Renomeia a DEFINICAO no shard_0014 e
