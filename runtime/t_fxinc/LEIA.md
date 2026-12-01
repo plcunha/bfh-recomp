@@ -70,3 +70,28 @@ Contador `texd` (draws com textura ligada no instante do draw), por etapa:
 
 Frame do mundo: md5 08a5ea979d, 31.931 cores.  Os 1-2 draws restantes sem
 textura tem `raw0=0` (draws solidos por desenho, nao por falta de material).
+
+## Terceiro achado: o material do MUNDO esta no ESTAGIO 1
+O contador `texd` no frame do mundo (66 draws / 66.037 tris / ui=0) marcava
+1..2 de 66. O log dirigido (`NOTEXLOG`, filtrado por `g_cur_rt` e NAO por
+presente — a fase do mundo varia de rodada para rodada) mostrou o estado real
+em todos os 66:
+
+  st=0,26,0,0  raw=0x00000000,0x30006200,0x00000000,0x00000000
+
+Ou seja: **estagio 0 vazio, estagio 1 com textura**. O renderer lia so' o
+estagio 0 (`g_cur_tex`), entao o terreno desenhava sem material mesmo com a
+textura ligada no device. Correcao: no instante do draw, o efetivo e' o
+estagio 0 se existir; senao o primeiro estagio (1..3) que tiver textura.
+
+Tambem: `fx_apply_textures` reaplicava o valor guardado de CADA parametro a cada
+`SetTexture`, inclusive os NULL antigos — desfazia um bind bom. Agora o NULL nao
+reaplica (quem desliga textura e' o SetTexture do device).
+
+Progressao final do contador:
+
+  frame de UI     82/82      (100%)
+  frame do mundo  66/66      (present 740 e 760)
+  carga completa 70350/70350 (present 840)
+
+Zero linhas `[notex]` com `rt!=0` depois da correcao.

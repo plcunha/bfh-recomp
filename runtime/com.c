@@ -722,6 +722,13 @@ static void fx_apply_textures(CPU *c, uint32_t self, uint32_t site){
     for (int k = 0; k < g_fxtex_n; k++){
         if (g_fxtex[k].fx != self) continue;
         if (g_fxtex[k].stage < 0) continue;
+        /* MEDIDO (notex, present 750): o passe do mundo desenha 66 draws com
+         * raw=0 em TODOS os estagios.  Esta funcao roda a cada SetTexture e
+         * reaplica o valor guardado de CADA parametro do efeito — inclusive os
+         * NULL que o jogo passou antes.  Um bind bom ligado entre um NULL e o
+         * draw era desfeito por esta varredura.  Aqui o NULL nao reaplica: quem
+         * desliga textura e' o SetTexture do device, que continua passando. */
+        if (!g_fxtex[k].tex) continue;
         dev_bind_texture((uint32_t)g_fxtex[k].stage, g_fxtex[k].tex, site,
                          self, fx_hname(g_fxtex[k].param));
         if (c) fx_mgr_texture(c, self, (uint32_t)g_fxtex[k].stage, g_fxtex[k].tex);
@@ -6155,16 +6162,33 @@ static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
                         s2, o2, t2, u2, i2, prog ? vs_input_reg(prog, (int)u2, (int)i2) : -2);
             }
         } }
+      /* MEDIDO (notex, present 740): os 66 draws do mundo chegam com o material
+       * no ESTAGIO 1 (st=0,26,0,0 raw=0,0x30006200,0,0) e o renderer lia so' o
+       * estagio 0 — por isso texd=2/66 com textura existindo.  Recalcula o
+       * efetivo no instante do draw: estagio 0 se houver, senao o primeiro
+       * estagio com textura.  Nao e' palpite: e' o estado que o device tem. */
+      { uint32_t m0 = (g_raw_tex[0] && mem_is_committed(g_raw_tex[0] + 28u))
+                      ? MR32(g_raw_tex[0] + 28u) : 0u;
+        g_cur_tex = m0;
+        if (!m0) for (int s = 1; s < 4; s++){
+            uint32_t tt = g_raw_tex[s];
+            uint32_t mm = (tt && mem_is_committed(tt + 28u)) ? MR32(tt + 28u) : 0u;
+            if (mm){ g_cur_tex = mm; break; } } }
       { extern unsigned long long g_tex_drawn, g_draw_total;
         g_draw_total++; if (g_cur_tex) g_tex_drawn++; }
-      if (!g_cur_tex){ static int nx = -1; static unsigned nl = 0;
+      if (!g_cur_tex && g_cur_rt){ static int nx = -1; static unsigned nl = 0;
         if (nx < 0){ const char *e = ENVC("NOTEXLOG"); nx = (e && *e) ? 1 : 0; }
-        if (nx && nl < 40){ nl++;
+        /* filtra por RENDER TARGET, nao por presente: a fase do mundo varia de
+         * uma rodada para outra (740 numa, 760 noutra, mais tarde em outra), e
+         * amarrar o log a um numero fazia a janela inteira passar em branco. */
+        if (nx && nl < 80){ nl++;
           fprintf(stderr, "  [notex] present=%u #%llu rt=%u pt=%u nv=%u stride=%u"
-                          " vs=%u decl=0x%08x eip=0x%08x st0=%u raw0=0x%08x\n",
+                          " vs=%u decl=0x%08x eip=0x%08x st=%u,%u,%u,%u"
+                          " raw=%08x,%08x,%08x,%08x\n",
                   g_present_no, (unsigned long long)g_cz_draw, g_cur_rt, pt, nv, stride,
                   g_cur_vs, g_cur_decl, g_com_cpu ? g_com_cpu->eip : 0u,
-                  g_tex_stage[0], g_raw_tex[0]); } }
+                  g_tex_stage[0], g_tex_stage[1], g_tex_stage[2], g_tex_stage[3],
+                  g_raw_tex[0], g_raw_tex[1], g_raw_tex[2], g_raw_tex[3]); } }
       if (drawlog_here())
           fprintf(stderr, "  [drawlog] #%llu rt=%u tex=%u pt=%u nv=%u tris=%lu stride=%u"
                           " vs=%u decl=0x%08x nel=%d fvf=0x%08x eip=0x%08x%s\n",
