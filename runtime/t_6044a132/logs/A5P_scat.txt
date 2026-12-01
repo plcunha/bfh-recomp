@@ -1,0 +1,5 @@
+  [scat] decl=0x30016a70 ntri=2048 nv=4095 multi=0 npe=3 posv_ok=0 s0vb=0x30016ab0 s1vb=0x00000000 s1st=0 s1off=0
+  [scat] decl=0x300169d0 ntri=5120 nv=4095 multi=1 npe=3 posv_ok=1 s0vb=0x30018f70 s1vb=0x300191b0 s1st=4 s1off=0
+  [scat] decl=0x300029c0 ntri=500 nv=1500 multi=0 npe=1 posv_ok=0 s0vb=0x3001aa10 s1vb=0x3001aa70 s1st=8 s1off=0
+  [scat] decl=0x30002a00 ntri=2 nv=6 multi=0 npe=1 posv_ok=0 s0vb=0x3001ac30 s1vb=0x3001aa70 s1st=8 s1off=0
+  [scat] decl=0x30038490 ntri=8192 nv=4095 multi=0 npe=0 posv_ok=0 s0vb=0x300383d0 s1vb=0x3001aa70 s1st=8 s1off=0

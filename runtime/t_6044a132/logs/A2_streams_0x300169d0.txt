@@ -1,0 +1,46 @@
+  [strmlog] decl=0x300169d0 stride0=12 nv=4095 pt=4
+  [strmlog]   s0 vb=0x30018f70 valid=1 size=33468 data=0x39436040 off=0 stride=12  v0..2: |000000000000000000000000 |010000000000003c00000000 |020000000000803c00000000
+  [strmlog]   s1 vb=0x300191b0 valid=1 size=11156 data=0x39467c00 off=0 stride=4  v0..2: |00005543 |00005643 |00005643
+  [strmlog]   s2 vb=0x30018f10 valid=1 size=94768 data=0x3941ee00 off=0 stride=16  v0..2: |00000000000000000000000000000000 |00000000000000000000000000000000 |00000000000000000000000000000000
+  [strmlog]   s3 vb=0x30019210 valid=1 size=33468 data=0x3946a7c0 off=0 stride=12  v0..2: |3a3105bdabba7f3f3a31053d |13c347bd04b27f3f00000080 |000000800000803f00000080
+  [declraw] decl=0x300169d0 valid=1 iface=9 ref=1 flags=0x2 size=48 ep=0x387e2d00 vtw=0x300014b0 vtvdecl=0x300014b0
+  [declraw]   obj words: [-16]=0x00000001 [-12]=0x00000002 [-8]=0x00000000 [-4]=0x00200009 [+0]=0x300014b0 [+4]=0x387e2d00 [+8]=0x00000030 [+12]=0x00000000 [+16]=0x00000000 [+20]=0x00000000 [+24]=0x00000000 [+28]=0x00000000
+  [declraw]   ep+00: 00 00 00 00 06 00 00 00 00 00 04 00 01 00 05 00
+  [declraw]   ep+16: 01 00 00 00 00 00 00 01 02 00 00 00 03 00 00 02
+  [declraw]   ep+32: 03 00 00 00 02 00 03 00 ff 00 00 00 11 00 00 00
+  [declraw]   ep+48: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [declraw]   ep+64: 1f 08 9f 07 20 08 9e 07 9f 07 1f 08 9e 07 1e 07
+  [declraw]   elem[0] st=0 of=0    ty=6 me=0 us=0 ui=0  (bytes 00 00 00 00 06 00 00 00)
+  [declraw]   elem[1] st=0 of=4    ty=1 me=0 us=5 ui=0  (bytes 00 00 04 00 01 00 05 00)
+  [declraw]   elem[2] st=1 of=0    ty=0 me=0 us=0 ui=1  (bytes 01 00 00 00 00 00 00 01)
+  [declraw]   elem[3] st=2 of=0    ty=3 me=0 us=0 ui=2  (bytes 02 00 00 00 03 00 00 02)
+  [declraw]   elem[4] st=3 of=0    ty=2 me=0 us=3 ui=0  (bytes 03 00 00 00 02 00 03 00)
+  [declraw]   elem[5] st=255 of=0    ty=17 me=0 us=0 ui=0  (bytes ff 00 00 00 11 00 00 00)
+  [declraw]   elem[6] st=0 of=0    ty=0 me=0 us=0 ui=0  (bytes 00 00 00 00 00 00 00 00)
+  [declraw]   elem[7] st=0 of=0    ty=0 me=0 us=0 ui=0  (bytes 00 00 00 00 00 00 00 00)
+  [declraw]   elem[8] st=2079 of=1951 ty=32 me=8 us=158 ui=7  (bytes 1f 08 9f 07 20 08 9e 07)
+  [declraw]   elem[9] st=1951 of=2079 ty=158 me=7 us=30 ui=7  (bytes 9f 07 1f 08 9e 07 1e 07)
+  [declstat] decl=0x300169d0 nv=4095 stride=12 u16@0=[0..32] u16@2=[0..22] f32@4=[0..0.25] i16@0=[0..32] i16@2=[0..22] u16@8=[0..0] u16@10=[0..15920]
+  [declraw] decl=0x300169d0 valid=1 iface=9 ref=1 flags=0x2 size=48 ep=0x387e2d00 vtw=0x300014b0 vtvdecl=0x300014b0
+  [declraw]   obj words: [-16]=0x00000001 [-12]=0x00000002 [-8]=0x00000000 [-4]=0x00200009 [+0]=0x300014b0 [+4]=0x387e2d00 [+8]=0x00000030 [+12]=0x00000000 [+16]=0x00000000 [+20]=0x00000000 [+24]=0x00000000 [+28]=0x00000000
+  [declraw]   ep+00: 00 00 00 00 06 00 00 00 00 00 04 00 01 00 05 00
+  [declraw]   ep+16: 01 00 00 00 00 00 00 01 02 00 00 00 03 00 00 02
+  [declraw]   ep+32: 03 00 00 00 02 00 03 00 ff 00 00 00 11 00 00 00
+  [declraw]   ep+48: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [declraw]   ep+64: 1f 08 9f 07 20 08 9e 07 9f 07 1f 08 9e 07 1e 07
+  [declraw]   elem[0] st=0 of=0    ty=6 me=0 us=0 ui=0  (bytes 00 00 00 00 06 00 00 00)
+  [declraw]   elem[1] st=0 of=4    ty=1 me=0 us=5 ui=0  (bytes 00 00 04 00 01 00 05 00)
+  [declraw]   elem[2] st=1 of=0    ty=0 me=0 us=0 ui=1  (bytes 01 00 00 00 00 00 00 01)
+  [declraw]   elem[3] st=2 of=0    ty=3 me=0 us=0 ui=2  (bytes 02 00 00 00 03 00 00 02)
+  [declraw]   elem[4] st=3 of=0    ty=2 me=0 us=3 ui=0  (bytes 03 00 00 00 02 00 03 00)
+  [declraw]   elem[5] st=255 of=0    ty=17 me=0 us=0 ui=0  (bytes ff 00 00 00 11 00 00 00)
+  [declraw]   elem[6] st=0 of=0    ty=0 me=0 us=0 ui=0  (bytes 00 00 00 00 00 00 00 00)
+  [declraw]   elem[7] st=0 of=0    ty=0 me=0 us=0 ui=0  (bytes 00 00 00 00 00 00 00 00)
+  [declraw]   elem[8] st=2079 of=1951 ty=32 me=8 us=158 ui=7  (bytes 1f 08 9f 07 20 08 9e 07)
+  [declraw]   elem[9] st=1951 of=2079 ty=158 me=7 us=30 ui=7  (bytes 9f 07 1f 08 9e 07 1e 07)
+  [declstat] decl=0x300169d0 nv=4095 stride=12 u16@0=[0..32] u16@2=[0..22] f32@4=[0..0.25] i16@0=[0..32] i16@2=[0..22] u16@8=[0..0] u16@10=[0..15920]
+  [declraw]   v0: 01 00 00 00 00 00 00 3c 00 00 00 00   -> SHORT2=(1,0) FLOAT@4=0.007812 packed=(0.0039,0.0000,0.0000)
+  [declraw]   v1: 00 00 01 00 00 00 00 00 00 00 00 3c   -> SHORT2=(0,1) FLOAT@4=0 packed=(0.0000,0.0000,1.0000)
+  [declraw]   v2: 00 00 00 00 00 00 00 00 00 00 00 00   -> SHORT2=(0,0) FLOAT@4=0 packed=(0.0000,0.0000,0.0000)
+  [declraw]   v3: 01 00 00 00 00 00 00 3c 00 00 00 00   -> SHORT2=(1,0) FLOAT@4=0.007812 packed=(0.0039,0.0000,0.0000)
+  [scene] decl=0x300169d0 nv=4095 stride=12 p_off=0 p_type=6
