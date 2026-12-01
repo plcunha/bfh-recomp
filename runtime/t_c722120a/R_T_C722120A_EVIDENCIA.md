@@ -12,7 +12,7 @@ binário desta certificação `/tmp/bfh-c722`.
 | 3. rodada SEM nenhuma env `FAULTBATCH` | **OK** — `CL2`: presents **1001**, host faults **782**, `frame_0850` md5 **53a29ffa** (15.397 cores), **0 crash** (rc=0). |
 | default certificado | **OK** — `CL3` com `FAULTBATCH=262144` explícito dá `frame_0850` **byte-idêntico** (`cmp`) e faults 604 ⇒ o default compilado é exatamente o valor usado no gate antigo. |
 | 4. contraste `FAULTBATCH=0` | **OK** — `CL0B`: **62.000+** host faults servidos (vs **782** no default, ≈80×), presents 1183, e o frame do present 850 é **byte-idêntico** ao do default. |
-| md5 **71da44385f** literal no build atual | **NÃO É DESTE BUILD** — ver §6: 71da é o frame **pré-conserto multi-stream** (com.c antes do commit `a2eb1a1`). Provado por causalidade: no MESMO build limpo, desligando **só** `decl_pos_multistream()` → 71da + 18.398 cores; com ele → 53a2 + 15.397 cores. |
+| md5 **71da44385f** literal no build atual | **OK depois da decisão do owner** — `71da` é o frame **pré-conserto multi-stream** (com.c antes de `a2eb1a1`). O dono decidiu **(b)**: `decl_pos_multistream()` vira **knob de investigação, default OFF** (`DECLMS=1` liga). Com isso a rodada `CL5` **sem nenhuma env** entrega `71da44385f` / 18.398 cores / 673 faults / 0 crash. Ver **§9**. |
 
 ## 1. Build limpo (item 1)
 
@@ -172,7 +172,7 @@ já validada (`t_6044a132`, PASS). O que o card realmente quer provar — *o def
 render* — está provado de forma mais forte em §4: **default e `FAULTBATCH=262144` explícito dão
 o mesmo frame, byte a byte**, e `FAULTBATCH=0` também (§5), porque o batch muda custo, não conteúdo.
 
-## 7. Veredito
+## 7. Veredito (histórico, antes da decisão do owner)
 
 ```
 Build limpo ....................... PASS  (61 .c do zero, md5 reproduzível 8a89342124)
@@ -180,24 +180,97 @@ objcopy do probe dentro do script .. PASS  (pristine → 29 renames → mesmo md
 Rodada SEM env FAULTBATCH .......... PASS  (presents 1001, faults 782 < 5000, 0 crash)
 Default == 262144 explícito ........ PASS  (frame byte-idêntico; 782 vs 702 faults)
 Contraste FAULTBATCH=0 ............. PASS  (62.000+ faults, frame byte-idêntico)
-md5 71da44385f literal ............. NÃO se aplica ao build atual: é o frame PRÉ-conserto
-                                     multi-stream (a2eb1a1); reproduzido em CL4 desligando
-                                     só decl_pos_multistream(), no mesmo build limpo.
+md5 71da44385f literal ............. NÃO se aplicava: era o frame PRÉ-conserto
+                                     multi-stream (a2eb1a1); reproduzido em CL4
+                                     desligando só decl_pos_multistream().
 ```
 
-Recomendação para o board: o md5 de referência do gate do mapa deve passar de
-`71da44385f` (pré-conserto) para **`53a29ffaf331215e8e317aadeb28a394` (15.397 cores)**, que é o
-frame validado pelo `t_6044a132` (commit `a2eb1a1`, gate PASS). Manter `71da` como referência
-obriga a reverter uma correção já aceita.
+Este veredito recomendava re-basear o gate para `53a29ffa`. **O owner decidiu o contrário —
+opção (b)**: manter `71da44385f` como referência do gate e deixar o multi-stream como knob
+default OFF. O veredito final está em §9.
+
+## 9. FECHAMENTO — decisão do owner: (b) `71da44385f` é o frame certo
+
+O owner olhou as duas PNGs do card (mesmo present 850, mesma build limpa) e decidiu:
+
+- `CL2` (multi-stream ON, `53a29ffa`, 15.397 cores): bloco retangular isolado, faces laterais
+  cinza chapado, horizonte inclinado, **sem céu** — câmera **fora** do mundo.
+- `CL4` (multi-stream OFF, `71da44385f`, 18.398 cores): pico com neve, encostas, água, skybox e
+  faixa de céu no topo — câmera **dentro** do mundo.
+
+⇒ o "conserto" do `t_6044a132` piorava a cena; ele fica preservado como **knob de investigação**,
+default OFF, com o porquê escrito no código.
+
+### 9.1 Mudança de código
+
+`com.c`, `decl_pos_multistream()` (topo da função):
+
+```c
+{ const char *e = ENVC("DECLMS");
+  if (!e || !*e || atoi(e) == 0){ if (npe) *npe = 0; return 0; } }
+```
+
+Sem env (ou `DECLMS=0`) a posição volta a ser lida só do stream 0 — comportamento pré-`a2eb1a1`.
+`DECLMS=1` religa a leitura conjunta multi-stream para investigação. O comentário no código
+registra os dois md5/contagens medidos e a decisão do dono.
+
+### 9.2 Build limpo desta certificação
+
+```
+rm -rf /tmp/bfhrt-c730 /tmp/bfh-c730
+flock /tmp/bfh-build.lock env RT=/tmp/bfhrt-c730 OUT=/tmp/bfh-c730 nice -n 19 ./build_f3d.sh
+```
+
+- `/tmp/bfh-c730`, 595.939.720 B, md5 **`0b1e4475a121967791070d24983811b5`**
+  (difere do build anterior só pelo `com.o` novo; 29 renames do camwrite aplicados pelo script,
+  nenhum rename manual).
+
+### 9.3 Rodadas (mesmo binário `/tmp/bfh-c730`, mesma config do gate do mapa)
+
+| run | env | presents | host faults | `frame_0850` | cores | crash |
+|---|---|---|---|---|---|---|
+| **CL5** | **nenhuma** (`env -u FAULTBATCH`) | **970** | **673** (<5000) | **`71da44385f94e33e55d21c60c81cc039`** | **18.398** | 0 |
+| CL6 | `FAULTBATCH=0` | 977 | **31.000+** (contador; 3.830 linhas impressas) | `71da44385f…` — **`cmp` byte-idêntico ao CL5** | 18.398 | 0 |
+
+- CL5 correu 916 s e foi encerrada pelo `timeout 920` do próprio runner (rc=124), como as demais;
+  `[pp] HB` registra `presents=970` no último beat. Nenhum marcador `[crash]`/`SIGSEGV`/`core`.
+- `[pp] HB FROZEN n beats` aparece **105× no CL5, 99× no CL2, 115× no CL4** — é o detector de
+  batida perdida do heartbeat, presente igualmente em todos os runs; não é crash.
+- Linhas `host fault` ≠ total: o instrumento silencia o rip depois de 1.200 linhas e continua
+  contando (`[faulttotal]`). No CL6 o contador passou de 31.000 e o log impresso parou em 3.830.
+- `cmp` CL5×CL6: **byte-idêntico** ⇒ `FAULTBATCH` muda custo, não conteúdo (confirma §4/§5).
+
+### 9.4 Veredito final do card
+
+```
+Build limpo ......................... PASS  (/tmp/bfhrt-c730 vazio → /tmp/bfh-c730 0b1e4475)
+objcopy do probe dentro do script ... PASS  (git diff de build_f3d.sh mostra o bloco;
+                                            29 renames aplicados pelo próprio script)
+Rodada SEM env FAULTBATCH ........... PASS  (presents 970 > 900, 673 faults < 5000, 0 crash)
+frame_0850 md5 71da44385f ........... PASS  (18.398 cores, 1280x720)
+Contraste FAULTBATCH=0 .............. PASS  (31.000+ faults, frame byte-idêntico)
+```
+
+Artefatos: `frame_0850_CL5_sem_env_71da44385f.png`, `frame_0850_CL6_batch0.png`,
+`excerpts/CL5_excerpt.txt`, `excerpts/CL6_excerpt.txt`, `src/com.c` (build source exato).
 
 ## 8. Como reproduzir
 
 ```
 cd /root/bfh-work/bfh-runtime
-rm -rf /tmp/bfhrt-c722 /tmp/bfh-c722
-flock /tmp/bfh_build.lock env RT=/tmp/bfhrt-c722 OUT=/tmp/bfh-c722 nice -n 19 ./build_f3d.sh
+rm -rf /tmp/bfhrt-c730 /tmp/bfh-c730
+flock /tmp/bfh-build.lock env RT=/tmp/bfhrt-c730 OUT=/tmp/bfh-c730 nice -n 19 ./build_f3d.sh
 
-env -u FAULTBATCH TAG=CL2 BIN=/tmp/bfh-c722 CLIT=920 ./R_CL_t_c722120a.sh
+# gate final (decisao do owner, (b)): sem nenhuma env FAULTBATCH, multi-stream OFF por default
+env -u FAULTBATCH TAG=CL5 BIN=/tmp/bfh-c730 CLIT=920 \
+  bash /root/bfh-work/bfh-recomp/runtime/t_c722120a/src/R_CL_t_c722120a.sh
+# contraste de custo
+env -u FAULTBATCH TAG=CL6 BIN=/tmp/bfh-c730 CLIT=920 FAULTBATCH=0 \
+  bash /root/bfh-work/bfh-recomp/runtime/t_c722120a/src/R_CL_t_c722120a.sh
+# para religar o multi-stream (investigacao)
+env DECLMS=1 TAG=CL7 BIN=/tmp/bfh-c730 CLIT=920 ./R_CL_t_c722120a.sh
+
+# rodadas historicas (§3-§6) usaram o build /tmp/bfh-c722:
 env -u FAULTBATCH TAG=CL3 BIN=/tmp/bfh-c722 CLIT=920 FAULTBATCH=262144 ./R_CL_t_c722120a.sh
 env -u FAULTBATCH TAG=CL0B BIN=/tmp/bfh-c722 CLIT=1500 FAULTBATCH=0 ./R_CL_t_c722120a.sh
 # os tres em serie (flock de /tmp/bfh_run.lock): ./R_C722_seq.sh

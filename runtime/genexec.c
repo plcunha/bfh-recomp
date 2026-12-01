@@ -22,6 +22,12 @@
  * We stop, restore esp and report -- better visible than running wrong.
  * Likewise every memory access goes through the commit check; instead of
  * crashing the host on a bad pointer we bail.                           */
+/* card t_7bded549: o guard de esp de cpu.h (POP32/PUSH32) TAMBEM vale dentro
+ * do interpretador, porque o caminho da HUD de score (0x945dbf) NAO e' liftado
+ * -- ele roda aqui.  g_rdxesp_on (RDXESP=1) liga em tempo de execucao. */
+#ifndef NFSU2_ESPCHK
+#define NFSU2_ESPCHK 1
+#endif
 #include "cpu.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -116,6 +122,45 @@ static void gen_note_entry(uint32_t entry){
 
 int run_generated(CPU *c, uint32_t entry){
     uint32_t pc = entry, esp0 = c->esp;
+    /* card t_eb093bc6: a entrada do interpretador vem de dispatch_indirect com
+     * um alvo que ja' e' lixo (medido: entry=0x1f7a0500 = 0x701f7a05<<4, o pc
+     * do crash RendDX9).  GENENTRYBAD=1 nomeia QUEM chamou (return address
+     * empurrado) e a cadeia host, so' quando o entry nao e' endereco de codigo
+     * plausivel, entao custo zero fora do caso de interesse. */
+    { static int on = -1; static unsigned long nb = 0;
+      if (on < 0) on = getenv("GENENTRYBAD") ? 1 : 0;
+      int plau = (entry >= 0x00401000u && entry < 0x00d219afu) || entry >= 0x70000000u;
+      if (on && !plau && nb < 20){
+          nb++;
+          uint32_t ret = (c->esp >= 0x03000000u && c->esp < 0x80000000u) ? MR32(c->esp) : 0u;
+          void *bt[24]; int n = backtrace(bt, 24);
+          fprintf(stderr, "[genbad] #%lu entry=%08x ret=%08x esp=%08x ebp=%08x eax=%08x"
+                          " ecx=%08x edx=%08x ebx=%08x esi=%08x edi=%08x\n",
+                  nb, entry, ret, c->esp, c->ebp, c->eax, c->ecx, c->edx, c->ebx, c->esi, c->edi);
+          for (int i = 0; i < n && i < 16; i++) fprintf(stderr, "   [genbad-bt] %p\n", bt[i]);
+          fflush(stderr); } }
+    /* card t_4dbe79ac: com o join ativo o SIGSEGV cai dentro do interpretador
+     * aqui (`push` em esp=0x10000004 -> escreve em guest 0x10000000, pagina nao
+     * commitida), enquanto o laco do frame tem esp=0x05feeda4.  GENESP=1 loga a
+     * ENTRADA do interpretador quando o esp salta (|delta| > 0x800) ou quando
+     * nao e' pilha (0x10000000 = base do heap), com o backtrace do host. */
+    { static int fw = -1; static uint32_t last = 0; static unsigned long nl = 0;
+      if (fw < 0){ const char *v = getenv("GENESP"); fw = (v && *v) ? atoi(v) : 0; }
+      if (fw && nl < 200){
+          int bogus = (esp0 < 0x00400000u) || (esp0 >= 0x10000000u && esp0 < 0x58000000u) || esp0 >= 0x80000000u;
+          (void)last;
+          if (bogus){
+              void *bt[20]; int n = backtrace(bt, 20);
+              nl++;
+              fprintf(stderr, "[genesp] entry=%08x esp=%08x prev=%08x%s eax=%08x ecx=%08x ebp=%08x%s\n",
+                      entry, esp0, last, "", c->eax, c->ecx, c->ebp,
+                      bogus ? "  <<< ESP NAO E' PILHA" : "");
+              for (int i = 0; i < n && i < 14; i++)
+                  fprintf(stderr, "     [genesp-bt] %p\n", bt[i]);
+              fflush(stderr);
+          }
+          last = esp0;
+      } }
     /* Everything the block may change must be undone when the interpreter
      * cannot finish: `bail` means "this call was not executed", so the client
      * (dispatch_indirect) swallows it and the caller keeps running.  Only esp
@@ -155,6 +200,37 @@ int run_generated(CPU *c, uint32_t entry){
             pc++; op = MR8(pc);
         }
         g_gen_insns++;
+        /* card t_7bded549: primeira instrucao em que o esp NAO e' mais pilha,
+         * com as 64 instrucoes (pc/op) que levaram ate' ela.  Foi assim que a
+         * transicao esp=0x05feeaec -> heap no present do join ficou visivel
+         * dentro do codigo interpretado do 0x945dbf. */
+        /* card t_7bded549: watch de pc (RDXPC=0x945f96,...) -- nomeia o objeto
+         * e a vtable no ponto exato do codigo INTERPRETADO da HUD de score. */
+        { static int rw = -1; static uint32_t wpc[8]; static int wn; static unsigned long wcnt;
+          if (rw < 0){ rw = 0; const char *e = getenv("RDXPC");
+              while (e && *e && wn < 8){ wpc[wn++] = (uint32_t)strtoul(e, 0, 16);
+                  e = strchr(e, ','); if (e) e++; } }
+          if (rw && wn && wcnt < 40){ for (int i = 0; i < wn; i++) if (wpc[i] == pc){
+              wcnt++;
+              fprintf(stderr, "[rdxpc] #%lu pc=%08x entry=%08x esp=%08x ebp=%08x eax=%08x ebx=%08x"
+                              " ecx=%08x edx=%08x esi=%08x edi=%08x\n",
+                      wcnt, pc, entry, c->esp, c->ebp, c->eax, c->ebx, c->ecx, c->edx, c->esi, c->edi);
+              fflush(stderr); break; } } }
+        if (g_rdxesp_on){
+            static uint32_t rp[64]; static uint8_t ro[64]; static int ri = 0, logged = 0;
+            if (logged < 4 && !rdx_esp_ok(c->esp)){
+                logged++;
+                fprintf(stderr, "[genesp2] entry=%08x esp=%08x ebp=%08x eax=%08x ecx=%08x edx=%08x"
+                                " esi=%08x edi=%08x -- ultimas %d instrucoes do interpretador:\n",
+                        entry, c->esp, c->ebp, c->eax, c->ecx, c->edx, c->esi, c->edi, 64);
+                for (int i = 1; i <= 64; i++){
+                    int k = (ri + i) & 63;
+                    fprintf(stderr, "    [genesp2-path] pc=%08x op=%02x\n", rp[k], ro[k]);
+                }
+                fflush(stderr);
+            }
+            rp[ri] = pc; ro[ri] = (uint8_t)op; ri = (ri + 1) & 63;
+        }
         int rf; Opnd o;
         uint32_t a, b, r;
 

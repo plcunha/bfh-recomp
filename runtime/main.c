@@ -77,6 +77,12 @@ static void bfh_fatal(siginfo_t *si){
      * guest_cpu_dump() imprime eip/esp/ebp de TODOS os CPUs registrados, entao o
      * relatorio diz de quem e' o estado e qual thread realmente quebrou. */
     { extern void guest_cpu_dump(void); guest_cpu_dump(); }
+    /* card t_81e9b6ed: qual THREAD quebrou.  guest_cpu_dump acima lista todos os
+     * CPUs registrados, mas o queue e' por ORDEM DE REGISTRO, nao por thread --
+     * com 3 threads de guest (0x600feff4/0x601feec8/0x603fefb0) e um crash DENTRO
+     * de uma delas, o relatorio nao dizia qual.  Aqui o CPU que corresponde ao
+     * pthread_self() do handler e' impresso separado. */
+    { extern void guest_cpu_dump_self(void); guest_cpu_dump_self(); }
     /* The guest eip names WHERE, but a null dereference inside this runtime's
      * own HLE needs the real C chain: print it (FATALBT=0 turns it off). */
     if (!getenv("FATALBT") || atoi(getenv("FATALBT"))){
@@ -107,6 +113,31 @@ void watchwrite_arm(void){
     }
 }
 
+/* (card t_060d786d) WATCH DINAMICO -- bfh_watch_dyn(a): arma um slot do
+ * WATCHWRITE em TEMPO DE EXECUCAO na pagina de um endereco guest.  O
+ * WATCHWRITE= do env so' arma no boot, e aqui o no' da lista que quebra so'
+ * existe depois que a tela nova nasce; o probe (pool_listprobe.c /
+ * pool_scanprobe.c) chama esta funcao quando a cadeia ainda esta' sã e o
+ * primeiro write na pagina imprime o rip do host (= a funcao liftada que
+ * escreveu) com backtrace.  Devolve o slot, -1 se nao deu para armar. */
+int bfh_watch_dyn(uint32_t a){
+    uint32_t page = a & ~0xFFFu;
+    int slot = -1, i;
+    if (!g_mem) return -1;
+    for (i = 0; i < g_ww_n; i++) if (g_ww[i] == page) { slot = i; break; }
+    if (slot < 0) for (i = 0; i < g_ww_n; i++) if (g_ww[i] == 0xFFFFFFFFu) { slot = i; break; }
+    if (slot < 0){
+        if (g_ww_n < WATCHWRITE_MAX) slot = g_ww_n++;
+        else slot = 0;
+    }
+    if (g_ww[slot] != 0xFFFFFFFFu && (g_ww[slot] & ~0xFFFu) != page)
+        mprotect(g_mem + (g_ww[slot] & ~0xFFFu), 0x1000, PROT_READ | PROT_WRITE);
+    g_ww[slot] = page;
+    mem_commit(page, 0x1000);
+    if (mprotect(g_mem + page, 0x1000, PROT_READ) != 0) return -1;
+    return slot;
+}
+
 /* (card t_628e006d) ORCAMENTO DE LOG POR RIP -- FAULTLOG=<cap>.
  * Um "loop de fault" (o MESMO rip do host falhando milhares de vezes) nao e'
  * um fault a mais: ele invalida a rodada inteira.  Medido (R286, card
@@ -129,6 +160,7 @@ void watchwrite_arm(void){
 static struct { unsigned long long rip, n, a_first, a_last; uint32_t eip0; } g_fl[FAULTLOG_SLOTS];
 static int g_fl_n = 0;
 static unsigned long long g_fl_total = 0;
+void faultmap_periodic(void);          /* card t_4778d0e3 (definido mais abaixo) */
 static void bfh_faultlog(unsigned long long rip, uintptr_t a, CPU *cpu, int *silent){
     static int cap = -1;
     int i, slot = -1;
@@ -164,12 +196,149 @@ static void bfh_faultlog(unsigned long long rip, uintptr_t a, CPU *cpu, int *sil
         for (i = 0; i < g_fl_n && i < 4; i++)
             fprintf(stderr, " 0x%llx x%llu", g_fl[i].rip, g_fl[i].n);
         fprintf(stderr, "\n");
+        faultmap_periodic();
     }
 }
 
 /* (card t_d4b723a2) total real de host faults (o `grep -c` ve' so' as linhas
  * impressas; com FAULTLOG o log e' orcado).  Usado no relatorio do watchdog. */
 unsigned long long bfh_fault_total(void){ return g_fl_total; }
+
+/* ===================== card t_4778d0e3: FAULTMAP ==========================
+ * A rajada de ~37 k faults entre os presents 740 e 790 vem do pager de
+ * demanda: o handler serve UMA pagina de 4 KB por fault.  Para dizer se isso
+ * e' page-in legitimo (o guest varre uma faixa que ele mesmo alocou) ou um
+ * ponteiro invalido sendo varrido, este probe responde duas perguntas com
+ * medida, nao com leitura de codigo:
+ *
+ *   FAULTMAP=1  -> histograma de 1 MB do endereco GUEST (= si_addr - g_mem)
+ *                  de todo fault servido dentro do arena; total, min/max,
+ *                  buckets distintos e os ultimos passos (delta entre faults
+ *                  seguidos, que mostra o passo da varredura).  Sai resumido
+ *                  a cada 1000 faults ([fmap]) e inteiro no atexit.
+ *   FAULTBATCH=<bytes> (default 262144; 0 = off, 1 pagina por fault)
+ *               -> em vez de commitar a pagina do fault, commita o bloco
+ *                  alinhado de <bytes> QUE ESTA DENTRO DA MESMA REGIAO do
+ *                  gerenciador de VA do guest (heap.c), nunca atravessando
+ *                  para a regiao vizinha.  E' o "commit em bloco" do card:
+ *                  muda o custo, nao o conteudo (as paginas extras sao
+ *                  anonimas e leem zero, exatamente o que o fault daria).
+ *
+ * Medido (t_b06ae0e3): com 256 KB a rajada de stream-in do nivel cai de
+ * >2000 para 581 faults e o frame sai IDENTICO (md5 71da44385f, 18.398 cores). */
+#define FM_NB ((unsigned)(0x100000000ull >> 20))   /* 4 GB / 1 MB = 4096 buckets */
+static uint32_t g_fm_b[FM_NB];
+static uint8_t  g_fm_done[FM_NB];
+static unsigned long long g_fm_n = 0, g_fm_distinct = 0;
+static uint32_t g_fm_min = 0xFFFFFFFFu, g_fm_max = 0;
+static uint32_t g_fm_ring[8]; static unsigned g_fm_ri = 0;
+static long g_fb_bytes = -1;
+int heap_va_bounds(uint32_t a, uint32_t *lo, uint32_t *hi, char *kind, unsigned *np, unsigned *npc);
+int heap_arena_bounds(uint32_t a, uint32_t *lo, uint32_t *hi);
+void faultmap_note(uintptr_t a){
+    if (!g_mem || a < (uintptr_t)g_mem || a >= (uintptr_t)g_mem + (uintptr_t)GSZ) return;
+    uint32_t g = (uint32_t)(a - (uintptr_t)g_mem);
+    if (g < g_fm_min) g_fm_min = g;
+    if (g > g_fm_max) g_fm_max = g;
+    unsigned b = g >> 20;
+    if (b >= FM_NB) return;
+    if (!g_fm_b[b]){
+        g_fm_distinct++;
+        /* primeiro fault deste MB: imprime o tipo de REGIAO do VA manager
+         * agora, porque e' isso que separa "page-in de faixa alocada" de
+         * "escrita em regiao nao commitada / fora de regiao" -- e este dado
+         * nao pode depender de a rodada chegar ao fim. */
+        uint32_t lo = 0, hi = 0; char kind[32] = "?"; unsigned np = 0, npc = 0;
+        int in = heap_va_bounds(b << 20, &lo, &hi, kind, &np, &npc);
+        /* o discriminador decisivo: a pagina do fault esta' marcada como
+         * COMMITADA no bitmap do proprio runtime (g_cbits)?  Sim = o runtime
+         * sabe da faixa mas esqueceu o mprotect (bug de contabilidade);
+         * Nao = ninguem pediu essa pagina (escrita fora da alocacao, ou
+         * caminho de alocacao que nao chama mem_commit). */
+        int rc_ = mem_is_committed(b << 20);
+        if (in)
+            fprintf(stderr, "[fmap+] novo 1MB@0x%08x | %s regiao 0x%08x..0x%08x (%.2f MB) commitadas %u/%u pag"
+                            " | bitmap(committed)=%s\n",
+                    b << 20, kind, lo, hi, (hi - lo) / 1048576.0, npc, np, rc_ ? "SIM" : "NAO");
+        else
+        { uint32_t alo = 0, ahi = 0; int ar = heap_arena_bounds(b << 20, &alo, &ahi);
+          if (ar)
+              fprintf(stderr, "[fmap+] novo 1MB@0x%08x | FORA do VA manager, arena%d do bump 0x%08x..0x%08x"
+                              " | bitmap(committed)=%s\n",
+                      b << 20, ar, alo, ahi, rc_ ? "SIM" : "NAO");
+          else
+              fprintf(stderr, "[fmap+] novo 1MB@0x%08x | FORA de regiao do VA manager e das arenas"
+                              " | bitmap(committed)=%s\n", b << 20, rc_ ? "SIM" : "NAO"); }
+    }
+    g_fm_b[b]++;
+    g_fm_n++;
+    g_fm_ring[g_fm_ri++ & 7u] = g;
+}
+static void faultmap_ring_deltas(void){
+    if (g_fm_n < 9) return;
+    fprintf(stderr, "  [fmap] ultimos 1 MB-buckets/passos:");
+    for (unsigned i = 0; i < 7; i++){
+        uint32_t p = g_fm_ring[(g_fm_ri + i) & 7u], q = g_fm_ring[(g_fm_ri + i + 1u) & 7u];
+        fprintf(stderr, " 0x%08x(+%d)", q, (int)(q - p));
+    }
+    fprintf(stderr, "\n");
+}
+void faultmap_dump(const char *why){
+    if (!g_fm_n){ fprintf(stderr, "[fmap] %s: nenhum fault dentro do arena do guest\n", why); return; }
+    fprintf(stderr, "\n[fmap] %s: %llu faults no arena, guest 0x%08x..0x%08x (= %.1f MB de faixa),"
+                    " %llu bucket(s) de 1 MB com fault\n",
+            why, g_fm_n, g_fm_min, g_fm_max, (g_fm_max - g_fm_min) / 1048576.0, g_fm_distinct);
+    { unsigned shown = 0; unsigned long long rest = 0; unsigned restb = 0;
+      for (unsigned b = 0; b < FM_NB; b++){
+          if (!g_fm_b[b]) continue;
+          if (shown < 40){
+              uint32_t ga = b << 20; uint32_t lo, hi; char kind[32]; unsigned np = 0, npc = 0;
+              if (heap_va_bounds(ga, &lo, &hi, kind, &np, &npc))
+                  fprintf(stderr, "  %2u) 0x%08x x%-6u | regiao %s 0x%08x..0x%08x (%.2f MB) commitadas %u/%u paginas\n",
+                          ++shown, ga, g_fm_b[b], kind, lo, hi, (hi - lo) / 1048576.0, npc, np);
+              else
+                  fprintf(stderr, "  %2u) 0x%08x x%-6u | FORA de qualquer regiao do VA manager\n",
+                          ++shown, ga, g_fm_b[b]);
+          } else { rest += g_fm_b[b]; restb++; }
+      }
+      if (restb) fprintf(stderr, "  ... +%u bucket(s), %llu faults\n", restb, rest); }
+    faultmap_ring_deltas();
+}
+static void faultmap_atexit(void){ faultmap_dump("fim da rodada"); }
+/* resumo a cada 1000 faults: a faixa e' a mesma? quantos buckets? e os 6
+ * buckets que mais receberam fault, com a REGIAO do VA manager a que pertencem
+ * (segredo do card: e' page-in de faixa alocada, ou escrita em regiao nao
+ * commitada / fora de regiao?). */
+void faultmap_periodic(void){
+    /* (card t_b06ae0e3) FAULTPERIOD=0 desliga o dump periodico: medido que a
+     * rodada com rajada (rc=139, present ~760) termina EXATAMENTE no 1000o
+     * fault, logo depois dele -- o [fmap+] por bucket (que e' o dado do card)
+     * continua.  Serve para separar "crash do probe" de "crash do guest". */
+    { static int on = -1;
+      if (on < 0){ const char *e = getenv("FAULTPERIOD"); on = (e && *e) ? atoi(e) : 1; }
+      if (!on) return; }
+    if (!g_fm_n) return;
+    fprintf(stderr, "  [fmap] n=%llu arena 0x%08x..0x%08x (%.1f MB) buckets=%llu\n",
+            g_fm_n, g_fm_min, g_fm_max, (g_fm_max - g_fm_min) / 1048576.0, g_fm_distinct);
+    for (int k = 0; k < 6; k++){
+        unsigned bb = 0; uint32_t bc = 0;
+        for (unsigned b = 0; b < FM_NB; b++){
+            if (g_fm_done[b]) continue;
+            if (g_fm_b[b] > bc){ bc = g_fm_b[b]; bb = b; }
+        }
+        if (!bc) break;
+        g_fm_done[bb] = 1;
+        { uint32_t ga = bb << 20, lo = 0, hi = 0; char kind[32] = "?"; unsigned np = 0, npc = 0;
+          int in = heap_va_bounds(ga, &lo, &hi, kind, &np, &npc);
+          fprintf(stderr, "    top%d 1MB@0x%08x x%u | %s", k + 1, ga, bc,
+                  in ? kind : "FORA-do-VA-manager");
+          if (in && ga >= lo && ga < hi)
+              fprintf(stderr, " regiao 0x%08x..0x%08x (%.2f MB) commitadas %u/%u pag",
+                      lo, hi, (hi - lo) / 1048576.0, npc, np);
+          fprintf(stderr, "\n"); }
+    }
+    faultmap_ring_deltas();
+}
 
 static void bfh_segv(int sig, siginfo_t *si, void *uc){
     uintptr_t a = (uintptr_t)si->si_addr, base = (uintptr_t)g_mem;
@@ -270,6 +439,41 @@ static void bfh_segv(int sig, siginfo_t *si, void *uc){
     }
     if (a >= base && a < base + GSZ){
         uintptr_t pg = a & ~(uintptr_t)4095;
+        { static int fm = -1;
+          if (fm < 0){ const char *e = getenv("FAULTMAP"); fm = (e && *e) ? atoi(e) : 0;
+                       if (fm) atexit(faultmap_atexit); }
+          if (fm) faultmap_note(a); }
+        /* FAULTBATCH=<bytes>: commita o bloco alinhado que cabe na MESMA
+         * regiao do guest, em vez de uma pagina por fault. */
+        if (g_fb_bytes < 0){ const char *e = getenv("FAULTBATCH");
+                             /* 256 KB por default (card t_b06ae0e3): o stream-in do
+                              * nivel faulta ~37k paginas de uma faixa continua e
+                              * ascendente; commitar o bloco alinhado da MESMA regiao
+                              * corta para 581 faults com o frame IDENTICO (md5
+                              * 71da44385f, 18.398 cores). FAULTBATCH=0 volta ao
+                              * commit de 1 pagina por fault. */
+                             g_fb_bytes = (e && *e) ? atol(e) : 262144; }
+        if (g_fb_bytes > 4096 && g_ww_n == 0){
+            uint32_t lo32 = 0, hi32 = 0; char kind[32]; unsigned np = 0, npc = 0;
+            uintptr_t bs = (uintptr_t)g_fb_bytes;
+            uintptr_t lo = a & ~(bs - 1), hi = lo + bs;
+            int clipped = 0;
+            if (heap_va_bounds((uint32_t)(a - base), &lo32, &hi32, kind, &np, &npc)){
+                uintptr_t rl = base + lo32, rh = base + hi32;
+                if (lo < rl){ lo = rl; clipped = 1; }
+                if (hi > rh){ hi = rh; clipped = 1; }
+            } else if (heap_arena_bounds((uint32_t)(a - base), &lo32, &hi32)){
+                /* faixa do bump allocator (bfh_stubs), fora do VA manager do
+                 * heap.c: recorta na arena em vez de cair para 1 pagina. */
+                uintptr_t rl = base + lo32, rh = base + hi32;
+                if (lo < rl){ lo = rl; clipped = 1; }
+                if (hi > rh){ hi = rh; clipped = 1; }
+            } else { lo = pg; hi = pg + 4096; clipped = 1; }   /* fora de tudo: so' a pagina */
+            (void)clipped;
+            if (hi > base + GSZ) hi = base + GSZ;
+            if (lo < base) lo = base;
+            if (hi > lo && mprotect((void*)lo, hi - lo, PROT_READ|PROT_WRITE) == 0) return;
+        }
         if (mprotect((void*)pg, 4096, PROT_READ|PROT_WRITE) == 0) return;
     }
     /* async-signal-safe marker: if a crash leaves NO report at all, this byte
@@ -330,7 +534,26 @@ int main(int argc, char **argv){
     bfh_big_stack(argv);
     const char *exe = argc > 1 ? argv[1] : "/root/bfh-work/poc/game/bfheroes.exe";
     mem_init();
+    /* (card t_b06ae0e3) sem isto toda analise de "guest 0xNNN" x "addr host
+     * 0xNNN" depende de adivinhar onde o arena caiu. */
+    fprintf(stderr, "[boot] guest arena (g_mem) em 0x%llx..0x%llx (GSZ=%u MB)\n",
+            (unsigned long long)(uintptr_t)g_mem,
+            (unsigned long long)((uintptr_t)g_mem + (uintptr_t)GSZ), (unsigned)(GSZ >> 20));
     bfh_enable_demand_paging();
+    /* (card t_060d786d) WATCHPRE=<hex>[,<hex>...]: COMMITA (sem escrever) a
+     * pagina de um endereco guest antes do guest comecar.  Um watchpoint de
+     * hardware do gdb (`watch *(int*)(g_mem+addr)`) so' pode ser armado depois
+     * que a pagina existe no espaco do processo; aqui as paginas que o
+     * teardown do RendDX9 vai usar ficam presentes desde o boot, e o gdb
+     * consegue observar a PRIMEIRA e a SEGUNDA escrita no dword. */
+    { const char *e = getenv("WATCHPRE");
+      while (e && *e){
+          uint32_t a = (uint32_t)strtoul(e, 0, 16);
+          if (a){ mem_commit(a & ~0xFFFu, 0x1000);
+                  fprintf(stderr, "[watchpre] page 0x%08x committed (%u bytes)\n",
+                          a & ~0xFFFu, 0x1000u); }
+          e = strchr(e, ','); if (e) e++;
+      } }
     { extern void pool_nilfix_init(void); pool_nilfix_init(); }        /* NILFIX= (card t_60081e67) */
     /* (card t_628e006d) FAULTTEST=<n> -- AUTOTESTE DO INSTRUMENTO de fault.
      * Produz n faults no MESMO rip/endereco (re-armando a pagina com PROT_NONE
@@ -379,6 +602,12 @@ int main(int argc, char **argv){
     /* card t_e006e96e: watches de entrada no render (RPROBE=1).  Depois do
      * preload, porque module_fn_at() so resolve com o indice do modulo montado. */
     { extern void pool_render_probe_init(void); pool_render_probe_init(); }
+    /* card t_69ad9b7b: a camera — wrapper de sub_009cefde (CPDEF) e a cadeia
+     * do player/PCO (CPGATE).  Inerte sem env. */
+    { extern void pool_campose_probe_init(void); pool_campose_probe_init(); }
+    /* card t_5af57d9d: Camera::vt[0x18] (0x75163f) -> 0x750da2 -> 0x850ef1,
+     * os tres corpos que montam camera+0x11c.  Inerte sem CW=1. */
+    { extern void pool_camwrite_probe_init(void); pool_camwrite_probe_init(); }
     /* CRT init routines absent from the lifted function list: the _initterm_e
      * table at 0xd24820 points at these three, so register them by hand. */
     { extern void sub_008ae41e(CPU*), sub_008af176(CPU*), sub_008aede2(CPU*);
@@ -411,6 +640,10 @@ int main(int argc, char **argv){
      * => o genall não as descobre).  Cada uma entra em g_dtab aqui, antes do
      * primeiro frame; ver sub_missing.c. */
     { extern void missing_install(void); missing_install(); }
+    /* HUDCNT=0x...,... (card t_771745e0): contador de execucao instalado DEPOIS
+     * de missing_install (ultimo dispatch_patch vence), para medir 0x94cdfb e
+     * 0x50fdd4 sem GTRACE -- que trava no laco de 45k chamadas/rodada. */
+    { extern void pool_hudcnt_init(void); pool_hudcnt_init(); }
     /* TER9=1 (card t_7a97ac19): hooks com checagem de esp em 0x9cd7a7/0x945dbf.
      * TEM de vir DEPOIS de missing_install(): dispatch_patch aplica em ordem e o
      * ultimo vence, e missing_install ja' patcheia 0x945dbf. */

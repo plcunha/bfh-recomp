@@ -40,9 +40,15 @@ static WEnt g_ring[WRING];
 static uint64_t g_wcount = 0;
 
 extern void (*g_itrace_dump_fn)(int);
+/* (card t_486d1f26) the probes get the change with the culprit guest ip: the
+ * guest watchpoint (cpu.h WCHK, one load per instruction) reports the ip of the
+ * instruction that wrote, which names the function without gdb.  Weak, so a
+ * build without the probe keeps this file self-contained. */
+extern void bfh_watch_hook(uint32_t ip, uint32_t oldv, uint32_t newv) __attribute__((weak));
 void watch_report_change(uint32_t culprit_ip, uint32_t oldv, uint32_t newv){
     g_ring[g_wcount % WRING] = (WEnt){culprit_ip, oldv, newv, g_wcount};
     g_wcount++;
+    if (bfh_watch_hook) bfh_watch_hook(culprit_ip, oldv, newv);
     if (getenv("WATCHLOG"))
         fprintf(stderr, "[watch] #%llu at ip=0x%08x  0x%08x -> 0x%08x\n",
                 (unsigned long long)g_wcount, culprit_ip, oldv, newv);

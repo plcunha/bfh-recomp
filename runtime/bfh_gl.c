@@ -250,6 +250,8 @@ unsigned metal_create_texture_ex(unsigned w, unsigned h, unsigned levels,
     memset(t, 0, sizeof *t);
     GLuint gl = 0;
     glGenTextures(1, &gl);
+    if (gl_env_on("GLRTDBG") && id >= 20)
+        fprintf(stderr, "  [gltex] create id=%u gl=%u %ux%u rt=%u\n", id, gl, w, h, is_rt);
     t->gl = gl; t->w = w; t->h = h; t->levels = levels ? levels : 1u;
     t->fmt = d3dfmt; t->used = 1; t->rt = is_rt ? 1 : 0;
     glBindTexture(GL_TEXTURE_2D, gl);
@@ -281,6 +283,8 @@ void metal_free_texture(unsigned id)
     struct GLTex *t = &g_tex[id];
     if (!t->used) return;
     if (g_cur_rt == id){ g_cur_rt = 0; }
+    if (gl_env_on("GLRTDBG") && id >= 20)
+        fprintf(stderr, "  [gltex] free id=%u gl=%u rt=%u\n", id, t->gl, t->rt);
     glDeleteTextures(1, &t->gl);
     t->used = 0; t->gl = 0;
     g_tex_released++;
@@ -323,6 +327,20 @@ void metal_tex_size(unsigned id, unsigned *w, unsigned *h)
 {
     if (id && id < GL_MAXTEX && g_tex[id].used){ if (w) *w = g_tex[id].w; if (h) *h = g_tex[id].h; return; }
     if (w) *w = 0; if (h) *h = 0;
+}
+/* card t_2bdeff39: one call that tells a probe everything the sampler will see
+ * -- including whether the id is still a live RT (a freed id samples nothing and
+ * would explain "the blit paints black" without any UV being wrong). */
+int metal_tex_info(unsigned id, unsigned *w, unsigned *h, unsigned *used,
+                   unsigned *rt, unsigned *glid)
+{
+    if (w) *w = 0; if (h) *h = 0; if (used) *used = 0;
+    if (rt) *rt = 0; if (glid) *glid = 0;
+    if (!id || id >= GL_MAXTEX) return 0;
+    struct GLTex *t = &g_tex[id];
+    if (w) *w = t->w; if (h) *h = t->h;
+    if (used) *used = t->used; if (rt) *rt = t->rt; if (glid) *glid = t->gl;
+    return t->used ? 1 : 0;
 }
 int metal_tex_is_cube(unsigned id){ return (id && id < GL_MAXTEX) ? g_tex[id].cube : 0; }
 long metal_tex_created(void){ return g_tex_created; }
@@ -590,10 +608,19 @@ int metal_available(void){ ensure_init(); return g_gl_ok; }
 int metal_window_ready(void){ return metal_available(); }
 
 /* ------------------------------------------------------------- clear/present */
+static int g_mini_done = 0;
+static void metal_bind_rt(unsigned id);
 static void clear_now(unsigned argb, unsigned flags, float z, float stencil)
 {
     if (!g_gl_ok) return;
-    glBindFramebuffer(GL_FRAMEBUFFER, g_fbo);
+    /* Clear must target the BOUND render target, not always the back buffer:
+     * the world's pass clears rt26/rt27 at the start of every frame, and with
+     * the back buffer hard-coded here the offscreen targets were never cleared
+     * (their shared depth buffer kept whatever an earlier pass left, so the
+     * scene's own draws failed LESSEQUAL) and the back buffer was silently
+     * cleared behind the renderer's back. */
+    if (g_cur_rt && g_cur_rt < GL_MAXTEX && g_tex[g_cur_rt].used) metal_bind_rt(g_cur_rt);
+    else glBindFramebuffer(GL_FRAMEBUFFER, g_fbo);
     glViewport(0, 0, (GLsizei)g_fw, (GLsizei)g_fh);
     GLbitfield m = 0;
     if (!flags || (flags & 1u)) m |= GL_COLOR_BUFFER_BIT;
@@ -608,9 +635,100 @@ static void clear_now(unsigned argb, unsigned flags, float z, float stencil)
     glClearStencil((GLint)stencil);
     glDisable(GL_SCISSOR_TEST);
     glClear(m);
+    if (gl_env_on("GLRTDBG") && (flags & 1u)){
+        GLint fb2 = 0; glGetIntegerv(GL_FRAMEBUFFER_BINDING, &fb2);
+        static int ncl = 0;
+        if (ncl < 40){ ncl++;
+            fprintf(stderr, "  [glrt] clear color on fbo=%d g_cur_rt=%u gtex.gl=%u used=%d\n",
+                    (int)fb2, g_cur_rt,
+                    g_cur_rt < GL_MAXTEX ? g_tex[g_cur_rt].gl : 0u,
+                    g_cur_rt < GL_MAXTEX ? g_tex[g_cur_rt].used : 0); }
+    }
 }
 void metal_clear_target(unsigned c){ clear_now(c, 1u, 1.f, 0.f); }
 void metal_clear_target_ex(unsigned c, unsigned d, float z){ clear_now(c, d, z, 0.f); }
+
+/* Bind (or re-bind) the FBO that renders into texture id.  Kept in one place
+ * because the binding must survive other GL work in between: the FBO is
+ * re-attached whenever the GL texture name behind the id changes (a recreated
+ * render target gets a new name through glGenTextures), and every draw path
+ * calls this again before drawing so a stray bind cannot redirect the pass
+ * into the back buffer. */
+static void metal_bind_rt(unsigned id)
+{
+    static GLuint rt_fbo = 0, rt_drb = 0, rt_gl = 0;
+    static unsigned rt_id = 0;
+    /* card t_017c1fc6: ONE depth renderbuffer shared by every offscreen target
+     * is not what D3D does -- each surface has its own depth-stencil surface --
+     * and it is measurable: with real per-vertex depth (SCNDEPTH=1) the level
+     * pass splits the map into rt26 (#1..#32) and rt27 (#33..#64), the second
+     * half then fails LEQUAL against the first half's depth and rt27 drops from
+     * 36.2% to 11.5% ink.  GLRTDEPTH=1 gives each target its own depth buffer
+     * (and clears a freshly created one to 1.0 = far, since D3D leaves a new
+     * depth surface undefined); SCNPERSP implies it (card t_749cec8e). */
+    static GLuint drb[4096]; static int drb_w[4096], drb_h[4096];
+    static int perrt = -1;
+    /* card t_749cec8e: the perspective sky reaches the frame's lateral bands only
+     * if it can sit BEHIND the terrain, i.e. through a depth buffer that actually
+     * sorts (SCNPERSP).  That needs one depth surface per target, exactly as
+     * GLRTDEPTH gives: with the shared one, rt27 loses the first half's depth.
+     * card t_749cec8e: the sky's occlusion needs it too, so SCNPERSP (default
+     * ON since t930) implies it; SCNPERSP=0 restores the shared buffer. */
+    if (perrt < 0){
+        /* the effective default of com.c's SCNPERSP is ON (card t_749cec8e), so
+         * "unset" must count as on here too: only SCNPERSP=0 turns it off. */
+        const char *sp = getenv("SCNPERSP");
+        int spon = (sp && *sp == '0') ? 0 : 1;
+        perrt = (gl_env_on("GLRTDEPTH") || spon) ? 1 : 0;
+    }
+    if (perrt && id < 4096u){
+        static GLuint fbo_rt[4096];
+        if (!fbo_rt[id]) glGenFramebuffers(1, &fbo_rt[id]);
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo_rt[id]);
+        if (rt_id != id || rt_gl != g_tex[id].gl ||
+            drb_w[id] != (int)g_tex[id].w || drb_h[id] != (int)g_tex[id].h){
+            glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0,
+                                   GL_TEXTURE_2D, g_tex[id].gl, 0);
+            if (!drb[id]) glGenRenderbuffers(1, &drb[id]);
+            int fresh = (drb_w[id] != (int)g_tex[id].w || drb_h[id] != (int)g_tex[id].h);
+            glBindRenderbuffer(GL_RENDERBUFFER, drb[id]);
+            glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT16,
+                                  (GLsizei)g_tex[id].w, (GLsizei)g_tex[id].h);
+            if (!gl_env_on("GLRTNODEPTH"))
+                glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT,
+                                          GL_RENDERBUFFER, drb[id]);
+            if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
+                fprintf(stderr, "[gl] RT fbo incomplete for tex %u (per-rt depth)\n", id);
+            rt_id = id; rt_gl = g_tex[id].gl;
+            drb_w[id] = (int)g_tex[id].w; drb_h[id] = (int)g_tex[id].h;
+            if (fresh && !gl_env_on("GLRTNODEPTH")){
+                glDepthMask(GL_TRUE);
+                glClearDepthf(1.f);
+                glClear(GL_DEPTH_BUFFER_BIT);
+            }
+        }
+        glViewport(0, 0, (GLsizei)g_tex[id].w, (GLsizei)g_tex[id].h);
+        return;
+    }
+    if (rt_id != id || rt_gl != g_tex[id].gl){
+        if (!rt_fbo) glGenFramebuffers(1, &rt_fbo);
+        glBindFramebuffer(GL_FRAMEBUFFER, rt_fbo);
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, g_tex[id].gl, 0);
+        if (!rt_drb) glGenRenderbuffers(1, &rt_drb);
+        glBindRenderbuffer(GL_RENDERBUFFER, rt_drb);
+        glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT16,
+                              (GLsizei)g_tex[id].w, (GLsizei)g_tex[id].h);
+        if (!gl_env_on("GLRTNODEPTH"))
+            glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, rt_drb);
+        if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
+            fprintf(stderr, "[gl] RT fbo incomplete for tex %u\n", id);
+        rt_id = id;
+        rt_gl = g_tex[id].gl;
+    } else {
+        glBindFramebuffer(GL_FRAMEBUFFER, rt_fbo);
+    }
+    glViewport(0, 0, (GLsizei)g_tex[id].w, (GLsizei)g_tex[id].h);
+}
 
 void metal_set_render_target(unsigned texid)
 {
@@ -623,29 +741,28 @@ void metal_set_render_target(unsigned texid)
         glViewport(0, 0, (GLsizei)g_fw, (GLsizei)g_fh);
         return;
     }
-    if (id >= GL_MAXTEX || !g_tex[id].used) return;
-    static GLuint rt_fbo = 0;
-    static GLuint rt_drb = 0;
-    static unsigned rt_id = 0;
-    if (rt_id != id){
-        if (!rt_fbo) glGenFramebuffers(1, &rt_fbo);
-        glBindFramebuffer(GL_FRAMEBUFFER, rt_fbo);
-        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, g_tex[id].gl, 0);
-        if (!rt_drb) glGenRenderbuffers(1, &rt_drb);
-        glBindRenderbuffer(GL_RENDERBUFFER, rt_drb);
-        glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT16,
-                              (GLsizei)g_tex[id].w, (GLsizei)g_tex[id].h);
-        glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, rt_drb);
-        if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
-            fprintf(stderr, "[gl] RT fbo incomplete for tex %u\n", id);
-        rt_id = id;
-    } else {
-        glBindFramebuffer(GL_FRAMEBUFFER, rt_fbo);
+    if (id >= GL_MAXTEX || !g_tex[id].used){
+        if (gl_env_on("GLRTDBG"))
+            fprintf(stderr, "  [glrt] set_rt(%u) IGNORED used=%d\n", id,
+                    (id < GL_MAXTEX) ? g_tex[id].used : -1);
+        return;
     }
-    glViewport(0, 0, (GLsizei)g_tex[id].w, (GLsizei)g_tex[id].h);
+    metal_bind_rt(id);
 }
 void metal_reset_rts(void){ g_cur_rt = 0; if (g_gl_ok) glBindFramebuffer(GL_FRAMEBUFFER, g_fbo); }
 
+/* card t_97aa2d2d: is the final frame the CURRENT pass or a montage that
+ * includes leftovers of earlier presents?  The level pass never clears the
+ * back buffer (measured: the frame's only Clear targets rt27 and rt26), so
+ * "what this frame paints" and "what the frame shows" are different quantities
+ * and only a run with the back buffer blanked separates them.  BBCLEAR=1 clears
+ * the back buffer to black at BeginScene (measurement knob, default off). */
+static int bb_clear_on(void)
+{
+    static int v = -1;
+    if (v < 0){ const char *e = getenv("BBCLEAR"); v = (e && *e && *e != '0') ? 1 : 0; }
+    return v;
+}
 void metal_begin_frame(void)
 {
     ensure_init();
@@ -654,6 +771,11 @@ void metal_begin_frame(void)
     /* D3D9 BeginScene does not clear; the renderer calls Clear itself.  A
      * magenta frame that is never cleared is a bug we want to SEE, but the
      * renderer's first act is Clear, so leave the target untouched. */
+    if (bb_clear_on()){
+        glBindFramebuffer(GL_FRAMEBUFFER, g_fbo);
+        glClearColor(0.f, 0.f, 0.f, 1.f);
+        glClear(GL_COLOR_BUFFER_BIT);
+    }
     glEnable(GL_DITHER);
 }
 
@@ -797,6 +919,33 @@ static void x11_blit(const unsigned char *rgba, unsigned w, unsigned h)
  * a frame_stats line.  Used by the renderer's RTDUMP probe: "the level drew
  * 66 draws into 65 targets and the back buffer is black" is only answerable by
  * reading the targets, not by counting draws. */
+/* card t_97aa2d2d: RTIMG=<f[,g,...]> writes the probed render targets and the
+ * back buffer as PNGs, so "the frame is black in the middle" can be compared
+ * pixel by pixel against what the pass actually produced. */
+/* card t_c5596296: RTIMG compares against a frame number, but the render-target
+ * dump runs from com_census_frame() BEFORE metal_present() bumps g_frames, so
+ * "RTIMG=400" asked for a target at g_frames==399 and silently wrote no
+ * per-target PNG (the back buffer, dumped inside metal_present, did write).
+ * The caller now passes the present number explicitly. */
+static int rtimg_here_frame(long f)
+{
+    const char *e = getenv("RTIMG");
+    if (!e || !*e) return 0;
+    if (!strcmp(e, "all")) return 1;
+    {   const char *p = e;
+        while (*p){
+            long v = strtol(p, (char **)0, 10);
+            if (v == f) return 1;
+            while (*p && *p != ',') p++;
+            if (*p == ',') p++;
+        } }
+    return 0;
+}
+static int rtimg_here(void)
+{
+    return rtimg_here_frame(g_frames);
+}
+
 void metal_fbo_stats(const char *tag)
 {
     ensure_init();
@@ -810,10 +959,17 @@ void metal_fbo_stats(const char *tag)
     glPixelStorei(GL_PACK_ALIGNMENT, 1);
     glReadPixels(0, 0, (GLsizei)w, (GLsizei)h, GL_RGBA, GL_UNSIGNED_BYTE, px);
     frame_stats(px, w, h, tag);
+    if (rtimg_here()){
+        const char *dir = getenv("GLDUMPDIR"); if (!dir || !*dir) dir = "/tmp";
+        char path[512];
+        snprintf(path, sizeof path, "%s/bb_%04ld.png", dir, g_frames);
+        png_dump(path, px, (int)w, (int)h, 1);
+        fprintf(stderr, "[rtimg] backbuffer -> %s\n", path);
+    }
     free(px);
     if (g_cur_rt) metal_set_render_target(g_cur_rt); else glBindFramebuffer(GL_FRAMEBUFFER, g_fbo);
 }
-void metal_tex_stats(unsigned id, const char *tag)
+void metal_tex_stats_at(unsigned id, const char *tag, long frame)
 {
     ensure_init();
     if (!g_gl_ok || !id || id >= GL_MAXTEX || !g_tex[id].used || !g_tex[id].rt) return;
@@ -821,9 +977,22 @@ void metal_tex_stats(unsigned id, const char *tag)
     if (!w || !h) return;
     unsigned char *px = malloc((size_t)w * h * 4u);
     if (!px) return;
-    if (metal_read_texture(id, px, w, h)) frame_stats(px, w, h, tag);
+    if (metal_read_texture(id, px, w, h)){
+        frame_stats(px, w, h, tag);
+        if (rtimg_here_frame(frame)){
+            const char *dir = getenv("GLDUMPDIR"); if (!dir || !*dir) dir = "/tmp";
+            char path[512];
+            snprintf(path, sizeof path, "%s/rt%u_%04ld.png", dir, id, frame);
+            png_dump(path, px, (int)w, (int)h, 1);
+            fprintf(stderr, "[rtimg] rt%u -> %s\n", id, path);
+        }
+    }
     free(px);
     if (g_cur_rt) metal_set_render_target(g_cur_rt);
+}
+void metal_tex_stats(unsigned id, const char *tag)
+{
+    metal_tex_stats_at(id, tag, g_frames);
 }
 
 void metal_present(void)
@@ -969,12 +1138,119 @@ static int prim_to_gl(unsigned pt, GLenum *mode, unsigned nverts)
     }
 }
 
+
+/* ---------------------------------------------------- GLMINI probe (t_958b2604) --
+ * "glDrawArrays into the RT yields no fragment" was inferred from frame_stats,
+ * which calls a target whose every pixel equals pixel(0,0) "distinct=1, ink=0".
+ * A draw that paints the WHOLE target one colour (black on a black clear)
+ * is indistinguishable from a draw that did nothing.  This probe separates the
+ * two: it reads the target as raw RGBA at known pixels, then does a staged
+ * experiment on the very same FBO:
+ *   1. clear to magenta, read back   -> does a clear still land?
+ *   2. draw a full-screen triangle from a static array with the same program,
+ *      read back                     -> does rasterisation work on this FBO?
+ *   3. clear to magenta again, draw the GUEST vertices, read back
+ *                                    -> what does the guest geometry paint?
+ * Off by default (GLMINI=1).
+ */
+static void mini_pixels(const char *tag, unsigned w, unsigned h)
+{
+    unsigned char *px = malloc((size_t)w * h * 4u);
+    if (!px) return;
+    glPixelStorei(GL_PACK_ALIGNMENT, 1);
+    glReadBuffer(GL_COLOR_ATTACHMENT0);
+    glReadPixels(0, 0, (GLsizei)w, (GLsizei)h, GL_RGBA, GL_UNSIGNED_BYTE, px);
+    GLenum er = glGetError();
+    const unsigned char *c0 = px, *cc = px + ((size_t)(h/2) * w + w/2) * 4u;
+    unsigned long n = 0, diff = 0, sum[3] = {0,0,0};
+    unsigned mn[4] = {255,255,255,255}, mx[4] = {0,0,0,0};
+    unsigned step = (w > 400 || h > 300) ? 4u : 1u;
+    unsigned first = c0[0] | (c0[1] << 8) | (c0[2] << 16) | (c0[3] << 24);
+    for (unsigned y = 0; y < h; y += step)
+        for (unsigned x = 0; x < w; x += step){
+            const unsigned char *p = px + ((size_t)y * w + x) * 4u;
+            unsigned c = p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24);
+            n++; sum[0]+=p[0]; sum[1]+=p[1]; sum[2]+=p[2];
+            if (c != first) diff++;
+            for (int k = 0; k < 4; k++){ if (p[k] < mn[k]) mn[k] = p[k]; if (p[k] > mx[k]) mx[k] = p[k]; }
+        }
+    fprintf(stderr, "  [mini]%-16s err=0x%x px(0,0)=(%u,%u,%u,%u) px(c)=(%u,%u,%u,%u)"
+                    " min=(%u,%u,%u,%u) max=(%u,%u,%u,%u) diff_from_px00=%lu/%lu mean=(%.1f,%.1f,%.1f)\n",
+            tag, (unsigned)er, c0[0],c0[1],c0[2],c0[3], cc[0],cc[1],cc[2],cc[3],
+            mn[0],mn[1],mn[2],mn[3], mx[0],mx[1],mx[2],mx[3], diff, n,
+            n?(double)sum[0]/n:0.0, n?(double)sum[1]/n:0.0, n?(double)sum[2]/n:0.0);
+    free(px);
+}
+
+static void mini_probe(const TVert *tv, unsigned nverts, unsigned prim)
+{
+    unsigned id = g_cur_rt;
+    if (!id || id >= GL_MAXTEX || !g_tex[id].used) return;
+    unsigned w = g_tex[id].w, h = g_tex[id].h;
+    GLint vp[4] = {0,0,0,0}, cmask[4] = {0,0,0,0}, dmask = 0, dfunc = 0, prog = 0;
+    GLfloat drange[2] = {0,0};
+    glGetIntegerv(GL_VIEWPORT, vp); glGetIntegerv(GL_COLOR_WRITEMASK, cmask);
+    glGetIntegerv(GL_DEPTH_WRITEMASK, &dmask); glGetIntegerv(GL_DEPTH_FUNC, &dfunc);
+    glGetFloatv(GL_DEPTH_RANGE, drange); glGetIntegerv(GL_CURRENT_PROGRAM, &prog);
+    fprintf(stderr, "  [mini] state: depth=%d blend=%d cull=%d stencil=%d scissor=%d dither=%d"
+                    " colormask=%d,%d,%d,%d depthmask=%d depthfunc=0x%x depthrange=[%.3f..%.3f]"
+                    " viewport=%d,%d %dx%d program=%d isprog_tv=%d rt=%u fbo=%ux%u\n",
+            glIsEnabled(GL_DEPTH_TEST), glIsEnabled(GL_BLEND), glIsEnabled(GL_CULL_FACE),
+            glIsEnabled(GL_STENCIL_TEST), glIsEnabled(GL_SCISSOR_TEST), glIsEnabled(GL_DITHER),
+            cmask[0],cmask[1],cmask[2],cmask[3], dmask, (unsigned)dfunc,
+            (double)drange[0], (double)drange[1], vp[0],vp[1],vp[2],vp[3],
+            prog, glIsProgram(g_prog_tv) ? 1 : 0, id, w, h);
+    (void)glGetError();
+
+    /* 1: clear to magenta on this FBO */
+    glDisable(GL_SCISSOR_TEST); glDisable(GL_BLEND); glDisable(GL_CULL_FACE);
+    glDisable(GL_DEPTH_TEST); glColorMask(GL_TRUE,GL_TRUE,GL_TRUE,GL_TRUE);
+    glViewport(0,0,(GLsizei)w,(GLsizei)h);
+    glClearColor(1.f,0.f,1.f,1.f); glClearDepthf(1.f); glClearStencil(0);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+    mini_pixels("1.clear-magenta", w, h);
+
+    /* 2: full-screen triangle, static data, same program */
+    TVert ft[3];
+    memset(ft, 0, sizeof ft);
+    ft[0].x=-1; ft[0].y=-1; ft[0].z=0.f; ft[0].w=1; ft[0].r=0; ft[0].g=1; ft[0].b=0; ft[0].a=1;
+    ft[1].x= 3; ft[1].y=-1; ft[1].z=0.f; ft[1].w=1; ft[1].r=0; ft[1].g=1; ft[1].b=0; ft[1].a=1;
+    ft[2].x=-1; ft[2].y= 3; ft[2].z=0.f; ft[2].w=1; ft[2].r=0; ft[2].g=1; ft[2].b=0; ft[2].a=1;
+    glUseProgram(g_prog_tv);
+    glBindBuffer(GL_ARRAY_BUFFER, g_vbo);
+    glBufferData(GL_ARRAY_BUFFER, (GLsizeiptr)sizeof ft, ft, GL_STREAM_DRAW);
+    /* attribs were set up by metal_draw_tv for the guest array with the same
+     * stride/layout, so only the buffer contents change */
+    glUniform1i(g_u_tv.hastex, 0); glUniform1i(g_u_tv.atest, 0);
+    glDrawArrays(GL_TRIANGLES, 0, 3);
+    mini_pixels("2.static-triangle", w, h);
+
+    /* 3: clear again, then the guest vertices exactly as the caller has them */
+    glClearColor(1.f,0.f,1.f,1.f);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    mini_pixels("3.reclear", w, h);
+    glBufferData(GL_ARRAY_BUFFER, (GLsizeiptr)(nverts * sizeof(TVert)), tv, GL_STREAM_DRAW);
+    GLenum mode; int n = prim_to_gl(prim, &mode, nverts);
+    glDrawArrays(mode, 0, n);
+    mini_pixels("4.guest-draw", w, h);
+    {   /* what does vertex 0 actually carry, and what would the FS output? */
+        fprintf(stderr, "  [mini] v0 pos=(%.4f %.4f %.4f %.4f) col=(%.4f %.4f %.4f %.4f)"
+                        " hastex=%d atest=0 aref=%.3f\n",
+                (double)tv[0].x, (double)tv[0].y, (double)tv[0].z, (double)tv[0].w,
+                (double)tv[0].r, (double)tv[0].g, (double)tv[0].b, (double)tv[0].a,
+                gl_tex_of(0) ? 1 : 0, (double)g_alpha_ref);
+    }
+    (void)glGetError();
+}
+
 void metal_draw_tv(const TVert *tv, unsigned nverts, unsigned prim, unsigned tex)
 {
     ensure_init();
     if (!g_gl_ok || !tv || nverts < 2u || nverts > 262144u) return;
     if (g_cur_rt) {
-        /* draw into the bound RT fbo, already bound by metal_set_render_target */
+        /* draw into the bound RT fbo, re-bound here so no other GL work
+         * (texture upload, readback) can have redirected the pass */
+        metal_bind_rt(g_cur_rt);
     } else {
         glBindFramebuffer(GL_FRAMEBUFFER, g_fbo);
     }
@@ -1026,6 +1302,11 @@ void metal_draw_tv(const TVert *tv, unsigned nverts, unsigned prim, unsigned tex
     }
     apply_blend(); apply_depth(); apply_cull();
 
+    /* t_958b2604: one-shot staged experiment on the live RT (GLMINI=1) */
+    { static int mini = -1;
+      if (mini < 0) mini = gl_env_on("GLMINI") ? 1 : 0;
+      if (mini && g_cur_rt && !g_mini_done){ g_mini_done = 1; mini_probe(tv, nverts, prim); } }
+
     /* GLRTDBG=1: why a draw into an offscreen target leaves it untouched --
      * framebuffer completeness, viewport, scissor, GL error and the vertices. */
     { static int rb = -1;
@@ -1035,7 +1316,15 @@ void metal_draw_tv(const TVert *tv, unsigned nverts, unsigned prim, unsigned tex
           if (nrb < 8){ nrb++;
               GLint vp[4] = {0,0,0,0}; glGetIntegerv(GL_VIEWPORT, vp);
               GLenum st = glCheckFramebufferStatus(GL_FRAMEBUFFER);
+              GLint att = -1;
+              glGetFramebufferAttachmentParameteriv(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0,
+                                                    GL_FRAMEBUFFER_ATTACHMENT_OBJECT_NAME, &att);
               GLenum er = glGetError();
+              GLint dbuf = 0, aen = -1, bufsz = -1;
+              glGetIntegerv(0x8825 /* GL_DRAW_BUFFER0 */, &dbuf);
+              if (g_u_tv.pos >= 0)
+                  glGetVertexAttribiv((GLuint)g_u_tv.pos, GL_VERTEX_ATTRIB_ARRAY_ENABLED, &aen);
+              glGetBufferParameteriv(GL_ARRAY_BUFFER, GL_BUFFER_SIZE, &bufsz);
               float x0=1e30f,x1=-1e30f,y0=1e30f,y1=-1e30f; long nan=0, beh=0;
               for (unsigned i2 = 0; i2 < nverts; i2++){
                   float w = tv[i2].w;
@@ -1046,12 +1335,24 @@ void metal_draw_tv(const TVert *tv, unsigned nverts, unsigned prim, unsigned tex
               }
               fprintf(stderr, "  [glrt] draw#%d rt=%u n=%u prim=%u fbo=0x%x viewport=%d,%d %dx%d"
                               " scissor=%d err=0x%x ndc=[%.3f..%.3f]x[%.3f..%.3f] beh=%ld nan=%ld"
+                              " attached=%d gtex.gl=%u used=%d isrt=%d %ux%u"
+                              " drawbuf=0x%x posloc=%d posenabled=%d vbo=%d"
                               " first=(%.4f %.4f %.4f %.4f)\n",
                       nrb, g_cur_rt, nverts, prim, (unsigned)st, vp[0], vp[1], vp[2], vp[3],
                       glIsEnabled(GL_SCISSOR_TEST) ? 1 : 0, (unsigned)er,
                       (double)x0,(double)x1,(double)y0,(double)y1, beh, nan,
+                      (int)att, g_tex[g_cur_rt].gl, g_tex[g_cur_rt].used, g_tex[g_cur_rt].rt,
+                      g_tex[g_cur_rt].w, g_tex[g_cur_rt].h,
+                      (unsigned)dbuf, (int)g_u_tv.pos, (int)aen, (int)bufsz,
                       (double)tv[0].x, (double)tv[0].y, (double)tv[0].z, (double)tv[0].w);
               { GLenum er2 = glGetError(); if (er2) fprintf(stderr, "  [glrt]   err after = 0x%x\n", (unsigned)er2); }
+              /* GLRTFORCE=1: strip every state that could reject a fragment,
+               * to separate "state rejects the fragments" from "the draw
+               * itself produces none" */
+              if (gl_env_on("GLRTFORCE")){
+                  glDisable(GL_DEPTH_TEST); glDisable(GL_BLEND); glDisable(GL_CULL_FACE);
+                  glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+              }
           } } }
 
     /* DRAWSEQ=<frame#>: one line per draw of that frame with the FINAL
@@ -1094,22 +1395,21 @@ void metal_draw_tv(const TVert *tv, unsigned nverts, unsigned prim, unsigned tex
       if (rb2 && g_cur_rt){
           static int n2 = 0;
           if (n2 < 4){ n2++;
-              unsigned char px[64*64*4];
-              glPixelStorei(GL_PACK_ALIGNMENT, 1);
-              glReadBuffer(GL_COLOR_ATTACHMENT0);
-              glReadPixels(600, 340, 64, 64, GL_RGBA, GL_UNSIGNED_BYTE, px);
-              int distinct = 0; unsigned seen[24][3]; int nseen = 0;
-              for (int i = 0; i < 64*64; i++){
-                  unsigned r = px[i*4], g2 = px[i*4+1], b = px[i*4+2];
-                  int f = 0;
-                  for (int k = 0; k < nseen; k++)
-                      if (seen[k][0]==r && seen[k][1]==g2 && seen[k][2]==b){ f=1; break; }
-                  if (!f && nseen < 24){ seen[nseen][0]=r; seen[nseen][1]=g2; seen[nseen][2]=b; nseen++; }
+              /* whole-target stats right after the draw, with the same
+               * function RTDUMP uses, so "the RT is one colour" and "the draw
+               * wrote nothing" are separated by evidence and not by inference */
+              unsigned w2 = g_tex[g_cur_rt].w, h2 = g_tex[g_cur_rt].h;
+              unsigned char *px = (w2 && h2) ? malloc((size_t)w2 * h2 * 4u) : 0;
+              if (px){
+                  char tg[64];
+                  snprintf(tg, sizeof tg, "postdraw#%d rt%u", n2, g_cur_rt);
+                  glPixelStorei(GL_PACK_ALIGNMENT, 1);
+                  glReadBuffer(GL_COLOR_ATTACHMENT0);
+                  glReadPixels(0, 0, (GLsizei)w2, (GLsizei)h2, GL_RGBA, GL_UNSIGNED_BYTE, px);
+                  fprintf(stderr, "  [glrt]   %s err=0x%x ", tg, (unsigned)glGetError());
+                  frame_stats(px, w2, h2, tg);
+                  free(px);
               }
-              distinct = nseen;
-              fprintf(stderr, "  [glrt]   after draw into rt=%u: err=0x%x distinct(64x64@600,340)=%d"
-                              " sample=(%u %u %u)\n",
-                      g_cur_rt, (unsigned)glGetError(), distinct, px[0], px[1], px[2]);
           } } }
     glDisableVertexAttribArray((GLuint)g_u_tv.pos);
     glDisableVertexAttribArray((GLuint)g_u_tv.col);
@@ -1125,6 +1425,25 @@ void metal_draw_tv(const TVert *tv, unsigned nverts, unsigned prim, unsigned tex
                 tv[0].x, tv[0].y, tv[0].z, tv[0].w, tv[0].r, tv[0].g, tv[0].b, tv[0].a,
                 tv[0].t[0][0], tv[0].t[0][1]);
     }
+}
+
+/* The composite of the scene target is a draw WE synthesise in com.c (the
+ * guest's own blit arrives with tex=0), so it must not inherit the guest's
+ * depth/blend state: it is a full-screen copy, and a depth function inherited
+ * from the UI pass (LEQUAL against a depth buffer the UI already wrote) rejects
+ * every fragment -- measured t_958b2604: the composite ran with tex=rt27 bound
+ * and the back buffer stayed byte-identical to the frame before it. */
+void metal_draw_tv_blit(const TVert *tv, unsigned n, unsigned prim, unsigned tex)
+{
+    unsigned dz = g_depth_mode, bl = g_blend_key;
+    /* keep COLORWRITEENABLE (bits 14-17 of the key) and only drop blending:
+     * apply_blend() derives glColorMask FROM this key, so zeroing it made the
+     * blit write nothing (glColorMask(0,0,0,0)) -- measured t_958b2604: the
+     * composite ran with the right clip-space triangle and the back buffer
+     * stayed byte-identical. */
+    g_depth_mode = 0u; g_blend_key = (bl & 0x3C000u) | 0x3C000u;
+    metal_draw_tv(tv, n, prim, tex);
+    g_depth_mode = dz; g_blend_key = bl;
 }
 
 /* Raw vertices (GPU vertex shader path): this build has no MSL/GPU shader

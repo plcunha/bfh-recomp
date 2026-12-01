@@ -37,6 +37,23 @@ static void cdbg(CPU *c, uint32_t mgr, int tag){
         { const char *a = getenv("COLLECTDBG_AT"); if (a && *a) at = atoi(a); }
     }
     if (!on || !mgr) return;
+    /* (card t_392ed144) tag=3: relatorio DEPOIS do push da view do player local.
+     * Imprime so' quando a lista tem algo (o caso interessante), ate' 40 vezes. */
+    if (tag == 3){
+        static int k3 = 0;
+        uint32_t pb = mem_is_committed(mgr + 0x20u) ? MR32(mgr + 0x20u) : 0u;
+        uint32_t pe = mem_is_committed(mgr + 0x24u) ? MR32(mgr + 0x24u) : 0u;
+        int nn = (int)((pe - pb) / 0x90u);
+        if (nn > 0 && k3 < 40){
+            k3++;
+            { uint32_t f0 = (pb && mem_is_committed(pb)) ? MR32(pb) : 0u;
+              uint32_t f0vt = (f0 && mem_is_committed(f0)) ? MR32(f0) : 0u;
+              fprintf(stderr, "[cdpush] #%d mgr=%08x list n=%d first=%08x vt=%08x\n",
+                      k3, mgr, nn, f0, f0vt); }
+            fflush(stderr);
+        }
+        return;
+    }
     n++;
     if (n < at) return;
     if (!(on == 1 ? (n <= 6) : (((n - at) % every) == 0))) return;
@@ -610,12 +627,14 @@ L_00488696:; /* --- block --- */
     PUSH32(c->eax);
     c->ecx = (uint32_t)(c->esi);
     PUSH32(0x4886adu); sub_004880dd(c);
+    cdbg(c, c->esi, 3);            /* (card t_392ed144) lista DEPOIS do push do player */
     PUSH32(0x4886b2u); sub_008adfff(c);
     POP32(c->eip); c->esp += 8u; return;
 L_004886a5:; /* --- block --- */
     PUSH32(c->eax);
     c->ecx = (uint32_t)(c->esi);
     PUSH32(0x4886adu); sub_004880dd(c);
+    cdbg(c, c->esi, 3);            /* (card t_392ed144) lista DEPOIS do push do player */
     PUSH32(0x4886b2u); sub_008adfff(c);
     POP32(c->eip); c->esp += 8u; return;
 L_004886ad:; /* --- block --- */

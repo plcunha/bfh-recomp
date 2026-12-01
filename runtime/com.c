@@ -77,8 +77,44 @@ extern int g_gh_com, g_gh_gbuf;
 static CPU *g_com_cpu;                   /* com_call's CPU: call sites for heap stats/checks */
 static uint64_t g_com_bytes = 0, g_gbuf_bytes = 0;   /* live, heap mode */
 #define COM_BASE  0x30000000u
-#define COM_MAX   0x38000000u
+#define COM_MAX   0x34000000u
 static uint32_t com_ptr = COM_BASE;
+/* (card t_060d786d) O MAPA DE ARENAS NAO PODE SOBREPOR -- medido, nao deduzido.
+ *
+ * Um watchpoint de HARDWARE (gdb, `watch *(int*)(g_mem+0x4606a7a0)`, com a
+ * pagina commitada por WATCHPRE=) disparou no instante exato em que o campo
+ * `next` do no' da _List do RendDX9 deixou de ser o sentinela e virou
+ * 0xffa49987.  A pilha host nomeou o escritor:
+ *
+ *   com_d3dxtex_set_png  <- win32_call (D3DXCreateTextureFromFileInMemory)
+ *     <- dispatch_indirect <- sub_7021703c <- sub_701e4537 <- sub_7018a48d
+ *
+ * e o valor escrito e' um PIXEL ARGB (0xffa49987 = alfa ff, a4 99 87 tan;
+ * 0xff8e3434 = um marrom) do PNG decodificado.  Ou seja: o buffer de textura
+ * caia em cima do heap do guest.
+ *
+ * Por que: gbuf subia de 0x38000000 ate 0x60000000 e o heap, quando a
+ * primeira arena (0x10000000..0x2F000000, 496 MB) enche, continua em
+ * 0x40000000..0x6D000000 (bfh_stubs.c BFH_HEAP2_*).  Com o cliente ja' em
+ * 0x460xxxxx (repost de tela: o level passa de 495 MB), o bf_malloc entregou
+ * 0x460507e0 e 0x4606a7a0 como NOS DA LISTA e o D3DX escreveu o PNG por cima
+ * deles (o dump dos dois nos no processo congelado mostra a pagina inteira
+ * preenchida com o mesmo pixel).  A caminhada find() do teardown
+ * (0x1001777a) nunca mais achou o sentinela -> laco sem chamada -> congelou.
+ *
+ * Agora as faixas sao disjuntas por construcao:
+ *   COM   0x30000000..0x34000000  ( 64 MB)
+ *   GBUF  0x34000000..0x50000000  (448 MB; medido: ~224 MB em uso no repost)
+ *   heap2 0x50000000..0x6D000000  (464 MB; medido: ~131 MB em uso)
+ * heap1 0x10000000..0x2F000000 continua sendo a primeira (496 MB).
+ * _Static_assert abaixo impede que uma proxima edicao recoloque a sobreposicao. */
+#define GBUF_BASE 0x34000000u
+#define GBUF_MAX  0x50000000u
+#define HEAP2_BASE_MIN 0x50000000u   /* deve casar com BFH_HEAP2_BASE (bfh_stubs.c) */
+_Static_assert(GBUF_MAX <= HEAP2_BASE_MIN,
+               "GBUF_MAX entrou na faixa do heap2 do guest: os buffers de textura "
+               "vão escrever por cima dos nos da lista do RendDX9 (card t_060d786d)");
+static uint32_t gbuf_ptr = GBUF_BASE;
 static uint32_t com_alloc(uint32_t n){
     n=(n+15)&~15u;
     if (!gheap_bump()){ uint32_t p = gheap_alloc_c(g_com_cpu, g_gh_com, n, 1); if (p) g_com_bytes += n; return p; }
@@ -89,10 +125,8 @@ static void com_free(uint32_t p, uint32_t n){
     if (!p || gheap_bump()) return;
     gheap_free_c(g_com_cpu, g_gh_com, p); g_com_bytes -= (n + 15u) & ~15u;
 }
-/* guest-side general allocator (for Lock etc.) */
-#define GBUF_BASE 0x38000000u
-#define GBUF_MAX  0x60000000u
-static uint32_t gbuf_ptr = GBUF_BASE;
+/* guest-side general allocator (for Lock etc.) -- faixas definidas no bloco do
+ * card t_060d786d, acima, junto com COM_BASE: GBUF 0x34000000..0x50000000. */
 /* Lock buffers get a little slack past the computed size: the bump arena
  * used to commit 1 MB extra after each buffer because some paths wrote a
  * bit beyond it.  Under NFSU2_HEAPCHECK there is no slack, so the tail canary
@@ -107,8 +141,21 @@ static uint32_t gbuf_alloc(uint32_t n){
         uint32_t p = gheap_alloc_c(g_com_cpu, g_gh_gbuf, n + gbuf_slack(), 1);
         if (p) g_gbuf_bytes += n + gbuf_slack();
         return p; }
+    /* (card t_060d786d) prova de mapa: a primeira alocacao imprime as faixas e
+     * um aviso quando o gbuf passa de 80% da janela (se ele chegar ao fim, o
+     * png deixa de ser decodificado em vez de escrever por cima do heap). */
+    { static int said = 0;
+      if (!said){ said = 1;
+          fprintf(stderr, "[arena] COM 0x%08x..0x%08x GBUF 0x%08x..0x%08x (heap2 do guest "
+                          "comeca em 0x%08x: sem sobreposicao)\n",
+                  COM_BASE, COM_MAX, GBUF_BASE, GBUF_MAX, HEAP2_BASE_MIN); } }
     n=(n+63)&~63u;
     if (gbuf_ptr+n > GBUF_MAX) return 0;
+    { static int hi = 0;
+      if (!hi && (gbuf_ptr - GBUF_BASE) + n > (GBUF_MAX - GBUF_BASE) / 5u * 4u){
+          hi = 1;
+          fprintf(stderr, "[arena] gbuf a 80%% da janela: 0x%08x de 0x%08x usados (base %08x)\n",
+                  (gbuf_ptr - GBUF_BASE) + n, GBUF_MAX - GBUF_BASE, GBUF_BASE); } }
     uint32_t p=gbuf_ptr; gbuf_ptr+=n;
     /* Each buffer commits its FULL size + a safety margin.  Some game
      * paths (high texture/LOD settings) write a little more than we
@@ -358,6 +405,171 @@ static const char *fx_hname(uint32_t h){
 #define FX_PASS_NAME "Pass0"
 #define E_FAIL_FX   0x80004005u
 
+/* ===================================================================== *
+ * card t_08405ee6 — a TABELA DE PARAMETROS do efeito vem do proprio .fx.
+ *
+ * Medido: o QuadDrawer (hfe::geom::QuadDrawer) tem, em +0x1c..+0x50, os
+ * D3DXHANDLEs dos parametros de "Shaders/PortedMenuShader" que ele mesmo
+ * consulta por nome (matWORLD, matVIEW, ALPHABLEND, SRCBLEND, DESTBLEND,
+ * ALPHATEST, ...).  Todos sao 0 -> o /Oy (sub_701f6c0b) monta ecx=0 e a
+ * chamada virtual cai em 0.
+ *
+ * Eles sao 0 porque a enumeracao do efeito devolvia UM parametro inventado
+ * ("param0"): GetParameter(NULL, 0) respondia "param0" e GetParameter(NULL, i>0)
+ * respondia 0, entao a tabela nome->handles que o DiceEffect monta no load
+ * ficava sem um unico nome real e todo GetParameterByName("matWORLD") caia em
+ * "nao existe".
+ *
+ * Aqui a lista de nomes sai do FONTE que o proprio renderer entregou ao
+ * D3DXCreateEffect (FX_SRC/FX_LEN, o mesmo buffer que fx_stage_from_source ja
+ * varre para achar os samplers): declaracoes de nivel de arquivo, fora de
+ * blocos (`technique`/`sampler_state`), sem prototipos/funcoes.  Nada e'
+ * inventado: o nome e' o identificador declarado no shader.
+ * ===================================================================== */
+#define FXP_MAXE 192
+#define FXP_MAXN 96
+static struct fxp_e { uint32_t fx; int n; uint32_t nm[FXP_MAXN], sem[FXP_MAXN];
+                      uint8_t cls[FXP_MAXN], typ[FXP_MAXN], rows[FXP_MAXN], cols[FXP_MAXN]; }
+    g_fxp[FXP_MAXE];
+static int g_fxp_n;
+
+static int fxp_modifier(const char *t){
+    static const char *const mods[] = { "uniform","static","const","extern","shared",
+                                        "volatile","row_major","column_major", NULL };
+    for (int i = 0; mods[i]; i++) if (!strcmp(t, mods[i])) return 1;
+    return 0;
+}
+/* tipo do HLSL -> (class, type, rows, cols) do D3DX*_DESC; 0 = nao e' tipo */
+static int fxp_type(const char *t, int *cls, int *typ, int *rows, int *cols){
+    static const struct { const char *n; int cls, typ, rows, cols; } tab[] = {
+        {"float",0,3,1,1},{"float1",0,3,1,1},{"int",0,2,1,1},{"int1",0,2,1,1},
+        {"bool",0,1,1,1},{"bool1",0,1,1,1},{"double",0,3,1,1},
+        {"float2",1,3,1,2},{"float3",1,3,1,3},{"float4",1,3,1,4},
+        {"int2",1,2,1,2},{"int3",1,2,1,3},{"int4",1,2,1,4},
+        {"bool2",1,1,1,2},{"bool3",1,1,1,3},{"bool4",1,1,1,4},
+        {"half2",1,3,1,2},{"half3",1,3,1,3},{"half4",1,3,1,4},{"half",0,3,1,1},
+        {"float1x1",2,3,1,1},{"float2x2",2,3,2,2},{"float3x3",2,3,3,3},{"float4x4",2,3,4,4},
+        {"float2x3",2,3,2,3},{"float2x4",2,3,2,4},{"float3x2",2,3,3,2},
+        {"float3x4",2,3,3,4},{"float4x2",2,3,4,2},{"float4x3",2,3,4,3},
+        {"matrix",2,3,4,4},{"vector",1,3,1,4},{"string",4,4,1,1},
+        {"texture",4,5,1,1},{"texture1D",4,6,1,1},{"texture2D",4,7,1,1},
+        {"texture3D",4,8,1,1},{"textureCUBE",4,9,1,1},
+        {"sampler",4,10,1,1},{"sampler1D",4,11,1,1},{"sampler2D",4,12,1,1},
+        {"sampler3D",4,13,1,1},{"samplerCUBE",4,14,1,1},
+        {"dword",0,19,1,1},{"uint",0,19,1,1},{"unsigned",0,19,1,1},{"long",0,2,1,1},
+        {"byte",0,19,1,1},{"word",0,19,1,1},{"dword2",1,19,1,2},{"dword4",1,19,1,4},
+        {NULL,0,0,0,0} };
+    for (int i = 0; tab[i].n; i++)
+        if (!strcmp(t, tab[i].n)){ *cls = tab[i].cls; *typ = tab[i].typ;
+                                   *rows = tab[i].rows; *cols = tab[i].cols; return 1; }
+    return 0;
+}
+static uint32_t fx_str_store(const char *s){
+    size_t n; uint32_t p;
+    if (!s || !*s) return 0;
+    n = strlen(s) + 1u;
+    p = com_alloc((uint32_t)n);
+    if (p) memcpy(g_mem + p, s, n);
+    return p;
+}
+static void fxp_add(int idx, const char *name, const char *sem, int cls, int typ, int rows, int cols){
+    if (!name || !*name || strlen(name) > 62) return;
+    if (idx < 0 || idx >= FXP_MAXE || g_fxp[idx].n >= FXP_MAXN) return;
+    for (int i = 0; i < g_fxp[idx].n; i++)
+        if (!strcmp((const char *)(g_mem + MR32(g_fxp[idx].nm[i] + 4u)), name)) return;
+    g_fxp[idx].nm[g_fxp[idx].n] = fx_handle(g_fxp[idx].fx, name);
+    g_fxp[idx].sem[g_fxp[idx].n] = fx_str_store(sem);
+    g_fxp[idx].cls[g_fxp[idx].n] = (uint8_t)cls; g_fxp[idx].typ[g_fxp[idx].n] = (uint8_t)typ;
+    g_fxp[idx].rows[g_fxp[idx].n] = (uint8_t)rows; g_fxp[idx].cols[g_fxp[idx].n] = (uint8_t)cols;
+    g_fxp[idx].n++;
+}
+/* uma declaracao (texto entre ';' de nivel 0) */
+static void fxp_take(int idx, const char *s, int n){
+    char w[8][64]; int nw = 0, i = 0;
+    const char *name; int cls = 0, typ = 3, rows = 1, cols = 1, p = 0;
+    for (i = 0; i < n; i++) if (s[i] == '(') return;      /* funcao/prototipo */
+    i = 0;
+    while (i < n && nw < 8){
+        int b, l;
+        while (i < n && (s[i] == ' ' || s[i] == '\t' || s[i] == '\n' || s[i] == '\r')) i++;
+        if (i >= n) break;
+        b = i;
+        while (i < n && !(s[i] == ' ' || s[i] == '\t' || s[i] == '\n' || s[i] == '\r')) i++;
+        l = i - b; if (l > 62) l = 62;
+        memcpy(w[nw], s + b, (size_t)l); w[nw][l] = 0; nw++;
+    }
+    while (p < nw && fxp_modifier(w[p])) p++;
+    if (p >= nw) return;
+    if (!fxp_type(w[p], &cls, &typ, &rows, &cols)) return;
+    p++;
+    if (p >= nw) return;
+    { size_t nl = strlen(w[p]);            /* `texture texture0: TEXLAYER0` */
+      while (nl && (w[p][nl-1] == ',' || w[p][nl-1] == ';')) nl--;
+      if (nl && w[p][nl-1] == ':'){
+          w[p][nl-1] = 0;                    /* o ':' colado no nome */
+          if (p + 1 < nw && w[p+1][0] != ':'){
+              size_t tl = strlen(w[p+1]);
+              if (tl < 62){ memmove(w[p+1] + 1, w[p+1], tl + 1); w[p+1][0] = ':'; } } }
+      else w[p][nl] = 0; }
+    name = w[p];
+    if (!*name) return;
+    if (!strcmp(name, "if") || !strcmp(name, "return") || !strcmp(name, "else")) return;
+    /* semantica: `tipo var :SEMANTICA` — e' o nome que o ENGINE usa
+     * (QuadDrawer pede "ALPHABLEND"; o .fx declara `bool bAlphaBlend :ALPHABLEND`). */
+    { char sem[64]; sem[0] = 0;
+      if (p + 1 < nw){
+          const char *t = w[p + 1];
+          if (t[0] == ':'){ if (t[1]) { strncpy(sem, t + 1, 63); sem[63] = 0; }
+                            else if (p + 2 < nw){ strncpy(sem, w[p + 2], 63); sem[63] = 0; } } }
+      if (sem[0]){
+          size_t sl = strlen(sem);
+          while (sl && (sem[sl-1] == ',' || sem[sl-1] == ';')) sem[--sl] = 0; }
+      fxp_add(idx, name, sem, cls, typ, rows, cols); }
+}
+static int fxp_parse(uint32_t self){
+    uint32_t src = FX_SRC(self), len = FX_LEN(self), i;
+    int idx; char stmt[192]; int sl = 0, depth = 0;
+    for (idx = 0; idx < g_fxp_n; idx++) if (g_fxp[idx].fx == self) return idx;
+    if (src < 0x1000u || !len || len > 0x40000u || !mem_is_committed(src)) return -1;
+    if (g_fxp_n >= FXP_MAXE) return -1;
+    idx = g_fxp_n++;
+    g_fxp[idx].fx = self; g_fxp[idx].n = 0;
+    for (i = 0; i < len; i++){
+        unsigned char ch = g_mem[src + i];
+        if (ch == '/' && i + 1u < len && g_mem[src + i + 1u] == '/'){ while (i < len && g_mem[src + i] != '\n') i++; sl = 0; continue; }
+        if (ch == '/' && i + 1u < len && g_mem[src + i + 1u] == '*'){ i += 2u; while (i + 1u < len && !(g_mem[src+i] == '*' && g_mem[src+i+1u] == '/')) i++; i++; continue; }
+        if (ch == '"'){ i++; while (i < len && g_mem[src + i] != '"') i++; continue; }
+        if (ch == '#'){ while (i < len && g_mem[src + i] != '\n') i++; continue; }
+        if (ch == '{'){ if (depth == 0) fxp_take(idx, stmt, sl);   /* `sampler s = sampler_state` */
+                        depth++; sl = 0; continue; }
+        if (ch == '}'){ if (depth > 0) depth--; sl = 0; continue; }
+        if (depth > 0) continue;
+        if (ch == ';'){ fxp_take(idx, stmt, sl); sl = 0; continue; }
+        if (sl < (int)sizeof stmt - 1) stmt[sl++] = (char)ch; else sl = 0;
+    }
+    return idx;
+}
+static uint32_t fx_param_at(uint32_t self, uint32_t i){
+    int idx = fxp_parse(self);
+    if (idx < 0 || i >= (uint32_t)g_fxp[idx].n) return 0;
+    return g_fxp[idx].nm[i];
+}
+static int fx_param_find(uint32_t self, uint32_t h, uint32_t *sem, int *cls, int *typ,
+                         int *rows, int *cols){
+    int idx = fxp_parse(self);
+    if (idx < 0 || !h) return 0;
+    for (int i = 0; i < g_fxp[idx].n; i++)
+        if (g_fxp[idx].nm[i] == h){
+            if (sem) *sem = g_fxp[idx].sem[i];
+            if (cls) *cls = g_fxp[idx].cls[i];
+            if (typ) *typ = g_fxp[idx].typ[i];
+            if (rows) *rows = g_fxp[idx].rows[i];
+            if (cols) *cols = g_fxp[idx].cols[i];
+            return 1;
+        }
+    return 0;
+}
+
 /* The descriptions: D3DXEFFECT_DESC { Creator, Parameters, Techniques,
  * Functions } and D3DXTECHNIQUE_DESC { Creator, Name, Annotations, Passes }
  * and D3DXPASS_DESC { Name, Annotations, pVSFunction, pPSFunction } are four
@@ -394,6 +606,22 @@ static unsigned g_fx_apply_n = 0;
  * WorldView into the menu (and a camera into the world). */
 static uint64_t g_cz_fxmat = 0, g_cz_fxvec = 0;
 static float    g_cz_fxm[16]; static char g_cz_fxm_nm[48]; static uint32_t g_cz_fxm_site = 0;
+static uint32_t g_present_no;
+static int envlist_has(const char *v, long f);
+static float g_fx_w[16], g_fx_v[16], g_fx_p[16];
+static int   g_fx_w_ok, g_fx_v_ok, g_fx_p_ok;
+static unsigned long g_fx_stamp;
+static unsigned g_fx_dumps;
+static int fx_is(const char *a, const char *b){
+    if (!a || !b) return 0;
+    for (; *a && *b; a++, b++){
+        char ca = (*a >= 'A' && *a <= 'Z') ? (char)(*a + 32) : *a;
+        char cb = (*b >= 'A' && *b <= 'Z') ? (char)(*b + 32) : *b;
+        if (ca != cb) return 0;
+    }
+    return *a == 0 && *b == 0;
+}
+
 static float    g_cz_fxv[4];  static char g_cz_fxv_nm[48];
 
 /* The D3D9 sampler register a texture parameter belongs to.  The .fx source
@@ -496,7 +724,41 @@ static uint32_t fx_call(CPU *c, uint32_t iface, int m){
     uint32_t self = A(c,0);
     uint32_t a1 = A(c,1), a2 = A(c,2), a3 = A(c,3);
     static int lg = -1;
+    /* card t_08405ee6: FXPQ=1 loga SO' a enumeracao de parametros (GetDesc,
+     * GetParameterDesc, GetParameter, GetParameterByName) com o call-site, para
+     * nomear quem monta a tabela de nomes que o QuadDrawer consulta. */
+    { static int pq = -1; static long pn = 0;
+      if (pq < 0){ const char *e9 = ENVC("FXPQ"); pq = (e9 && *e9 && *e9 != '0'); }
+      if (pq && pn < 300 && (m == 3 || m == 4 || m == 8 || m == 9)){
+          uint32_t from = mem_is_committed(c->esp) ? MR32(c->esp) : 0;
+          const char *nm = "";
+          if (m == 9 && a2 >= 0x1000u && mem_is_committed(a2)) nm = (const char *)(g_mem + a2);
+          pn++;
+          fprintf(stderr, "  [fxq] m%-2d self=0x%08x a1=%d a2=0x%08x name=\"%s\" from=0x%08x\n",
+                  m, self, (int)a1, a2, nm, from);
+      } }
     if (lg < 0) lg = ENVC("D3DXFXLG") ? 1 : 0;
+    /* card t_7aeefe83: EVERY effect vtable call with its guest call-site.
+     * The world pass sets only mWorld/mView/mProj per frame (3 matrix calls);
+     * the per-renderable parameter that RendDX9 pushes at 0x701262af from
+     * [renderable+0x4c] would be a 4th+ call from that site.  m = byte
+     * offset/4 in the effect vtable (20 = SetValue, 38 = SetMatrix,
+     * 52 = SetTexture, 34/36 = SetVector...). */
+    { static int fsite = -1; static long fn = 0;
+      if (fsite < 0){ const char *e9 = ENVC("FXSITE"); fsite = (e9 && *e9) ? 1 : 0; }
+      if (fsite && envlist_has(ENVC("FXSITE"), (long)g_present_no) && fn < 400){
+          fn++;
+          fprintf(stderr, "  [fxsite] present=%u m=%d %s::%s self=0x%08x a1=0x%08x"
+                          " a2=0x%08x a3=%u site=0x%08x",
+                  g_present_no, m, g_if[iface].name, g_if[iface].m[m].name, self,
+                  a1, a2, a3, c->eip);
+          if (a1 && m >= 20 && m <= 56 && mem_is_committed(a1))
+              fprintf(stderr, " pname=\"%s\"", fx_hname(a1));
+          if (a2 && mem_is_committed(a2 + 12u))
+              fprintf(stderr, " d=%.5g %.5g %.5g %.5g", (double)MRF32(a2), (double)MRF32(a2+4),
+                      (double)MRF32(a2+8), (double)MRF32(a2+12));
+          fprintf(stderr, "\n"); fflush(stderr);
+      } }
     if (lg && m > 2)
         fprintf(stderr, "  [fx] %s::%-28s self=%08x a1=%08x a2=%08x a3=%08x from=%08x\n",
                 g_if[iface].name, g_if[iface].m[m].name, self, a1, a2, a3, c->eip);
@@ -557,11 +819,21 @@ static uint32_t fx_call(CPU *c, uint32_t iface, int m){
      * Elements == 0, the caller's own test at 0x100671eb is `Elements <= 0 ->
      * no elements`, and the handle's name is the only field the engine reads. */
     case 3:  fx_zero(a1, 4u);                                   /* GetDesc(&desc) */
-             if (a1){ MR32(a1) = 0; MR32(a1 + 8u) = 1u; }        /* 1 technique    */
+             if (a1){ int pi = fxp_parse(self);
+                      MR32(a1) = 0;
+                      MR32(a1 + 4u) = (pi >= 0) ? (uint32_t)g_fxp[pi].n : 0u;  /* Parameters */
+                      MR32(a1 + 8u) = 1u; }                    /* 1 technique    */
              return 0;
     case 4:  { uint32_t h = a1, dp = a2;                         /* GetParameterDesc(h, &desc) */
+               int cls, typ, rows, cols; uint32_t sem = 0;
                fx_zero(dp, 10u);
                if (dp) MR32(dp) = (h && mem_is_committed(h + 7u)) ? MR32(h + 4u) : 0u;
+               if (dp && fx_param_find(self, h, &sem, &cls, &typ, &rows, &cols)){
+                   if (sem) MR32(dp + 4u) = sem;      /* Semantic (nome do engine) */
+                   MR32(dp + 8u)  = (uint32_t)cls;    /* Class   */
+                   MR32(dp + 12u) = (uint32_t)typ;    /* Type    */
+                   MR32(dp + 16u) = (uint32_t)rows;   /* Rows    */
+                   MR32(dp + 20u) = (uint32_t)cols; } /* Columns */
                return 0; }                                        /* Elements = 0   */
     case 5:  { uint32_t dp = a2;                                 /* GetTechniqueDesc(h, &desc) */
                fx_zero(dp, 4u);
@@ -579,7 +851,8 @@ static uint32_t fx_call(CPU *c, uint32_t iface, int m){
                return 0; }
     /* --- handle lookup: never NULL for a name, so a caller that binds a
      *     parameter and later writes it keeps a usable handle --- */
-    case 8:  return a2 == 0 ? fx_handle(self, "param0") : 0;    /* GetParameter(parent, i) */
+    case 8:  if (a1) return 0;                                  /* GetParameter(parent, i): */
+             return fx_param_at(self, a2);                       /*   enumera os nomes do .fx */
     case 9:  { char nm[96]; nm[0] = 0;
                if (a2 >= 0x1000u && mem_is_committed(a2)){
                    const char *s = (const char *)(g_mem + a2); int i = 0;
@@ -587,7 +860,20 @@ static uint32_t fx_call(CPU *c, uint32_t iface, int m){
                    nm[i] = 0; }
                if (!nm[0]) return 0;
                return fx_handle(self, nm); }                    /* GetParameterByName */
-    case 10: return fx_handle(self, "semantic");                 /* GetParameterBySemantic */
+    case 10: { char sm[64]; int idx2;                            /* GetParameterBySemantic */
+               sm[0] = 0;
+               if (a1) return 0;
+               if (a2 >= 0x1000u && mem_is_committed(a2)){
+                   const char *q = (const char *)(g_mem + a2); int i2 = 0;
+                   for (; i2 < 63 && q[i2]; i2++) sm[i2] = q[i2]; sm[i2] = 0; }
+               if (!sm[0]) return 0;
+               idx2 = fxp_parse(self);
+               if (idx2 < 0) return 0;
+               for (int i2 = 0; i2 < g_fxp[idx2].n; i2++)
+                   if (g_fxp[idx2].sem[i2] &&
+                       !strcmp((const char *)(g_mem + g_fxp[idx2].sem[i2]), sm))
+                       return g_fxp[idx2].nm[i2];
+               return 0; }
     case 11: return a2 == 0 ? fx_handle(self, "element0") : 0;    /* GetParameterElement */
     case 12: return a1 == 0 ? fx_handle(self, FX_TECH_NAME) : 0; /* GetTechnique(i) */
     case 13: return fx_handle(self, a1 ? fx_hname(a1) : FX_TECH_NAME); /* GetTechniqueByName */
@@ -599,6 +885,20 @@ static uint32_t fx_call(CPU *c, uint32_t iface, int m){
     /* --- values: accepted into this object, no device state (header) --- */
     case 20:                                                     /* SetValue(h, pData, bytes) */
         if (lg && a1) fprintf(stderr, "  [fx] SetValue(\"%s\", %u bytes)\n", fx_hname(a1), a3);
+        /* card t_ae21cbf7: this is the ONE channel that still carries data into
+         * an effect and that the HLE drops on the floor.  FXVALS=<presents>
+         * logs every SetValue/SetRawValue there with its name and first dwords,
+         * which is where a per-chunk offset would travel (the world effect
+         * receives only mWorld/mView/mProj once per frame). */
+        { static int fvs = -1;
+          if (fvs < 0){ const char *e9 = ENVC("FXVALS"); fvs = (e9 && *e9) ? 1 : 0; }
+          if (fvs && envlist_has(ENVC("FXVALS"), (long)g_present_no)){
+              fprintf(stderr, "  [fxval] present=%u SetValue \"%s\" bytes=%u data=0x%08x:",
+                      g_present_no, a1 ? fx_hname(a1) : "?", a3, a2);
+              for (int q6 = 0; a2 && q6 < 8 && mem_is_committed(a2 + 4u*(unsigned)q6); q6++)
+                  fprintf(stderr, " %.5g", (double)MRF32(a2 + 4u*(unsigned)q6));
+              fprintf(stderr, "\n"); fflush(stderr);
+          } }
         return 0;
     case 21: if (a2 && a3 && a3 < 0x10000u) fx_zero(a2, (a3 + 3u) / 4u);  /* GetValue */
              return 0;
@@ -623,6 +923,28 @@ static uint32_t fx_call(CPU *c, uint32_t iface, int m){
               }
               if (a2) for (int q4 = 0; q4 < 16; q4++) g_cz_fxm[q4] = MRF32(a2 + 4u*(unsigned)q4);
               g_cz_fxm_site = c->eip;
+              /* card t_ae21cbf7: the world's own matrices, by parameter name */
+              if (a1 && a2){
+                  const char *hn2 = fx_hname(a1);
+                  float mm[16]; int ok2 = 0;
+                  for (int q5 = 0; q5 < 16; q5++){
+                      mm[q5] = MRF32(a2 + 4u*(unsigned)q5);
+                      if (mm[q5] != mm[q5]) ok2 = 1;
+                  }
+                  if (!ok2){
+                      if (fx_is(hn2, "mView")){ for (int q5 = 0; q5 < 16; q5++) g_fx_v[q5] = mm[q5]; g_fx_v_ok = 1; }
+                      else if (fx_is(hn2, "mProj")){ for (int q5 = 0; q5 < 16; q5++) g_fx_p[q5] = mm[q5]; g_fx_p_ok = 1; }
+                      else if (fx_is(hn2, "mWorld")){ for (int q5 = 0; q5 < 16; q5++) g_fx_w[q5] = mm[q5]; g_fx_w_ok = 1; }
+                  }
+                  g_fx_stamp = (unsigned long)g_present_no;
+                  { static int fa = -1;
+                    if (fa < 0){ const char *e2 = ENVC("FXMATALL"); fa = (e2 && *e2) ? 1 : 0; }
+                    if (fa && envlist_has(ENVC("FXMATALL"), (long)g_present_no)){
+                        fprintf(stderr, "  [fxmat] present=%u \"%s\" site=0x%08x:", g_present_no, hn2, c->eip);
+                        for (int q5 = 0; q5 < 16; q5++) fprintf(stderr, " %.5g", (double)mm[q5]);
+                        fprintf(stderr, "\n"); fflush(stderr);
+                    } }
+              }
           }
           if (m == 34 || m == 36){
               g_cz_fxvec++;
@@ -709,7 +1031,17 @@ static uint32_t fx_call(CPU *c, uint32_t iface, int m){
     case 72: return FX_MGR(self);                               /* GetStateManager */
     case 73: case 74: case 75: case 76: return 0;                 /* parameter blocks */
     case 77: if (a2){ mem_commit(a2, 4); MR32(a2) = 0; } return 0;/* CloneEffect */
-    case 78: return 0;                                           /* SetRawValue */
+    case 78:                                                     /* SetRawValue */
+        { static int fvr = -1;
+          if (fvr < 0){ const char *e9 = ENVC("FXVALS"); fvr = (e9 && *e9) ? 1 : 0; }
+          if (fvr && envlist_has(ENVC("FXVALS"), (long)g_present_no)){
+              fprintf(stderr, "  [fxval] present=%u SetRawValue \"%s\" bytes=%u data=0x%08x:",
+                      g_present_no, a1 ? fx_hname(a1) : "?", a3, a2);
+              for (int q7 = 0; a2 && q7 < 8 && mem_is_committed(a2 + 4u*(unsigned)q7); q7++)
+                  fprintf(stderr, " %.5g", (double)MRF32(a2 + 4u*(unsigned)q7));
+              fprintf(stderr, "\n"); fflush(stderr);
+          } }
+        return 0;
     }
     return 0;
 }
@@ -1271,6 +1603,14 @@ uint32_t com_d3dxtex_set_png(uint32_t t, uint32_t src, uint32_t len){
     MR32(t + 20u) = fmt;
     uint32_t pitch = tw * 4u;
     uint32_t buf = MR32(t + 32u);
+    /* (card t_060d786d) reaproveita o buffer so' se ele for DESTE runtime:
+     * rng_ok(a,n) olha apenas as duas pontas do intervalo, e qualquer ponteiro
+     * dentro do heap do guest (que o bump commita em blocos) passa nesse teste.
+     * Foi assim que o decode escreveu os PNGs por cima dos nos da lista do
+     * RendDX9 quando a arena do gbuf cruzou a do heap.  Fora da janela do gbuf,
+     * aloca um novo. */
+    if (buf && !(buf >= GBUF_BASE && (uint64_t)buf + (uint64_t)pitch * th <= (uint64_t)gbuf_ptr))
+        buf = 0;
     if (!buf || !rng_ok(buf, pitch * th)){ buf = gbuf_alloc(pitch * th + 64u);
                                            if (!buf){ free(px); return 0; }
                                            MR32(t + 32u) = buf; }
@@ -1445,6 +1785,133 @@ static uint64_t g_di_enum=0, g_di_objs=0;
  * DrawPrimitiveUP.  While this path was not implemented ALL 3D model
  * geometry (including the car in the menu) was silently dropped.   */
 static uint32_t g_ss_vb = 0, g_ss_off = 0, g_ss_stride = 0;
+/* card t_6044a132: D3D9 permite declaracao MULTI-STREAM (POSITION0 no
+ * stream 0, POSITION1 no stream 1, NORMAL0 no stream 3 ...).  Ate agora
+ * so' o stream 0 era guardado.  Guarda os quatro: o probe STRMLOG le o
+ * cabecalho do VB de cada um e o render pode juntar os componentes. */
+static uint32_t g_ss_n_vb[4], g_ss_n_off[4], g_ss_n_stride[4];
+
+static void decl_fetch(uint32_t addr, unsigned type, float out[4]);
+/* card t_6044a132 — POSICAO MULTI-STREAM.
+ * MEDIDO (probe STRMLOG/DECLRAW, present 760/850): a declaracao do passe do
+ * mundo em rt27 (0x300169d0 / 0x300143e0, stride 12) e' uma
+ * D3DVERTEXELEMENT9 de VERDADE (iface=9, size=48, 5 elementos + END) e ela
+ * reparte a posicao entre QUATRO streams:
+ *   elem0 stream0 of0  SHORT2  usage 0/0   -> x e z (indices da grade)
+ *   elem1 stream0 of4  FLOAT2 usage 5/0   -> uv (x/128, z/128)
+ *   elem2 stream1 of0  FLOAT1 usage 0/1   -> y (altura, unidades de mundo)
+ *   elem3 stream2 of0  FLOAT4 usage 0/2   -> (nao usado pela posicao)
+ *   elem4 stream3 of0  FLOAT3 usage 3/0   -> normal
+ * O parser antigo so' olhava o stream 0 (`if (st != 0) continue`), entao a
+ * posicao saia (x, z, 0): a malha deitada no plano z=0, um sliver.
+ * Aqui a leitura junta os componentes de cada stream, no vertice certo. */
+static float g_posv[4096*3];      /* posicao por vertice do draw corrente */
+static int   g_posv_n = 0;        /* == nv quando valida (draw_up a consome) */
+static int   g_strmscale = -1;    /* indice -> unidade de mundo (medido: 4) */
+typedef struct { uint32_t stream, off; unsigned type, ui; } PosEl;
+static int decl_pos_elems(uint32_t decl, PosEl out[4]){
+    int n = 0;
+    if (!decl || !mem_is_committed(decl + 8)) return 0;
+    uint32_t ep = MR32(decl + 4), bytes = MR32(decl + 8);
+    if (!ep || !mem_is_committed(ep)) return 0;
+    for (uint32_t k = 0; k < 16u && n < 4; k++){
+        uint32_t e = ep + 8u*k;
+        if (bytes && 8u*(k+1u) > bytes) break;
+        if (!mem_is_committed(e + 7)) break;
+        unsigned st = MR16(e), ty = MR8(e + 4), us = MR8(e + 6);
+        if (st == 0xFFu && ty == 17u) break;
+        if (us != 0u) continue;                       /* POSITION only */
+        out[n].stream = st; out[n].off = MR16(e + 2);
+        out[n].type = ty;   out[n].ui = MR8(e + 7); n++;
+    }
+    return n;
+}
+/* 1 = a posicao tem componente em stream != 0 (precisa da leitura conjunta) */
+static int decl_pos_multistream(uint32_t decl, PosEl pe[4], int *npe){
+    /* (card t_c722120a) KNOB DE INVESTIGACAO, DEFAULT OFF -- decisao do dono.
+     *
+     * O conserto do card t_6044a132 (commit a2eb1a1) ligou a leitura conjunta
+     * da posicao multi-stream por DEFAULT.  Medido no frame 850 da mesma build
+     * limpa, mesmo present, mesma config do gate do mapa:
+     *
+     *   multi-stream ON  (como a2eb1a1 entregou) -> md5 53a29ffa, 15.397 cores:
+     *       bloco retangular isolado, faces laterais cinza chapado, horizonte
+     *       inclinado, SEM ceu -- camera CLARAMENTE FORA do mundo.
+     *   multi-stream OFF (este default)          -> md5 71da44385f, 18.398 cores:
+     *       cena de jogo vista de dentro: pico com neve, encostas, agua,
+     *       skybox e faixa de ceu no topo -- camera DENTRO do mundo.
+     *
+     * Logo o "conserto" piora a imagem: o gate do mapa exige 71da44385f.
+     * Fica como knob para investigacao: DECLMS=1 liga o comportamento antigo.
+     * Sem a variavel (ou 0/vazio) a posicao volta a ser lida so do stream 0. */
+    { const char *e = ENVC("DECLMS");
+      if (!e || !*e || atoi(e) == 0){ if (npe) *npe = 0; return 0; } }
+    int n = decl_pos_elems(decl, pe);
+    *npe = n;
+    if (n <= 0) return 0;
+    int maxs = 0;
+    for (int i = 0; i < n; i++) if ((int)pe[i].stream > maxs) maxs = (int)pe[i].stream;
+    return maxs > 0;
+}
+static int strmscale(void){
+    if (g_strmscale < 0){ const char *e = ENVC("STRMSCALE");
+        g_strmscale = (e && *e) ? atoi(e) : 4;
+        if (g_strmscale <= 0) g_strmscale = 1; }
+    return g_strmscale;
+}
+/* posicao do vertice `gi` (indice do VB; basev soma) lendo cada componente no
+ * stream que a declaracao manda.  Devolve 1 quando conseguiu. */
+static int posv_fill(uint32_t gi, uint32_t basev, const PosEl *pe, int npe, float o[3]){
+    float c[4][4];
+    for (int i = 0; i < 4; i++){ c[i][0]=c[i][1]=c[i][2]=0.f; c[i][3]=1.f; }
+    int got0 = 0;
+    for (int i = 0; i < npe && i < 4; i++){
+        uint32_t s = pe[i].stream;
+        if (s > 3u) continue;
+        uint32_t vb = g_ss_n_vb[s];
+        if (!vb || !mem_is_committed(vb + 11u)) continue;
+        uint32_t dp = MR32(vb + 8), st = g_ss_n_stride[s], of = g_ss_n_off[s];
+        if (!dp || !st) continue;
+        uint32_t a = dp + of + (basev + gi) * st + pe[i].off;
+        if (!mem_is_committed(a + 3u)) continue;
+        decl_fetch(a, pe[i].type, c[i]);
+        if (i == 0) got0 = 1;
+    }
+    if (!got0) return 0;
+    float S = (float)strmscale();
+    if (pe[0].type == 6){                 /* SHORT2: x,z como indices da grade */
+        o[0] = c[0][0] * S; o[2] = c[0][1] * S; o[1] = 0.f;
+    } else if (pe[0].type == 4){          /* D3DCOLOR: xz 16.8 + FLOAT1 y*256 */
+        o[0] = c[0][0]; o[2] = c[0][2]; o[1] = c[0][1];
+    } else {                              /* FLOATn: x,y,z direto */
+        o[0] = c[0][0]; o[1] = c[0][1]; o[2] = c[0][2];
+    }
+    for (int i = 1; i < npe && i < 4; i++){
+        if (pe[i].ui == 1u){ o[1] = c[i][0]; break; }   /* POSITION1 = y */
+    }
+    return 1;
+}
+/* estatistica por draw (probe MPOS=1), preenchida pelo scatter */
+static struct { int on; uint32_t decl; int draws; float amn, amx, bmn, bmx, ymn, ymx;
+                float ox, oz; } g_mpos = { 0, 0, 0, 1e30f, -1e30f, 1e30f, -1e30f, 1e30f, -1e30f, 0.f, 0.f };
+static void mpos_note(const PosEl *pe, int npe, uint32_t gi, uint32_t basev){
+    if (!g_mpos.on) { const char *e = ENVC("MPOS"); g_mpos.on = (e && *e) ? 1 : 0; }
+    if (!g_mpos.on || npe <= 0) return;
+    uint32_t s = pe[0].stream;
+    if (s > 3u) return;
+    uint32_t vb = g_ss_n_vb[s];
+    if (!vb || !mem_is_committed(vb + 11u)) return;
+    uint32_t dp = MR32(vb + 8), st = g_ss_n_stride[s], of = g_ss_n_off[s];
+    if (!dp || !st) return;
+    uint32_t a = dp + of + (basev + gi) * st + pe[0].off;
+    if (!mem_is_committed(a + 3u)) return;
+    float v[4]; decl_fetch(a, pe[0].type, v);
+    if (v[0] < g_mpos.amn) g_mpos.amn = v[0];
+    if (v[0] > g_mpos.amx) g_mpos.amx = v[0];
+    if (v[1] < g_mpos.bmn) g_mpos.bmn = v[1];
+    if (v[1] > g_mpos.bmx) g_mpos.bmx = v[1];
+    g_mpos.decl = g_cur_decl;
+}
 static uint32_t g_ib_obj = 0;
 static uint32_t g_idx_scratch = 0;
 static uint64_t g_dip_draws = 0, g_dip_skip = 0, g_dip_tris = 0;
@@ -1455,6 +1922,21 @@ static uint32_t g_cur_rt = 0;
 /* card t_0f2b6f29: last render target that received geometry this frame --
  * the composite into the back buffer binds it (SetTexture for it never comes) */
 static uint32_t g_last_scn_rt = 0;
+/* card t_f6fa51c0: the composite has to sample the target that holds the LEVEL.
+ * Measured on the 66-draw frame (present 760): the level pass writes rt26
+ * (32 draws, 1.116.589 px of heightfield) and then rt27 (33 draws = the same
+ * 32 + the background container 0x300029c0, nv=1500, 11.299.666 px = 12.3
+ * screens, drawn LAST).  g_last_scn_rt therefore points at the target the
+ * background just covered.  These two track, per present, the FIRST target that
+ * received scene geometry and the target that took the background object
+ * (g_scn_pdraw, the eye-inside perspective fit), so the composite can prefer
+ * the level target when the last one is the background's. */
+static uint32_t g_scn_first_rt = 0, g_scn_bg_rt = 0;
+/* card t_e04b4821: 1 = o backdrop deste present foi para o plano FAR (z=w),
+ * entao ele NAO cobre mais o nivel e o desvio COMPBG (que existe para o caso
+ * "o fundo cobriu o target") nao deve disparar. */
+static int g_scn_bg_far = 0;
+static int COMPDBG_ON(void){ static int v = -1; if (v < 0){ const char *e = getenv("COMPDBG"); v = (e && *e && *e != '0'); } return v; }
 /* card t_0f2b6f29: world vertex pipeline counters (defined here because
  * com_census_frame, above draw_up, reports them) */
 static unsigned long long g_scn_draws = 0, g_scn_verts = 0, g_scn_comp = 0;
@@ -2352,12 +2834,95 @@ static void guest_bt_draw(char tag, int slot){
     fprintf(stderr, "\n");
 }
 
+/* card t_3d412960 — DBT: cadeia de retorno VALIDADA no draw.
+ * O guestbt antigo listava qualquer palavra da pilha que caisse em faixa de
+ * codigo (foi por isso que a cadeia do card anterior tinha frames falsos).  Aqui
+ * cada candidato so' entra se os bytes IMEDIATAMENTE antes dele forem um `call`
+ * (E8 rel32, FF15 abs, FF50..FF57 reg, FF90 disp32, FFD0..FFD7 reg), e a cadeia
+ * EBP e' seguida separadamente.  DBT=<presents> DBT_N=<max draws> DBT_STRIDE=<s>
+ */
+extern uint32_t module_nearest_fn(uint32_t a, const char **mod);
+static int dbt_ret(uint32_t ra, uint32_t *tgt, const char **kind){
+    *tgt = 0; *kind = 0;
+    if (ra >= 6 && ra < 0xff000000u && mem_is_committed(ra - 6)){
+        uint8_t b6 = MR8(ra - 6), b5 = MR8(ra - 5);
+        if (b5 == 0xE8){ *tgt = ra + (uint32_t)(int32_t)MR32(ra - 4); *kind = "call"; return 1; }
+        if (b6 == 0xFF){
+            if (MR8(ra - 5) == 0x15){ *tgt = MR32(ra - 4); *kind = "call[]"; return 1; }
+        }
+    }
+    if (ra >= 2 && mem_is_committed(ra - 2)){
+        uint8_t b2 = MR8(ra - 2), b1 = MR8(ra - 1);
+        if (b2 == 0xFF && ((b1 >= 0x50u && b1 <= 0x57u) || (b1 >= 0xD0u && b1 <= 0xD7u))){
+            *kind = "callr"; return 1; }
+        if (b2 == 0xE8){ *tgt = ra + (uint32_t)(int32_t)MR32(ra - 1); *kind = "call"; return 1; }
+    }
+    return 0;
+}
+static void dbt_draw(char tag, int slot){
+    uint32_t sp = g_com_cpu ? g_com_cpu->esp : 0;
+    uint32_t bp = g_com_cpu ? g_com_cpu->ebp : 0;
+    if (!sp) return;
+    fprintf(stderr, "  [dbt] draw%c#%d eip=0x%08x esp=0x%08x ebp=0x%08x\n", tag, slot,
+            g_com_cpu->eip, sp, bp);
+    { uint32_t b = bp; int n = 0;
+      while (b && n < 20 && mem_is_committed(b + 7)){
+          uint32_t ra = MR32(b + 4), prev = MR32(b), t = 0; const char *k = 0, *mod = 0;
+          uint32_t fn = module_nearest_fn(ra, &mod);
+          fprintf(stderr, "  [dbt]   ebp=%08x ra=%08x %s", b, ra, dbt_ret(ra, &t, &k) ? k : "--");
+          if (t) fprintf(stderr, " ->%08x", t);
+          fprintf(stderr, " mod=%s fn=%08x\n", mod ? mod : "-", fn);
+          if (prev <= b) break;
+          b = prev; n++; } }
+    { int shown = 0;
+      for (unsigned off = 0; off <= 0x400u && shown < 20; off += 4){
+          if (!mem_is_committed(sp + off)) break;
+          uint32_t v = MR32(sp + off), t = 0; const char *k = 0, *mod = 0;
+          if (!dbt_ret(v, &t, &k)) continue;
+          { uint32_t fn = module_nearest_fn(v, &mod);
+            fprintf(stderr, "  [dbt]   +%03x sp=%08x %s", off, v, k);
+            if (t) fprintf(stderr, " ->%08x", t);
+            fprintf(stderr, " mod=%s fn=%08x\n", mod ? mod : "-", fn); }
+          shown++; } }
+    fflush(stderr);
+}
+
+/* card t_e04b4821 — INK por target: quanta AREA NDC os draws de cena cobriram
+ * neste present.  O composite do jogo escolhe sozinho qual dos targets do passe
+ * e' o "frame" (DRAWLOG=750: tex=26; 850: tex=27) e no present 840 escolheu o
+ * que so' tem o backdrop (rt27: 2.5M px de ceu) enquanto o mapa estava no rt26
+ * (95.982 px).  Um draw com area >= 1.5 telas e' o backdrop e NAO conta como
+ * "nivel"; o resto soma. */
+#define INK_MAX 16
+static struct { uint32_t id; float ink, bg; } g_ink[INK_MAX];
+static int g_ink_n;
+static void scn_ink_reset(void){ g_ink_n = 0; }
+static void scn_ink_note(uint32_t id, float ar){
+    int i;
+    for (i = 0; i < g_ink_n; i++) if (g_ink[i].id == id) break;
+    if (i == g_ink_n){
+        if (g_ink_n >= INK_MAX) return;
+        g_ink[i].id = id; g_ink[i].ink = 0.f; g_ink[i].bg = 0.f; g_ink_n++;
+    }
+    if (ar >= 1.5f) g_ink[i].bg += ar; else g_ink[i].ink += ar;
+}
+static float scn_ink_of(uint32_t id){
+    for (int i = 0; i < g_ink_n; i++) if (g_ink[i].id == id) return g_ink[i].ink;
+    return 0.f;
+}
+static uint32_t scn_ink_best(void){
+    uint32_t b = 0; float bv = 0.f;
+    for (int i = 0; i < g_ink_n; i++) if (g_ink[i].ink > bv){ bv = g_ink[i].ink; b = g_ink[i].id; }
+    return b;
+}
 static void com_census_reset(void){
     g_cz_draw = g_cz_sh = g_cz_ff = g_cz_ui = g_cz_rt = g_cz_lines = 0;
     g_cz_vsc = g_cz_vscm = 0;
     g_cz_fxmat = g_cz_fxvec = 0;
     g_cz_fui_snap = 0;
     g_ui_draws = 0;
+    scn_ink_reset();                      /* card t_e04b4821: ink por target */
+    g_scn_bg_far = 0;                     /* card t_e04b4821: backdrop no far? */
     g_ui_min[0] = g_ui_min[1] = 1e30f;
     g_ui_max[0] = g_ui_max[1] = -1e30f;
     g_rtw_n = 0;                          /* card t_905fd3d8: per-frame targets */
@@ -2490,14 +3055,14 @@ void com_census_frame(unsigned present){
     { const char *rd = ENVC("RTDUMP");
       if (rd && *rd && envlist_has(rd, (long)present)){
           void metal_fbo_stats(const char *);
-          void metal_tex_stats(unsigned, const char *);
+          void metal_tex_stats_at(unsigned, const char *, long);
           char tg[64];
           fprintf(stderr, "  [rtdump] present %u: %d offscreen target(s) written\n",
                   present, g_rtw_n);
           for (int i = 0; i < g_rtw_n; i++){
               snprintf(tg, sizeof tg, "rt%u@%u(%ud,%lut)", g_rtw[i].id, present,
                        g_rtw[i].draws, g_rtw[i].tris);
-              metal_tex_stats(g_rtw[i].id, tg);
+              metal_tex_stats_at(g_rtw[i].id, tg, (long)present);
           }
           snprintf(tg, sizeof tg, "BACKBUF@%u", present);
           metal_fbo_stats(tg);
@@ -3175,7 +3740,132 @@ static uint64_t g_dip_ix = 0, g_dip_ixfb[6];
  * transformed vertices of each declaration (per-draw evidence). */
 #define SCN_MAXDECL 12
 static struct { uint32_t decl; float mn[3], mx[3]; int n; } g_scn_bb[SCN_MAXDECL];
+/* card t_7aeefe83: per-chunk world offset applied to the terrain's LOCAL
+ * vertices by the scene path (CHUNKOFF=1; the table and the identity probe are
+ * defined next to dip_indexed, the guest never sends this offset itself). */
+static float g_chunk_ox = 0.f, g_chunk_oz = 0.f;
 static int g_scn_nbb = 0;
+/* card t_97aa2d2d: union of the PREVIOUS present's scene (SCNUNION=2). */
+static float g_scn_pmn[3] = { 0, 0, 0 }, g_scn_pmx[3] = { 0, 0, 0 };
+static int g_scn_pok = 0;
+/* card t_f6fa51c0: the same union with the BACKGROUND object removed.  The level
+ * pass draws 32 heightfield draws that ALL share one declaration and then the
+ * backdrop container (which gets the eye-inside perspective fit, g_scn_pdraw).
+ * With the background in the union the camera has to frame a 1560-unit sphere
+ * plus a 2048-unit terrain, and with a per-draw prefix union each chunk gets its
+ * own camera (measured: 20.4% of rt26 inked, in diagonal bands).  The level
+ * alone is one bbox, hence one camera for every draw of the pass. */
+static float g_scn_lmn[3] = { 0, 0, 0 }, g_scn_lmx[3] = { 0, 0, 0 };
+static int g_scn_lok = 0;
+static uint32_t g_scn_bg_decl = 0;
+/* ---- card t_017c1fc6: depth, eye and per-object measurement in the scn pass.
+ * Knobs (all default OFF, so the default binary keeps the measured behaviour):
+ *   SCNDEPTH=1        emit real per-vertex depth from the camera's clip z
+ *                     (o4[2]) instead of the constant -1, and clear the shared
+ *                     depth buffer to 1.0 (far) once per present.  Without the
+ *                     clear the pass is a submission-order paint: rt26's own
+ *                     clear is colour-only (flags=0x1) and the depth
+ *                     renderbuffer is SHARED between rt26/rt27.
+ *   SCNOFF=<hex>      keep the draw's bbox in the camera (so the camera does not
+ *                     move) but do not rasterise it -- measures one object's
+ *                     coverage without the SKIPDECL camera side effect.
+ *   SCNWHO=<present>  per draw and at the end of the present: does this object's
+ *                     bbox contain every other object's bbox, how many other 3D
+ *                     draws the present has, and which slot was drawn last.
+ *   SCNEYE=1          put the eye at the bbox CENTRE instead of 3r in front of
+ *                     it (a camera inside a sky sphere) and open the depth range
+ *                     to [-1.1r..1.1r] so the inside of the sphere is visible.
+ */
+static long g_scn_run = 0;          /* scn draws emitted in the current present */
+static int  g_scn_last_slot = -1;   /* slot of the last scn draw of the present */
+static int scn_depth_on(void){
+    static int v = -1;
+    /* card t_f6fa51c0: DEFAULT is now ON.  Measured on the 66-draw frame: with
+     * every scene vertex at z = -1 (depth 0) the heightfield writes NOTHING into
+     * the level target -- COMPSRC=26 (PC27) shows rt26 96.3% pure black with a
+     * 113-colour sky blob while [tri] reports 1.116.589 px of potential
+     * coverage for the same 32 draws.  The far clear per (present,target) +
+     * real per-vertex depth is what makes them land (PC29).  SCNDEPTH=0 keeps
+     * the old constant-depth path for A/B. */
+    if (v < 0){ const char *e = ENVC("SCNDEPTH"); v = (e && *e == '0') ? 0 : 1; }
+    return v;
+}
+static int scn_eye_on(void){
+    static int v = -1;
+    if (v < 0){ const char *e = ENVC("SCNEYE"); v = (e && *e && *e != '0') ? 1 : 0; }
+    return v;
+}
+/* ---- card t_749cec8e: PERSPECTIVE camera for the object that contains the
+ * scene.  The shared fit is an ORTHO projection with square pixels (hw=hh*asp),
+ * so a sphere seen from inside projects to a CIRCLE of diameter <= frame height
+ * and can cover at most pi*360^2/(1280*720) = 44.18% of a 16:9 frame; the black
+ * lateral bands are unreachable by ANY ortho fit or eye position (measured in
+ * t_017c1fc6).  Perspective is the projection the guest itself uses.
+ *   SCNPERSP=1   apply it to the measured "hero": the declaration that (a) was
+ *                the last 3D draw of the previous, completed present and (b)
+ *                contains every other declaration's bbox of THIS present, and
+ *                (c) is not the first 3D draw of this present.  (c) is what
+ *                keeps present 402 -- the scoreboard, where the SAME decl is the
+ *                FIRST draw and the subject -- byte-identical.
+ *   SCNPERSP=2   measurement override: apply it to SCNPERSPDECL (or the hero)
+ *                with no order test, to measure the raster coverage of the sky
+ *                alone (with SKIPDECL dropping the terrain).
+ *   SCNPERSPDECL=<hex>  explicit target for SCNPERSP=2.
+ * Default is 1 (ON) since t930 -- the level frame goes from 36.21% ink (63.79%
+ * false black in the 16:9 bands) to 100.00% ink with the terrain untouched
+ * (measured: 0 of 333.698 terrain px change) and the scoreboard byte-identical.
+ * SCNPERSP=0 restores the t926 frame exactly. */
+static int scn_persp_on(void){
+    static int v = -1;
+    if (v < 0){ const char *e = ENVC("SCNPERSP");
+                v = (e && *e) ? atoi(e) : 1;
+                if (v < 0) v = 0; if (v > 2) v = 2; }
+    return v;
+}
+static uint32_t scn_persp_decl(void){
+    static uint32_t v = 0; static int got = 0;
+    if (!got){ const char *e = ENVC("SCNPERSPDECL"); got = 1;
+               if (e && *e) v = (uint32_t)strtoul(e, 0, 0); }
+    return v;
+}
+/* measured hero of the last COMPLETED present: contains every other bbox and
+ * was its last 3D draw.  Present 400 -> decl 0x30001b80 (slot1, last);
+ * present 402 -> same decl contains everything but is slot0 (first), so the
+ * hero stays what 401 measured: the decl, with the order test doing the work. */
+static uint32_t g_scn_hero_decl = 0;
+static int g_scn_hero_ok = 0;
+/* per-draw state set by the scn draw block, read by the vertex loop */
+static int g_scn_pdraw = 0;    /* this draw uses the perspective (sky) camera */
+static int g_scn_zdepth = 0;   /* emit real per-vertex depth for this draw */
+static uint32_t scn_off_decl(void){
+    static uint32_t v = 0xFFFFFFFFu; static int got = 0;
+    if (!got){ const char *e = ENVC("SCNOFF"); got = 1;
+               if (e && *e) v = (uint32_t)strtoul(e, 0, 0); }
+    return v;
+}
+static long scn_who(void){
+    static long v = -2;
+    if (v == -2){ const char *e = ENVC("SCNWHO"); v = (e && *e) ? 1 : 0; }
+    return v;
+}
+/* SCNWHO/DRAWLOG take a LIST of presents (envlist_has), not just the first */
+static int scn_who_here(long f){
+    const char *e = ENVC("SCNWHO");
+    return e && *e && envlist_has(e, f);
+}
+/* how many of the other slots of this present this slot's bbox contains */
+static void scn_contains(int s, int *ntot, int *ncont){
+    *ntot = 0; *ncont = 0;
+    for (int j = 0; j < g_scn_nbb; j++){
+        if (j == s || !g_scn_bb[j].n || !g_scn_bb[s].n) continue;
+        (*ntot)++;
+        int inside = 1;
+        for (int k = 0; k < 3; k++)
+            if (g_scn_bb[j].mn[k] < g_scn_bb[s].mn[k] ||
+                g_scn_bb[j].mx[k] > g_scn_bb[s].mx[k]) inside = 0;
+        *ncont += inside;
+    }
+}
 static int scn_on(void){
     static int v = -1;
     if (v < 0){ const char *e = ENVC("SCENEXP"); v = (e && *e == '0') ? 0 : 1; }
@@ -3187,6 +3877,102 @@ static int scn_log(void){
     return v;
 }
 static int scn_slot(uint32_t decl){
+    /* card t_848200e0: the table is per FRAME.  It never being reset was a real
+     * defect: SCN_MAXDECL is 12, the session walks through the menu's and the
+     * level's declarations, and from then on scn_slot() returned -1 for every
+     * NEW declaration -- scn_matrix() gave 0, the scene path was skipped, and
+     * the draw fell through to the magnitude heuristic that squashes world
+     * geometry into the 1/16 px UI grid.  Measured at present 401: the level's
+     * 1500-vertex mesh (decl 0x30001b80) and its sibling quad (0x30001bc0) are
+     * the first new declarations of the session and neither got a camera.
+     * Accumulating inside one present is the intended behaviour ("frame this
+     * draw with its own chunk and the level seen so far"), so the reset is keyed
+     * on the present number, not on the draw. */
+    static uint32_t scn_present = 0xFFFFFFFFu;
+    if (g_present_no != scn_present){
+        /* card t_97aa2d2d: keep the union of the frame that just ENDED.  The
+         * guest submits the backdrop (decl 0x30001b80) AFTER the 64 terrain
+         * draws, so with a running union the terrain is framed by the terrain
+         * bbox and the backdrop by terrain+backdrop -- two cameras in one
+         * frame, and the backdrop lands as a 28%-wide ellipse in the middle
+         * (measured, present 400).  SCNUNION=2 gives every draw of a present
+         * the camera of the previous present's full scene, which for a steady
+         * frame IS this frame's union: one camera, computed before the first
+         * draw. */
+        float mn[3], mx[3]; int any = 0;
+        for (int k = 0; k < 3; k++){ mn[k] = 1e30f; mx[k] = -1e30f; }
+        for (int i = 0; i < g_scn_nbb; i++){
+            if (!g_scn_bb[i].n) continue;
+            any = 1;
+            for (int k = 0; k < 3; k++){
+                if (g_scn_bb[i].mn[k] < mn[k]) mn[k] = g_scn_bb[i].mn[k];
+                if (g_scn_bb[i].mx[k] > mx[k]) mx[k] = g_scn_bb[i].mx[k];
+            }
+        }
+        if (any){
+            for (int k = 0; k < 3; k++){ g_scn_pmn[k] = mn[k]; g_scn_pmx[k] = mx[k]; }
+            g_scn_pok = 1;
+        }
+        /* card t_f6fa51c0: the same, without the background declaration. */
+        { float lmn[3], lmx[3]; int lany = 0;
+          for (int k = 0; k < 3; k++){ lmn[k] = 1e30f; lmx[k] = -1e30f; }
+          for (int i = 0; i < g_scn_nbb; i++){
+              if (!g_scn_bb[i].n) continue;
+              if (g_scn_bg_decl && g_scn_bb[i].decl == g_scn_bg_decl) continue;
+              lany = 1;
+              for (int k = 0; k < 3; k++){
+                  if (g_scn_bb[i].mn[k] < lmn[k]) lmn[k] = g_scn_bb[i].mn[k];
+                  if (g_scn_bb[i].mx[k] > lmx[k]) lmx[k] = g_scn_bb[i].mx[k];
+              }
+          }
+          if (lany){
+              for (int k = 0; k < 3; k++){ g_scn_lmn[k] = lmn[k]; g_scn_lmx[k] = lmx[k]; }
+              g_scn_lok = 1;
+              if (scn_log() && envlist_has(ENVC("SCNLOGL"), (long)scn_present))
+                  fprintf(stderr, "  [scnlvl] present=%u level union (bg decl 0x%08x excluded)"
+                                  " mn=(%.4g %.4g %.4g) mx=(%.4g %.4g %.4g)\n",
+                          scn_present, g_scn_bg_decl, (double)lmn[0], (double)lmn[1],
+                          (double)lmn[2], (double)lmx[0], (double)lmx[1], (double)lmx[2]);
+          }
+        }
+        /* card t_017c1fc6: the present that just ENDED is complete here, so this
+         * is the only place where "contains every other object of the present"
+         * is a fact and not a prefix. */
+        if (scn_who_here((long)scn_present)){
+            fprintf(stderr, "  [scnwho] present=%u END scn_draws=%ld slots=%d last_slot=%d\n",
+                    scn_present, g_scn_run, g_scn_nbb, g_scn_last_slot);
+            for (int i = 0; i < g_scn_nbb; i++){
+                if (!g_scn_bb[i].n) continue;
+                int tot = 0, cont = 0;
+                scn_contains(i, &tot, &cont);
+                fprintf(stderr, "  [scnwho]   slot=%d decl=0x%08x n=%d"
+                                " mn=(%.5g %.5g %.5g) mx=(%.5g %.5g %.5g)"
+                                " contains=%d/%d last=%d\n",
+                        i, g_scn_bb[i].decl, g_scn_bb[i].n,
+                        (double)g_scn_bb[i].mn[0], (double)g_scn_bb[i].mn[1],
+                        (double)g_scn_bb[i].mn[2], (double)g_scn_bb[i].mx[0],
+                        (double)g_scn_bb[i].mx[1], (double)g_scn_bb[i].mx[2],
+                        cont, tot, (i == g_scn_last_slot));
+            }
+        }
+        /* card t_749cec8e: the hero of the present that just ENDED.  It is the
+         * only place where "contains every other object" AND "is the last 3D
+         * draw" are both facts (during the present they are prefixes).  This is
+         * the discriminator the previous card measured: 400 -> slot1
+         * contains=1/1 last=1; 402 -> the same decl is slot0 (first), so the
+         * present has no hero even though its bbox contains everything. */
+        {   int hs = g_scn_last_slot;
+            if (hs >= 0 && hs < g_scn_nbb && g_scn_bb[hs].n){
+                int tot = 0, cont = 0;
+                scn_contains(hs, &tot, &cont);
+                if (tot > 0 && cont == tot){
+                    g_scn_hero_decl = g_scn_bb[hs].decl; g_scn_hero_ok = 1;
+                }
+            }
+        }
+        scn_present = g_present_no; g_scn_nbb = 0;
+        g_scn_run = 0; g_scn_last_slot = -1;
+    }
     for (int i = 0; i < g_scn_nbb; i++) if (g_scn_bb[i].decl == decl) return i;
     if (g_scn_nbb >= SCN_MAXDECL) return -1;
     int s = g_scn_nbb++;
@@ -3220,30 +4006,54 @@ static void scn_xform(const float m[16], const float v[4], float o[4]){
     for (int j = 0; j < 4; j++)
         o[j] = v[0]*m[j] + v[1]*m[4+j] + v[2]*m[8+j] + v[3]*m[12+j];
 }
-/* the packed POSITION0 this game uses: 2x u16 in one dword (x, z) + FLOAT1
- * height right after it; every other declaration keeps its own type */
+/* the packed POSITION0 this game uses.  card t_2bdeff39 measured the layout on
+ * the level's own VBO (4095 verts, stride 24, dumped at present 400):
+ *   byte0 = frac_x, byte1 = int_x (0..128), byte2 = int_z (0..128),
+ *   byte3 = frac_z, then FLOAT1 y = height * 256 (int only: 29166..35435).
+ * The old decode read the whole dword as 2x u16 (x = lo, z = hi), which
+ * inflated x by 256x (32770) while z stayed 128 and y stayed 6269 -- a 256:1
+ * sliver, which is exactly the "diagonal band" that covered 19% of the frame.
+ * With the bytes read as integers the patch is 128 x 128 with 24.5 of relief.
+ * SCNPACK=0 restores the old u16 reading (A/B). */
 static void scn_decode(const uint8_t *e, int p_off, int p_type, float o[3]){
+    static int pack = -1;
+    if (pack < 0){ const char *e9 = ENVC("SCNPACK"); pack = (e9 && *e9 == '0') ? 0 : 1; }
     if (p_type == 4 && p_off >= 0){
-        unsigned x = (unsigned)e[p_off] | ((unsigned)e[p_off+1] << 8);
-        unsigned z = (unsigned)e[p_off+2] | ((unsigned)e[p_off+3] << 8);
         float y = 0.f;
         memcpy(&y, e + p_off + 4, 4);
         if (!(y > -1e30f && y < 1e30f)) y = 0.f;
-        o[0] = (float)x; o[1] = y; o[2] = (float)z;
+        if (pack){
+            unsigned b0 = e[p_off], b1 = e[p_off+1], b2 = e[p_off+2], b3 = e[p_off+3];
+            o[0] = (float)b1 + (float)b0 / 256.f;
+            o[2] = (float)b2 + (float)b3 / 256.f;
+            o[1] = y * (1.f / 256.f);
+        } else {
+            unsigned x = (unsigned)e[p_off] | ((unsigned)e[p_off+1] << 8);
+            unsigned z = (unsigned)e[p_off+2] | ((unsigned)e[p_off+3] << 8);
+            o[0] = (float)x; o[1] = y; o[2] = (float)z;
+        }
     } else if (p_type >= 0){
         float v[4] = { 0.f, 0.f, 0.f, 0.f };
-        decl_fetch(e + (unsigned)p_off, (unsigned)p_type, v);
+        /* card t_848200e0: the callers pass a HOST pointer (g_mem + offset) --
+         * that is what the packed branch above needs, it reads raw bytes -- but
+         * decl_fetch() reads GUEST addresses (MRF32/MR8).  Handing it the host
+         * pointer made every non-packed position decode as (0,0,0): the bbox of
+         * the 1500-vertex mesh of present 401 collapsed to the origin, its
+         * half-extent came out 0, scn_fit() refused to build a camera and the
+         * draw fell through to the magnitude heuristic that squashed 1560 world
+         * units into a 45 px blob (measured: n=1 mn=(0 0 0) mx=(0 0 0) scn=0).
+         * Convert back to the guest offset. */
+        decl_fetch((uint32_t)(size_t)(e - (const uint8_t *)g_mem) + (unsigned)p_off,
+                   (unsigned)p_type, v);
         o[0] = v[0]; o[1] = v[1]; o[2] = v[2];
     } else { o[0] = o[1] = o[2] = 0.f; }
 }
-/* fit one ortho camera to the bbox of this declaration's geometry */
-static int scn_matrix(uint32_t decl, float M[16]){
-    int s = scn_slot(decl);
-    if (s < 0 || !g_scn_bb[s].n) return 0;
+/* fit one ortho camera to a world bbox */
+static int scn_fit(const float mn0[3], const float mx0[3], float M[16]){
     float c[3], r = 0.f;
     for (int k = 0; k < 3; k++){
-        c[k] = 0.5f * (g_scn_bb[s].mn[k] + g_scn_bb[s].mx[k]);
-        float e = 0.5f * (g_scn_bb[s].mx[k] - g_scn_bb[s].mn[k]);
+        c[k] = 0.5f * (mn0[k] + mx0[k]);
+        float e = 0.5f * (mx0[k] - mn0[k]);
         if (e > r) r = e;
     }
     if (!(r > 1e-6f)) return 0;
@@ -3254,7 +4064,8 @@ static int scn_matrix(uint32_t decl, float M[16]){
     float up[3] = { 0.f, 1.f, 0.f };
     float dist = 3.f * r;
     float eye[3];
-    for (int k = 0; k < 3; k++) eye[k] = c[k] - dir[k] * dist;
+    int eyeinside = scn_eye_on();
+    for (int k = 0; k < 3; k++) eye[k] = eyeinside ? c[k] : c[k] - dir[k] * dist;
     /* xaxis = normalize(cross(up, zaxis)); zaxis = dir (LH: +z in front) */
     float xa[3] = { up[1]*dir[2] - up[2]*dir[1],
                     up[2]*dir[0] - up[0]*dir[2],
@@ -3274,14 +4085,776 @@ static int scn_matrix(uint32_t decl, float M[16]){
         -(dir[0]*eye[0] + dir[1]*eye[1] + dir[2]*eye[2]), 1.f };
     float asp = (g_bb_h > 0u) ? (float)g_bb_w / (float)g_bb_h : 1.f;
     if (!(asp > 0.f)) asp = 1.f;
-    float hh = r * 1.15f, hw = hh * asp;
+    /* card t_2bdeff39: the bbox is axis-aligned in WORLD space, but the camera
+     * is oblique, so what has to fit the frame is its PROJECTION onto the view
+     * axes -- not r = max half-extent, which over-frames both axes.  Measured on
+     * the level frame with the r fit: the whole world used only 33% of the
+     * width (ndc x -0.329..0.329) and left 80% of the frame black.  Fit the
+     * projected extents (8 corners of the box) instead. */
+    float ix1 = 0.f, iy1 = 0.f;
+    for (int k8 = 0; k8 < 8; k8++){
+        float p8[3], d8[3];
+        for (int ax = 0; ax < 3; ax++)
+            p8[ax] = (k8 >> ax) & 1 ? mx0[ax] : mn0[ax];
+        for (int ax = 0; ax < 3; ax++) d8[ax] = p8[ax] - c[ax];
+        float px8 = d8[0]*xa[0] + d8[1]*xa[1] + d8[2]*xa[2];
+        float py8 = d8[0]*ya[0] + d8[1]*ya[1] + d8[2]*ya[2];
+        if (fabsf(px8) > ix1) ix1 = fabsf(px8);
+        if (fabsf(py8) > iy1) iy1 = fabsf(py8);
+    }
+    float hh, hw;
+    static int fitr = -1;   /* SCNFITR=1 keeps the old r-only fit, for A/B */
+    if (fitr < 0){ const char *e9 = ENVC("SCNFITR"); fitr = (e9 && *e9 == '1') ? 1 : 0; }
+    /* card t_97aa2d2d: the margin the fit leaves around the projected box.
+     * SCNMARG=<f> overrides the default (SCNMARG=0 means 1.0, i.e. touch the
+     * box).  A/B on the level frame (present 400) of the SAME binary, ink
+     * measured over the whole 1280x720 frame with the 2x2 composite tiling
+     * gone (see the composite note above -- the old 63.8% "ink" of this frame
+     * was that tiling, not coverage):
+     *   SCNMARG=1.15 -> 28.48% ink, 163 colours, bbox [334,50..1279,719]
+     *   SCNMARG=1.0  -> 37.67% ink, 163 colours, bbox [288, 4..1279,719]
+     * The margin is pure loss: it buys nothing the guest asked for and costs
+     * 9.19 points of frame.  1.15 was a stopgap from when the fit was believed
+     * to be clipping; the A/B says it never was.  The default is now the exact
+     * fit plus one hair (1.02) so a vertex exactly on the edge cannot land on
+     * a viewport-boundary rounding.  SCNMARG=1.15 restores the old framing. */
+    {   static float gm = -1.f;
+        if (gm < 0.f){ const char *e9 = ENVC("SCNMARG");
+                       gm = (e9 && *e9) ? (float)atof(e9) : 1.02f;
+                       if (!(gm > 0.f)) gm = 1.f; }
+        if (fitr || !(ix1 > 1e-6f) || !(iy1 > 1e-6f)){
+            hh = r * gm; hw = hh * asp;
+        } else {
+            hh = iy1 * gm; hw = ix1 * gm;
+            if (hw > hh * asp) hh = hw / asp; else hw = hh * asp;
+        }
+    }
     float zn = dist * 0.5f, zf = dist * 2.5f;
+    /* card t_017c1fc6: with the eye at the CENTRE the view-space depth of the
+     * bbox spans -r..+r, so the old 1.5r..7.5r range would clip everything.
+     * Open it symmetrically; the near plane stays negative on purpose so the
+     * inside of the sphere (both hemispheres) is measurable. */
+    if (eyeinside){ zn = -1.1f * r; zf = 1.1f * r; }
     float P[16] = { 1.f/hw, 0.f, 0.f, 0.f,
                     0.f, 1.f/hh, 0.f, 0.f,
                     0.f, 0.f, 1.f/(zf-zn), 0.f,
                     0.f, 0.f, zn/(zn-zf), 1.f };
     scn_mul(V, P, M);
     return 1;
+}
+/* card t_749cec8e: the same view, with a PERSPECTIVE projection.
+ *
+ * The eye is INSIDE the box (the background/sky object surrounds the scene) and
+ * the fov is derived from the box itself: at distance `dist` from the centre the
+ * half-height that has to be covered is the projected extent iy1, so
+ *   tan(vfov/2) = iy1 / dist   (SCNFOV=<deg> overrides, for A/B only)
+ * which is the card's fov = 2*atan(r_extent/dist) with r_extent = iy1.
+ *
+ * Any half-angle >= asin(dist/r) already reaches the object's own limb, and
+ * beyond that the frame is filled completely -- that is exactly what an ortho
+ * fit can never do (44.18% ceiling in 16:9).  The near plane is small and
+ * positive: the whole point of perspective here is the w divide, so vertices
+ * behind the eye must be CLIPPED by the GPU instead of folded over it. */
+static int scn_fit_persp(const float mn0[3], const float mx0[3], float M[16]){
+    float c[3], r = 0.f;
+    for (int k = 0; k < 3; k++){
+        c[k] = 0.5f * (mn0[k] + mx0[k]);
+        float e = 0.5f * (mx0[k] - mn0[k]);
+        if (e > r) r = e;
+    }
+    if (!(r > 1e-6f)) return 0;
+    float dir[3] = { 0.62f, -0.55f, 0.56f };
+    float dl = sqrtf(dir[0]*dir[0] + dir[1]*dir[1] + dir[2]*dir[2]);
+    if (!(dl > 1e-6f)) return 0;
+    for (int k = 0; k < 3; k++) dir[k] /= dl;
+    float up[3] = { 0.f, 1.f, 0.f };
+    /* eye INSIDE: half way from the centre to the box surface along the view
+     * axis, so the eye sees the object's own interior in every direction. */
+    float dist = 0.5f * r;
+    float eye[3];
+    for (int k = 0; k < 3; k++) eye[k] = c[k] + dir[k] * dist;
+    float xa[3] = { up[1]*dir[2] - up[2]*dir[1],
+                    up[2]*dir[0] - up[0]*dir[2],
+                    up[0]*dir[1] - up[1]*dir[0] };
+    float xl = sqrtf(xa[0]*xa[0] + xa[1]*xa[1] + xa[2]*xa[2]);
+    if (!(xl > 1e-6f)){ xa[0] = 1.f; xa[1] = 0.f; xa[2] = 0.f; xl = 1.f; }
+    for (int k = 0; k < 3; k++) xa[k] /= xl;
+    float ya[3] = { dir[1]*xa[2] - dir[2]*xa[1],
+                    dir[2]*xa[0] - dir[0]*xa[2],
+                    dir[0]*xa[1] - dir[1]*xa[0] };
+    float V[16] = {
+        xa[0], ya[0], dir[0], 0.f,
+        xa[1], ya[1], dir[1], 0.f,
+        xa[2], ya[2], dir[2], 0.f,
+        -(xa[0]*eye[0] + xa[1]*eye[1] + xa[2]*eye[2]),
+        -(ya[0]*eye[0] + ya[1]*eye[1] + ya[2]*eye[2]),
+        -(dir[0]*eye[0] + dir[1]*eye[1] + dir[2]*eye[2]), 1.f };
+    float asp = (g_bb_h > 0u) ? (float)g_bb_w / (float)g_bb_h : 1.f;
+    if (!(asp > 0.f)) asp = 1.f;
+    /* projected half-extents of the box around the EYE (same 8 corners the
+     * ortho fit uses, so both cameras frame the same thing the same way) */
+    float ix1 = 0.f, iy1 = 0.f;
+    for (int k8 = 0; k8 < 8; k8++){
+        float p8[3], d8[3];
+        for (int ax = 0; ax < 3; ax++)
+            p8[ax] = (k8 >> ax) & 1 ? mx0[ax] : mn0[ax];
+        for (int ax = 0; ax < 3; ax++) d8[ax] = p8[ax] - eye[ax];
+        float px8 = d8[0]*xa[0] + d8[1]*xa[1] + d8[2]*xa[2];
+        float py8 = d8[0]*ya[0] + d8[1]*ya[1] + d8[2]*ya[2];
+        if (fabsf(px8) > ix1) ix1 = fabsf(px8);
+        if (fabsf(py8) > iy1) iy1 = fabsf(py8);
+    }
+    if (!(iy1 > 1e-6f) || !(ix1 > 1e-6f)) return 0;
+    float hh = iy1 / dist, hw = ix1 / dist;      /* tan(half fov) */
+    static float ov = -1.f;                      /* SCNFOV=<deg>, A/B only */
+    if (ov < 0.f){ const char *e9 = ENVC("SCNFOV");
+                   ov = (e9 && *e9) ? (float)atof(e9) : 0.f;
+                   if (!(ov > 0.f)) ov = 0.f; }
+    if (ov > 0.f){
+        float t = tanf(ov * 3.14159265f / 360.f);
+        hh = t; hw = t * asp;
+    }
+    /* one hair of margin, same reason as the ortho fit */
+    hh *= 1.02f; hw *= 1.02f;
+    float zn = 0.02f * r, zf = 6.f * r;
+    float P[16] = { 1.f/hw, 0.f, 0.f, 0.f,
+                    0.f, 1.f/hh, 0.f, 0.f,
+                    0.f, 0.f, zf/(zf-zn), 1.f,
+                    0.f, 0.f, -(zn*zf)/(zf-zn), 0.f };
+    scn_mul(V, P, M);
+    return 1;
+}
+/* which bbox the camera frames.  SCNUNION=1 (the default, chosen by A/B on the
+ * 401+ frames) frames the union of every object seen this present: the draws of
+ * a frame are objects of ONE scene, so they must share ONE camera or their
+ * relative scale and position are invented.  Measured at present 402 with the
+ * 3D background sphere (r 780..960) and its 46-unit quad: per-declaration
+ * cameras inflated both objects to the frame (16.1% ink, two overlapping wedges,
+ * 200 colours), one camera per frame keeps the quad a 66 px sliver inside the
+ * sphere (10.5% ink, 134 colours, a coherently shaded ball).  The level frame at
+ * present 400 is byte-identical either way (63.8% ink, 4096 colours) because its
+ * draws are chunks of one surface and the bbox accumulates to the same box.
+ * SCNUNION=0 restores the per-declaration fit (A/B). */
+/* ---- card t_ae21cbf7: a camera POSED from the map, with the game's own
+ * projection parameters.  When neither the RenderView pose nor the world
+ * effect's matrices exist, the honest fallback is: the projection the game
+ * itself asks for (fov/near/far captured from the RenderView the game code
+ * configures, exe 0x9cecc2..0x9cf02e) and a viewpoint on the geometry the
+ * map supplies.  No fit-to-frame, no zoom: the pose is a real eye.
+ *   CAMLOOK=1           use it for the inert 3D draws
+ *   CAMEYE=x,y,z        explicit eye
+ *   CAMAT=x,y,z         explicit target point
+ *   CAMUP=x,y,z         up axis (default 0,0,1 -- the map's Z-up)
+ *   CAMBACK=<mul>       distance multiplier (default 1.0 of the framing dist)
+ *   CAMFOV=<deg>        override the fov (default: the RenderView's +0x24)
+ */
+static uint32_t g_rv_obj;
+/* CAMSHADE=1: the pass has no material at all (tex=0, no COLOUR element), so
+ * the only thing that can give the map a readable surface is the geometry
+ * itself: an elevation ramp over the map's own height range plus a light from
+ * above.  Named as a substitute, not as the game's material. */
+static int camshade_on(void){
+    /* card t_e04b4821: MEDIDO — o passe do mundo nao tem material nenhum
+     * (SetTexture nunca liga nada para ele: tex=0 em todos os 66 draws) e o
+     * shader do jogo e' stub (ninstr=0, nel=0), entao o fallback do com.c e'
+     * quem escolhe a cor.  Com zf=4000/zn=0.25 a razao de profundidade sobre o
+     * nivel (z 300..1500) varia 0.0007 -- MENOS de 1 LSB em 8 bits: o terreno,
+     * o ceu e a montanha saem TODOS (73,77,85) e o frame fica com 2 cores
+     * (medido no E1/R_T_E04B4821: rt26 e rt27 com 2 cores, md5 472e83f0).
+     * Por isso a rampa de elevacao (altura do PROPRIO vertice sobre a altura
+     * do PROPRIO mapa) passa a ser o default; CAMSHADE=0 volta ao sh de
+     * profundidade, CAMSHADE=2 usa a normal empacotada do stream. */
+    static int v = -1;
+    if (v < 0){ const char *e = ENVC("CAMSHADE"); v = (e && *e) ? ((*e == '0') ? 0 : 1) : 1; }
+    return v;
+}
+static void camshade_rgb(float h, float h0, float h1, float o[3]){
+    float t = (h1 > h0) ? (h - h0) / (h1 - h0) : 0.5f;
+    if (t < 0.f) t = 0.f; if (t > 1.f) t = 1.f;
+    /* deep water -> sand -> grass -> rock -> snow */
+    const float st[5] = { 0.00f, 0.22f, 0.30f, 0.72f, 0.90f };
+    const float cr[5] = { 0.13f, 0.58f, 0.34f, 0.42f, 0.92f };
+    const float cg[5] = { 0.30f, 0.55f, 0.55f, 0.40f, 0.94f };
+    const float cb[5] = { 0.55f, 0.42f, 0.30f, 0.36f, 0.96f };
+    int i = 0; while (i < 3 && t > st[i+1]) i++;
+    float u = (t - st[i]) / (st[i+1] - st[i]);
+    o[0] = cr[i] + (cr[i+1]-cr[i]) * u;
+    o[1] = cg[i] + (cg[i+1]-cg[i]) * u;
+    o[2] = cb[i] + (cb[i+1]-cb[i]) * u;
+}
+static int camlook_on(void){
+    static int v = -1;
+    if (v < 0){ const char *e = ENVC("CAMLOOK"); v = (e && *e && *e != '0') ? 1 : 0; }
+    return v;
+}
+static int cam_vec(const char *env, float o[3]){
+    const char *e = ENVC(env);
+    if (!e || !*e) return 0;
+    float a[3]; char *end = 0;
+    for (int i = 0; i < 3; i++){
+        a[i] = (float)strtod(e, &end);
+        if (end == e) return 0;
+        e = end;
+        while (*e == ',' || *e == ' ') e++;
+    }
+    o[0] = a[0]; o[1] = a[1]; o[2] = a[2];
+    return 1;
+}
+/* the map's own extent: every vertex the scene pass has ever decoded */
+static float g_cam_mn[3] = { 1e30f, 1e30f, 1e30f };
+static float g_cam_mx[3] = { -1e30f, -1e30f, -1e30f };
+static int   g_cam_any = 0;
+static void cam_bb_add(const float p[3]){
+    /* CAMBBR=<n>: ignore vertices farther than n from the origin.  The sky
+     * sphere (r 780..960) is the only thing outside the map's own extent, and
+     * a bbox that contains it puts the eye 2 km away. */
+    { static float lim = -1.f;
+      if (lim < 0.f){ const char *e = ENVC("CAMBBR"); lim = (e && *e) ? (float)atof(e) : 0.f; }
+      if (lim > 0.f){
+          for (int k = 0; k < 3; k++) if (p[k] > lim || p[k] < -lim) return;
+      } }
+    for (int k = 0; k < 3; k++){
+        if (p[k] < g_cam_mn[k]) g_cam_mn[k] = p[k];
+        if (p[k] > g_cam_mx[k]) g_cam_mx[k] = p[k];
+    }
+    g_cam_any = 1;
+}
+static int cam_mat4_inv_ok;
+/* 1 = matrix valid in M */
+static int camlook_matrix(float M[16]){
+    if (!g_cam_any) return 0;
+    float mn[3], mx[3];
+    { static int sm = -2;
+      if (sm == -2){ const char *e = ENVC("CAMBBSMALL"); sm = (e && *e && *e != '0') ? 1 : 0; }
+      int picked = 0;
+      if (sm){
+          /* the map's own patches: the declaration whose bbox is SMALL and has
+           * real vertices (the sky sphere's bbox is ~2000 wide and would put the
+           * eye 2 km away). */
+          float best = 1e30f;
+          for (int i = 0; i < g_scn_nbb; i++){
+              if (g_scn_bb[i].n < 500) continue;
+              float d = 0.f;
+              for (int k = 0; k < 3; k++){ float h = g_scn_bb[i].mx[k] - g_scn_bb[i].mn[k]; d += h*h; }
+              d = sqrtf(d);
+              if (d < best && d > 1.f){ best = d; picked = i + 1; }
+          }
+          if (picked){
+              int i = picked - 1;
+              for (int k = 0; k < 3; k++){ mn[k] = g_scn_bb[i].mn[k]; mx[k] = g_scn_bb[i].mx[k]; }
+          }
+      }
+      if (!picked){ for (int k = 0; k < 3; k++){ mn[k] = g_cam_mn[k]; mx[k] = g_cam_mx[k]; } } }
+    float c[3], r = 0.f;
+    for (int k = 0; k < 3; k++) c[k] = 0.5f * (mn[k] + mx[k]);
+    for (int k = 0; k < 3; k++){ float h = 0.5f * (mx[k] - mn[k]); r += h*h; }
+    r = sqrtf(r); if (!(r > 0.f)) return 0;
+    float eye[3], at[3], up[3] = { 0.f, 0.f, 1.f };
+    cam_vec("CAMAT", at) ? (void)0 : (void)0;
+    if (!cam_vec("CAMAT", at)){ at[0]=c[0]; at[1]=c[1]; at[2]=c[2]; }
+    if (!cam_vec("CAMUP", up)){ up[0]=0.f; up[1]=0.f; up[2]=1.f; }
+    float fov = 60.f;
+    { const char *e = ENVC("CAMFOV"); if (e && *e) fov = (float)atof(e); }
+    float back = 1.f;
+    { const char *e = ENVC("CAMBACK"); if (e && *e) back = (float)atof(e); }
+    if (!cam_vec("CAMEYE", eye)){
+        /* default pose: from -Y and above, looking at the map's centre, at a
+         * distance that contains the map's own extent in the chosen fov */
+        float half = (fov * 0.5f) * 3.14159265f / 180.f;
+        float d = (back > 0.f) ? (r / tanf(half)) * back : -back;
+        if (!(d > 1.f)) d = 1.f;
+        eye[0] = c[0] + 0.28f * d;
+        eye[1] = c[1] - 0.93f * d;
+        eye[2] = c[2] + 0.30f * d;
+    }
+    float f3[3] = { at[0]-eye[0], at[1]-eye[1], at[2]-eye[2] };
+    float fl = sqrtf(f3[0]*f3[0]+f3[1]*f3[1]+f3[2]*f3[2]);
+    if (!(fl > 1e-6f)) return 0;
+    for (int k = 0; k < 3; k++) f3[k] /= fl;
+    float rt[3] = { f3[1]*up[2]-f3[2]*up[1], f3[2]*up[0]-f3[0]*up[2], f3[0]*up[1]-f3[1]*up[0] };
+    float rl = sqrtf(rt[0]*rt[0]+rt[1]*rt[1]+rt[2]*rt[2]);
+    if (!(rl > 1e-6f)){ /* up parallel to forward: pick X */ rt[0]=1.f; rt[1]=0.f; rt[2]=0.f; rl = 1.f; }
+    for (int k = 0; k < 3; k++) rt[k] /= rl;
+    float u2[3] = { f3[1]*rt[2]-f3[2]*rt[1], f3[2]*rt[0]-f3[0]*rt[2], f3[0]*rt[1]-f3[1]*rt[0] };
+    float view[16] = {
+        rt[0], rt[1], rt[2], 0.f,
+        u2[0], u2[1], u2[2], 0.f,
+        f3[0], f3[1], f3[2], 0.f,
+        -(eye[0]*rt[0]+eye[1]*rt[1]+eye[2]*rt[2]),
+        -(eye[0]*u2[0]+eye[1]*u2[1]+eye[2]*u2[2]),
+        -(eye[0]*f3[0]+eye[1]*f3[1]+eye[2]*f3[2]), 1.f
+    };
+    /* projection: the game's own fov/near/far when the RenderView has them */
+    float zn = 0.25f, zf = 2000.f;
+    if (g_fx_p_ok){ /* unused: the RV fields are read by cam_use_rv_fov() */ }
+    if (g_rv_obj && mem_is_committed(g_rv_obj + 0x2cu)){
+        float f2 = MRF32(g_rv_obj + 0x24u), n2 = MRF32(g_rv_obj + 0x28u), z2 = MRF32(g_rv_obj + 0x2cu);
+        if (f2 > 0.01f && f2 < 3.1f && !ENVC("CAMFOV")) fov = f2 * 180.f / 3.14159265f;
+        if (n2 > 0.f && n2 < 10.f) zn = n2;
+        if (z2 > 1.f && z2 < 1e6f) zf = z2;
+    }
+    if (!(zf > zn)) zf = zn + 1000.f;
+    float ff = 1.f / tanf((fov * 0.5f) * 3.14159265f / 180.f);
+    float asp = 1280.f / 720.f;
+    if (g_rv_obj && mem_is_committed(g_rv_obj + 0x78u)){
+        float w2 = MRF32(g_rv_obj + 0x34u), h2 = MRF32(g_rv_obj + 0x38u);
+        if (w2 > 10.f && h2 > 10.f) asp = w2 / h2;
+    }
+    float proj[16] = {
+        ff/asp, 0.f, 0.f, 0.f,
+        0.f, ff, 0.f, 0.f,
+        0.f, 0.f, zf/(zf-zn), 1.f,
+        0.f, 0.f, -(zn*zf)/(zf-zn), 0.f
+    };
+    scn_mul(view, proj, M);
+    { static int shown = 0;
+      if (shown < 3 || envlist_has(ENVC("CAMDUMP"), (long)g_present_no)){
+          shown++;
+          fprintf(stderr, "  [camlook] present=%u eye=(%.2f %.2f %.2f) at=(%.2f %.2f %.2f)"
+                          " fov=%.2f zn=%.3f zf=%.1f asp=%.3f mapbb mn=(%.1f %.1f %.1f)"
+                          " mx=(%.1f %.1f %.1f)\n",
+                  g_present_no, (double)eye[0], (double)eye[1], (double)eye[2],
+                  (double)at[0], (double)at[1], (double)at[2], (double)fov,
+                  (double)zn, (double)zf, (double)asp,
+                  (double)mn[0], (double)mn[1], (double)mn[2],
+                  (double)mx[0], (double)mx[1], (double)mx[2]);
+          fflush(stderr);
+      } }
+    (void)cam_mat4_inv_ok;
+    return 1;
+}
+
+/* ============ card t_ae21cbf7: the WORLD effect's own matrices ============
+ * Measured at the level present (census, present 700): the world's effect
+ * receives exactly 3 SetMatrix per frame, named mProj (ortho diag
+ * 1/400,1/300,1/200), and the sited call is RendDX9 0x7004477d -- the same
+ * place the renderable walk (0x101262a4: `push [R+0x4c]; call SetMatrix`)
+ * delivers the per-object matrix.  These knobs capture them by name so the
+ * inert scene pass can be driven by the GAME's matrix instead of a fit.
+ *   FXMATALL=<presents>  print every effect SetMatrix/SetVector there
+ *   CAMFX=1              use mProj*mView(*mWorld) for the inert 3D draws
+ *   CAMFXORD=1           try the other multiplication order (column-vector)
+ */
+static int camfx_on(void){
+    static int v = -1;
+    if (v < 0){ const char *e = ENVC("CAMFX"); v = (e && *e && *e != '0') ? 1 : 0; }
+    return v;
+}
+static int fx_sane(const float m[16]){
+    /* a projection or a view: at least one non-zero element and no NaN/Inf */
+    int nz = 0;
+    for (int i = 0; i < 16; i++){
+        if (m[i] != m[i]) return 0;
+        if (m[i] > 1e12f || m[i] < -1e12f) return 0;
+        if (m[i] != 0.f) nz++;
+    }
+    return nz >= 4;
+}
+/* 1 = matrix valid in M */
+static int fx_matrix(float M[16]){
+    static int ord = -2;
+    if (ord == -2){ const char *e = ENVC("CAMFXORD"); ord = (e && *e) ? atoi(e) : 0; }
+    /* the setters run at the frame boundary; the draws of the same frame can be
+     * submitted before them, so the last captured matrices are used and the
+     * capture's present is printed with the first use. */
+    if (!(g_fx_v_ok && g_fx_p_ok)) return 0;
+    float a[16], b[16];
+    if (g_fx_w_ok && fx_sane(g_fx_w)){
+        if (ord) { scn_mul(g_fx_p, g_fx_v, a); scn_mul(a, g_fx_w, M); }
+        else     { scn_mul(g_fx_w, g_fx_v, a); scn_mul(a, g_fx_p, M); }
+    } else {
+        if (ord) scn_mul(g_fx_p, g_fx_v, M);
+        else     scn_mul(g_fx_v, g_fx_p, M);
+    }
+    (void)b;
+    return 1;
+}
+
+/* ================= card t_ae21cbf7: the GAME's own camera ==================
+ * The world's view/projection are fields of one hfe::dx9rend::RenderView
+ * (vtable 0x1035c304).  hfe::geom::Terrain reads them back through vt+0x6c
+ * (view) and vt+0x68 (projection) and vt+0x84 (0x100c123b) multiplies the two
+ * into +0xfc and returns that pointer.  The level's draws have NO program
+ * (inert), so they never go through Terrain -- the pass has been using a
+ * camera FITTED to the vertex bbox instead of the game's.  This reads the real
+ * object out of guest memory and (CAMREAL=1) hands its product to the pass.
+ *   CAMREAL=1           use the RenderView product for every inert 3D draw
+ *   CAMDUMP=<presents>  dump the RenderView fields + view/proj/product there
+ *   CAMRV=<hex>         pin the RenderView object (skips the heap scan)
+ *   CAMPOSE=<n>         force a re-read of the matrices every n presents (1)
+ * Default: off; the synthetic fit is untouched.
+ */
+static int camreal_on(void){
+    static int v = -1;
+    if (v < 0){ const char *e = ENVC("CAMREAL"); v = (e && *e && *e != '0') ? 1 : 0; }
+    return v;
+}
+/* card t_558d87cd — CAMGAME: UMA camera por present, DERIVADA DO JOGO.
+ * O controlador do jogo (0x750da2, chamado por setMode/getTransform) compoe
+ * camera+0x11c a partir do PCO colocado (olho/alvo/distancia).  O harness
+ * guarda essa view (cw_cam_snapshot) e o passe de cena usa ELA para todos os
+ * draws inertes, em vez do fit por bbox (que da 16 chunks x 16 cameras =
+ * bandas diagonais).  Nenhuma pose e' inventada: view = a do jogo; a projecao
+ * usa fov/CAMFOV e far/CAMZFAR (o far do RenderView de hero nao contem o nivel).
+ * CAMCOPY/CAMLOOK seguem OFF. */
+extern int cw_cam_snapshot(float *out);
+static int camgame_on(void){
+    static int v = -1;
+    if (v < 0){ const char *e = ENVC("CAMGAME"); v = (e && *e && *e != '0') ? 1 : 0; }
+    return v;
+}
+static int camgame_matrix(float M[16]){
+    float V[16];
+    if (!cw_cam_snapshot(V)) return 0;
+    float fov = 60.f;
+    { const char *e = ENVC("CAMFOV"); if (e && *e) fov = (float)atof(e); }
+    if (fov < 5.f || fov > 170.f) fov = 60.f;
+    float zn = 0.25f, zf = 4000.f;
+    { const char *e = ENVC("CAMZFAR"); if (e && *e){ float z = (float)atof(e); if (z > 1.f) zf = z; } }
+    float asp = 1280.f / 720.f;
+    float ff = 1.f / tanf((fov * 0.5f) * 3.14159265f / 180.f);
+    float P[16] = {
+        ff/asp, 0.f, 0.f, 0.f,
+        0.f, ff, 0.f, 0.f,
+        0.f, 0.f, zf/(zf-zn), 1.f,
+        0.f, 0.f, -(zn*zf)/(zf-zn), 0.f
+    };
+    scn_mul(V, P, M);
+    return 1;
+}
+static uint32_t g_rv_obj = 0;          /* the RenderView instance */
+static int      g_rv_searched = 0;
+static float    g_rvM[16];             /* view*proj as the game built it */
+static unsigned long g_rv_stamp = 0;   /* present the matrix was read at */
+static int      g_rv_ok = 0;
+static unsigned g_rv_dumps = 0;
+
+static void rv_dump_obj(const char *tag, uint32_t rv){
+    if (!rv || !mem_is_committed(rv + 0x78u)){
+        fprintf(stderr, "  [camreal] %s rv=0x%08x not committed\n", tag, rv); return; }
+    fprintf(stderr, "  [camreal] %s rv=0x%08x vt=0x%08x mode[+18]=0x%08x fov[+24]=%.4f"
+                    " zn[+28]=%.5f zf[+2c]=%.5f +30=%.4f +34=%.4f +38=%.4f\n",
+            tag, rv, MR32(rv), MR32(rv + 0x18u), (double)MRF32(rv + 0x24u),
+            (double)MRF32(rv + 0x28u), (double)MRF32(rv + 0x2cu),
+            (double)MRF32(rv + 0x30u), (double)MRF32(rv + 0x34u),
+            (double)MRF32(rv + 0x38u));
+    fprintf(stderr, "  [camreal]        basis +3c=(%.4f %.4f %.4f) +4c=(%.4f %.4f %.4f)"
+                    " +5c=(%.4f %.4f %.4f) +6c=(%.4f %.4f %.4f)\n",
+            (double)MRF32(rv + 0x3cu), (double)MRF32(rv + 0x40u), (double)MRF32(rv + 0x44u),
+            (double)MRF32(rv + 0x4cu), (double)MRF32(rv + 0x50u), (double)MRF32(rv + 0x54u),
+            (double)MRF32(rv + 0x5cu), (double)MRF32(rv + 0x60u), (double)MRF32(rv + 0x64u),
+            (double)MRF32(rv + 0x6cu), (double)MRF32(rv + 0x70u), (double)MRF32(rv + 0x74u));
+    fprintf(stderr, "  [camreal]        flags[+420]=%08x [+424]=%08x\n",
+            MR32(rv + 0x420u), MR32(rv + 0x424u));
+}
+static void rv_dump_mat(const char *tag, uint32_t p){
+    if (!p || !mem_is_committed(p + 60u)){
+        fprintf(stderr, "  [camreal] %s @0x%08x not committed\n", tag, p); return; }
+    for (int r = 0; r < 4; r++)
+        fprintf(stderr, "  [camreal] %s[%d] = %10.5f %10.5f %10.5f %10.5f\n", tag, r,
+                (double)MRF32(p + 16u*(uint32_t)r + 0u), (double)MRF32(p + 16u*(uint32_t)r + 4u),
+                (double)MRF32(p + 16u*(uint32_t)r + 8u), (double)MRF32(p + 16u*(uint32_t)r + 12u));
+}
+/* does this object look like a RenderView with a usable pose? */
+static int rv_sane(uint32_t rv){
+    if (!rv || !mem_is_committed(rv + 0x78u)) return 0;
+    if (MR32(rv) != 0x1035c304u && MR32(rv) != 0x7035c304u) return 0;
+    uint32_t mode = MR32(rv + 0x18u);
+    float fov = MRF32(rv + 0x24u), zn = MRF32(rv + 0x28u), zf = MRF32(rv + 0x2cu);
+    if (mode > 8u) return 0;
+    if (!(fov > 1.f && fov < 179.f)) return 0;
+    if (!(zf > 0.f)) return 0;
+    (void)zn;
+    return 1;
+}
+/* card t_7caafd16: com a camera do jogo instalada existem VARIOS RenderView no
+ * heap e o primeiro "sane" era um de basis IDENTIDADE (fov 60 graus), que jogava
+ * o passe inerte numa view sem pose.  A escolha passa a ser por ESCORE: basis
+ * nao-identidade (a pose que o jogo acabou de compor) > fov plausivel em
+ * radianos > zf > 0. */
+static int rv_basis_ident(uint32_t rv){
+    float b[9];
+    for (int i = 0; i < 9; i++)
+        b[i] = MRF32(rv + 0x3cu + 0x10u*(uint32_t)(i / 3) + 4u*(uint32_t)(i % 3));
+    return (b[0] == 1.f && b[1] == 0.f && b[2] == 0.f &&
+            b[3] == 0.f && b[4] == 1.f && b[5] == 0.f &&
+            b[6] == 0.f && b[7] == 0.f && b[8] == 1.f);
+}
+static int rv_score(uint32_t rv){
+    if (!rv || !mem_is_committed(rv + 0x78u)) return -1;
+    if (MR32(rv) != 0x1035c304u && MR32(rv) != 0x7035c304u) return -1;
+    if (MR32(rv + 0x18u) > 8u) return -1;
+    float fov = MRF32(rv + 0x24u), zf = MRF32(rv + 0x2cu);
+    if (!(zf > 0.f)) return -1;
+    int s = 0;
+    if (!rv_basis_ident(rv)) s += 4;
+    if (fov > 0.1f && fov < 3.2f) s += 2;          /* radianos (0.82 = 47 graus) */
+    else if (fov > 5.f && fov < 179.f) s += 1;     /* graus */
+    return s;
+}
+/* heap scan for the RenderView: bounded, once per run */
+static uint32_t rv_find(void){
+    uint32_t cand[8]; int nc = 0; long hits = 0;
+    for (uint32_t p = 0x10000000u; p < 0x18000000u; p += 0x1000u){
+        if (!mem_is_committed(p)) continue;
+        for (uint32_t o = 0; o < 0x1000u; o += 4u){
+            uint32_t a = p + o;
+            if (!mem_is_committed(a)) continue;
+            if (MR32(a) != 0x1035c304u && MR32(a) != 0x7035c304u) continue;
+            hits++;
+            if (nc < 8) cand[nc++] = a;
+        }
+    }
+    fprintf(stderr, "  [camreal] heap scan: %ld object(s) with vt 0x1035c304\n", hits);
+    for (int i = 0; i < nc; i++) rv_dump_obj(i ? "cand" : "cand", cand[i]);
+    { int best = -1, bs = -1;
+      for (int i = 0; i < nc; i++){
+          int s = rv_score(cand[i]);
+          fprintf(stderr, "  [camreal] cand[%d]=%08x score=%d basis_ident=%d\n",
+                  i, cand[i], s, (s < 0) ? -1 : rv_basis_ident(cand[i]));
+          if (s > bs){ bs = s; best = i; }
+      }
+      if (best >= 0 && bs >= 4){
+          fprintf(stderr, "  [camreal] pick cand[%d]=%08x (score=%d)\n", best, cand[best], bs);
+          return cand[best];
+      }
+    }
+    for (int i = 0; i < nc; i++) if (rv_sane(cand[i])) return cand[i];
+    return 0;
+}
+/* read the game's view/proj/product.  1 = matrix valid in M. */
+static int rv_matrix(float M[16]){
+    static int sp = -1;
+    if (sp < 0){ const char *e = ENVC("CAMPOSE"); sp = (e && *e) ? atoi(e) : 1; if (sp < 1) sp = 1; }
+    if (!g_rv_searched){
+        g_rv_searched = 1;
+        const char *pin = ENVC("CAMRV");
+        g_rv_obj = (pin && *pin) ? (uint32_t)strtoul(pin, 0, 0) : rv_find();
+            if (g_rv_obj) rv_dump_obj("use", g_rv_obj);
+    }
+    if (!g_rv_obj) return 0;
+    if (MR32(g_rv_obj) != 0x1035c304u && MR32(g_rv_obj) != 0x7035c304u){ g_rv_obj = 0; return 0; }
+    if (g_rv_stamp && (unsigned long)g_present_no < g_rv_stamp + (unsigned long)sp){
+        memcpy(M, g_rvM, sizeof g_rvM); return g_rv_ok;
+    }
+    CPU *c = g_com_cpu;
+    uint32_t vt = MR32(g_rv_obj), pv = 0, pp = 0, ppr = 0;
+    if (!c || !vt) return 0;
+    /* card t_69ad9b7b: CAMCOPY=<hex> — a pose do RenderView que o JOGO configura
+     * (mode/fov/zn/zf + as 4 linhas de basis) e' copiada para o RenderView que o
+     * passe le, ANTES de derivar as matrizes, e as flags de "sujo" sao marcadas.
+     * Permite A/B: o passe enxerga a camera configurada pelo exe. */
+    { static int ccopy = -2; static long cat = -2;
+      if (ccopy == -2){ const char *e = ENVC("CAMCOPY"); ccopy = (e && *e) ? (int)strtoul(e, 0, 0) : 0; }
+      if (cat == -2){ const char *e = ENVC("CAMCOPYAT"); cat = (e && *e) ? atol(e) : 0; }
+      if (ccopy && (long)g_present_no >= cat && g_rv_obj != (uint32_t)ccopy && mem_is_committed((uint32_t)ccopy + 0x78u) &&
+          mem_is_committed(g_rv_obj + 0x78u)){
+          for (uint32_t i = 0x18u; i <= 0x74u; i += 4u)
+              MR32(g_rv_obj + i) = MR32((uint32_t)ccopy + i);
+          MR32(g_rv_obj + 0x420u) = 3u; MR32(g_rv_obj + 0x424u) = 0xfu;
+          if (mem_is_committed(g_rv_obj + 0x429u)){ MR8(g_rv_obj + 0x428u) = 1u; MR8(g_rv_obj + 0x429u) = 1u; }
+      } }
+    { CPU save = *c;
+      c->ecx = g_rv_obj; PUSH32(0xDEADBEEFu);
+      dispatch_indirect(c, MR32(vt + 0x6cu));
+      pv = c->eax; *c = save; }
+    { CPU save = *c;
+      c->ecx = g_rv_obj; PUSH32(0xDEADBEEFu);
+      dispatch_indirect(c, MR32(vt + 0x68u));
+      pp = c->eax; *c = save; }
+    /* card t_69ad9b7b: a semantica REAL dos getters, lida no corpo liftado:
+     *   vt+0x68 (0x100c11df -> 0x1020e9dc) monta a VIEW  em +0x7c a partir das
+     *           4 linhas +0x3c/+0x4c/+0x5c/+0x6c (basis + olho);
+     *   vt+0x6c (0x100c1431 -> 0x100c12f0) monta a PROJECAO em +0x13c a partir
+     *           de mode/fov/zn/zf (+0x18/+0x24..+0x38).
+     * O codigo antigo chamava-as trocadas.  CAMV2=1 usa o par certo e
+     * multiplica em row-major (M = V*P), que e' o que scn_xform consome. */
+    { static int v2 = -1;
+      /* card t_7caafd16: MEDIDO — vt+0x68 devolve a VIEW (a partir de
+       * basis+olho) e vt+0x6c a PROJECAO; o par estava trocado e o produto
+       * saia sem pose.  O par correto (V*P, row-major) passa a ser o DEFAULT;
+       * CAMV2=0 reativa o caminho antigo so' para A/B.  Isto NAO injeta matriz
+       * de camera: as duas vem do RenderView do JOGO. */
+      if (v2 < 0){ const char *e = ENVC("CAMV2"); v2 = (e && *e) ? (*e != '0') : 1; }
+      if (v2 && pp && pv && mem_is_committed(pp + 60u) && mem_is_committed(pv + 60u)){
+          float V[16], P[16];
+          for (int i = 0; i < 16; i++){ V[i] = MRF32(pp + 4u*(uint32_t)i); P[i] = MRF32(pv + 4u*(uint32_t)i); }
+          int ok = 1;
+          for (int i = 0; i < 16 && ok; i++)
+              if (!(V[i] > -1e30f && V[i] < 1e30f) || !(P[i] > -1e30f && P[i] < 1e30f)) ok = 0;
+          for (int r = 0; r < 4; r++) for (int k2 = 0; k2 < 4; k2++){
+              float s2 = 0.f;
+              for (int m2 = 0; m2 < 4; m2++) s2 += V[r*4 + m2] * P[m2*4 + k2];
+              g_rvM[r*4 + k2] = s2;
+          }
+          /* card t_558d87cd — CAMZFAR: o RenderView do JOGO carrega a projecao
+           * de uma camera de HERO (zf 14.84 aqui).  Com a pose do jogador a
+           * 200~600 unidades o nivel inteiro cai fora do far e nada escreve.
+           * CAMZFAR=<f> RECONSTROI so' a projecao (mesmo fov/zn/aspect do
+           * RenderView, far que contem o nivel) e refaz produto.  Nenhuma pose
+           * de camera e' injetada: view/fov/zn continuam os do jogo. */
+          { static float zf_env = -1.f;
+            if (zf_env < 0.f){ const char *e = ENVC("CAMZFAR"); zf_env = (e && *e) ? (float)atof(e) : 0.f; }
+            if (zf_env > 0.f){
+                float rvf = MRF32(g_rv_obj + 0x24u), rzn = MRF32(g_rv_obj + 0x28u);
+                float fov = (rvf > 0.1f && rvf < 3.2f) ? rvf : 1.0472f;
+                float zn  = (rzn > 0.f && rzn < 10.f) ? rzn : 0.1f;
+                float asp = 16.f / 9.f;
+                { float w2 = MRF32(g_rv_obj + 0x34u), h2 = MRF32(g_rv_obj + 0x38u);
+                  if (w2 > 10.f && h2 > 10.f) asp = w2 / h2; }
+                float ff = 1.f / tanf(fov * 0.5f);
+                P[0] = ff/asp; P[1] = 0.f; P[2] = 0.f;  P[3] = 0.f;
+                P[4] = 0.f;    P[5] = ff;  P[6] = 0.f;  P[7] = 0.f;
+                P[8] = 0.f;    P[9] = 0.f; P[10] = zf_env/(zf_env-zn); P[11] = 1.f;
+                P[12] = 0.f;   P[13] = 0.f; P[14] = -(zn*zf_env)/(zf_env-zn); P[15] = 0.f;
+                for (int r = 0; r < 4; r++) for (int k2 = 0; k2 < 4; k2++){
+                    float s2 = 0.f;
+                    for (int m2 = 0; m2 < 4; m2++) s2 += V[r*4 + m2] * P[m2*4 + k2];
+                    g_rvM[r*4 + k2] = s2;
+                }
+                /* card t_c987ca72: o ok acima e' medido ANTES desta reconstrucao
+                 * e cai para 0 quando o fov do RenderView do mundo e' 0 (a proj
+                 * do jogo vira inf).  Com a proj reconstruida (fov>0, zn/zf
+                 * validos) quem decide e' so' a VIEW — recomputa ok. */
+                { int ok2 = 1;
+                  for (int i = 0; i < 16; i++)
+                      if (!(V[i] > -1e30f && V[i] < 1e30f)) ok2 = 0;
+                  if (ok2 != ok){
+                      fprintf(stderr, "  [camreal] ok %d -> %d (proj reconstruida pelo CAMZFAR; rv fov era %.4f)\n",
+                              ok, ok2, (double)MRF32(g_rv_obj + 0x24u));
+                      ok = ok2; } }
+                if (g_rv_dumps < 6 || envlist_has(ENVC("CAMDUMP"), (long)g_present_no))
+                    fprintf(stderr, "  [camreal] CAMZFAR=%.1f fov=%.4f zn=%.4f (rv zf era %.4f)\n",
+                            (double)zf_env, (double)fov, (double)zn, (double)MRF32(g_rv_obj + 0x2cu));
+            } }
+          g_rv_ok = ok;
+          g_rv_stamp = (unsigned long)g_present_no;
+          if (g_rv_dumps < 6 || envlist_has(ENVC("CAMDUMP"), (long)g_present_no)){
+              g_rv_dumps++;
+              fprintf(stderr, "  [camreal] present=%u CAMV2 rv=0x%08x view@0x%08x proj@0x%08x ok=%d\n",
+                      g_present_no, g_rv_obj, pp, pv, ok);
+              rv_dump_obj("at", g_rv_obj);
+              for (int r = 0; r < 4; r++)
+                  fprintf(stderr, "  [camreal] view[%d] = %+10.5f %+10.5f %+10.5f %+10.5f\n", r,
+                          (double)V[r*4], (double)V[r*4+1], (double)V[r*4+2], (double)V[r*4+3]);
+              rv_dump_mat("proj", pv);
+              for (int r = 0; r < 4; r++)
+                  fprintf(stderr, "  [camreal] M[%d]   = %+10.5f %+10.5f %+10.5f %+10.5f\n", r,
+                          (double)g_rvM[r*4], (double)g_rvM[r*4+1], (double)g_rvM[r*4+2], (double)g_rvM[r*4+3]);
+              fflush(stderr);
+          }
+          if (g_rv_ok) memcpy(M, g_rvM, sizeof g_rvM);
+          return g_rv_ok;
+      } }
+    { CPU save = *c;
+      c->ecx = g_rv_obj; PUSH32(0xDEADBEEFu);
+      dispatch_indirect(c, MR32(vt + 0x84u));
+      ppr = c->eax; *c = save; }
+    g_rv_ok = 0;
+    if (ppr && mem_is_committed(ppr + 60u)){
+        for (int i = 0; i < 16; i++) g_rvM[i] = MRF32(ppr + 4u*(uint32_t)i);
+        g_rv_ok = 1;
+    }
+    g_rv_stamp = (unsigned long)g_present_no;
+    if (g_rv_dumps < 6 || envlist_has(ENVC("CAMDUMP"), (long)g_present_no)){
+        g_rv_dumps++;
+        fprintf(stderr, "  [camreal] present=%u rv=0x%08x view=0x%08x proj=0x%08x product=0x%08x ok=%d\n",
+                g_present_no, g_rv_obj, pv, pp, ppr, g_rv_ok);
+        rv_dump_obj("at", g_rv_obj);
+        rv_dump_mat("view", pv);
+        rv_dump_mat("proj", pp);
+        rv_dump_mat("M   ", ppr);
+        fflush(stderr);
+    }
+    if (g_rv_ok) memcpy(M, g_rvM, sizeof g_rvM);
+    return g_rv_ok;
+}
+
+static int scn_matrix(uint32_t decl, float M[16]){
+    int s = scn_slot(decl);
+    if (s < 0 || !g_scn_bb[s].n) return 0;
+    static int ubase = -2;
+    if (ubase == -2){ const char *e = ENVC("SCNUNION");
+                    ubase = (e && *e) ? atoi(e) : 1;
+                    if (ubase < 0 || ubase > 3) ubase = (ubase < 0) ? 0 : 1; }
+    /* card t_f6fa51c0: decided per call -- the background declaration is only
+     * known after the first level present (the first call happens before it). */
+    int uni = ubase;
+    if (uni == 1 && g_scn_bg_decl) uni = 3;
+    if (uni == 3){
+        if (!g_scn_lok) return scn_fit(g_scn_bb[s].mn, g_scn_bb[s].mx, M);
+        { static uint32_t lp3 = 0xFFFFFFFFu;
+          if (lp3 != g_present_no){ lp3 = g_present_no;
+              if (scn_log())
+                  fprintf(stderr, "  [scnlvl] present=%u camera = level union (background"
+                                  " excluded) mn=(%.4g %.4g %.4g) mx=(%.4g %.4g %.4g)\n",
+                          g_present_no, (double)g_scn_lmn[0], (double)g_scn_lmn[1],
+                          (double)g_scn_lmn[2], (double)g_scn_lmx[0], (double)g_scn_lmx[1],
+                          (double)g_scn_lmx[2]); } }
+        return scn_fit(g_scn_lmn, g_scn_lmx, M);
+    }
+    if (uni == 2){
+        /* one camera for the whole present: the union of the previous present's
+         * scene, i.e. the same frame's full bbox for a steady frame. */
+        if (!g_scn_pok) return scn_fit(g_scn_bb[s].mn, g_scn_bb[s].mx, M);
+        { static uint32_t lp = 0xFFFFFFFFu;
+          if (lp != g_present_no){ lp = g_present_no;
+              if (scn_log())
+                  fprintf(stderr, "  [scnprev] present=%u camera = previous present union"
+                                  " mn=(%.4g %.4g %.4g) mx=(%.4g %.4g %.4g)\n",
+                          g_present_no, (double)g_scn_pmn[0], (double)g_scn_pmn[1],
+                          (double)g_scn_pmn[2], (double)g_scn_pmx[0], (double)g_scn_pmx[1],
+                          (double)g_scn_pmx[2]); } }
+        return scn_fit(g_scn_pmn, g_scn_pmx, M);
+    }
+    if (!uni) return scn_fit(g_scn_bb[s].mn, g_scn_bb[s].mx, M);
+    { float mn[3], mx[3]; int any = 0;
+      for (int k = 0; k < 3; k++){ mn[k] = 1e30f; mx[k] = -1e30f; }
+      for (int i = 0; i < g_scn_nbb; i++){
+          if (!g_scn_bb[i].n) continue;
+          any = 1;
+          for (int k = 0; k < 3; k++){
+              if (g_scn_bb[i].mn[k] < mn[k]) mn[k] = g_scn_bb[i].mn[k];
+              if (g_scn_bb[i].mx[k] > mx[k]) mx[k] = g_scn_bb[i].mx[k];
+          }
+      }
+      if (!any) return 0;
+      return scn_fit(mn, mx, M);
+    }
+}
+/* ---- card t_848200e0: the SPACE of a draw, read from its DECLARATION ------
+ * D3D9's usage codes describe WHAT the data is, not where it happens to sit
+ * this frame, so they survive a change of screen.  Measured on the two geometry
+ * draws of present 401 (the frame this card is about):
+ *   Flash UI 1/16 px grid -> POSITION + (COLOR), one stream, no NORMAL, nothing
+ *                            beyond TEXCOORD0
+ *   3D geometry           -> POSITION(FLOAT3) + NORMAL + TEXCOORD0, plus a
+ *                            SECOND STREAM carrying TEXCOORD1; raw world range
+ *                            x -780..774, y -960..795
+ * The old rule -- "max |x|,|y| > 1.5 means the 1/16 px grid" -- cannot tell
+ * those apart: it took the 3D mesh as UI and squashed 1560 world units into a
+ * 45 px blob, and it would also catch any 2D draw larger than 24 px.
+ * A declaration that carries NORMAL/TANGENT/BINORMAL, a texture coordinate set
+ * beyond index 0, or any element in stream != 0 is geometry a matrix has to
+ * place, so it must never be routed through the 2D grid mapping.
+ * DECL3D=0 disables (A/B).  POSITIONT (usage 9) is already screen space and is
+ * deliberately NOT folded in here (no draw in this build uses it). */
+static int decl_is3d(uint32_t decl){
+    static int on = -1;
+    if (on < 0){ const char *e = ENVC("DECL3D"); on = (e && *e == '0') ? 0 : 1; }
+    if (!on || !decl) return 0;
+    uint32_t ep = mem_is_committed(decl + 8) ? MR32(decl + 4) : 0;
+    if (!ep) return 0;
+    for (int k = 0; k < 32; k++){
+        uint32_t e = ep + 8u*(uint32_t)k;
+        if (!mem_is_committed(e + 7)) break;
+        unsigned st = MR16(e), ty = MR8(e + 4), us = MR8(e + 6), ui = MR8(e + 7);
+        if (st == 0xFFu && ty == 17u) break;
+        if (st != 0) return 1;                             /* a second stream */
+        if (us == 3u || us == 6u || us == 7u) return 1;    /* NORMAL/TANGENT/BINORMAL */
+        if (us == 5u && ui > 0u) return 1;                 /* TEXCOORD1.. */
+    }
+    return 0;
 }
 /* does this declaration look like scene geometry (not a UI quad)? */
 static int scn_decl_ok(uint32_t decl, int p_type){
@@ -3299,8 +4872,416 @@ static int scn_decl_ok(uint32_t decl, int p_type){
     return n >= 3;
 }
 
+/* card t_2bdeff39: which decode of the packed POSITION0 makes the mesh a
+ * surface instead of a sliver?  For each candidate layout, fit the SAME ortho
+ * camera the scn path uses (bbox of the chunk) and measure the NDC area of
+ * every triangle.  The correct layout has real area; a wrong one collapses the
+ * mesh to slivers (that is the "19% of the pixels" symptom). */
+static void tridbg_decode_test(uint32_t vp, uint32_t stride, uint32_t nv)
+{
+    static const char *nm[5] = { "A u16pair x=e01 z=e23 +y@4",
+                                 "B u8int+frac x=e1+e0/255 z=e2+e3/255 +y@4",
+                                 "C u16pair/16 +y@4",
+                                 "D u16pair/256 +y@4",
+                                 "E u8 only x=e1 z=e2 +y@4" };
+    double pxscale = (double)g_bb_w * (double)g_bb_h * 0.25;
+    for (int c = 0; c < 5; c++){
+        double mn[3] = { 1e30, 1e30, 1e30 }, mx[3] = { -1e30, -1e30, -1e30 };
+        unsigned n = 0;
+        for (uint32_t i = 0; i < nv; i++){
+            const uint8_t *e = g_mem + vp + i*stride;
+            if (!mem_is_committed(vp + i*stride + 4u)) break;
+            float x, z, y = 0.f;
+            unsigned lo = (unsigned)e[0] | ((unsigned)e[1] << 8);
+            unsigned hi = (unsigned)e[2] | ((unsigned)e[3] << 8);
+            memcpy(&y, e + 4, 4);
+            if (!(y > -1e30f && y < 1e30f)) y = 0.f;
+            switch (c){
+            case 0: x = (float)lo; z = (float)hi; break;
+            case 1: x = (float)e[1] + (float)e[0] / 255.f;
+                    z = (float)e[2] + (float)e[3] / 255.f; break;
+            case 2: x = (float)lo / 16.f; z = (float)hi / 16.f; break;
+            case 3: x = (float)lo / 256.f; z = (float)hi / 256.f; break;
+            default: x = (float)e[1]; z = (float)e[2]; break;
+            }
+            float p[3] = { x, y, z };
+            for (int k = 0; k < 3; k++){
+                if (p[k] < mn[k]) mn[k] = p[k];
+                if (p[k] > mx[k]) mx[k] = p[k];
+            }
+            n++;
+        }
+        if (n < 3u) continue;
+        double cen[3], r = 0.0;
+        for (int k = 0; k < 3; k++){
+            cen[k] = 0.5 * ((double)mn[k] + (double)mx[k]);
+            double ex = 0.5 * ((double)mx[k] - (double)mn[k]);
+            if (ex > r) r = ex;
+        }
+        if (!(r > 1e-6)) { fprintf(stderr, "  [tri]   decode %s: DEGENERATE bbox\n", nm[c]); continue; }
+        /* same fit as scn_matrix: hh = 1.15 r, hw = hh*aspect, view from dir */
+        const double dr[3] = { 0.62, -0.55, 0.56 }, up[3] = { 0.0, 1.0, 0.0 };
+        double dl = sqrt(dr[0]*dr[0] + dr[1]*dr[1] + dr[2]*dr[2]);
+        double d[3] = { dr[0]/dl, dr[1]/dl, dr[2]/dl };
+        double xa[3] = { up[1]*d[2]-up[2]*d[1], up[2]*d[0]-up[0]*d[2], up[0]*d[1]-up[1]*d[0] };
+        double xl = sqrt(xa[0]*xa[0]+xa[1]*xa[1]+xa[2]*xa[2]);
+        if (!(xl > 1e-6)) xl = 1.0;
+        for (int k = 0; k < 3; k++) xa[k] /= xl;
+        double ya[3] = { d[1]*xa[2]-d[2]*xa[1], d[2]*xa[0]-d[0]*xa[2], d[0]*xa[1]-d[1]*xa[0] };
+        double eye[3], dist = 3.0 * r;
+        for (int k = 0; k < 3; k++) eye[k] = cen[k] - d[k]*dist;
+        double asp = (g_bb_h > 0u) ? (double)g_bb_w / (double)g_bb_h : 1.0;
+        double hh = r * 1.15, hw = hh * asp;
+        long nt = 0, nzero = 0, nbig = 0;
+        double sumpx = 0.0;
+        for (uint32_t i = 0; i + 2u < nv; i += 3u){
+            double X[3], Y[3];
+            for (int q = 0; q < 3; q++){
+                const uint8_t *e = g_mem + vp + (i + (uint32_t)q)*stride;
+                float x, z, y = 0.f;
+                unsigned lo = (unsigned)e[0] | ((unsigned)e[1] << 8);
+                unsigned hi = (unsigned)e[2] | ((unsigned)e[3] << 8);
+                memcpy(&y, e + 4, 4);
+                if (!(y > -1e30f && y < 1e30f)) y = 0.f;
+                switch (c){
+                case 0: x = (float)lo; z = (float)hi; break;
+                case 1: x = (float)e[1] + (float)e[0]/255.f; z = (float)e[2] + (float)e[3]/255.f; break;
+                case 2: x = (float)lo/16.f; z = (float)hi/16.f; break;
+                case 3: x = (float)lo/256.f; z = (float)hi/256.f; break;
+                default: x = (float)e[1]; z = (float)e[2]; break;
+                }
+                double p[3] = { x, y, z }, vx[3];
+                for (int k = 0; k < 3; k++) vx[k] = p[k] - eye[k];
+                X[q] = (vx[0]*xa[0] + vx[1]*xa[1] + vx[2]*xa[2]) / hw;
+                Y[q] = (vx[0]*ya[0] + vx[1]*ya[1] + vx[2]*ya[2]) / hh;
+            }
+            double area = 0.5 * fabs((X[1]-X[0])*(Y[2]-Y[0]) - (Y[1]-Y[0])*(X[2]-X[0]));
+            double apx = area * pxscale;
+            nt++; sumpx += apx;
+            if (area <= 0.0) nzero++; else if (apx >= 1.0) nbig++;
+        }
+        fprintf(stderr, "  [tri]   decode %s: verts=%u bbox=[%.4g %.4g %.4g..%.4g %.4g %.4g]"
+                        " tris=%ld zero=%ld gt1px=%ld sum_px=%.0f (%.1f screens)\n",
+                nm[c], n, mn[0], mn[1], mn[2], mx[0], mx[1], mx[2],
+                nt, nzero, nbig, sumpx, sumpx / ((double)g_bb_w*(double)g_bb_h));
+    }
+}
+
+/* ---- card t_2bdeff39: census in TRIANGLE space (TRIDBG=<present>) ---------
+ * "32768 triangles paint 19% of rt26 in a diagonal band" is consistent with two
+ * very different causes: the fit camera frames geometry that really occupies
+ * only that band, or the index expansion feeds sliver/degenerate triangles so
+ * each one covers a fraction of a pixel.  Counting the NDC (and pixel) area of
+ * every triangle separates the two by measurement.  Also dumps the raw dwords
+ * and the clip-space position of the first triangles of the first two draws. */
+static const char *g_draw_path = "?";   /* card t_6044a132: qual caminho chamou draw_up */
+static int g_draw_posv_dbg = -1;
+static void tridbg_draw(uint32_t pt, uint32_t nv, const TVert *tv,
+                        uint32_t rt, uint32_t stride, uint32_t vp, int scn)
+{
+    static long want = -2;
+    static unsigned long lastp = 0xffffffffUL;
+    static long a_nt = 0, a_zero = 0, a_sub = 0, a_big = 0, a_beh = 0;
+    static double a_px = 0.0;
+    static int nshow = 0;
+    if (want == -2){ const char *e = ENVC("TRIDBG"); want = (e && *e) ? atol(e) : -1; }
+    if (want < 0) return;
+    if (lastp != 0xffffffffUL && lastp != (unsigned long)g_present_no){
+        if (a_nt > 0)
+            fprintf(stderr, "  [tri] SUMMARY present=%lu tris=%ld zero=%ld sub1px=%ld gt1px=%ld"
+                            " behindv=%ld sum_px=%.1f\n",
+                    lastp, a_nt, a_zero, a_sub, a_big, a_beh, a_px);
+        a_nt = a_zero = a_sub = a_big = a_beh = 0; a_px = 0.0; nshow = 0;
+    }
+    lastp = (unsigned long)g_present_no;
+    if ((unsigned long)want != (unsigned long)g_present_no || nv < 3u) return;
+    long nt = (pt == 4u) ? (long)(nv / 3u) : (long)nv - 2;
+    if (nt <= 0) return;
+    double pxscale = (double)g_bb_w * (double)g_bb_h * 0.25;   /* NDC area -> px */
+    long nzero = 0, nsub = 0, nbig = 0, vbeh = 0;
+    double sumpx = 0.0;
+    double x0 = 1e30, x1 = -1e30, y0 = 1e30, y1 = -1e30;
+    for (uint32_t i = 0; i < nv; i++){
+        double w = (double)tv[i].w;
+        if (!(w > 0.0)) { vbeh++; continue; }
+        double X = (double)tv[i].x / w, Y = (double)tv[i].y / w;
+        if (X < x0) x0 = X; if (X > x1) x1 = X;
+        if (Y < y0) y0 = Y; if (Y > y1) y1 = Y;
+    }
+    for (long t = 0; t < nt; t++){
+        uint32_t i0, i1, i2;
+        if (pt == 4u){ i0 = (uint32_t)(3*t); i1 = i0 + 1u; i2 = i0 + 2u; }
+        else if (pt == 6u){ i0 = 0u; i1 = (uint32_t)(t + 1); i2 = (uint32_t)(t + 2);
+                            if (t & 1){ i1 = (uint32_t)(t + 2); i2 = (uint32_t)(t + 1); } }
+        else { i0 = (uint32_t)t; i1 = (uint32_t)(t + 1); i2 = (uint32_t)(t + 2);
+               if (t & 1){ i1 = (uint32_t)(t + 2); i2 = (uint32_t)(t + 1); } }
+        if (i2 >= nv) break;
+        double w0 = (double)tv[i0].w, w1 = (double)tv[i1].w, w2 = (double)tv[i2].w;
+        if (!(w0 > 0.0) || !(w1 > 0.0) || !(w2 > 0.0)){ vbeh += 3; continue; }
+        double ax = (double)tv[i0].x/w0, ay = (double)tv[i0].y/w0;
+        double bx = (double)tv[i1].x/w1, by = (double)tv[i1].y/w1;
+        double cx = (double)tv[i2].x/w2, cy = (double)tv[i2].y/w2;
+        double area = 0.5 * fabs((bx-ax)*(cy-ay) - (by-ay)*(cx-ax));
+        double apx = area * pxscale;
+        if (area <= 0.0) nzero++;
+        else if (apx < 1.0) nsub++;
+        else nbig++;
+        sumpx += apx;
+        a_nt++; a_px += apx;
+        if (area <= 0.0) a_zero++; else if (apx < 1.0) a_sub++; else a_big++;
+        if (nshow < 2 && t < 3){
+            fprintf(stderr, "  [tri] t%ld obj/clip: (%g %g %g w=%g)->(%.4f %.4f)"
+                            " | (%g %g %g w=%g)->(%.4f %.4f) | (%g %g %g w=%g)->(%.4f %.4f)"
+                            " area_ndc=%g px=%g\n",
+                    t,
+                    (double)tv[i0].r, (double)tv[i0].g, (double)tv[i0].b, (double)w0, ax, ay,
+                    (double)tv[i1].r, (double)tv[i1].g, (double)tv[i1].b, (double)w1, bx, by,
+                    (double)tv[i2].r, (double)tv[i2].g, (double)tv[i2].b, (double)w2, cx, cy,
+                    area, apx);
+        }
+    }
+    a_beh += vbeh;
+    fprintf(stderr, "  [tri] path=%s posv_n=%d", g_draw_path, g_posv_n);
+    fprintf(stderr, " present=%u draw#%ld rt=%u scn=%d pt=%u nv=%u stride=%u"
+                    " nt=%ld zero=%ld sub1px=%ld gt1px=%ld behindv=%ld sum_px=%.1f"
+                    " ndc=[%.3f..%.3f]x[%.3f..%.3f]\n",
+            g_present_no, (long)g_cz_draw, rt, scn, pt, nv, stride,
+            nt, nzero, nsub, nbig, vbeh, sumpx,
+            x0 > x1 ? 0.0 : x0, x0 > x1 ? 0.0 : x1, y0 > y1 ? 0.0 : y0, y0 > y1 ? 0.0 : y1);
+    if (nshow < 2){
+        nshow++;
+        for (uint32_t i = 0; i < nv && i < 3u; i++){
+            uint32_t o = vp + i*stride;
+            fprintf(stderr, "  [tri]   raw v%u:", i);
+            for (unsigned w9 = 0; w9 < stride/4u && w9 < 8u; w9++)
+                if (mem_is_committed(o + 4u*w9 + 3))
+                    fprintf(stderr, " %08x(%.6g)", MR32(o + 4u*w9), (double)MRF32(o + 4u*w9));
+            fprintf(stderr, "\n");
+        }
+        if (scn){   /* packed POSITION0 only */
+            char fn[64];
+            snprintf(fn, sizeof fn, "/tmp/vb_%u_%ld.bin", g_present_no, (long)g_cz_draw);
+            FILE *f8 = fopen(fn, "wb");
+            if (f8){
+                fwrite(g_mem + vp, 1, (size_t)nv * stride, f8); fclose(f8);
+                uint32_t ep9 = (g_cur_decl && mem_is_committed(g_cur_decl + 8))
+                               ? MR32(g_cur_decl + 4) : 0;
+                snprintf(fn, sizeof fn, "/tmp/vbdecl_%u.bin", g_present_no);
+                f8 = fopen(fn, "wb");
+                if (f8){
+                    if (ep9) fwrite(g_mem + ep9, 1, 8u * 32u, f8);
+                    fclose(f8);
+                }
+                fprintf(stderr, "  [tri]   dumped VBO nv=%u stride=%u decl=0x%08x ep=0x%08x\n",
+                        nv, stride, g_cur_decl, ep9);
+            }
+            tridbg_decode_test(vp, stride, nv);
+        }
+    }
+}
+
+/* ---- card t_2bdeff39: what a back-buffer blit really samples --------------
+ * BLITDBG=<p0>,<p1>[,<maxdraws>] logs every draw of those presents (target,
+ * path, vertices, clip, uv) and, when it is textured from a render target,
+ * reads that texture back and prints the RGBA each vertex's UV actually hits.
+ * "the second blit paints black" then becomes "uv out of [0,1] / uv degenerate
+ * / texture black at that texel", measured instead of guessed. */
+static void blitdbg_draw(uint32_t pt, uint32_t nv, const TVert *tv, uint32_t rt,
+                         uint32_t stride, uint32_t vp, int scn, int comp, int uiunit,
+                         int prog, int nel, uint32_t tex)
+{
+    static int on = -1; static long p0 = -1, p1 = -1, maxd = 24;
+    if (on < 0){ const char *e = ENVC("BLITDBG"); on = 0;
+        if (e && *e){ on = 1; p0 = atol(e);
+            const char *c1 = strchr(e, ',');
+            p1 = c1 ? atol(c1 + 1) : p0;
+            if (c1){ const char *c2 = strchr(c1 + 1, ',');
+                     if (c2) maxd = atol(c2 + 1); } } }
+    if (!on) return;
+    if ((long)g_present_no < p0 || (long)g_present_no > p1) return;
+    if (maxd-- <= 0) return;
+    extern int metal_read_texture(unsigned, void *, unsigned, unsigned);
+    extern int metal_tex_info(unsigned, unsigned *, unsigned *, unsigned *, unsigned *, unsigned *);
+    unsigned tw = 0, th = 0, used = 0, isrt = 0, glid = 0;
+    metal_tex_info(tex, &tw, &th, &used, &isrt, &glid);
+    fprintf(stderr, "  [blit] present=%u draw#%ld rt=%u nv=%u pt=%u stride=%u tex=%u"
+                    " path=%s%s%s%s prog=%d nel=%d | tex %ux%u used=%d rt=%d gl=%u\n",
+            g_present_no, (long)g_cz_draw, rt, nv, pt, stride, tex,
+            scn ? "scn+" : "", comp ? "comp+" : "", uiunit ? "uiunit+" : "",
+            (!scn && !comp && !uiunit) ? "plain" : "", prog, nel, tw, th, used, isrt, glid);
+    unsigned char *px = 0;
+    if (isrt && tw && th){
+        px = malloc((size_t)tw * th * 4u);
+        if (px && !metal_read_texture(tex, px, tw, th)){ free(px); px = 0; }
+    }
+    for (uint32_t i = 0; i < nv && i < 8u; i++){
+        uint32_t o = vp + i*stride;
+        fprintf(stderr, "  [blit]   raw v%u:", i);
+        for (unsigned w9 = 0; w9 < stride/4u && w9 < 10u; w9++)
+            if (mem_is_committed(o + 4u*w9 + 3))
+                fprintf(stderr, " %08x(%.6g)", MR32(o + 4u*w9), (double)MRF32(o + 4u*w9));
+        fprintf(stderr, "\n");
+        double u = (double)tv[i].t[0][0], v = (double)tv[i].t[0][1];
+        fprintf(stderr, "  [blit]   v%u clip=(%.4f %.4f %.4f %.4f) rgba=(%.3f %.3f %.3f %.3f)"
+                        " uv=(%.5f %.5f)", i, (double)tv[i].x, (double)tv[i].y,
+                (double)tv[i].z, (double)tv[i].w, (double)tv[i].r, (double)tv[i].g,
+                (double)tv[i].b, (double)tv[i].a, u, v);
+        if (px){
+            long sx = (long)(u * (double)(tw - 1)), sy = (long)(v * (double)(th - 1));
+            long syf = (long)((1.0 - v) * (double)(th - 1));
+            #define SAMP(yy) (((yy) < 0 || (yy) >= (long)th || sx < 0 || sx >= (long)tw) ? -1 : \
+                (int)((yy)*(long)tw + sx))
+            int si = SAMP(sy), sif = SAMP(syf);
+            if (si >= 0) fprintf(stderr, " tex[v]=%3u,%3u,%3u,%3u",
+                    px[si*4], px[si*4+1], px[si*4+2], px[si*4+3]);
+            else         fprintf(stderr, " tex[v]=OUT(u%s v%s)", u < 0 || u > 1 ? "!" : "", v < 0 || v > 1 ? "!" : "");
+            if (sif >= 0) fprintf(stderr, " tex[1-v]=%3u,%3u,%3u,%3u",
+                    px[sif*4], px[sif*4+1], px[sif*4+2], px[sif*4+3]);
+            #undef SAMP
+        }
+        fprintf(stderr, "\n");
+    }
+    free(px);
+}
+
+/* ---- card t_848200e0: ANAT=<p0>[,<p1>[,<maxdraws>]] ----------------------
+ * The card asks for a SPACE discriminator that is not "the coordinate is big":
+ * magnitude alone cannot tell the Flash 1/16 px grid from a HUD quad in its own
+ * units from a vertex that is simply off-screen.  The properties that CAN carry
+ * that meaning are all in the state the draw arrives with, so this prints
+ * exactly those, per draw:
+ *   - who submitted it (guest return address), target, texture, vs/ps, fvf
+ *   - the declaration ELEMENT BY ELEMENT: stream/offset/type/method/usage/
+ *     usageIndex.  POSITIONT (usage 9) literally means "already transformed to
+ *     screen space"; POSITION (usage 0) with no vertex program means some
+ *     matrix has to map it and only the submit site says which space.
+ *   - the position range over the whole stream and the raw first dwords
+ *   - the transforms the game declared during the frame and the last
+ *     SetVertexShaderConstantF uploads (did a WVP reach the device at all?)
+ * Measurement only: no state is changed. */
+static const char *anat_usg(unsigned u){
+    static const char *n[] = { "POSITION","BLENDWEIGHT","BLENDINDICES","NORMAL",
+        "PSIZE","TEXCOORD","TANGENT","BINORMAL","TESSFACTOR","POSITIONT",
+        "COLOR","FOG","DEPTH","SAMPLE" };
+    static char b[24];
+    if (u < 14u) return n[u];
+    snprintf(b, sizeof b, "usage%u", u); return b;
+}
+static const char *anat_ty(unsigned t){
+    static const char *n[] = { "FLOAT1","FLOAT2","FLOAT3","FLOAT4","D3DCOLOR",
+        "UBYTE4","SHORT2","SHORT4","UBYTE4N","SHORT2N","SHORT4N","USHORT2N",
+        "USHORT4N","UDEC3","DEC3N","FLOAT16_2","FLOAT16_4","UNUSED" };
+    static char b[24];
+    if (t < 18u) return n[t];
+    snprintf(b, sizeof b, "type%u", t); return b;
+}
+static void anat_dump(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride,
+                      int p_off, int p_type, int c_off, int c_type,
+                      int t_off, int t_type, int nel, const VSProg *prog,
+                      int scn, int comp, int uiunit){
+    static long a0 = -3, a1 = -3, aleft = 0;
+    if (a0 == -3){
+        const char *e = ENVC("ANAT"); a0 = a1 = -2; aleft = 400;
+        if (e && *e){ a0 = atol(e); a1 = a0;
+            const char *c1 = strchr(e, ','); if (c1){ a1 = atol(c1 + 1);
+                const char *c2 = strchr(c1 + 1, ','); if (c2) aleft = atol(c2 + 1); } } }
+    if ((long)g_present_no < a0 || (long)g_present_no > a1) return;
+    if (aleft-- <= 0) return;
+    uint32_t site = g_com_cpu ? g_com_cpu->eip : 0u;
+    fprintf(stderr, "  [anat] p=%u #%llu rt=%u tex=%u pt=%u nv=%u stride=%u vs=%u ps=%d"
+                    " decl=0x%08x nel=%d prog=%s%s fvf=0x%08x | scn=%d comp=%d ui=%d"
+                    " xf=V%llu/P%llu/W%llu vsc=%llu vscm=%llu site=0x%08x\n",
+            g_present_no, (unsigned long long)g_cz_draw, g_cur_rt, g_cur_tex, pt, nv,
+            stride, g_cur_vs, g_cur_ps_id, g_cur_decl, nel,
+            prog ? (vs_ninstr(prog) ? "live" : "stub") : "none",
+            (prog && vs_ninstr(prog) == 0u) ? "(inert)" : "",
+            g_cur_fvf, scn, comp, uiunit,
+            (unsigned long long)g_cz_xf[0], (unsigned long long)g_cz_xf[1],
+            (unsigned long long)g_cz_xf[2], (unsigned long long)g_cz_vsc,
+            (unsigned long long)g_cz_vscm, site);
+    /* the declaration, element by element, straight from guest memory: the
+     * parsed list only keeps the ones a live program mapped (nel), and the
+     * whole point here is the ones it did NOT map */
+    { uint32_t ep = (g_cur_decl && mem_is_committed(g_cur_decl + 8))
+                    ? MR32(g_cur_decl + 4) : 0;
+      int nn = 0;
+      for (int k = 0; ep && k < 24; k++){
+          uint32_t e = ep + 8u*(uint32_t)k;
+          if (!mem_is_committed(e + 7)) break;
+          unsigned s = MR16(e), o = MR16(e + 2), ty = MR8(e + 4),
+                   me = MR8(e + 5), us = MR8(e + 6), ui = MR8(e + 7);
+          if (s == 0xFFu && ty == 17u) break;
+          int rg = prog ? vs_input_reg(prog, (int)us, (int)ui) : -1;
+          fprintf(stderr, "  [anat]   decl 0x%08x e%d st=%u off=%-3u type=%-9u method=%u"
+                          " usage=%-12s idx=%u -> v%d\n",
+                  g_cur_decl, nn, s, o, ty, me, anat_usg(us), ui, rg);
+          nn++;
+      }
+      if (!nn) fprintf(stderr, "  [anat]   decl 0x%08x has NO readable elements"
+                               " (offsets guessed: p@%d c@%d t@%d)\n",
+                       g_cur_decl, p_off, c_off, t_off); }
+    /* position field range over the WHOLE stream + the raw dwords of the first
+     * vertices: the layout question and the space question in one shot */
+    { float mn[3] = { 1e30f, 1e30f, 1e30f }, mx[3] = { -1e30f, -1e30f, -1e30f };
+      int ok = 1; uint32_t bad = 0;
+      for (uint32_t i = 0; i < nv; i++){
+          uint32_t o = vp + i*stride;
+          if (!mem_is_committed(o + stride - 1u)){ bad++; continue; }
+          float p[4]; decl_fetch(o + (unsigned)p_off, (unsigned)p_type, p);
+          for (int a = 0; a < 3; a++){
+              if (!(p[a] > -1e18f && p[a] < 1e18f)){ ok = 0; continue; }
+              if (p[a] < mn[a]) mn[a] = p[a];
+              if (p[a] > mx[a]) mx[a] = p[a];
+          }
+      }
+      fprintf(stderr, "  [anat]   posrange over %u verts: x[%g..%g] y[%g..%g] z[%g..%g]"
+                      " (p_off=%d p_type=%s finite=%d uncommitted=%u)\n",
+              nv, (double)mn[0], (double)mx[0], (double)mn[1], (double)mx[1],
+              (double)mn[2], (double)mx[2], p_off, anat_ty((unsigned)p_type), ok, bad); }
+    for (uint32_t i = 0; i < nv && i < 3u; i++){
+        uint32_t o = vp + i*stride;
+        fprintf(stderr, "  [anat]   raw v%u:", i);
+        for (unsigned w = 0; w < stride/4u && w < 10u; w++)
+            if (mem_is_committed(o + 4u*w + 3u))
+                fprintf(stderr, " %08x(%.6g)", MR32(o + 4u*w), (double)MRF32(o + 4u*w));
+        fprintf(stderr, "\n");
+    }
+    /* what the device holds for the vertex shader right now */
+    fprintf(stderr, "  [anat]   vsk c0=[%.6g %.6g %.6g %.6g] c1=[%.6g %.6g %.6g %.6g]"
+                    " c2=[%.6g %.6g %.6g %.6g] c3=[%.6g %.6g %.6g %.6g]\n",
+            (double)g_vsk.f[0][0], (double)g_vsk.f[0][1], (double)g_vsk.f[0][2], (double)g_vsk.f[0][3],
+            (double)g_vsk.f[1][0], (double)g_vsk.f[1][1], (double)g_vsk.f[1][2], (double)g_vsk.f[1][3],
+            (double)g_vsk.f[2][0], (double)g_vsk.f[2][1], (double)g_vsk.f[2][2], (double)g_vsk.f[2][3],
+            (double)g_vsk.f[3][0], (double)g_vsk.f[3][1], (double)g_vsk.f[3][2], (double)g_vsk.f[3][3]);
+    for (int q = 1; q <= 3 && q <= (int)g_scn; q++){
+        unsigned ix = (g_scn - q) & 7;
+        fprintf(stderr, "  [anat]   const upload -%d: sr=%u n=%u pd=0x%08x",
+                q, g_sc[ix].sr, g_sc[ix].n, g_sc[ix].pd);
+        if (g_sc[ix].pd && mem_is_committed(g_sc[ix].pd + 63u))
+            fprintf(stderr, " first=[%.6g %.6g %.6g %.6g]",
+                    (double)MRF32(g_sc[ix].pd), (double)MRF32(g_sc[ix].pd + 4u),
+                    (double)MRF32(g_sc[ix].pd + 8u), (double)MRF32(g_sc[ix].pd + 12u));
+        fprintf(stderr, "\n");
+    }
+}
+
 static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
     uint64_t _t0 = now_ns();
+    /* card t_97aa2d2d: SKIPDECL=<hex>[,<hex>...] drops draws by their vertex
+     * declaration so one object's contribution to a frame can be measured by
+     * A/B (the level's backdrop sphere is decl 0x30001b80). */
+    { static long sk[8]; static int skn = -2;
+      if (skn == -2){ const char *e = ENVC("SKIPDECL"); skn = 0;
+          if (e){ const char *p9 = e;
+              while (*p9 && skn < 8){ char *e9 = 0; sk[skn++] = strtol(p9, &e9, 0);
+                                     if (!e9 || e9 == p9) break; p9 = e9; if (*p9 == ',') p9++; } } }
+      for (int q9 = 0; q9 < skn; q9++)
+          if ((uint32_t)sk[q9] == g_cur_decl){
+              static int nsk = 0;
+              if (nsk++ < 8)
+                  fprintf(stderr, "  [skip] decl=0x%08x skipped (SKIPDECL) present=%u\n",
+                          g_cur_decl, g_present_no);
+              return 0; } }
     static TVert tv[4096];
     const VSConst *vsk = &g_vsk;
     if (g_fixmat < 0){ const char *e6 = ENVC("FIXMAT");
@@ -3325,6 +5306,125 @@ static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
     uint32_t d = g_cur_decl;
     unsigned dci = (unsigned)(((uintptr_t)prog >> 4) ^ (d >> 3) ^ (d >> 11)) & 63u;
     int dlog = ENVC("DECLLOG") != NULL;
+    /* -------- card t_6044a132: STRMLOG=<decl|*> — os streams do draw -------
+     * Imprime, por stream 0..3, o objeto VB (valido?), tamanho, ponteiro,
+     * OffsetInBytes, Stride e os primeiros 8 bytes de dados.  Mostra se a
+     * declaracao multi-stream (POSITION0 s0 / POSITION1 s1 / NORMAL0 s3) tem
+     * os outros streams realmente ligados e o que ha neles. */
+    { const char *sl = ENVC("STRMLOG");
+      if (sl && *sl && d){
+        int want = (*sl == '*') || ((uint32_t)strtoul(sl, 0, 0) == d);
+        static uint32_t sl_seen[32]; static int sl_n = 0;
+        int newone = 1;
+        for (int q = 0; q < sl_n; q++) if (sl_seen[q] == d) newone = 0;
+        if (want && newone && sl_n < 32){
+            sl_seen[sl_n++] = d;
+            fprintf(stderr, "  [strmlog] decl=0x%08x stride0=%u nv=%u pt=%u\n",
+                    d, g_ss_stride, nv, pt);
+            for (uint32_t k = 0; k < 4u; k++){
+                uint32_t vb = g_ss_n_vb[k];
+                int val = vb ? com_valid(vb) : 0;
+                uint32_t sz = (vb && mem_is_committed(vb + 11u)) ? MR32(vb + 4) : 0;
+                uint32_t dp = (vb && mem_is_committed(vb + 11u)) ? MR32(vb + 8) : 0;
+                fprintf(stderr, "  [strmlog]   s%u vb=0x%08x valid=%d size=%u data=0x%08x off=%u stride=%u",
+                        k, vb, val, sz, dp, g_ss_n_off[k], g_ss_n_stride[k]);
+                if (dp && g_ss_n_stride[k] && mem_is_committed(dp + g_ss_n_off[k] + 2u*g_ss_n_stride[k])){
+                    fprintf(stderr, "  v0..2:");
+                    for (uint32_t v = 0; v < 3u; v++){
+                        const uint8_t *b = g_mem + dp + g_ss_n_off[k] + v*g_ss_n_stride[k];
+                        fprintf(stderr, " |");
+                        for (uint32_t q = 0; q < g_ss_n_stride[k] && q < 16u; q++) fprintf(stderr, "%02x", b[q]);
+                    }
+                }
+                fprintf(stderr, "\n");
+            }
+        }
+      } }
+
+    /* -------- card t_6044a132: what IS the object at g_cur_decl? --------
+     * DECLRAW=<decl|*>: dump the object header (iface/ref/size), the raw
+     * words at d, the element bytes at MR32(d+4) and the first vertices of
+     * the bound stream, both as declared and as the packed-terrain decode
+     * would read them.  Env-gated and printed once per declaration. */
+    { const char *drw = ENVC("DECLRAW");
+      if (drw && *drw && d){
+        int want = (*drw == '*') || ((uint32_t)strtoul(drw, 0, 0) == d);
+        static uint32_t drw_seen[24]; static int drw_n = 0;
+        int newone = 1;
+        for (int q = 0; q < drw_n; q++) if (drw_seen[q] == d) newone = 0;
+        if (want && newone && drw_n < 24 && mem_is_committed(d+8) && mem_is_committed(d-8)){
+            drw_seen[drw_n++] = d;
+            uint32_t epx = mem_is_committed(d+4) ? MR32(d+4) : 0;
+            fprintf(stderr, "  [declraw] decl=0x%08x valid=%d iface=%u ref=%u flags=0x%x size=%u ep=0x%08x vtw=0x%08x vtvdecl=0x%08x\n",
+                    d, com_valid(d), MR32(d-4) & 0xFFFFu, MR32(d-16), MR32(d-12),
+                    MR32(d+8), epx, MR32(d), g_vtab[IF_VDECL]);
+            fprintf(stderr, "  [declraw]   obj words:");
+            for (int k = -4; k < 8; k++) fprintf(stderr, " [%+d]=0x%08x", k*4, MR32(d + 4*k));
+            fprintf(stderr, "\n");
+            if (epx && mem_is_committed(epx + 79)){
+                const uint8_t *b = g_mem + epx;
+                for (int k = 0; k < 80; k++){
+                    if (k % 16 == 0) fprintf(stderr, "  [declraw]   ep+%02d:", k);
+                    fprintf(stderr, " %02x", b[k]);
+                    if (k % 16 == 15) fprintf(stderr, "\n");
+                }
+                for (int k = 0; k < 10; k++){
+                    uint32_t e = epx + 8u*(uint32_t)k;
+                    if (!mem_is_committed(e+7)) break;
+                    fprintf(stderr, "  [declraw]   elem[%d] st=%u of=%-4u ty=%u me=%u us=%u ui=%u  (bytes %02x %02x %02x %02x %02x %02x %02x %02x)\n",
+                            k, MR16(e), MR16(e+2), MR8(e+4), MR8(e+5), MR8(e+6), MR8(e+7),
+                            MR8(e),MR8(e+1),MR8(e+2),MR8(e+3),MR8(e+4),MR8(e+5),MR8(e+6),MR8(e+7));
+                }
+            }
+            /* field statistics over the whole draw: which bytes really move
+             * and with what magnitude (identifies the position fields). */
+            if (vp && stride && stride <= 24u && nv > 8u &&
+                mem_is_committed(vp + (nv-1u)*stride + stride - 1u)){
+                float lo[8], hi[8]; int set[8] = {0};
+                for (int k = 0; k < 8; k++){ lo[k] = 1e30f; hi[k] = -1e30f; }
+                for (uint32_t v = 0; v < nv; v++){
+                    const uint8_t *b = g_mem + vp + v*stride;
+                    float f[8];
+                    f[0] = (float)(uint16_t)(b[0] | (b[1]<<8));
+                    f[1] = (float)(uint16_t)(b[2] | (b[3]<<8));
+                    float y4; memcpy(&y4, b+4, 4);
+                    f[2] = y4;
+                    f[3] = (float)(int16_t)(b[0] | (b[1]<<8));
+                    f[4] = (float)(int16_t)(b[2] | (b[3]<<8));
+                    f[5] = stride > 10u ? (float)(uint16_t)(b[8] | (b[9]<<8)) : 0.f;
+                    f[6] = stride > 11u ? (float)(uint16_t)(b[10] | (b[11]<<8)) : 0.f;
+                    f[7] = (float)v;
+                    for (int k = 0; k < 8; k++){
+                        if (!(f[k] >= -1e30f)) continue;
+                        if (!set[k]){ lo[k] = hi[k] = f[k]; set[k] = 1; }
+                        else { if (f[k] < lo[k]) lo[k] = f[k]; if (f[k] > hi[k]) hi[k] = f[k]; }
+                    }
+                }
+                fprintf(stderr, "  [declstat] decl=0x%08x nv=%u stride=%u"
+                                " u16@0=[%.0f..%.0f] u16@2=[%.0f..%.0f] f32@4=[%.4g..%.4g]"
+                                " i16@0=[%.0f..%.0f] i16@2=[%.0f..%.0f]"
+                                " u16@8=[%.0f..%.0f] u16@10=[%.0f..%.0f]\n",
+                        d, nv, stride, (double)lo[0], (double)hi[0], (double)lo[1], (double)hi[1],
+                        (double)lo[2], (double)hi[2], (double)lo[3], (double)hi[3],
+                        (double)lo[4], (double)hi[4], (double)lo[5], (double)hi[5],
+                        (double)lo[6], (double)hi[6]);
+            }
+            if (vp && stride && mem_is_committed(vp + 4*stride + stride - 1u)){
+                for (uint32_t v = 0; v < 4u && v < nv; v++){
+                    const uint8_t *b = g_mem + vp + v*stride;
+                    fprintf(stderr, "  [declraw]   v%u:", v);
+                    for (uint32_t k = 0; k < stride && k < 24u; k++) fprintf(stderr, " %02x", b[k]);
+                    float py; memcpy(&py, b+4, 4);
+                    fprintf(stderr, "   -> SHORT2=(%d,%d) FLOAT@4=%.4g packed=(%.4f,%.4f,%.4f)\n",
+                            (int)(int16_t)(b[0] | (b[1]<<8)), (int)(int16_t)(b[2] | (b[3]<<8)), (double)py,
+                            (double)((float)b[1] + (float)b[0]/256.f),
+                            (double)(py*(1.f/256.f)),
+                            (double)((float)b[2] + (float)b[3]/256.f));
+                }
+            }
+        }
+      } }
+
     if (dlog || !dcc[dci].ok || dcc[dci].decl != d || dcc[dci].prog != prog){
     DElem el[16]; int nel = 0;
     int p_off = -1, p_type = 2, c_off = -1, c_type = 4, t_off = -1, t_type = 1, t_found = 0;
@@ -3394,7 +5494,10 @@ static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
     { static int vbw = -1; static uint32_t vbseen[8]; static int vbn = 0;
       if (vbw < 0){ vbw = ENVC("VBFILE") ? 0 : -9; }
       int vbnew = 1;
-      for (int q = 0; q < vbn; q++) if (vbseen[q] == g_cur_decl) vbnew = 0;
+      /* card t_ae21cbf7: key on (decl, first vertex) so two DIFFERENT terrain
+       * patches with the same declaration are both dumped (VBN=<n>, max 8). */
+      uint32_t vbkey = g_cur_decl ^ (vp * 2654435761u) ^ ((uint32_t)nv * 40503u);
+      for (int q = 0; q < vbn; q++) if (vbseen[q] == vbkey) vbnew = 0;
       if (vbw == 0 && vbnew && vbn < 8 && inert && nel == 0 && nv && stride && stride <= 256u &&
           mem_is_committed(vp + (nv-1)*stride + stride - 1u)){
           uint32_t ep3 = (g_cur_decl && mem_is_committed(g_cur_decl + 8)) ? MR32(g_cur_decl + 4) : 0;
@@ -3407,7 +5510,7 @@ static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
               if (u3 == 3u) hasnormal = 1;
           }
           if (hasnormal){
-              vbseen[vbn++] = g_cur_decl;
+              vbseen[vbn++] = vbkey;
               char vpath[256];
               snprintf(vpath, sizeof vpath, "%s_%08x.bin", ENVC("VBFILE"), g_cur_decl);
               const char *pf = vpath;
@@ -3574,38 +5677,406 @@ static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
      * Lines take the CPU path: draw_lines widens them from the transformed vertices. */
     int lines = (pt == 2u || pt == 3u);
     /* ---- card t_0f2b6f29: scene vertex pipeline + composite texture ---- */
-    int scn = 0, comp = 0; float scnM[16];
+    int scn = 0, comp = 0, scnoff = 0; float scnM[16];
     uint32_t tex_saved = g_cur_tex;
+    /* card t_848200e0: GATE=<present> prints WHY the scene path was not taken,
+     * condition by condition.  The 401+ draws failed the gate while every
+     * condition looked true from the outside, so the failure has to be named,
+     * not argued about. */
+    { static long gq = -2;
+      if (gq == -2){ const char *e = ENVC("GATE"); gq = (e && *e) ? atol(e) : -1; }
+      if (gq >= 0 && (unsigned long)gq == g_present_no)
+          fprintf(stderr, "  [anatgate] #%ld pt=%u scn_on=%d printf=%s prog_nel=%d rt=%u lines=%d nv=%u"
+                          " stride=%u decl_ok=%d commit=%d decl=0x%08x p_type=%d nel=%d"
+                          " nbb=%d\n",
+                  (long)g_cz_draw, pt, scn_on(), ENVC("SCENEXP") ? ENVC("SCENEXP") : "(unset)",
+                  (prog && nel) ? 1 : 0, g_cur_rt, lines, nv,
+                  stride, scn_decl_ok(g_cur_decl, p_type),
+                  mem_is_committed(vp + (nv - 1u)*stride + stride - 1u) ? 1 : 0,
+                  g_cur_decl, p_type, nel, g_scn_nbb);
+    }
     if (scn_on() && !(prog && nel) && g_cur_rt && !lines && nv >= 3u && stride &&
         stride <= 128u && scn_decl_ok(g_cur_decl, p_type) &&
         mem_is_committed(vp + (nv - 1u)*stride + stride - 1u)){
         /* one pass over the draw to extend the bbox BEFORE fitting the camera,
          * so this draw is framed with its own chunk and the level seen so far */
-        for (uint32_t i6 = 0; i6 < nv; i6++){
+        int posv_here = (g_posv_n == (int)nv && nv <= 4096u);
+        float pvmn[3] = { 1e30f, 1e30f, 1e30f }, pvmx[3] = { -1e30f, -1e30f, -1e30f };
+        for (uint32_t i6 = 0; i6 < nv; i6++) {
             float p6[3];
-            scn_decode(g_mem + vp + i6*stride, p_off, p_type, p6);
+            if (posv_here){                       /* card t_6044a132 */
+                p6[0] = g_posv[i6*3u+0u]; p6[1] = g_posv[i6*3u+1u]; p6[2] = g_posv[i6*3u+2u];
+            } else {
+                scn_decode(g_mem + vp + i6*stride, p_off, p_type, p6);
+                /* card t_7aeefe83: local chunk -> world (CHUNKOFF) */
+                if (g_chunk_ox != 0.f || g_chunk_oz != 0.f){
+                    p6[0] += g_chunk_ox; p6[2] += g_chunk_oz;
+                }
+            }
+            if (posv_here)
+                for (int k9 = 0; k9 < 3; k9++){
+                    if (p6[k9] < pvmn[k9]) pvmn[k9] = p6[k9];
+                    if (p6[k9] > pvmx[k9]) pvmx[k9] = p6[k9];
+                }
             scn_bb_add(g_cur_decl, p6);
+            cam_bb_add(p6);
         }
+        { static int mo = -1;
+          if (mo < 0) mo = ENVC("MPOS") ? 1 : 0;
+          if (mo && posv_here)
+              fprintf(stderr, "  [mpos] present=%u draw#%ld decl=0x%08x nv=%u chunk=(%.1f,%.1f)"
+                              " world=[%.4g %.4g %.4g]..[%.4g %.4g %.4g] idx=[%.4g..%.4g]x[%.4g..%.4g] S=%d\n",
+                      g_present_no, (long)g_cz_draw, g_cur_decl, nv,
+                      (double)g_chunk_ox, (double)g_chunk_oz,
+                      (double)pvmn[0], (double)pvmn[1], (double)pvmn[2],
+                      (double)pvmx[0], (double)pvmx[1], (double)pvmx[2],
+                      (double)((pvmn[0]-g_chunk_ox)/strmscale()), (double)((pvmx[0]-g_chunk_ox)/strmscale()),
+                      (double)((pvmn[2]-g_chunk_oz)/strmscale()), (double)((pvmx[2]-g_chunk_oz)/strmscale()),
+                      strmscale()); }
         scn = scn_matrix(g_cur_decl, scnM);
-        if (scn){ g_scn_draws++; g_scn_verts += nv; g_last_scn_rt = g_cur_rt; }
+        /* card t_ae21cbf7: CAMREAL=1 -> the game's own view*proj instead of
+         * the synthetic fit.  Depth comes from the real w (g_scn_zdepth), so
+         * the "sky to the far plane" hack is not used on this path. */
+        int camreal = 0;
+        int camwant = camreal_on() ||
+                      (ENVC("CAMDUMP") && envlist_has(ENVC("CAMDUMP"), (long)g_present_no));
+        if (camlook_on() && camlook_matrix(scnM)){
+            scn = 1; camreal = 1;
+        }
+        if (!camreal && camfx_on() && fx_matrix(scnM)){
+            scn = 1; camreal = 1;
+            if (g_scn_run == 0){
+                int s8 = scn_slot(g_cur_decl);
+                float v0[4] = {0,0,0,1}, c0[4];
+                if (s8 >= 0 && g_scn_bb[s8].n){
+                    scn_decode(g_mem + vp, p_off, p_type, v0);
+                    scn_xform(scnM, v0, c0);
+                    fprintf(stderr, "  [camfx] present=%u (mats@%lu) decl=0x%08x v0=(%.4g %.4g %.4g)"
+                                    " clip=(%.4g %.4g %.4g %.4g) bbox mn=(%.4g %.4g %.4g)"
+                                    " mx=(%.4g %.4g %.4g)\n",
+                            g_present_no, g_fx_stamp, g_cur_decl, (double)v0[0], (double)v0[1], (double)v0[2],
+                            (double)c0[0], (double)c0[1], (double)c0[2], (double)c0[3],
+                            (double)g_scn_bb[s8].mn[0], (double)g_scn_bb[s8].mn[1],
+                            (double)g_scn_bb[s8].mn[2], (double)g_scn_bb[s8].mx[0],
+                            (double)g_scn_bb[s8].mx[1], (double)g_scn_bb[s8].mx[2]);
+                }
+            }
+        }
+        if (!camreal && camgame_on() && camgame_matrix(scnM)){
+            scn = 1; camreal = 1;
+        }
+        if (!camreal && camwant && rv_matrix(scnM)){
+            if (camreal_on()){ scn = 1; camreal = 1; }
+            if (g_scn_run == 0){
+                int s8 = scn_slot(g_cur_decl);
+                if (s8 >= 0)
+                    fprintf(stderr, "  [camreal] present=%u first draw decl=0x%08x bbox"
+                                    " mn=(%.4g %.4g %.4g) mx=(%.4g %.4g %.4g)\n",
+                            g_present_no, g_cur_decl,
+                            (double)g_scn_bb[s8].mn[0], (double)g_scn_bb[s8].mn[1],
+                            (double)g_scn_bb[s8].mn[2], (double)g_scn_bb[s8].mx[0],
+                            (double)g_scn_bb[s8].mx[1], (double)g_scn_bb[s8].mx[2]);
+            }
+        }
+        /* card t_749cec8e: is THIS draw the object that contains the scene?
+         * The order test is the whole discriminator: on the level the container
+         * is the LAST 3D draw (a background, drawn after the terrain), on the
+         * scoreboard the very same declaration is the FIRST (it is the subject),
+         * and there the present must stay exactly as the default binary draws
+         * it. */
+        g_scn_pdraw = 0; g_scn_zdepth = camreal ? 1 : scn_depth_on();
+        {   int pv = scn_persp_on();
+            if (pv){
+                uint32_t tgt = (pv == 2) ? (scn_persp_decl() ? scn_persp_decl()
+                                                            : g_scn_hero_decl)
+                                         : g_scn_hero_decl;
+                int s9 = scn_slot(g_cur_decl), hero = 0;
+                if (tgt && g_cur_decl == tgt && s9 >= 0 && g_scn_bb[s9].n){
+                    if (pv == 2) hero = 1;
+                    else {
+                        int tot = 0, cont = 0;
+                        scn_contains(s9, &tot, &cont);
+                        hero = (g_scn_run >= 1 && tot >= 1 && cont == tot);
+                    }
+                }
+                /* card t_e04b4821: com CAMREAL a matriz e' a do JOGO e nao se
+                 * re-ajusta camera nenhuma -- mas o CONTAINER de fundo continua
+                 * tendo que ir para o plano FAR (z = w).  Medido no E7: sem
+                 * isso o hemisferio proximo do ceu (d ~ 207) tem z = 0,9975 e
+                 * ganha do terreno (d >= 250, z = 0,9985) no teste de
+                 * profundidade, cobrindo o mapa (rt27 = 94,4 % ceu, 1347 cores,
+                 * o mapa do rt26 nao aparece). */
+                if (hero && camreal){
+                    g_scn_pdraw = 1; g_scn_bg_far = 1; scn = 1;
+                    g_scn_bg_decl = g_cur_decl;
+                    if (scn_log())
+                        fprintf(stderr, "  [scnpersp] present=%u draw#%ld decl=0x%08x"
+                                        " CAMREAL -> backdrop no plano FAR (z=w)\n",
+                                g_present_no, (long)g_cz_draw, g_cur_decl);
+                }
+                if (hero && !camreal && scn_fit_persp(g_scn_bb[s9].mn, g_scn_bb[s9].mx, scnM)){
+                    g_scn_pdraw = 1; scn = 1;
+                    g_scn_bg_decl = g_cur_decl;   /* card t_f6fa51c0 */
+                    if (scn_log()){
+                        static int npersp = 0;
+                        fprintf(stderr, "  [scnpersp] present=%u draw#%ld decl=0x%08x"
+                                        " slot=%d PERSPECTIVE eye-inside fov-derived"
+                                        " bbox mn=(%.4g %.4g %.4g) mx=(%.4g %.4g %.4g)\n",
+                                g_present_no, (long)g_cz_draw, g_cur_decl, s9,
+                                (double)g_scn_bb[s9].mn[0], (double)g_scn_bb[s9].mn[1],
+                                (double)g_scn_bb[s9].mn[2], (double)g_scn_bb[s9].mx[0],
+                                (double)g_scn_bb[s9].mx[1], (double)g_scn_bb[s9].mx[2]);
+                        /* the projection itself: the w column of rows 2/3 is what
+                         * an ORTHO matrix can never have (w = 1 for every vertex) */
+                        if (npersp++ < 2){
+                            fprintf(stderr, "  [scnpersp]   M[0] = %9.6f %9.6f %9.6f %9.6f\n",
+                                    (double)scnM[0],(double)scnM[1],(double)scnM[2],(double)scnM[3]);
+                            fprintf(stderr, "  [scnpersp]   M[1] = %9.6f %9.6f %9.6f %9.6f\n",
+                                    (double)scnM[4],(double)scnM[5],(double)scnM[6],(double)scnM[7]);
+                            fprintf(stderr, "  [scnpersp]   M[2] = %9.6f %9.6f %9.6f %9.6f\n",
+                                    (double)scnM[8],(double)scnM[9],(double)scnM[10],(double)scnM[11]);
+                            fprintf(stderr, "  [scnpersp]   M[3] = %9.6f %9.6f %9.6f %9.6f\n",
+                                    (double)scnM[12],(double)scnM[13],(double)scnM[14],(double)scnM[15]);
+                        }
+                    }
+                }
+                /* the sky has to sit BEHIND the terrain, which it can only do
+                 * through the depth buffer: real per-vertex depth for the rest of
+                 * the pass + one far clear per (present,target).  A present whose
+                 * FIRST 3D draw is the hero (the scoreboard) never turns this on,
+                 * so that frame is untouched. */
+                if (pv == 2) g_scn_zdepth = 1;
+                else {
+                    static int pp = -1; static uint32_t ppno = 0xFFFFFFFFu;
+                    if (ppno != g_present_no){
+                        ppno = g_present_no;
+                        pp = (g_scn_hero_ok && g_cur_decl != g_scn_hero_decl) ? 1 : 0;
+                    }
+                    if (pp) g_scn_zdepth = 1;
+                }
+            }
+        }
+        if (scn){ g_scn_draws++; g_scn_verts += nv; g_last_scn_rt = g_cur_rt;
+                  /* card t_f6fa51c0: per present, FIRST target with scene
+                   * geometry and the target that took the background object. */
+                  { static uint32_t fp = 0xFFFFFFFFu, frt = 0, bp = 0xFFFFFFFFu, brt = 0;
+                    if (fp != g_present_no){ fp = g_present_no; frt = g_cur_rt; }
+                    if (g_scn_pdraw){ bp = g_present_no; brt = g_cur_rt; }
+                    g_scn_first_rt = (fp == g_present_no) ? frt : 0;
+                    g_scn_bg_rt    = (bp == g_present_no) ? brt : 0; }
+                  g_scn_run++; g_scn_last_slot = scn_slot(g_cur_decl); }
+        /* card t_017c1fc6: the shared depth buffer arrives holding whatever an
+         * earlier pass left (rt26's clear is colour-only, flags=0x1), so a real
+         * per-vertex depth needs one far clear per present before the first scn
+         * draw.  Depth only: the colour of the pass is the guest's. */
+        if (scn && g_scn_zdepth){
+            /* keyed on (present, target): the level pass writes rt26 AND rt27,
+             * and with GLRTDEPTH each target has its own depth surface. */
+            static uint32_t dclr_p = 0xFFFFFFFFu, dclr_rt = 0xFFFFFFFFu;
+            if (dclr_p != g_present_no || dclr_rt != g_cur_rt){
+                dclr_p = g_present_no; dclr_rt = g_cur_rt;
+                void metal_clear_target_ex(unsigned, unsigned, float);
+                metal_clear_target_ex(0u, 2u, 1.f);
+            }
+        }
+        /* card t_017c1fc6: per draw, how this object's bbox relates to the rest
+         * of the present (prefix: later draws are not accumulated yet). */
+        if (scn && scn_who_here((long)g_present_no)){
+            int sl2 = scn_slot(g_cur_decl), tot = 0, cont = 0;
+            scn_contains(sl2, &tot, &cont);
+            fprintf(stderr, "  [scnwho] present=%u draw#%ld decl=0x%08x slot=%d"
+                            " scn=%d others=%d contains=%d last_so_far=%d\n",
+                    g_present_no, (long)g_cz_draw, g_cur_decl, sl2, scn,
+                    tot, cont, (sl2 == g_scn_last_slot));
+        }
+        /* card t_017c1fc6: measurement only -- this object keeps its place in
+         * the camera (its bbox was just accumulated) but writes no pixels. */
+        if (scn && scn_off_decl() == g_cur_decl){
+            scnoff = 1;
+            static int n0 = 0;
+            if (n0++ < 8)
+                fprintf(stderr, "  [scnoff] decl=0x%08x kept in camera, out of raster"
+                                " (SCNOFF) present=%u\n", g_cur_decl, g_present_no);
+        }
+        /* card t_2bdeff39: the fitted camera only makes sense if the bbox it is
+         * fitted to is the geometry's; print it per draw for the measured frame */
+        { static int tq = -2;
+          if (tq == -2){ const char *e = ENVC("TRIDBG"); tq = (e && *e) ? 1 : 0; }
+          if (tq > 0 && envlist_has(ENVC("TRIDBG"), (long)g_present_no)){
+              int sl2 = scn_slot(g_cur_decl);
+              if (sl2 >= 0)
+                  fprintf(stderr, "  [scnbb] present=%u draw#%ld decl=0x%08x n=%d"
+                                  " mn=(%.5g %.5g %.5g) mx=(%.5g %.5g %.5g) scn=%d\n",
+                          g_present_no, (long)g_cz_draw, g_cur_decl, g_scn_bb[sl2].n,
+                          (double)g_scn_bb[sl2].mn[0], (double)g_scn_bb[sl2].mn[1],
+                          (double)g_scn_bb[sl2].mn[2], (double)g_scn_bb[sl2].mx[0],
+                          (double)g_scn_bb[sl2].mx[1], (double)g_scn_bb[sl2].mx[2], scn);
+          } }
     }
     /* The composite (#66: 3-vertex full-screen triangle into the back buffer,
      * decl 0x30002340 = FLOAT4 pos + TEXCOORD0) arrives with tex=0 because
      * SetTexture froze at present 360, so it would paint the pass colour over
      * an empty sampler.  The pass exists to blit the scene target: bind the
      * last target that received geometry (rt27) as its texture. */
-    if (!(prog && nel) && !g_cur_rt && !g_cur_tex && g_last_scn_rt &&
-        nv >= 3u && nv <= 8u && stride <= 40u){
-        g_cur_tex = g_last_scn_rt; comp = 1; g_scn_comp++;
+    /* card t_c5596296: COMPSRC=<rt> chooses the composite's source target by
+     * hand (default: the last target that received scene geometry).  Needed
+     * because the frame has TWO 1280x720 offscreen passes of the same terrain
+     * (rt26 then rt27, DRAWLOG=400) and "which one is the frame" has to be an
+     * A/B on the same binary, not an argument from the log. */
+    /* card t_e04b4821: o convidado passou a LIGAR a textura do composite
+     * (DRAWLOG=750: tex=26, 850: tex=27), entao o gate antigo `!g_cur_tex`
+     * nunca abria e o COMPBG nunca disparava.  Aceita o composite com textura
+     * quando ela e' um dos targets deste mesmo present. */
+    if (!(prog && nel) && !g_cur_rt && nv >= 3u && nv <= 8u && stride <= 40u &&
+        (!g_cur_tex || g_cur_tex == g_last_scn_rt || g_cur_tex == g_scn_first_rt)){
+        static long csrc = -2;
+        if (csrc == -2){ const char *e = ENVC("COMPSRC"); csrc = (e && *e) ? atol(e) : -1; }
+        /* COMPSRC only re-points an EXISTING composite: with no scene target in
+         * the present (g_last_scn_rt==0, e.g. the menus) it changes nothing, so
+         * the A/B isolates WHICH target the composite samples and nothing else. */
+        uint32_t src = (csrc > 0 && g_last_scn_rt) ? (uint32_t)csrc
+                     : (g_cur_tex ? g_cur_tex : g_last_scn_rt);
+        /* card t_e04b4821: escolha MEDIDA pelo ink NDC do present (ver
+         * scn_ink_note): se o target que o convidado amostra cobriu menos da
+         * metade do que outro target cobriu com o nivel, o composite tem que
+         * ler o outro.  Ex.: present 840 -> o convidado amostra rt27, que tem
+         * so' o backdrop (4.0 telas, excluido do ink) + 0.08 de sliver,
+         * enquanto o mapa esta no rt26 (ink ~2.0). */
+        { static int cink = -1; int ifix = 0;
+          if (cink < 0){ const char *e = ENVC("COMPINK"); cink = (e && *e == '0') ? 0 : 1; }
+          if (cink && !(csrc > 0)){
+              uint32_t best = scn_ink_best();
+              float ip = scn_ink_of(src), ib = scn_ink_of(best);
+              if (best && best != src && ip < 0.30f && ip < 0.5f * ib){
+                  if (COMPDBG_ON() || g_scn_comp <= 2)
+                      fprintf(stderr, "  [comp] present=%u composite: rt%u (ink %.3f) -> rt%u"
+                                      " (ink %.3f) COMPINK\n",
+                              g_present_no, src, (double)ip, best, (double)ib);
+                  src = best; ifix = 1;
+              }
+          }
+          /* card t_f6fa51c0: quando o ULTIMO target que recebeu geometria e'
+           * tambem o que o backdrop pintou (g_scn_pdraw), esse target nao
+           * mostra mais o nivel -- o fundo cobriu.  O nivel esta no PRIMEIRO
+           * target do mesmo present.  COMPSRC ainda sobrescreve; COMPBG=0
+           * restaura a escolha antiga (A/B). */
+          { static int cbg = -1; int cfix = ifix;
+            if (cbg < 0){ const char *e = ENVC("COMPBG"); cbg = (e && *e == '0') ? 0 : 1; }
+            if (cbg && !g_scn_bg_far && !(csrc > 0 && g_last_scn_rt) && g_scn_bg_rt && g_scn_first_rt &&
+                g_scn_bg_rt == src && g_scn_first_rt != g_scn_bg_rt){
+                src = g_scn_first_rt; cfix = 1;
+            }
+            if (cfix && (COMPDBG_ON() || g_scn_comp <= 2))
+                fprintf(stderr, "  [comp] present=%u composite source: rt%u (last_scn_rt=rt%u"
+                                " is the background target) COMPBG\n",
+                        g_present_no, src, g_last_scn_rt);
+          }
+        }
+        if (src){
+            g_cur_tex = src; comp = 1; g_scn_comp++;
+            if (csrc > 0 && (COMPDBG_ON() || g_scn_comp <= 3))
+                fprintf(stderr, "  [comp] present=%u idx=%llu COMPSRC=%u (last_scn_rt=%u)"
+                                " -> composite samples rt%u\n",
+                        g_present_no, (unsigned long long)g_cz_draw, (unsigned)csrc,
+                        g_last_scn_rt, g_cur_tex);
+        }
+    }
+    /* card t_2bdeff39: a blit quad whose vertices are far outside the clip box
+     * is not in clip space at all -- the vertex shader that would have mapped it
+     * (world/ortho -> clip) never runs (nel=0), so its raw units are used as if
+     * they were NDC.  Measured on the guest's own blit at present 401: quad
+     * +-23.2674 with uv 0..1, i.e. it covered the screen while sampling only
+     * the central 4.3% of rt27 -> a uniform black frame (AFTERBLIT distinct=1).
+     * A blit quad with full-texture uv intends to map its own bbox onto the
+     * screen; fit that bbox to [-1,1] when the raw extent is more than twice the
+     * clip box.  COMPFIT=0 disables (for A/B). */
+    float cf_sx = 1.f, cf_sy = 1.f, cf_ox = 0.f, cf_oy = 0.f; int compfit = 0;
+    if (comp){
+        static int cfit = -1;
+        if (cfit < 0){ const char *e7 = ENVC("COMPFIT"); cfit = (e7 && *e7 == '0') ? 0 : 1; }
+        /* card t_97aa2d2d: a FLOAT4 position (decl type 3) carrying w IS clip
+         * space, and the canonical full-screen triangle proves it -- measured on
+         * the composite of present 400/401 (decl 0x30002340 = FLOAT4 + TEXCOORD0):
+         * pos (-1,1)(3,1)(-1,-3), w=1, uv (0,0)(2,0)(0,2), i.e. uv = (pos+1)/2,
+         * so the VISIBLE part [-1,1]^2 already maps to uv 0..1 exactly.  The
+         * old condition (`mny < -2`) fired on that -2.998, rescaled the triangle
+         * to [-1,1] and left uv 0..2 on screen -> with GL_REPEAT the target came
+         * out TILED 2x2 (measured: the same lit blob painted four times, ink
+         * 14.2% with the target's margins repeated inside the frame).  Fit only
+         * the raw-unit blits (no w): those really do arrive unscaled. */
+        if (cfit && p_type != 3){
+            float mnx = 1e30f, mxx = -1e30f, mny = 1e30f, mxy = -1e30f; int nn = 0;
+            for (uint32_t i8 = 0; i8 < nv; i8++){
+                uint32_t o8 = vp + i8*stride;
+                if (!mem_is_committed(o8 + (unsigned)p_off + 7)) break;
+                float q8[4]; decl_fetch(o8 + (unsigned)p_off, (unsigned)p_type, q8);
+                if (q8[0] < mnx) mnx = q8[0]; if (q8[0] > mxx) mxx = q8[0];
+                if (q8[1] < mny) mny = q8[1]; if (q8[1] > mxy) mxy = q8[1];
+                nn++;
+            }
+            if (nn >= 3 && (mxx - mnx) > 1e-6f && (mxy - mny) > 1e-6f &&
+                (mxx - mnx > 4.f || mny < -2.f || mxy > 2.f)){
+                cf_sx = 2.f / (mxx - mnx); cf_ox = -1.f - mnx * cf_sx;
+                cf_sy = 2.f / (mxy - mny); cf_oy = -1.f - mny * cf_sy;
+                compfit = 1;
+                if (COMPDBG_ON())
+                    fprintf(stderr, "  [comp] present=%u idx=%llu blit quad fit:"
+                                    " raw x[%g..%g] y[%g..%g] -> [-1,1]"
+                                    " (sx=%g sy=%g)\n",
+                            g_present_no, (unsigned long long)g_cz_draw, mnx, mxx, mny, mxy,
+                            (double)cf_sx, (double)cf_sy);
+            }
+        }
+        /* card t_97aa2d2d: say WHICH composite path ran for the frames under
+         * measurement, so "the frame is tiled / the quad was fitted" is a log
+         * line and not an inference. */
+        if (COMPDBG_ON() && g_present_no >= 390u && g_present_no <= 402u)
+            fprintf(stderr, "  [comp] present=%u idx=%llu tex=%u pt=%u nv=%u fit=%d (%s)\n",
+                    g_present_no, (unsigned long long)g_cz_draw, g_cur_tex, p_type, nv,
+                    compfit,
+                    compfit ? "raw-unit blit fitted to the screen"
+                            : (p_type == 3 ? "clip space: pos and uv already agree"
+                                           : "no fit: bbox already near the clip box"));
+    }
+    /* card t_504589ee: SCNLOG_AT=<f[,g,...]> despeja, naquele present e
+     * independente do teto global de 200 linhas, as MESMAS linhas `[scene]`
+     * (draw + matrix + v0) — e' o que falta para comparar 400 (66 draws) com
+     * 402+ (16 draws) sem supor qual camera/transform o pass usa. */
+    if (scn && scn_log()){
+        static long slat = -2;
+        if (slat == -2){ const char *e = ENVC("SCNLOG_AT"); slat = (e && *e) ? 1 : 0; }
+        if (slat && envlist_has(ENVC("SCNLOG_AT"), (long)g_present_no)){
+            static uint32_t p_at = 0xFFFFFFFFu; static int n_at = 0;
+            if (p_at != g_present_no){ p_at = g_present_no; n_at = 0; }
+            if (n_at < 8){
+                n_at++;
+                fprintf(stderr, "  [scnlogat] present=%u draw#%d rt=%u pt=%u nv=%u decl=0x%08x\n",
+                        g_present_no, n_at, g_cur_rt, pt, nv, g_cur_decl);
+                for (int r6 = 0; r6 < 4; r6++)
+                    fprintf(stderr, "  [scnlogat]   M[%d] = %9.4f %9.4f %9.4f %9.4f\n", r6,
+                            (double)scnM[4*r6], (double)scnM[4*r6+1],
+                            (double)scnM[4*r6+2], (double)scnM[4*r6+3]);
+                for (uint32_t i7 = 0; i7 < nv && i7 < 2u; i7++){
+                    float p7[3], c7[4] = { 0,0,0,1 }, o7[4];
+                    scn_decode(g_mem + vp + i7*stride, p_off, p_type, p7);
+                    c7[0] = p7[0]; c7[1] = p7[1]; c7[2] = p7[2];
+                    scn_xform(scnM, c7, o7);
+                    fprintf(stderr, "  [scnlogat]   v%u obj=(%.4g %.4g %.4g) clip=(%.4f %.4f %.4f %.4f)\n",
+                            i7, (double)p7[0], (double)p7[1], (double)p7[2],
+                            (double)o7[0], (double)o7[1], (double)o7[2], (double)o7[3]);
+                }
+                fflush(stderr);
+            }
+        }
     }
     if (scn && scn_log()){
         static uint32_t shown[SCN_MAXDECL]; static int nsh = 0;
         static int nsl = 0;
-        if (nsl < 70){ nsl++;
-            fprintf(stderr, "  [scene] draw#%d rt=%u pt=%u nv=%u tidy: zwrite=%u zfunc=%u zmask=%u"
-                            " blend=%u cw=0x%x atest=%u tex=%u\n",
-                    nsl, g_cur_rt, pt, nv, g_rs[14], g_rs[23], g_rs[7], g_rs[27], g_rs[168],
-                    g_rs[15], g_cur_tex); }
+        if (nsl < 200){ nsl++;
+            fprintf(stderr, "  [scene] draw#%d rt=%u pt=%u nv=%u decl=0x%08x tidy: zwrite=%u zfunc=%u zmask=%u"
+                            " blend=%u cull=%u cw=0x%x atest=%u tex=%u\n",
+                    nsl, g_cur_rt, pt, nv, g_cur_decl, g_rs[14], g_rs[23], g_rs[7], g_rs[27],
+                    g_rs[22], g_rs[168], g_rs[15], g_cur_tex); }
         int f = 0; for (int q = 0; q < nsh; q++) if (shown[q] == g_cur_decl) f = 1;
         if (!f && nsh < SCN_MAXDECL){
             shown[nsh++] = g_cur_decl;
@@ -3634,6 +6105,15 @@ static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
       { const char *gb = ENVC("GUESTBT"); static int gbn = 0;
         if (gb && *gb && envlist_has(gb, (long)g_present_no) && gbn < 6){
             guest_bt_draw(g_cur_rt ? 'T' : 'B', ++gbn); } }
+      /* card t_3d412960: cadeia validada (ver dbt_draw) */
+      { const char *db = ENVC("DBT"); static int dbn = 0;
+        if (db && *db && envlist_has(db, (long)g_present_no)){
+            const char *ns = getenv("DBT_N");
+            long nmax = (ns && *ns) ? atol(ns) : 3, ws = 0;
+            const char *ss = getenv("DBT_STRIDE");
+            if (ss && *ss) ws = atol(ss);
+            if (dbn < (int)nmax && (!ws || ws == (long)stride))
+                dbt_draw(g_cur_rt ? 'T' : 'B', ++dbn); } }
       /* card t_905fd3d8: the FIRST draw of a DRAWLOG frame also prints the
        * declaration as the guest wrote it and whether each element maps to a
        * shader input.  nel==0 is the difference between "the shader runs" and
@@ -3715,9 +6195,25 @@ static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
      * when the vertices are outside the clip volume, so the draws that really
      * do arrive in clip space (`VSShape`, the glyph strips) are untouched.
      * GLUIORTHO=0 disables it, GLUIORTHO=2 forces it, GLUIUNIT=<n> changes the
-     * grid (the geometry says 16). */
+     * grid (the geometry says 16).
+     *
+     * card t_848200e0: the grid mapping is only correct for a 2D declaration.
+     * The gate below used to be the coordinate MAGNITUDE alone, which cannot
+     * tell a Flash shape from world geometry: at present 401 (the scoreboard
+     * screen) it took the 3D background mesh -- POSITION FLOAT3 + NORMAL, plus a
+     * second stream carrying TEXCOORD1, world range x -780..774 y -960..795 --
+     * and squashed it into a 45x45 px blob at ndc x -1.07..-0.92.  decl_is3d()
+     * now decides by what the declaration SAYS the data is, and the magnitude
+     * test stays only as the "definitely not clip space" half of the condition. */
     int uiunit = 0;
-    if (!(prog && nel)){
+    /* t_958b2604: NOT for the composite.  Its vertices are already CLIP SPACE
+     * -- measured: (-1 1) (3 1) (-1 -3), the canonical full-screen triangle --
+     * but |x|=3 trips the mm > 1.5 "this must be the 1/16 px Flash grid"
+     * heuristic below, which then maps them through 2/20480 into
+     * x=(-1.0001..-0.9997) y=(0.9998..1.0005): a 0.5 px triangle in the top
+     * left corner that covers NOTHING, which is why the composite ran with
+     * rt27 bound and the back buffer stayed byte-identical. */
+    if (!(prog && nel) && !comp){
         static int uio = -1;
         if (uio < 0) uio = ENVC("GLUIORTHO") ? atoi(ENVC("GLUIORTHO")) : 1;
         if (uio){
@@ -3729,7 +6225,7 @@ static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
                 if (fabsf(X) > mm) mm = fabsf(X);
                 if (fabsf(Y) > mm) mm = fabsf(Y);
             }
-            if (uio == 2 || mm > 1.5f){
+            if (uio == 2 || (mm > 1.5f && !decl_is3d(g_cur_decl))){
                 static int un = -1;
                 if (un < 0) un = ENVC("GLUIUNIT") ? atoi(ENVC("GLUIUNIT")) : 16;
                 uiunit = un > 0 ? un : 16;
@@ -3769,6 +6265,9 @@ static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
             }
         }
     }
+
+    anat_dump(pt, nv, vp, stride, p_off, p_type, c_off, c_type, t_off, t_type,
+              nel, prog, scn, comp, uiunit);
 
     for (uint32_t i = 0; i < nv; i++){
         uint32_t o = vp + i*stride;
@@ -3847,18 +6346,127 @@ static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
             }
             if (scn){
                 float wp[3], c4[4], o4[4];
-                scn_decode(g_mem + o, p_off, p_type, wp);
+                if (g_posv_n == (int)nv && nv <= 4096u){
+                    wp[0] = g_posv[i*3u+0u]; wp[1] = g_posv[i*3u+1u]; wp[2] = g_posv[i*3u+2u];
+                } else {
+                    scn_decode(g_mem + o, p_off, p_type, wp);
+                    /* card t_7aeefe83: local chunk -> world (CHUNKOFF) */
+                    if (g_chunk_ox != 0.f || g_chunk_oz != 0.f){
+                        wp[0] += g_chunk_ox; wp[2] += g_chunk_oz;
+                    }
+                }
                 c4[0] = wp[0]; c4[1] = wp[1]; c4[2] = wp[2]; c4[3] = 1.f;
                 scn_xform(scnM, c4, o4);
-                out->x = o4[0]; out->y = o4[1]; out->z = o4[2]; out->w = o4[3];
+                out->x = o4[0]; out->y = o4[1];
+                /* card t_017c1fc6: real per-vertex depth.  The scn camera is an
+                 * ortho D3D projection with w=1, so o4[2] is the D3D depth in
+                 * [0,1]; GL wants NDC z = 2*depth-1 for the same value in the
+                 * depth buffer.  Without SCNDEPTH the constant -1 (= depth 0,
+                 * nearest) stays, which paints the pass in submission order.
+                 * card t_749cec8e: with the perspective camera o4[3] is the view
+                 * depth (w), so the same conversion is z = 2*z_d3d - w. */
+                if (g_scn_pdraw){
+                    /* The sky goes to the FAR plane on purpose.  Its perspective
+                     * depth and the terrain's ortho depth are two different
+                     * scales; comparing them would cut arbitrary holes in the
+                     * terrain.  Far = "behind everything", which is what a sky
+                     * is, and it is the only thing that keeps the terrain
+                     * intact while the sky fills the bands the ortho fit could
+                     * never reach.  Vertices behind the eye (w <= 0) are clipped
+                     * by the rasteriser; give them z = 0 so nothing is inverted. */
+                    out->z = (o4[3] > 0.f) ? o4[3] : 0.f;
+                } else if (g_scn_zdepth){
+                    /* card t_e04b4821: MEDIDO — dn = 2*z_clip - w ESCALA COM w
+                     * (para o ceu, w ~ 2000 -> dn ~ 2000).  O clamp antigo
+                     * (`if (dn > 1) dn = 1`) comparava o z de CLIP com 1, entao
+                     * TODO vertice com w > 1 saia com z_ndc = 1/w ~ 0, ou seja
+                     * colado no plano NEAR: o passe pintava em ORDEM DE
+                     * SUBMISSAO e o backdrop (desenhado depois do terreno)
+                     * cobria o mapa.  Medido no E5: rt27 = 94,4 % de ceu, o mapa
+                     * do rt26 (10,4 % de ink, 533 cores) nao aparece no frame.
+                     * O correto e' clampar o NDC (dn/w) e devolver z = ndc*w,
+                     * que preserva a divisao perspectiva de x/y (w nao muda). */
+                    float wz = o4[3];
+                    float dn = (wz != 0.f) ? (2.f * o4[2] - wz) / wz : -1.f;
+                    if (!(dn >= -1.f)) dn = -1.f;
+                    if (dn > 1.f) dn = 1.f;
+                    out->z = dn * wz;
+                } else {
+                    out->z = -1.f;
+                }
+                out->w = o4[3];
+                /* z = -1 (NDC) = depth 0 = the nearest possible value, on
+                 * purpose.  The metal layer shares ONE depth renderbuffer
+                 * across every offscreen target and only clears it when the
+                 * guest asks; rt26's own clear is colour-only (flags=0x1) and
+                 * everything this pass draws is inert, so the depth buffer
+                 * arrives holding 0.0 and D3D's LESSEQUAL rejected every
+                 * fragment even with a complete FBO and correct clip
+                 * coordinates (measured: draw into rt26 with 4095 verts, NDC
+                 * box [-0.33..0.33]x[-0.50..0.22] and not one pixel written).
+                 * Depth 0 is <= any value.  All scene vertices share it, so the
+                 * pass paints in submission order. */
                 {   /* depth shading stands in for the material of this pass:
-                     * nothing is submitted for it (SetTexture froze at 360) */
-                    float zc = o4[2];
+                     * nothing is submitted for it (SetTexture froze at 360).
+                     * t_958b2604: the colour MUST go through `col[]`, not
+                     * straight into `out`: the shared tail of this else-branch
+                     * does `out->r = col[0] ...` unconditionally, and the world
+                     * declaration carries no COLOUR element, so writing only
+                     * out->* left col[] = (0,0,0,0) and the tail overwrote the
+                     * shading with black.  Measured with GLMINI=1 in the live
+                     * rt26 pass: the draw DID rasterise (393 px covered on a
+                     * magenta clear) but every fragment was (0,0,0,0) -- black
+                     * on a black clear, i.e. invisible to colour statistics. */
+                    float zc = (o4[3] != 0.f) ? (o4[2] / o4[3]) : 0.f;
                     if (zc < 0.f) zc = 0.f;
                     if (zc > 1.f) zc = 1.f;
-                    float sh = 1.20f - 0.85f * zc;
-                    out->r = sh * 0.82f; out->g = sh * 0.86f; out->b = sh * 0.95f;
-                    out->a = 1.f; }
+                    if (camshade_on() && g_cam_any && o4[3] > 0.f){
+                        /* card t_ae21cbf7: elevation ramp + a light from the
+                         * upper left, attenuated by the real view depth */
+                        float rgb[3];
+                        /* card t_e04b4821: a rampa usa a altura do NIVEL (a
+                         * uniao das declaracoes SEM a declaracao de fundo) e
+                         * nao o bbox acumulado de tudo.  Medido no E3: com o
+                         * ceu (raio ~900) dentro da faixa, o mapa inteiro
+                         * (0..217) caia em ~12% da rampa e o quadro saia um
+                         * degrade liso (4355 cores, nenhuma encosta legivel);
+                         * o nivel e' (0 0 0)..(512 217 512) no [scnlvl]. */
+                        const float *rmn = g_scn_lok ? g_scn_lmn : g_cam_mn;
+                        const float *rmx = g_scn_lok ? g_scn_lmx : g_cam_mx;
+                        camshade_rgb(wp[2], rmn[2], rmx[2], rgb);
+                        float l = 0.92f - 0.35f * zc;
+                        /* CAMSHADE=2: the stream's own packed NORMAL (the
+                         * declaration's element at offset 20, D3DCOLOR), which
+                         * carries 56 distinct values on the level's VBO, lit by
+                         * a fixed sun.  CAMNOFF overrides the offset. */
+                        static int shm = -2, noff = -1;
+                        if (shm == -2){
+                            const char *e8 = ENVC("CAMSHADE");
+                            shm = (e8 && *e8) ? atoi(e8) : 1;
+                            const char *e9 = ENVC("CAMNOFF");
+                            noff = (e9 && *e9) ? atoi(e9) : 20;
+                        }
+                        if (shm >= 2 && stride >= (unsigned)noff + 4u && mem_is_committed(o + (unsigned)noff + 3u)){
+                            uint32_t nw = MR32(o + (unsigned)noff);
+                            float nx = (float)((nw >> 16) & 255u) / 255.f * 2.f - 1.f;
+                            float ny = (float)((nw >>  8) & 255u) / 255.f * 2.f - 1.f;
+                            float nz = (float)( nw        & 255u) / 255.f * 2.f - 1.f;
+                            float nl = sqrtf(nx*nx + ny*ny + nz*nz);
+                            if (nl > 1e-4f){ nx /= nl; ny /= nl; nz /= nl; }
+                            const float lx = 0.408f, ly = 0.816f, lz = 0.408f;  /* sun above/left */
+                            float d = nx*lx + ny*ly + nz*lz;
+                            if (d < 0.f) d = -d;
+                            l = 0.35f + 0.85f * d;
+                            l *= (0.98f - 0.22f * zc);
+                            if (l > 1.45f) l = 1.45f;
+                        }
+                        out->r = rgb[0] * l; out->g = rgb[1] * l; out->b = rgb[2] * l;
+                    } else {
+                        float sh = 1.20f - 0.85f * zc;
+                        out->r = sh * 0.82f; out->g = sh * 0.86f; out->b = sh * 0.95f;
+                    }
+                    out->a = 1.f;
+                    col[0] = out->r; col[1] = out->g; col[2] = out->b; col[3] = 1.f; }
                 out->r1 = 0.f; out->g1 = 0.f; out->b1 = 0.f; out->a1 = 1.f;
                 for (int ts = 0; ts < 4; ts++){
                     out->t[ts][0] = uv[0]; out->t[ts][1] = uv[1];
@@ -3902,6 +6510,12 @@ static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
                     if (ud < 0) ud = ENVC("GLUIDIFFUSE") ? atoi(ENVC("GLUIDIFFUSE")) : 1;
                     if (ud){ col[0] = col[1] = col[2] = col[3] = 1.f; g_ui_white++; }
                 }
+            } else if (compfit){
+                /* card t_2bdeff39: blit quad in raw (non-clip) units -> its own
+                 * bbox onto the screen, so the sampler sees the whole target */
+                out->x = pos[0] * cf_sx + cf_ox;
+                out->y = pos[1] * cf_sy + cf_oy;
+                out->z = 0.f; out->w = 1.f;
             } else {
                 out->x=pos[0]; out->y=pos[1]; out->z=pos[2];
                 out->w=(p_type==3)?pos[3]:1.f;
@@ -3914,6 +6528,31 @@ static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
             }
         }
     }
+    /* card t_2bdeff39: measured, not guessed -- see the two probes above */
+    tridbg_draw(pt, nv, tv, g_cur_rt, stride, vp, scn);
+    /* card t_e04b4821: area NDC que este draw de cena cobre no target atual.
+     * E' o criterio MEDIDO (nao o tipo de decl, nao a ordem) para o composite
+     * decidir qual target tem o nivel: no present 840 o rt26 cobre ~2.0 de
+     * NDC com o mapa e o rt27 leva 0.08 de sliver + 4.0 de backdrop. */
+    if (scn && !comp && g_cur_rt){
+        float x0=1e30f, x1=-1e30f, y0=1e30f, y1=-1e30f; int np = 0;
+        for (uint32_t i = 0; i < nv; i++){
+            float wz = tv[i].w;
+            if (!(wz > 0.f)) continue;
+            float nx = tv[i].x / wz, ny = tv[i].y / wz;
+            if (!(nx > -1e30f && nx < 1e30f && ny > -1e30f && ny < 1e30f)) continue;
+            if (nx < x0) x0 = nx; if (nx > x1) x1 = nx;
+            if (ny < y0) y0 = ny; if (ny > y1) y1 = ny;
+            np++;
+        }
+        if (np){
+            float ax = x1 - x0, ay = y1 - y0;
+            if (ax < 0.f) ax = -ax; if (ay < 0.f) ay = -ay;
+            if (ax > 3.f) ax = 3.f; if (ay > 3.f) ay = 3.f;
+            scn_ink_note(g_cur_rt, ax * ay);
+        }
+    }
+    blitdbg_draw(pt, nv, tv, g_cur_rt, stride, vp, scn, comp, uiunit, prog, nel, g_cur_tex);
     if (prog && nel){
         g_vs_draws++;
         g_cz_sh++;
@@ -4011,10 +6650,203 @@ static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
                         g_vsk.f[q][0],g_vsk.f[q][1],g_vsk.f[q][2],g_vsk.f[q][3]);
         }
     }
+    if (comp){   /* t_958b2604: the composite fired but painted nothing; name its
+                  * source space and the clip box it actually submits */
+        static int cd = -1;
+        if (cd < 0) cd = ENVC("COMPDBG") ? 1 : 0;
+        if (cd){ static int ncd = 0;
+            if (ncd < 12 || (g_present_no >= 390u && g_present_no <= 402u)){ ncd++;
+                fprintf(stderr, "  [comp] present=%u idx=%llu nv=%u pt=%u stride=%u tex=%u"
+                                " p_off=%d p_type=%d t_off=%d t_type=%d depth=0x%x blend=0x%x\n",
+                        g_present_no, (unsigned long long)g_cz_draw, nv, pt, stride, g_cur_tex, p_off, p_type,
+                        t_off, t_type, g_rs[14] | (g_rs[23] << 2), g_rs[27]);
+                for (uint32_t k = 0; k < nv && k < 4u; k++){
+                    uint32_t o9 = vp + k*stride;
+                    fprintf(stderr, "  [comp]   raw v%u:", k);
+                    for (unsigned w9 = 0; w9 < (unsigned)stride/4u && w9 < 6u; w9++)
+                        if (mem_is_committed(o9 + 4u*w9 + 3))
+                            fprintf(stderr, " %08x(%.6g)", MR32(o9 + 4u*w9), (double)MRF32(o9 + 4u*w9));
+                    fprintf(stderr, "\n");
+                }
+                for (uint32_t k = 0; k < nv && k < 4u; k++)
+                    fprintf(stderr, "  [comp]   v%u clip=(%.4f %.4f %.4f %.4f)"
+                                    " rgba=(%.3f %.3f %.3f %.3f) uv=(%.4f %.4f)\n",
+                            k, (double)tv[k].x, (double)tv[k].y, (double)tv[k].z,
+                            (double)tv[k].w, (double)tv[k].r, (double)tv[k].g,
+                            (double)tv[k].b, (double)tv[k].a,
+                            (double)tv[k].t[0][0], (double)tv[k].t[0][1]); } } }
+    if (scnoff){ g_cur_tex = tex_saved; return 1; }
     if (lines) draw_lines(tv, nv, pt);
+    else if (comp){ void metal_draw_tv_blit(const TVert*, unsigned, unsigned, unsigned);
+                    metal_draw_tv_blit(tv, nv, pt, g_cur_tex);
+                    /* does the blit actually land in the back buffer? read it
+                     * back right here, at these presents only (costly) */
+                    if (COMPDBG_ON() && g_present_no >= 390u && g_present_no <= 402u){
+                        void metal_fbo_stats(const char *);
+                        char tg[48]; snprintf(tg, sizeof tg, "AFTERBLIT@%u", g_present_no);
+                        metal_fbo_stats(tg);
+                    } }
     else metal_draw_tv(tv, nv, pt, g_cur_tex);
     if (comp) g_cur_tex = tex_saved;         /* the bind was for this draw only */
     return 1;
+}
+
+/* ---- card t_7aeefe83: per-draw geometry identity (DIPBB=<presents>) ----------
+ * The "32 draws of the level have the SAME local bbox 0..128" measurement came
+ * from [scnbb], whose bbox is the ACCUMULATED union of the present (n is only a
+ * "has data" flag), so it cannot tell "chunks piled at the origin" from "chunks
+ * of one mesh".  This probe answers it on the draw itself: which VB, which IB,
+ * which index range, which vertex range, and the bbox of ONLY the vertices the
+ * index range references. */
+static void dipbb_pos(uint32_t decl, int *p_off, int *p_type){
+    *p_off = 0; *p_type = 2;
+    if (!decl || !mem_is_committed(decl + 8u)) return;
+    uint32_t ep = MR32(decl + 4);
+    if (!ep) return;
+    for (int k = 0; k < 32; k++){
+        uint32_t e = ep + 8u*k;
+        if (!mem_is_committed(e + 7u)) break;
+        unsigned st = MR16(e), of = MR16(e+2), ty = MR8(e+4), us = MR8(e+6), ui = MR8(e+7);
+        if (st == 0xFFu && ty == 17u) break;
+        if (st == 0 && us == 0 && ui == 0){ *p_off = (int)of; *p_type = (int)ty; }
+    }
+}
+static void dipbb_probe(uint32_t pt, uint32_t basev, uint32_t minidx, uint32_t numv,
+                        uint32_t starti, uint32_t nprim){
+    uint32_t vba = g_ss_vb ? MR32(g_ss_vb + 8) : 0, vsz = g_ss_vb ? MR32(g_ss_vb + 4) : 0;
+    uint32_t iba = g_ib_obj ? MR32(g_ib_obj + 8) : 0;
+    uint32_t ifmt = g_ib_obj ? MR32(g_ib_obj + 12) : 0;
+    uint32_t isz = (ifmt == 102u) ? 4u : 2u, stride = g_ss_stride, so = g_ss_off;
+    int p_off, p_type;
+    dipbb_pos(g_cur_decl, &p_off, &p_type);
+    uint32_t ni = nprim * 3u;
+    uint32_t imn = 0xFFFFFFFFu, imx = 0;
+    float mn[3] = {1e30f,1e30f,1e30f}, mx[3] = {-1e30f,-1e30f,-1e30f};
+    uint64_t hsum = 1469598103934665603ull, hn = 0;
+    int ok = 1;
+    if (!vba || !iba || !stride || stride > 256u || !mem_is_committed(iba + isz - 1u)) ok = 0;
+    if (ok){
+        for (uint32_t k = 0; k < ni; k++){
+            uint32_t ia = iba + (starti + k) * isz;
+            if (!mem_is_committed(ia + isz - 1u)){ ok = 0; break; }
+            uint32_t vi = (isz == 2u) ? MR16(ia) : MR32(ia);
+            if (vi < imn) imn = vi;
+            if (vi > imx) imx = vi;
+            uint32_t src = vba + (basev + vi) * stride;
+            if (!mem_is_committed(src + stride - 1u)){ ok = 0; break; }
+            float p[3];
+            scn_decode(g_mem + src, p_off, p_type, p);
+            for (int a = 0; a < 3; a++){
+                if (p[a] < mn[a]) mn[a] = p[a];
+                if (p[a] > mx[a]) mx[a] = p[a];
+            }
+            for (uint32_t w = 0; w < stride; w += 4u){
+                hsum ^= MR32(src + w); hsum *= 1099511628211ull; hn++;
+            }
+        }
+    }
+    fprintf(stderr, "  [dipbb] present=%u draw#%ld decl=0x%08x pt=%u basev=%u starti=%u"
+                    " nprim=%u ni=%u minidx=%u numv=%u\n",
+            g_present_no, (long)g_cz_draw, g_cur_decl, pt, basev, starti, nprim, ni,
+            minidx, numv);
+    /* DIPVBFILE=<dir>: dump the VB, the index slice and the first 16 index values
+     * so the layout can be decided offline (contiguous chunk vs scattered phase
+     * vs local-vs-absolute coordinates) instead of argued from a bbox. */
+    { static const char *vbd = NULL; static int vbi = -1;
+      if (vbi < 0){ vbd = ENVC("DIPVBFILE"); vbi = (vbd && *vbd) ? 0 : 1; }
+      if (!vbi && ok && g_cz_draw < 64 && g_ss_stride){
+          char path[512]; FILE *fp;
+          snprintf(path, sizeof path, "%s/vb_%u_%ld.bin", vbd, g_present_no, (long)g_cz_draw);
+          if ((fp = fopen(path, "wb"))){
+              if (mem_is_committed(vba) && mem_is_committed(vba + (vsz ? vsz : 1u) - 1u))
+                  fwrite(g_mem + vba, 1, vsz, fp);
+              fclose(fp); }
+          snprintf(path, sizeof path, "%s/ib_%u_%ld.bin", vbd, g_present_no, (long)g_cz_draw);
+          if ((fp = fopen(path, "wb"))){
+              size_t nb = (size_t)ni * isz, off2 = (size_t)(starti * isz);
+              if (mem_is_committed(iba + off2) && mem_is_committed(iba + off2 + nb - 1u))
+                  fwrite(g_mem + iba + off2, 1, nb, fp);
+              fclose(fp); }
+          fprintf(stderr, "  [dipvb] present=%u draw#%ld vb=%s ib=%s idx[0..15]:", g_present_no,
+                  (long)g_cz_draw, "ok", "ok");
+          for (uint32_t k = 0; k < 16 && k < ni; k++){
+              uint32_t ia = iba + (starti + k) * isz;
+              uint32_t vi = (isz == 2u) ? MR16(ia) : MR32(ia);
+              fprintf(stderr, " %u", vi);
+          }
+          fprintf(stderr, "\n");
+      } }
+    fprintf(stderr, "  [dipbb]   vb=0x%08x vsz=%u off=%u stride=%u ib=0x%08x fmt=%u"
+                    " isz=%u p_off=%d p_type=%d ok=%d\n",
+            vba, vsz, so, stride, iba, ifmt, isz, p_off, p_type, ok);
+    if (ok)
+        fprintf(stderr, "  [dipbb]   idx=%u..%u vtx=%u..%u bb mn=(%.4g %.4g %.4g)"
+                        " mx=(%.4g %.4g %.4g) h=%016llx hw=%llu\n",
+                imn, imx, basev + imn, basev + imx,
+                (double)mn[0], (double)mn[1], (double)mn[2],
+                (double)mx[0], (double)mx[1], (double)mx[2],
+                (unsigned long long)hsum, (unsigned long long)hn);
+}
+
+/* ---- card t_7aeefe83: per-chunk offset of the terrain (CHUNKOFF=1) ---------
+ * Measured (DIPBB + DIPVBFILE, present 1400): the level's 32 scene draws are 16
+ * vertex buffers x 2 passes.  Each VB is a COMPLETE 129x129 heightfield
+ * (16641 verts, 24 B stride) in LOCAL coordinates 0..128, and all of them are
+ * drawn with the SAME index slice of ONE shared index buffer (starti=122880,
+ * 2048 tris = the 33x33 sub-grid of every 4th vertex).  The 16 VBs are the 16
+ * chunks of one 512x512 map: sibling borders agree EXACTLY (RMS 0.00 m) --
+ * chunk i's x=128 column equals chunk j's x=0 column, and i's z=128 row equals
+ * j's z=0 row -- which fixes every chunk's world offset at (128*cx, 128*cz).
+ * The guest never sends that offset through any channel we can see (3 matrices
+ * + 4 vectors + 3 floats per FRAME, per draw only SetTexture+CommitChanges,
+ * SetValue/SetVertexShaderConstantF/SetTransform = 0), so the runtime restores
+ * it from the chunk's identity: the sum of the heights of the vertices the
+ * shared index slice references, a 32-bit signature that is distinct for the
+ * 16 chunks of this map. */
+static const struct { uint32_t sig; short ox, oz; } g_chunk_tab[16] = {
+    { 0xf9e856deu,   0,   0 }, { 0xc9a2a4c9u,   0, 128 },
+    { 0x812e10f0u, 128,   0 }, { 0x17944ea2u, 128, 128 },
+    { 0x893be03au,   0, 256 }, { 0x3a92333eu,   0, 384 },
+    { 0x7f9e2360u, 128, 256 }, { 0x0997a884u, 128, 384 },
+    { 0x455aa7bau, 256,   0 }, { 0xf3966b8fu, 256, 128 },
+    { 0xafb2bf26u, 384,   0 }, { 0xd35d1d51u, 384, 128 },
+    { 0x69e1c9cbu, 256, 256 }, { 0x9c222a66u, 256, 384 },
+    { 0x10b98245u, 384, 256 }, { 0xa2494a30u, 384, 384 },
+};
+static int chunkoff_on(void){
+    static int v = -1;
+    if (v < 0){ const char *e = ENVC("CHUNKOFF"); v = (e && *e && *e != '0') ? 1 : 0; }
+    return v;
+}
+/* signature of the VB as the draw uses it: sum of the height dwords of the
+ * vertices referenced by the shared index slice (0 when it cannot be read) */
+static uint32_t chunkoff_sig(uint32_t vba, uint32_t iba, uint32_t isz,
+                             uint32_t starti, uint32_t ni){
+    if (!vba || !iba || !g_ss_stride || g_ss_stride < 8u) return 0u;
+    if (!mem_is_committed(vba) || !mem_is_committed(iba)) return 0u;
+    uint32_t s = 0u;
+    for (uint32_t k = 0; k < ni; k++){
+        uint32_t ia = iba + (starti + k) * isz;
+        if (!mem_is_committed(ia + isz - 1u)) return 0u;
+        uint32_t vi = (isz == 2u) ? MR16(ia) : MR32(ia);
+        uint32_t o = vba + vi * g_ss_stride + 4u;
+        if (!mem_is_committed(o + 3u)) return 0u;
+        s += MR32(o);
+    }
+    return s;
+}
+static void chunkoff_pick(uint32_t vba, uint32_t iba, uint32_t isz,
+                          uint32_t starti, uint32_t ni){
+    g_chunk_ox = g_chunk_oz = 0.f;
+    if (!chunkoff_on()) return;
+    uint32_t s = chunkoff_sig(vba, iba, isz, starti, ni);
+    if (!s) return;
+    for (int i = 0; i < 16; i++)
+        if (g_chunk_tab[i].sig == s){
+            g_chunk_ox = (float)g_chunk_tab[i].ox;
+            g_chunk_oz = (float)g_chunk_tab[i].oz;
+            return;
+        }
 }
 
 /* DrawIndexedPrimitive fast path: a static VB/IB is mirrored into the pool and
@@ -4065,6 +6897,7 @@ static int dip_indexed(uint32_t pt, uint32_t basev, uint32_t starti, uint32_t nt
     for (int q = 0; q < 9; q++){ gh = (gh ^ kv[q]) * 1099511628211ull; gh ^= gh >> 29; }
     g_ix.n = ni; g_ix.vbo = voff + so; g_ix.ibo = ioff + starti * isz - sh; g_ix.isz = isz;
     g_ix.base = (int32_t)basev; g_ix.gh = gh | 1ull;
+    g_draw_path = "dip_indexed";
     int ok = draw_up(4u, ni, 0u, stride);
     g_ix.n = 0;
     if (ok) g_dip_ix++;
@@ -4796,7 +7629,32 @@ int com_call(CPU *c, uint32_t magic){
     if (!g_com_trace && ENVC("COMTRACE")) g_com_trace = 1;   /* COMTRACE=1: method trace */
     if (!g_sb_replay) POP32(c->eip);
     if (iface==0 || iface>=NEL(g_if) || m>=g_if[iface].n){
-        fprintf(stderr,"  [COM] invalid interface/method %u:%u\n", iface, m);
+        /* card t_81e9b6ed: um slot de vtable com valor LIXO chega aqui como
+         * addr>=0xE0000000 (dispatch.c:507) e o iface/m cai fora da tabela.  O
+         * log antigo so' dizia "interface:metodo"; aqui a PRIMEIRA ocorrencia
+         * imprime quem chamou (eip), o objeto (ecx) e a pilha do guest, para
+         * nomear o objeto corrompido em vez de adivinhar. */
+        { static int shown = 0;
+          if (shown < 5){
+              extern void guest_backtrace(CPU*, int);
+              shown++;
+              fprintf(stderr, "[COMBAD] #%d magic=0x%08x iface=%u m=%u eip=0x%08x esp=0x%08x "
+                              "ecx=0x%08x eax=0x%08x ebx=0x%08x esi=0x%08x edi=0x%08x presents=%lu\n",
+                      shown, magic, iface, m, c->eip, c->esp, c->ecx, c->eax, c->ebx,
+                      c->esi, c->edi, com_present_total());
+              if (c->ecx >= 0x1000u && c->ecx < 0xE0000000u && mem_is_committed(c->ecx)){
+                  uint32_t vt = MR32(c->ecx);
+                  fprintf(stderr, "[COMBAD]   this=%08x vt=%08x slots: %08x %08x %08x %08x\n",
+                          c->ecx, vt,
+                          (vt && mem_is_committed(vt)) ? MR32(vt) : 0u,
+                          (vt && mem_is_committed(vt+4u)) ? MR32(vt+4u) : 0u,
+                          (vt && mem_is_committed(vt+8u)) ? MR32(vt+8u) : 0u,
+                          (vt && mem_is_committed(vt+0xcu)) ? MR32(vt+0xcu) : 0u); }
+              guest_backtrace(c, 12);
+              fflush(stderr); } }
+        { static unsigned long nb = 0;
+          if (nb++ < 40)
+              fprintf(stderr,"  [COM] invalid interface/method %u:%u\n", iface, m); }
         c->eax=0x80004001u; return 1;
     }
     if (iface < MSTAT_IF && m < MSTAT_M) g_mstat[iface][m]++;
@@ -5157,6 +8015,20 @@ int com_call(CPU *c, uint32_t magic){
                  *  StartIndex, PrimitiveCount) */
                 uint32_t pt=A(c,1), basev=A(c,2), starti=A(c,5), nprim=A(c,6);
                 r=0;
+                { static int db = -2;
+                  if (db == -2){ const char *e = ENVC("DIPBB"); db = (e && *e) ? 1 : 0; }
+                  if (db > 0 && envlist_has(ENVC("DIPBB"), (long)g_present_no))
+                      dipbb_probe(pt, basev, A(c,3), A(c,4), starti, nprim);
+                }
+                /* card t_7aeefe83: the chunk's world offset, keyed on the VB the
+                 * draw references (see chunkoff_pick).  Off by default. */
+                if (chunkoff_on()){
+                    uint32_t ifmt2 = g_ib_obj ? MR32(g_ib_obj + 12) : 0;
+                    chunkoff_pick(g_ss_vb ? MR32(g_ss_vb + 8) : 0,
+                                  g_ib_obj ? MR32(g_ib_obj + 8) : 0,
+                                  (ifmt2 == 102u) ? 4u : 2u,
+                                  starti, nprim * 3u);
+                }
                 if (metal_available() && g_ss_vb && g_ib_obj && g_ss_stride &&
                     nprim && nprim < 200000u){
                     uint32_t vbase = MR32(g_ss_vb+8) + g_ss_off;
@@ -5171,10 +8043,19 @@ int com_call(CPU *c, uint32_t magic){
                         if (!g_idx_scratch) g_idx_scratch = gbuf_alloc(4096u*64u);
                         uint32_t maxv = 4095u / 3u * 3u;       /* draw_up limit */
                         uint32_t done = 0;
+                        /* card t_6044a132: posicao espalhada por 4 streams.  Se a
+                         * declaracao declara POSITION em stream != 0, cada vertice
+                         * espalhado tambem recolhe a posicao COMPLETA dos streams
+                         * (x,z do s0, y do s1) para draw_up usar no lugar do
+                         * decode do stream 0 sozinho. */
+                        PosEl mpe[4]; int mnpe = 0;
+                        int multi = decl_pos_multistream(g_cur_decl, mpe, &mnpe);
                         while (done < ntri && g_ss_stride <= 64u){
                             uint32_t chunk = ntri - done;
                             if (chunk*3u > maxv) chunk = maxv/3u;
                             uint32_t nv = chunk*3u, ok = 1;
+                            int posv_ok = multi && nv <= 4096u;   /* chunk-local: g_posv e' do chunk */
+                            if (posv_ok) g_posv_n = 0;
                             for (uint32_t t=0; t<chunk && ok; t++){
                                 uint32_t g = done + t, i0,i1,i2;
                                 if (pt==4u){ i0=g*3u; i1=g*3u+1u; i2=g*3u+2u; }
@@ -5190,10 +8071,32 @@ int com_call(CPU *c, uint32_t magic){
                                     uint32_t dst = g_idx_scratch + (t*3u+(uint32_t)k)*g_ss_stride;
                                     if (!mem_is_committed(src + g_ss_stride - 1u)){ ok=0; break; }
                                     memcpy(g_mem+dst, g_mem+src, g_ss_stride);
+                                    if (posv_ok){
+                                        float pv[3];
+                                        if (posv_fill(vi, basev, mpe, mnpe, pv)){
+                                            pv[0] += g_chunk_ox; pv[2] += g_chunk_oz;
+                                            g_posv[(t*3u+(uint32_t)k)*3u + 0u] = pv[0];
+                                            g_posv[(t*3u+(uint32_t)k)*3u + 1u] = pv[1];
+                                            g_posv[(t*3u+(uint32_t)k)*3u + 2u] = pv[2];
+                                        } else posv_ok = 0;
+                                        mpos_note(mpe, mnpe, vi, basev);
+                                    }
                                 }
                             }
                             if (!ok){ g_dip_skip++; break; }
+                            if (posv_ok) g_posv_n = (int)nv;
+                            g_draw_path = "dip_scatter";
+                            { static int sc = -1; static uint32_t sseen[8]; static int ssn = 0;
+                              if (sc < 0) sc = ENVC("PDRAW") ? 1 : 0;
+                              int snew = 1;
+                              for (int q = 0; q < ssn; q++) if (sseen[q] == g_cur_decl) snew = 0;
+                              if (sc && snew && ssn < 8){ sseen[ssn++] = g_cur_decl;
+                                  fprintf(stderr, "  [scat] decl=0x%08x ntri=%u nv=%u multi=%d npe=%d"
+                                                  " posv_ok=%d s0vb=0x%08x s1vb=0x%08x s1st=%u s1off=%u\n",
+                                          g_cur_decl, ntri, nv, multi, mnpe, posv_ok,
+                                          g_ss_n_vb[0], g_ss_n_vb[1], g_ss_n_stride[1], g_ss_n_off[1]); } }
                             draw_up(4u, nv, g_idx_scratch, g_ss_stride);
+                            g_posv_n = 0;
                             g_dip_draws++; g_dip_tris += chunk;
                             done += chunk;
                         }
@@ -5211,6 +8114,8 @@ int com_call(CPU *c, uint32_t magic){
                 uint32_t pt=A(c,1), sv=A(c,2), nprim=A(c,3);
                 uint32_t vbdata = g_ss_vb ? MR32(g_ss_vb + 8) : 0;
                 uint32_t nv = prim_verts(pt, nprim);
+                /* card t_7aeefe83: a non-indexed draw is not a terrain chunk */
+                if (chunkoff_on()) g_chunk_ox = g_chunk_oz = 0.f;
                 uint32_t vp = vbdata + g_ss_off + sv * g_ss_stride;
                 { static int vbd = -1, vbn = 0;
                   if (vbd < 0) vbd = ENVC("VBDUMP") ? 1 : 0;
@@ -5244,7 +8149,26 @@ int com_call(CPU *c, uint32_t magic){
                     if (nv > 4090u){ g_dip_skip++; }
                     else if (mem_is_committed(vp) &&
                              mem_is_committed(vp + nv*g_ss_stride - 1u)){
+                        /* card t_6044a132: declaracao multi-stream tambem no
+                         * caminho nao indexado */
+                        PosEl dpe[4]; int dnpe = 0;
+                        int dmulti = decl_pos_multistream(g_cur_decl, dpe, &dnpe);
+                        g_posv_n = 0;
+                        if (dmulti && nv <= 4096u){
+                            int okp = 1;
+                            for (uint32_t v = 0; v < nv && okp; v++){
+                                float pv[3];
+                                if (!posv_fill(sv + v, 0u, dpe, dnpe, pv)){ okp = 0; break; }
+                                pv[0] += g_chunk_ox; pv[2] += g_chunk_oz;
+                                g_posv[v*3u+0u] = pv[0]; g_posv[v*3u+1u] = pv[1];
+                                g_posv[v*3u+2u] = pv[2];
+                                mpos_note(dpe, dnpe, sv + v, 0u);
+                            }
+                            if (okp) g_posv_n = (int)nv;
+                        }
+                        g_draw_path = "dp";
                         draw_up(pt, nv, vp, g_ss_stride);
+                        g_posv_n = 0;
                         g_dip_draws++;
                         g_dip_tris += (pt == 4u) ? nprim : (pt >= 5u ? nprim : 0u);
                     } else g_dip_skip++;
@@ -5263,8 +8187,9 @@ int com_call(CPU *c, uint32_t magic){
                     uint32_t nv = prim_verts(pt, nprim);
                     /* points: never drawn by the game */
                     if (vp && stride && pt >= 2u && pt <= 6u && nv >= 2u && nv < 4096u &&
-                        mem_is_committed(vp) && mem_is_committed(vp + nv*stride - 1))
-                        draw_up(pt, nv, vp, stride);
+                        mem_is_committed(vp) && mem_is_committed(vp + nv*stride - 1)){
+                        g_draw_path = "up";
+                        draw_up(pt, nv, vp, stride); }
                 }
                 if (dd_on()){
                     static uint32_t last_decl = 0xFFFFFFFFu; static int nd = 0;
@@ -5640,6 +8565,8 @@ int com_call(CPU *c, uint32_t magic){
         else if (MID(SetStreamSource)){
             /* (this, StreamNumber, pStreamData, OffsetInBytes, Stride) */
             if (A(c,1)==0u){ g_ss_vb=A(c,2); g_ss_off=A(c,3); g_ss_stride=A(c,4); }
+            if (A(c,1) < 4u){ g_ss_n_vb[A(c,1)]=A(c,2); g_ss_n_off[A(c,1)]=A(c,3);
+                              g_ss_n_stride[A(c,1)]=A(c,4); }
             if (A(c,1) < 4u) bind_set(&g_bind_vb[A(c,1)], A(c,2));
             r=0; }
         else if (MID(SetIndices)){ g_ib_obj=A(c,1); bind_set(&g_bind_ib, A(c,1)); r=0; }
@@ -5694,6 +8621,19 @@ int com_call(CPU *c, uint32_t magic){
                 fprintf(stderr, "  [drawlog] EndScene rt=%u eip=0x%08x\n", g_cur_rt, c->eip);
             r=0; }
         else if (MID(Present)){ g_present_no++;
+            /* card t_e45b2718: quem chama Present na janela do join (351..405)?
+             * O frame do front end (sub_00406eca) esta' parado (frames=349), e
+             * mesmo assim presents 352..401 acontecem: nomear o chamador. */
+            { const char *jw = ENVC("PRESENTWHO");
+              if (jw && *jw && g_present_no >= 351u && g_present_no <= 405u){
+                  fprintf(stderr, "[preswho] #%u eip=0x%08x esp=0x%08x", g_present_no,
+                          c->eip, c->esp);
+                  for (int i = 1; i <= 6; i++){
+                      uint32_t a = c->esp + 4u*(uint32_t)i;
+                      if (!mem_is_committed(a)) break;
+                      fprintf(stderr, " r%d=0x%08x", i, MR32(a));
+                  }
+                  fprintf(stderr, "\n"); fflush(stderr); } }
             com_pp_note(1);   /* card t_f0fe5666: device Present, per thread */
             /* F2 evidence: the gate is "the renderer calls Present".  COMTRACE
              * skips Present on purpose (the NFSU2 build calls it 60x/s), so log
@@ -7298,6 +10238,18 @@ int com_call(CPU *c, uint32_t magic){
             if (sf) com_addref(sf);
             if(pp) MR32(pp)=sf; r=0; }
         else if (MID(Present)){ g_present++;
+            /* card t_49b00e8a: quem chama o Present do SWAP CHAIN na janela do
+             * join?  (O do device nunca e' usado por este jogo.) */
+            { const char *jw = ENVC("PRESENTWHO");
+              if (jw && *jw && g_present_no >= 340u && g_present_no <= 410u){
+                  fprintf(stderr, "[preswho] sc #%u eip=0x%08x esp=0x%08x", g_present_no,
+                          c->eip, c->esp);
+                  for (int i = 0; i <= 7; i++){
+                      uint32_t a = c->esp + 4u*(uint32_t)i;
+                      if (!mem_is_committed(a)) break;
+                      fprintf(stderr, " r%d=0x%08x", i, MR32(a));
+                  }
+                  fprintf(stderr, "\n"); fflush(stderr); } }
             /* A frame presented through a swap chain is a frame: it was
              * counted but never logged, so a swap-chain presenter read as
              * "Present 0" in every gate log.  Same evidence as the device's. */
@@ -7336,6 +10288,31 @@ int com_call(CPU *c, uint32_t magic){
              * existia no Present do DEVICE, que o BFH nunca chama: base=0,
              * real_base=0 e o guest via 50 ms + 1 us por leitura de QPC. */
             { void vclock_tick(void); vclock_tick(); }
+            /* card t_ea9737f1: quem ticka a LOGICA DE TELA depois da transicao?
+             * O Present do swap chain e' a fronteira real do frame desta build
+             * (o do device nunca e' chamado), entao e' aqui que se le, por frame,
+             * o ponteiro global da logica ativa (0x115cdc8) que 0x406eef e
+             * 0x419781 desreferenciam com `call *0x28(vt)`.
+             *   LOGICGL=<n>          ledger do global a cada n presents
+             *   INGBT=<p[,p2,...]>   pilha guest + global nos presents dados
+             * (so' imprime quando as variaveis existem; custo zero fora disso) */
+            { static long lg_step = -2;
+              if (lg_step == -2){ const char *e = ENVC("LOGICGL"); lg_step = (e && *e) ? atol(e) : 0; }
+              if (lg_step > 0 && (g_present_no % (uint32_t)lg_step) == 0u){
+                  uint32_t L = mem_is_committed(0x115cdc8u) ? MR32(0x115cdc8u) : 0xFFFFFFFFu;
+                  fprintf(stderr, "  [lg] present=%u logic=0x%08x", g_present_no, L);
+                  if (L > 0x1000u && L != 0xFFFFFFFFu && mem_is_committed(L + 0x88u))
+                      fprintf(stderr, " vt=0x%08x s4=0x%08x flag84=%u",
+                              MR32(L), MR32(L + 4u), MR8(L + 0x84u));
+                  fprintf(stderr, "\n"); fflush(stderr); }
+              { static int ib_n = -1, ib_i = 0; static uint32_t ib_at[8];
+                if (ib_n == -1){ ib_n = 0; const char *e = ENVC("INGBT");
+                    while (e && *e && ib_n < 8){ ib_at[ib_n++] = (uint32_t)strtoul(e, 0, 0);
+                        e = strchr(e, ','); if (e) e++; } }
+                if (ib_i < ib_n && g_present_no >= ib_at[ib_i]){ ib_i++;
+                    uint32_t L = mem_is_committed(0x115cdc8u) ? MR32(0x115cdc8u) : 0xFFFFFFFFu;
+                    fprintf(stderr, "  [ingbt] Present #%u: logic=0x%08x\n", g_present_no, L);
+                    guest_backtrace(c, 30); fflush(stderr); } } }
             { void watchdog_on_present(void); watchdog_on_present(); }
             texrep_frame();
             { extern void guest_cpu_mark(void); guest_cpu_mark(); }
@@ -7346,6 +10323,9 @@ int com_call(CPU *c, uint32_t magic){
             { void com_census_frame(unsigned);
               if (g_present_no <= 3 || (g_present_no % 20u) == 0u || 1)
                   com_census_frame(g_present_no); }
+            /* card t_d5f6a3d7 — timeline da lista de draw entries do viewport
+             * (VPL=1): n/first/last/cap quando mudam, 1x por Present. */
+            { void vpl_present_probe(unsigned); vpl_present_probe(g_present_no); }
             if (metal_available()) metal_present();
             r=0; }
         else if (!strncmp(nm,"Get",3) && nargs>=2){ uint32_t p=A(c,nargs-1);

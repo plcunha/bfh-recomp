@@ -90,19 +90,93 @@ static void t9_chk(const char *who, CPU *c){
 static t9_fn o_9cd, o_945;
 static long n_9cd, n_945;
 
+/* (card t_ce534133) SPINBT: quando o CPU principal repete o MESMO eip com o esp
+ * andando, despeja a pilha uma vez.  Foi assim que o ciclo de recursao que
+ * congela o cliente no present 401 foi nomeado: o ultimo hook (0x9cd7a7) nunca
+ * retorna e o esp desce.  OFF por default. */
+static int t9_spin_on(void){ static int v = -1;
+    if (v < 0){ const char *e = getenv("SPINBT"); v = (e && *e && *e != '0'); } return v; }
+static void t9_spin_dump(CPU *c){
+    uint32_t e = c->esp, b = c->ebp;
+    /* NAO varrer esp..ebp: com a pilha ja' colapsada a faixa e' imensa e cada
+     * dword nao mapeado dispara o handler de fault (medido: 25k linhas).  Varre
+     * so' a janela logo ABAIXO do ebp, que e' onde estao os quadros mais
+     * recentes (as repeticoes do ciclo aparecem nela). */
+    uint32_t start = (b > 0x40000u) ? b - 0x40000u : b;
+    if (e > start) start = e;
+    struct { uint32_t a; unsigned n; } top[32];
+    int nt = 0, shown = 0;
+    fprintf(stderr, "\n[ter9] SPIN eip=0x%08x esp=0x%08x ebp=0x%08x janela=0x%x..0x%x\n",
+            c->eip, e, b, start, b);
+    for (uint32_t a = start; a < b; a += 4u){
+        if (!mem_is_committed(a)) continue;
+        uint32_t v = MR32(a);
+        if (!((v >= 0x401000u && v < 0xd1f000u) || (v >= 0x70000000u && v < 0x71000000u))) continue;
+        if (shown < 120){ fprintf(stderr, "[ter9] SPIN +0x%06x %08x\n", a - e, v); shown++; }
+        int f = 0;
+        for (int i = 0; i < nt; i++) if (top[i].a == v){ top[i].n++; f = 1; break; }
+        if (!f && nt < 32){ top[nt].a = v; top[nt].n = 1; nt++; }
+    }
+    for (int i = 0; i < nt; i++)
+        fprintf(stderr, "[ter9] SPIN top %08x x%u\n", top[i].a, top[i].n);
+    fflush(stderr);
+}
+
+/* ---- DTORV: conta/entra no alvo virtual [[0x116e390]]->vt+0xa4, a chamada que
+ * o destrutor 0x6d5eb4 faz ANTES de limpar o vetor +0x60.  Se a recursao passa
+ * por ela, o contador dispara enquanto o esp desce; se nao, o ciclo e' outro.
+ * Knob DTORV=1 (default OFF). */
+static uint32_t t9_vt_tgt; static t9_fn t9_v_orig; static long t9_v_n; static int t9_v_inst, t9_v_show;
+static int t9_dtorv_on(void){ static int v = -1;
+    if (v < 0){ const char *e = getenv("DTORV"); v = (e && *e && *e != '0'); } return v; }
+static void t9_vw(CPU *c){
+    t9_v_n++;
+    if (t9_v_show < 24){ t9_v_show++;
+        fprintf(stderr, "[ter9] DTORV #%ld this(ecx)=%08x arg1=%08x esp=%08x ebp=%08x\n",
+                t9_v_n, c->ecx,
+                (c->esp && mem_is_committed(c->esp + 4u)) ? MR32(c->esp + 4u) : 0u,
+                c->esp, c->ebp); fflush(stderr); }
+    t9_v_orig(c);
+}
+static void t9_dtorv_arm(CPU *c){
+    extern void *module_fn_at(uint32_t);
+    if (t9_v_inst || !t9_dtorv_on()) return;
+    t9_v_inst = 1;
+    uint32_t obj = mem_is_committed(0x116e390u) ? MR32(0x116e390u) : 0u;
+    uint32_t vt  = (obj && mem_is_committed(obj)) ? MR32(obj) : 0u;
+    t9_vt_tgt = (vt && mem_is_committed(vt + 0xa4u)) ? MR32(vt + 0xa4u) : 0u;
+    t9_v_orig = t9_vt_tgt ? guest_fn_at_addr(t9_vt_tgt) : 0;
+    if (!t9_v_orig && t9_vt_tgt) t9_v_orig = (t9_fn)module_fn_at(t9_vt_tgt);
+    fprintf(stderr, "[ter9] DTORV arm: [0x116e390]=%08x vt=%08x vt+0xa4=%08x orig=%s\n",
+            obj, vt, t9_vt_tgt, t9_v_orig ? "ok" : "AUSENTE");
+    if (t9_v_orig) dispatch_patch(t9_vt_tgt, t9_vw);
+    fflush(stderr);
+}
+
 /* Watchdog de 1 s: registra o ultimo hook visto e o esp/ebp do CPU principal. */
 static void *t9_hb(void *p){
     CPU *(*fp)(void) = (CPU *(*)(void))p;
     struct timespec nx;
-    for (;;){
+    uint32_t last_eip = 0, last_esp = 0;
+    int streak = 0, dumped = 0;
+    for (;;) {
         clock_gettime(CLOCK_MONOTONIC, &nx); nx.tv_sec += 1;
         while (clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &nx, 0) != 0) { }
         if (n_9cd == 0) continue;
         { CPU *c = fp(); unsigned long k = (t9_rn ? (t9_rn - 1) % T9_RING : 0);
           fprintf(stderr, "[ter9] hb n9cd=%ld ultimo={fn=0x%08x esp=0x%08x ebp=0x%08x this=0x%08x}"
-                          " agora esp=0x%08x ebp=0x%08x eip=0x%08x\n",
+                          " agora esp=0x%08x ebp=0x%08x eip=0x%08x v_a4=%ld\n",
                   n_9cd, t9_ring[k].fn, t9_ring[k].esp, t9_ring[k].ebp, t9_ring[k].ths,
-                  c ? c->esp : 0u, c ? c->ebp : 0u, c ? c->eip : 0u);
+                  c ? c->esp : 0u, c ? c->ebp : 0u, c ? c->eip : 0u, t9_v_n);
+          if (c && t9_dtorv_on()) t9_dtorv_arm(c);
+          if (c && t9_spin_on()){
+              if (c->eip == last_eip && c->esp != last_esp) streak++; else streak = 0;
+              /* Dumpa na PRIMEIRA repeticao enquanto a pilha ainda esta' na janela
+               * legitima: depois que o esp desce para fora dela (0x0xxxxxxx ou
+               * 0xe0xxxxxx) a janela ja' e' o colapso e nao nomeia o ciclo. */
+              if (streak >= 1 && !dumped && c->esp >= 0x05000000u && c->esp < 0x06000000u){
+                  dumped = 1; t9_spin_dump(c); }
+              last_eip = c->eip; last_esp = c->esp; }
           fflush(stderr); }
     }
     return 0;

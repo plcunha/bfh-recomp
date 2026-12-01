@@ -1914,6 +1914,53 @@ static void lp_eb_s2(CPU *c) {
     fflush(stderr);
 }
 
+/* card t_63791db4 -- BUSQ: quem recebe os eventos (tipo,id) do barramento.
+ * 0x86875c = EventRouter::dispatch(event): [event+8]=canal, [event+0x28]=id,
+ * [event+0x2c]=arg.  Percorre a lista [bus+0x20+canal*4] e chama listener->vt[0]
+ * (o Module 0x10043b94 expoe 0x4195e0 no slot 18).  O hook roda ANTES do corpo
+ * e imprime, para cada par distinto, os vtables dos assinantes; o nome de cada
+ * vtable sai de tools/vtclass.py fora da rodada. */
+static void (*orig_busq)(CPU*) = 0;
+static void lp_busq(CPU *c) {
+    /* 0x4195e0 = Module@hfe@dice vt[18] (onMessage).  E' chamado pelo
+     * EventRouter 0x86875c via listener->vt[0] => dispatch_patch funciona.
+     * Args na pilha: [esp]=ret, [esp+4]=canal, [esp+8]=id, [esp+0xc]=arg. */
+    static int armed = 0; static long n = 0, nd = 0;
+    static struct { uint32_t t, i, arg; long n; } seen[24]; static int ns = 0;
+    uint32_t t = 0, i = 0, arg = 0;
+    if (!armed) { const char *e = getenv("BUSQ"); armed = (e && *e && *e != '0') ? 1 : 2; }
+    if (armed == 1 && c->esp && mem_is_committed(c->esp + 0xcu)) {
+        int k, slot = -1;
+        t = MR32(c->esp + 4u); i = MR32(c->esp + 8u); arg = MR32(c->esp + 0xcu);
+        n++;
+        for (k = 0; k < ns; k++) if (seen[k].t == t && seen[k].i == i) { slot = k; break; }
+        if (slot < 0 && ns < 24) { slot = ns++; seen[slot].t = t; seen[slot].i = i;
+                                   seen[slot].arg = arg; seen[slot].n = 0;
+            fprintf(stderr, "[busq] PRIMEIRO tipo=%u id=%u arg=0x%08x (ret=0x%08x)\n",
+                    t, i, arg, MR32(c->esp)); }
+        if (slot >= 0) seen[slot].n++;
+        /* a lista de assinantes do canal t vive em [bus + 0x20 + t*4] */
+        if (nd < 8 && t < 16u) {
+            uint32_t bus = mem_is_committed(0x11df164u) ? MR32(0x11df164u) : 0u;
+            if (bus && mem_is_committed(bus + 0x20u + t * 4u)) {
+                uint32_t head = MR32(bus + 0x20u + t * 4u); int guard = 0;
+                fprintf(stderr, "[busq] CANAL %u id=%u bus=0x%08x assinantes:", t, i, bus);
+                while (head && guard < 16 && mem_is_committed(head)) {
+                    uint32_t obj = MR32(head);
+                    uint32_t vt = (obj && mem_is_committed(obj)) ? MR32(obj) : 0u;
+                    fprintf(stderr, " 0x%08x(vt=0x%08x)", obj, vt);
+                    head = mem_is_committed(head + 4u) ? MR32(head + 4u) : 0u; guard++;
+                }
+                fprintf(stderr, " fim=0x%08x\n", head); nd++; fflush(stderr);
+            }
+        }
+        if ((n % 500) == 0) { fprintf(stderr, "[busq] #%ld:", n);
+            for (k = 0; k < ns; k++) fprintf(stderr, " (%u,%u)x%ld", seen[k].t, seen[k].i, seen[k].n);
+            fprintf(stderr, "\n"); fflush(stderr); }
+    }
+    if (orig_busq) orig_busq(c);
+}
+
 void pool_local_probe_init(void) {
     static int done = 0;
     if (done) return;
@@ -2012,6 +2059,14 @@ void pool_local_probe_init(void) {
         fprintf(stderr, "[lp] setLocalPlayer(0x4f5290) NOT in fntab\n");
     }
 
+    { const char *v = getenv("BUSQ");
+      if (v && *v && *v != '0') {
+          orig_busq = (void (*)(CPU*))guest_fn_at_addr(0x004195e0u);
+          if (orig_busq) { dispatch_patch(0x004195e0u, lp_busq);
+              fprintf(stderr, "[busq] armed: 0x4195e0 (Module@hfe vt[18] onMessage) patched\n"); }
+          else fprintf(stderr, "[busq] 0x4195e0 NOT in fntab\n");
+          fflush(stderr);
+      } }
     fprintf(stderr, "[lp] pool_local_probe_init CONCLUIDO\n");
 
     /* FPGAME (card t_82f704b9): patch dos pontos do caminho de criacao do Game */
@@ -3761,4 +3816,89 @@ void sub_00401041(CPU *c) {
         { fprintf(stderr, "[login] GAMESTARTUP-> eax=0x%08x (%d)%s\n", c->eax, (int32_t)c->eax,
                   (int32_t)c->eax == 0x29a ? "  <== DIALOGO \"not started properly\" (sem +sessionId)" : "");
           fflush(stderr); }
+}
+
+/* ============================================================================
+ * card t_771745e0 -- HUDCNT: conta execucoes de um endereco SEM GTRACE.
+ *
+ * Por que: GTRACE travava 0x94cdfb e 0x50fdd4 (o corpo existe em sub_missing.c,
+ * mas o log de entrada/saida com 45.057 chamadas/rodada congela o laco).
+ * Este wrapper NAO loga por chamada: pega o ponteiro efetivo (fntab do lift ou
+ * o patch de missing_install) e instala um contador que chama o original com a
+ * mesma pilha/ecx -- nenhuma convencao thiscall e' reinterpretada aqui.
+ *
+ *   HUDCNT=0x94cdfb,0x50fdd4     ate' 8 enderecos
+ *   HUDCNT_EVERY=N               heartbeat a cada N chamadas (default 2000)
+ *   HUDCNT_ARGS=<hex>            this/args das 20 primeiras chamadas do endereco
+ *   HUDCNT_FROM=<hex>            so' conta quando o retorno na pilha == FROM
+ * ========================================================================= */
+#define HC_MAX 8
+static uint32_t hc_addr[HC_MAX];
+static void (*hc_orig[HC_MAX])(CPU*);
+static long hc_n[HC_MAX];
+static int hc_cnt;
+static long hc_every = 2000;
+static uint32_t hc_args_addr;
+static long hc_args_max = 20, hc_args_done;
+static uint32_t hc_from;
+extern unsigned long com_present_total(void);   /* com.c: g_present_no */
+
+static void hc_report(const char *tag)
+{
+    for (int i = 0; i < hc_cnt; i++)
+        fprintf(stderr, "[hudcnt] %s %08x n=%ld present=%lu\n",
+                tag, hc_addr[i], hc_n[i], com_present_total());
+    fflush(stderr);
+}
+static void hc_call(CPU *c, int k)
+{
+    uint32_t ret = (c->esp >= 0x04000000u && c->esp < 0x07000000u) ? MR32(c->esp) : 0;
+    if (hc_from && ret != hc_from) { hc_orig[k](c); return; }
+    long n = ++hc_n[k];
+    if (hc_addr[k] == hc_args_addr && hc_args_done < hc_args_max) {
+        hc_args_done++;
+        fprintf(stderr, "[hudcnt] ENTER %08x #%ld ret=%08x ecx=0x%08x a0=%08x a1=%08x\n",
+                hc_addr[k], n, ret, c->ecx, MR32(c->esp + 4u), MR32(c->esp + 8u));
+        fflush(stderr);
+    }
+    if (n == 1 || (hc_every > 0 && (n % hc_every) == 0)) {
+        fprintf(stderr, "[hudcnt] %08x n=%ld present=%lu\n", hc_addr[k], n, com_present_total());
+        fflush(stderr);
+    }
+    hc_orig[k](c);
+}
+static void hc0(CPU *c){ hc_call(c, 0); }
+static void hc1(CPU *c){ hc_call(c, 1); }
+static void hc2(CPU *c){ hc_call(c, 2); }
+static void hc3(CPU *c){ hc_call(c, 3); }
+static void hc4(CPU *c){ hc_call(c, 4); }
+static void hc5(CPU *c){ hc_call(c, 5); }
+static void hc6(CPU *c){ hc_call(c, 6); }
+static void hc7(CPU *c){ hc_call(c, 7); }
+static void hc_atexit(void){ if (hc_cnt) hc_report("FIM"); }
+
+/* Chamado de main.c DEPOIS de missing_install(): dispatch_patch aplica em
+ * ordem e o ultimo vence, entao o contador fica por cima do corpo de missing. */
+void pool_hudcnt_init(void)
+{
+    const char *e = getenv("HUDCNT");
+    if (!e || !*e) return;
+    while (*e && hc_cnt < HC_MAX) {
+        uint32_t a = (uint32_t)strtoul(e, 0, 16);
+        void (*f)(CPU*) = (void (*)(CPU*))guest_fn_at_addr(a);
+        if (!a || !f)
+            fprintf(stderr, "[hudcnt] %08x SEM CORPO no fntab nem nos patches\n", a);
+        else {
+            hc_addr[hc_cnt] = a; hc_orig[hc_cnt] = f; hc_cnt++;
+            fprintf(stderr, "[hudcnt] armado %08x -> corpo %p\n", a, (void *)f);
+        }
+        e = strchr(e, ','); if (!e) break; e++;
+    }
+    { const char *v = getenv("HUDCNT_EVERY");  if (v && *v) hc_every = atol(v); }
+    { const char *v = getenv("HUDCNT_ARGS");   if (v && *v) hc_args_addr = (uint32_t)strtoul(v, 0, 16); }
+    { const char *v = getenv("HUDCNT_FROM");   if (v && *v) hc_from = (uint32_t)strtoul(v, 0, 16); }
+    static void (*wraps[HC_MAX])(CPU*) = { hc0, hc1, hc2, hc3, hc4, hc5, hc6, hc7 };
+    for (int i = 0; i < hc_cnt; i++) dispatch_patch(hc_addr[i], wraps[i]);
+    atexit(hc_atexit);
+    fflush(stderr);
 }

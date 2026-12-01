@@ -52,6 +52,148 @@ static float f32at(uint32_t a){
     uint32_t u = MR32(a); float f; memcpy(&f, &u, 4); return f;
 }
 
+/* ===== card t_504589ee: a VIEW do mundo pos-join ==========================
+ * O mundo (hfe::geom::Terrain) le a view/projecao de um hfe::dx9rend::RenderView
+ * (vt 0x1035c304) via vt+0x6c / vt+0x68; os getters recebem this = o RenderView.
+ * Depois do join os draws do frame caem de 66 para 16 — este hook mede (RVLOG) e
+ * A/B (CAMSTEAL) a hipotese "a pose da RenderView muda no join".
+ *   RVLOG=<f[,g,...]>  em cada present listado, despeja os campos da RenderView
+ *   CAMSTEAL=1         na entrada do getter da view, com present >= CAMAPPLY
+ *                      (default 401), reescreve os campos 0x18..0x78 com a foto
+ *                      tirada em present <= CAMSRC (default 399) e marca as duas
+ *                      matrizes como sujas (+0x420=3, +0x424=0xf, +0x428/9=1).
+ * ========================================================================== */
+extern unsigned long com_present_total(void);
+static void rp_dump_this(uint32_t t);
+/* ===== card t_69ad9b7b: quem CALCULA a matriz que chega em +0x3c =========
+ * O setter vt+0x60 (0x100c1406) copia 12 bytes de `a1` para this+0x3c.  Com
+ * CPBT=1 despejamos o argumento (o mesmo buffer que o chamador montou), o
+ * `ret` (call site) e a cadeia de EBP -- que nomeia QUEM calculou.  Sem CPBT
+ * nada muda (so' a contagem, que ja' existia).
+ *   CPBT=1        liga
+ *   CPBTN=<n>     quantas chamadas despejar (default 6)
+ *   CPBTEVERY=<n> depois disso, 1 a cada n (default 500)
+ *   CPBTTHIS=<hex> so' despeja quando this == <hex> (0 = todas)
+ */
+typedef struct { uint32_t self; long n; uint32_t last_ret, last_src[3]; } cp_set_cnt;
+static cp_set_cnt g_cps[12]; static int g_cpsn;
+static int cpbt_on(void){ static int v = -1; if (v < 0) v = (getenv("CPBT") && *getenv("CPBT") && *getenv("CPBT") != '0'); return v; }
+static void cpbt_bt(CPU *c, uint32_t ra0){
+    uint32_t bp = c->ebp, sp = c->esp;
+    fprintf(stderr, "    [cpbt] cadeia EBP ebp=0x%08x esp=0x%08x:\n", bp, sp);
+    { const char *mn = 0; uint32_t mf = module_nearest_fn(ra0, &mn);
+      fprintf(stderr, "    [cpbt]  [ 0] ret 0x%08x%s%s sub_%08x +0x%x\n", ra0,
+              mn ? " (" : "", mn ? mn : "", mn ? mf : 0u, mn ? ra0 - mf : 0u); }
+    for (int i = 1; i <= 10; i++){
+        if (bp <= sp || bp > sp + 0x40000u || (bp & 3u)) break;
+        if (!mem_is_committed(bp) || !mem_is_committed(bp + 4u)) break;
+        uint32_t nb = MR32(bp), ra = MR32(bp + 4u);
+        if (!ra || (ra & 3u)) break;
+        { const char *mn = 0; uint32_t mf = module_nearest_fn(ra, &mn);
+          if (mn) fprintf(stderr, "    [cpbt]  [%2d] ret 0x%08x   (%s sub_%08x +0x%x)\n", i, ra, mn, mf, ra - mf);
+          else    fprintf(stderr, "    [cpbt]  [%2d] ret 0x%08x   (exe/fora de modulo)\n", i, ra); }
+        if (nb <= bp) break; bp = nb;
+    }
+    fflush(stderr);
+}
+static void cpbt_hit(CPU *c, uint32_t this_, uint32_t ret, uint32_t a1){
+    long cap = 6, every = 500; uint32_t only = 0;
+    { const char *e = getenv("CPBTN"); if (e && *e) cap = atol(e); }
+    { const char *e = getenv("CPBTEVERY"); if (e && *e) every = atol(e); if (every < 1) every = 500; }
+    { const char *e = getenv("CPBTTHIS"); if (e && *e) only = (uint32_t)strtoul(e, 0, 0); }
+    if (only && this_ != only) return;
+    int k = -1;
+    for (int i = 0; i < g_cpsn; i++) if (g_cps[i].self == this_) { k = i; break; }
+    if (k < 0 && g_cpsn < 12){ k = g_cpsn++; g_cps[k].self = this_; g_cps[k].n = 0; }
+    if (k < 0) return;
+    g_cps[k].n++; g_cps[k].last_ret = ret;
+    if (mem_is_committed(a1 + 8u)){
+        g_cps[k].last_src[0] = MR32(a1); g_cps[k].last_src[1] = MR32(a1 + 4u); g_cps[k].last_src[2] = MR32(a1 + 8u);
+    }
+    if (g_cps[k].n <= cap || (g_cps[k].n % every) == 0){
+        fprintf(stderr, "    [cpbt] set +0x3c #%ld this=0x%08x ret=0x%08x src=0x%08x"
+                        " present=%lu\n", g_cps[k].n, this_, ret, a1,
+                (unsigned long)com_present_total());
+        if (mem_is_committed(a1 + 12u)){
+            fprintf(stderr, "    [cpbt]   arg[0..2] = (%+.6f %+.6f %+.6f)\n",
+                    (double)f32at(a1), (double)f32at(a1 + 4u), (double)f32at(a1 + 8u));
+        }
+        if (mem_is_committed(a1 + 60u)){
+            for (int r9 = 0; r9 < 4; r9++)
+                fprintf(stderr, "    [cpbt]   arg[%d] = %+10.6f %+10.6f %+10.6f %+10.6f\n", r9,
+                        (double)f32at(a1 + 16u*(uint32_t)r9), (double)f32at(a1 + 16u*(uint32_t)r9 + 4u),
+                        (double)f32at(a1 + 16u*(uint32_t)r9 + 8u), (double)f32at(a1 + 16u*(uint32_t)r9 + 12u));
+        }
+        cpbt_bt(c, ret);
+    }
+}
+static void cpbt_report(void){
+    for (int i = 0; i < g_cpsn; i++)
+        fprintf(stderr, "[cpbt] this=0x%08x setBasis=%ld last_ret=0x%08x last=(%+.5f %+.5f %+.5f)\n",
+                g_cps[i].self, g_cps[i].n, g_cps[i].last_ret,
+                (double)*(float *)&g_cps[i].last_src[0], (double)*(float *)&g_cps[i].last_src[1],
+                (double)*(float *)&g_cps[i].last_src[2]);
+}
+static int envlist_has_p(const char *v, long f){
+    if (!v || !*v) return 0;
+    while (*v){
+        char *end = 0; long x = strtol(v, &end, 10);
+        if (end == v) break;
+        if (x == f) return 1;
+        v = end;
+        while (*v == ' ' || *v == ',') v++;
+    }
+    return 0;
+}
+#define RVF_OFF 0x18u
+#define RVF_LEN 0x60u
+static uint8_t g_rv_snap[RVF_LEN];
+static uint32_t g_rv_src;
+static int g_rv_have;
+static unsigned long g_rv_apply_n;
+
+static void rp_rv_hook(rp_watch *w, CPU *c){
+    static int on = -1, steal = -1, srcp = -1, appp = -1;
+    uint32_t rv = c->ecx, pres;
+    if (on < 0){
+        const char *v = getenv("RVLOG");
+        on = (v && *v) ? 1 : 0;
+        { const char *s = getenv("CAMSTEAL"); steal = (s && *s && *s != '0'); }
+        { const char *s = getenv("CAMSRC"); srcp = s ? atoi(s) : 399; }
+        { const char *s = getenv("CAMAPPLY"); appp = s ? atoi(s) : 401; }
+        if (steal) fprintf(stderr, "[rv] CAMSTEAL=1 src<=%d apply>=%d off=0x%x len=0x%x\n",
+                           srcp, appp, RVF_OFF, RVF_LEN);
+    }
+    if (!on && !steal) return;
+    if (w->va != RDX + 0x100c1431u) return;         /* so' o getter da VIEW */
+    if (!rv || !mem_is_committed(rv + RVF_OFF + RVF_LEN + 0x400u)) return;
+    pres = (uint32_t)com_present_total();
+
+    if (on && envlist_has_p(getenv("RVLOG"), (long)pres)){
+        fprintf(stderr, "[rv] present=%u GETTER view this=0x%08x\n", pres, rv);
+        rp_dump_this(rv);
+    }
+    if (steal && !g_rv_have && pres <= (uint32_t)srcp){
+        for (uint32_t i = 0; i < RVF_LEN; i++)
+            g_rv_snap[i] = mem_is_committed(rv + RVF_OFF + i) ? MR8(rv + RVF_OFF + i) : 0u;
+        g_rv_src = rv; g_rv_have = 1;
+        fprintf(stderr, "[rv] SNAP source present=%u rv=0x%08x\n", pres, rv);
+        rp_dump_this(rv);
+        fflush(stderr);
+    } else if (steal && pres >= (uint32_t)appp){
+        for (uint32_t i = 0; i < RVF_LEN; i++)
+            if (mem_is_committed(rv + RVF_OFF + i)) MR8(rv + RVF_OFF + i) = g_rv_snap[i];
+        if (mem_is_committed(rv + 0x428u)){ MR8(rv + 0x428u) = 1; MR8(rv + 0x429u) = 1; }
+        MR32(rv + 0x420u) = 3u; MR32(rv + 0x424u) = 0xfu;
+        if (g_rv_apply_n < 12 || (g_rv_apply_n % 500) == 0){
+            fprintf(stderr, "[rv] STEAL #%lu present=%u rv=0x%08x (src=0x%08x) aplicado:\n",
+                    g_rv_apply_n, pres, rv, g_rv_src);
+            rp_dump_this(rv); fflush(stderr);
+        }
+        g_rv_apply_n++;
+    }
+}
+
 static void rp_dump_this(uint32_t t){
     if (!t || !mem_is_committed(t + 0x74u)) return;
     fprintf(stderr, "[rp]   this=0x%08x vt=0x%08x mode[+18]=%08x fov[+24]=%.3f zn[+28]=%.3f zf[+2c]=%.3f"
@@ -84,6 +226,9 @@ static void rp_hit(rp_watch *w, CPU *c){
         fprintf(stderr, "[rp] %-24s #%ld ret=0x%08x this=0x%08x a1=0x%08x\n",
                 w->name, w->n, ret, c->ecx, a1);
     if (talk && w->dump == 1 && w->dumps < 3){ rp_dump_this(c->ecx); w->dumps++; }
+    /* card t_69ad9b7b: o SETTER da basis (+0x3c) com o argumento e a cadeia */
+    if (w->va == RDX + 0x100c1406u && cpbt_on()) cpbt_hit(c, c->ecx, ret, a1);
+    rp_rv_hook(w, c);          /* card t_504589ee: RVLOG + CAMSTEAL */
 }
 
 #define RP_WRAP(idx) \
@@ -124,7 +269,7 @@ void pool_render_probe_report(void){
 void pool_render_probe_init(void){
     if (g_rp_on < 0) rp_cfg();
     if (!g_rp_on){ fprintf(stderr, "[rp] RPROBE off\n"); return; }
-    atexit(pool_render_probe_report);
+    atexit(pool_render_probe_report); atexit(cpbt_report);
     fprintf(stderr, "[rp] RPROBE on: RenderView setters/getters (card t_4f2e7683)\n");
     /* --- o par que o Terrain usa (e o produto das duas) --- */
     rp_add("RV vt+0x68 proj",      RDX + 0x100c11dfu, 2);

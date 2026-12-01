@@ -715,6 +715,168 @@ static void cs_owned(pthread_mutex_t *m, uint32_t tid, int d){
     g_cs[i].depth += d;
     g_cs[i].owner = g_cs[i].depth > 0 ? (tid ? tid : g_cs[i].owner) : 0u;
 }
+
+/* ============================================================================
+ * card t_8c35fc50 -- a carga do nivel pos-join nao devolve: quem come o frame?
+ *
+ * Medido no card anterior (t_283f7bbd): Game::loadLevel(0x4e8f5f) pos-join
+ * entra, LevelManager::startLevel devolve al=1, a carga roda object .con por
+ * object .con ... e o laco de frame PARA (presents 643/703/1022) sem crash.  A
+ * hipotese do card e' que a carga segura o GIL do guest e a tela de loading do
+ * SwiffPlayer (que precisa do laco) nunca recebe o frame.
+ *
+ * O que este instrumento mede, sem supor:
+ *   LOADCTL=<every>:<us>:<dump_ms>   (default 256:400:1500; LOADCTL=1 usa isso)
+ *     - ENTER/EXIT em volta do corpo liftado de Game::loadLevel (wrapper em
+ *       bfh_easyweb.c) com tid, eip, presents e o tempo total;
+ *     - a cada <every> chamadas INDIRETAS feitas de dentro da carga (hook em
+ *       dispatch_indirect), o GIL e' DEVOLVIDO por <us> microssegundos -- o
+ *       mesmo padrao do AUTOHOST=2/3 (guest_unlock + nanosleep + guest_lock),
+ *       e NUNCA dentro de critical section (tl_cs_depth != 0) nem quando a
+ *       thread da carga nao e' a dona do GIL;
+ *     - a cada <dump_ms>, um retrato: presents, eip/esp da carga, eip/esp do
+ *       CPU do laco de frame, GIL com fila ou nao, critical sections presas e
+ *       a pilha guest da CARGA (quem esta' no lugar do frame).
+ *   CSWAIT=<ms>  -- toda espera de EnterCriticalSection que passe do limite
+ *       imprime a chave, o dono e a pilha guest de quem espera (nomeia um
+ *       deadlock por critical section, que yield de GIL nenhum resolve).
+ * ==========================================================================*/
+extern unsigned long com_present_total(void);
+void guest_backtrace(CPU*, int);
+static uint32_t cur_tid(CPU *c);
+static volatile int g_load_depth = 0;
+static volatile CPU *g_load_cpu = 0;
+static int g_lc_on = -1;
+static uint32_t g_lc_every = 256u, g_lc_us = 400u, g_lc_dump_ms = 1500u;
+static long g_lc_yields = 0, g_lc_calls = 0, g_lc_dumps = 0;
+static uint64_t g_lc_t0 = 0, g_lc_last = 0, g_lc_last_dump = 0;
+static uint64_t lc_now_ms(void){
+    struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (uint64_t)ts.tv_sec * 1000ull + (uint64_t)ts.tv_nsec / 1000000ull;
+}
+static void loadctl_init(void){
+    const char *v = getenv("LOADCTL");
+    g_lc_on = (v && *v && *v != '0') ? 1 : 0;
+    if (!g_lc_on) return;
+    if (strchr(v, ':')){
+        unsigned a = 0, b = 0, d = 0;
+        if (sscanf(v, "%u:%u:%u", &a, &b, &d) >= 1 && a) g_lc_every = a;
+        if (b) g_lc_us = b;
+        if (d) g_lc_dump_ms = d;
+    }
+    fprintf(stderr, "[loadctl] on: cede o GIL a cada %u chamadas indiretas por %u us;"
+                    " retrato a cada %u ms\n", g_lc_every, g_lc_us, g_lc_dump_ms);
+    fflush(stderr);
+}
+/* chamado pelo wrapper de Game::loadLevel (bfh_easyweb.c) */
+void win32_load_enter(CPU *c){
+    if (g_lc_on < 0) loadctl_init();
+    if (!g_lc_on) return;
+    g_load_depth++;
+    g_load_cpu = c;
+    if (g_load_depth == 1){
+        g_lc_t0 = g_lc_last_dump = lc_now_ms(); g_lc_yields = 0; g_lc_calls = 0; g_lc_dumps = 0;
+        fprintf(stderr, "[loadctl] ENTER tid=%u eip=0x%08x esp=0x%08x presents=%lu"
+                        " (a carga comeca; o laco de frame so' roda se o GIL for cedido)\n",
+                (unsigned)cur_tid(c), c->eip, c->esp, com_present_total());
+        fflush(stderr);
+    }
+}
+void win32_load_exit(CPU *c){
+    if (g_lc_on <= 0) return;
+    if (g_load_depth > 0) g_load_depth--;
+    if (g_load_depth == 0){
+        fprintf(stderr, "[loadctl] EXIT em %.1fs: eax=0x%08x, %ld cedidas de GIL em %ld chamadas"
+                        " indiretas, presents=%lu -> a carga RETORNOU\n",
+                (double)(lc_now_ms() - g_lc_t0) / 1000.0, c->eax, g_lc_yields, g_lc_calls,
+                com_present_total());
+        fflush(stderr);
+        g_load_cpu = 0;
+    }
+}
+/* chamado de dispatch_indirect (dispatch.c) para TODA chamada indireta */
+void win32_load_yield(CPU *c){
+    if (__builtin_expect(g_lc_on <= 0 || g_load_depth <= 0, 1)) return;
+    if (c != g_load_cpu) return;
+    g_lc_calls++;
+    if ((g_lc_calls % (long)g_lc_every) == 0 && tl_cs_depth == 0 && (tl_cpu == 0 || c == tl_cpu)){
+        guest_unlock();
+        { struct timespec t = { 0, (long)g_lc_us * 1000L }; nanosleep(&t, 0); }
+        guest_lock(c);
+        g_lc_yields++;
+    }
+    uint64_t now = lc_now_ms();
+    /* (card t_5e62cfe8) LOADCLK=1: o relogio VIRTUAL do guest (QPC/GetTickCount)
+     * so' avanca em Present -- e durante a carga pos-join NAO ha Present (a
+     * thread do frame E' a da carga).  Medido: presents congelado em 703 e a
+     * carga presa dentro do movie do SwiffPlayer (ActionScript), que roda
+     * timers/intervalos sobre esse relogio.  Aqui o relogio anda tambem durante
+     * a carga, no ritmo real, como se houvesse frames.  Default OFF. */
+    { static int clk = -1; static uint64_t last;
+      if (clk < 0){ const char *e = getenv("LOADCLK"); clk = (e && *e && *e != '0') ? 1 : 0; }
+      if (clk && now - last >= 10){ last = now; { void vclock_tick(void); vclock_tick(); } } }
+    if (now - g_lc_last_dump < g_lc_dump_ms) return;
+    g_lc_last_dump = now;
+    if (g_lc_dumps++ >= 90) return;
+    { extern CPU *bfh_cpu_ptr(void);
+      CPU *fr = bfh_cpu_ptr();
+      uint32_t key[8], owner[8]; int dep[8];
+      int ncs = win32_cs_held(key, owner, dep, 8);
+      fprintf(stderr, "[loadctl] t=%.1fs NA CARGA eip=0x%08x esp=0x%08x tid=%u cs=%d"
+                      " | presentes=%lu | frame eip=0x%08x esp=0x%08x tid=%u"
+                      " | cs_presas=%d",
+              (double)(now - g_lc_t0) / 1000.0, c->eip, c->esp, (unsigned)cur_tid(c), tl_cs_depth,
+              com_present_total(), fr ? fr->eip : 0u, fr ? fr->esp : 0u,
+              fr ? (unsigned)cur_tid(fr) : 0u, ncs);
+      for (int i = 0; i < ncs && i < 4; i++)
+          fprintf(stderr, " [cs%08x dono=%u d=%d]", key[i], owner[i], dep[i]);
+      fprintf(stderr, "\n");
+      if (g_lc_dumps <= 12 || (g_lc_dumps % 10) == 0){
+          fprintf(stderr, "[loadctl]   pilha guest da CARGA:\n");
+          guest_backtrace(c, 20);
+          if (fr && (fr->eip < 0x00100000u || fr->eip > 0xd20000u))
+              fprintf(stderr, "[loadctl]   AVISO: eip do frame fora do .text (0x%08x)\n", fr->eip);
+      }
+      fflush(stderr); }
+}
+/* ---- BACKSTOP de GIL (card t_8c35fc50) -----------------------------------
+ * guest_fair_yield() so' roda em win32_call(): um laco de guest SEM nenhuma
+ * chamada Win32 segura o GIL para sempre.  Medido neste card com gdb no
+ * congelamento pos-join (2 rodadas): a thread que esta' com o GIL e' a do
+ * NetClient (entry 0x0082c2b9), girando em sub_0082c2b9/patch_at sem import
+ * nenhum, e a thread da carga fica parada em guest_lock (LC2: eip do frame em
+ * 3 amostras = patch_at+0x2b / +0x69, a thread do load sem o lock).
+ * Aqui a cessao de GIL passa a ser periodica em QUALQUER chamada indireta:
+ * GILYIELD=<n> (default 16384; GILYIELD=0 desliga).  Nunca dentro de critical
+ * section (o GIL mantem a exclusao mutua dos `no-op` CS). */
+static int g_gy_on = -1; static uint32_t g_gy_every = 16384u;
+static long g_gy_n = 0;
+static _Thread_local int tl_noyield;
+void guest_yield_backstop(CPU *c){
+    static _Thread_local uint32_t n = 0;
+    if (__builtin_expect(g_gy_on == 0, 1)) return;
+    if (g_gy_on < 0){
+        const char *e = getenv("GILYIELD");
+        /* OPT-IN: sem knob o backstop NAO roda (nao muda o baseline dos outros
+         * workers deste tree).  GILYIELD=1 usa 16384; GILYIELD=<n> define n. */
+        g_gy_on = (e && *e && *e != '0') ? 1 : 0;
+        if (e && *e && *e != '0' && *e != '1'){ uint32_t v = (uint32_t)strtoul(e, 0, 10); if (v) g_gy_every = v; }
+        fprintf(stderr, "[gyield] backstop de GIL a cada %u chamadas indiretas%s\n",
+                g_gy_every, g_gy_on ? "" : " (DESLIGADO)");
+        fflush(stderr);
+    }
+    if (!g_gy_on) return;
+    if (tl_cs_depth || tl_noyield) return;
+    if ((g_gy_every & (g_gy_every - 1u)) == 0u){
+        if ((++n & (g_gy_every - 1u)) != 0u) return;
+    } else {
+        if ((++n % g_gy_every) != 0u) return;
+    }
+    g_gy_n++;
+    guest_unlock();
+    sched_yield();
+    guest_lock(c ? c : tl_cpu);
+}
 uint32_t call_guest(CPU *c, uint32_t fn, int nargs, const uint32_t *args);
 static uint32_t g_wndproc = 0;
 static uint32_t g_hwnd    = 0x00B00001u;
@@ -808,7 +970,7 @@ static uint32_t cur_tid(CPU *c){
  * free (or already ours) is taken without handing the GIL over, as Windows
  * does not switch threads there either.  A wait that blocks still releases
  * it. */
-static _Thread_local int tl_noyield = 0;
+static _Thread_local int tl_noyield;
 void guest_noyield(int d){ tl_noyield += d; }
 static int mutex_take_now(Obj *o, uint32_t me){
     int got = 0;
@@ -1180,8 +1342,30 @@ __thread int tl_in_tutorial = 0;
  * Each guest thread registers its CPU here; the handler prints eip/esp/ebp and
  * a backtrace for each one, so the stuck site can be named instead of guessed. */
 static CPU *g_cpureg[64];
-static void cpu_reg(CPU *c){ for (int i = 0; i < 64; i++) if (!g_cpureg[i]){ g_cpureg[i] = c; return; } }
-static void cpu_unreg(CPU *c){ for (int i = 0; i < 64; i++) if (g_cpureg[i] == c) g_cpureg[i] = 0; }
+static pthread_t g_cpureg_tid[64];
+static void cpu_reg(CPU *c){ for (int i = 0; i < 64; i++) if (!g_cpureg[i]){ g_cpureg[i] = c; g_cpureg_tid[i] = pthread_self(); return; } }
+static void cpu_unreg(CPU *c){ for (int i = 0; i < 64; i++) if (g_cpureg[i] == c){ g_cpureg[i] = 0; return; } }
+/* card t_81e9b6ed: o `cpu` GLOBAL nao e' o da thread que falhou (ver o
+ * comentario em main.c/bfh_fatal).  Este dump acha o CPU da PROPRIA thread que
+ * pegou o SIGSEGV (pthread_self dentro do handler e' async-signal-safe e
+ * pthread_equal nao toca em nada), entao o relatorio do crash passa a dizer
+ * QUAL thread quebrou e qual o eip/esp/ebp dela. */
+void guest_cpu_dump_self(void){
+    extern void guest_backtrace(CPU*, int);
+    pthread_t me = pthread_self();
+    for (int i = 0; i < 64; i++){
+        CPU *c = g_cpureg[i]; if (!c) continue;
+        if (!pthread_equal(g_cpureg_tid[i], me)) continue;
+        fprintf(stderr, "[fatal] THREAD cpu#%d eip=0x%08x esp=0x%08x ebp=0x%08x "
+                        "eax=%08x ebx=%08x ecx=%08x edx=%08x esi=%08x edi=%08x\n",
+                i, c->eip, c->esp, c->ebp, c->eax, c->ebx, c->ecx, c->edx, c->esi, c->edi);
+        guest_backtrace(c, 16);
+        fflush(stderr);
+        return;
+    }
+    fprintf(stderr, "[fatal] no cpu registered for the faulting thread (main thread or non-guest)\n");
+    fflush(stderr);
+}
 void guest_cpu_dump(void){
     extern void guest_backtrace(CPU*, int);
     fprintf(stderr, "\n[dump] guest threads at SIGUSR1:\n");
@@ -1238,6 +1422,12 @@ static int guest_pthread_create(pthread_t *th, void *(*fn)(void*), void *arg){
     return rc;
 }
 
+/* (card t_283f7bbd) GUESTCALL_SRV=1: quando o entry da thread guest e' o
+ * start-game 0x408d3b, abre a janela de interceptacao do getter GSIsServer com
+ * ramo SERVIDOR (g_fj_want_server=1) durante a chamada, e fecha depois.  Com
+ * isso o mount do nivel pelo engine roda numa THREAD SEPARADA e o laco de frame
+ * continua apresentando enquanto Game::loadLevel carrega. */
+static void fj_srv_window(int on);
 static void *guest_thread_main(void *p){
     mem_altstack_install();
     TArg *t = (TArg*)p;
@@ -1289,7 +1479,14 @@ static void *guest_thread_main(void *p){
     tl_in_tutorial = t->gc;
     cpu_reg(&cpu);
     guest_lock(&cpu);
-    dispatch_indirect(&cpu, t->entry);
+    { int sw = 0;
+      if (t->entry == 0x00408d3bu){
+          const char *g = getenv("GUESTCALL_SRV");
+          if (g && *g && *g != '0'){ sw = 1; fj_srv_window(1);
+              fprintf(stderr, "[guestcall] GUESTCALL_SRV: janela SERVIDOR aberta para 0x408d3b\n"); } }
+      dispatch_indirect(&cpu, t->entry);
+      if (sw){ fj_srv_window(0);
+          fprintf(stderr, "[guestcall] GUESTCALL_SRV: janela SERVIDOR fechada (0x408d3b retornou)\n"); } }
     cpu_unreg(&cpu);
     if (t->done) *t->done = 1;              /* t_99a31d03: caller wants a real completion signal */
     { static int sh=0; if (sh++ < 64) fprintf(stderr,"[thread] end tid=%u (returned, eax=0x%08x)\n", t->ob?t->ob->tid:0, cpu.eax); }
@@ -1758,6 +1955,14 @@ static int g_fj_want_server = 0;
  * interceptacao agora so' existe na janela da chamada de 0x408d3b (quem lê os
  * getters e' o proprio start-game), e o front end volta a desenhar. */
 static int g_fj_active = 0;
+/* (card t_283f7bbd) janela SERVIDOR para uma chamada de 0x408d3b em thread
+ * guest separada (GUESTCALL_SRV=1 em win32_guestcall_arm). */
+static void fj_srv_window(int on){
+    static int saved_srv, saved_act, armed;
+    if (on){ saved_srv = g_fj_want_server; saved_act = g_fj_active;
+             g_fj_want_server = 1; g_fj_active = 1; armed = 1; }
+    else if (armed){ g_fj_want_server = saved_srv; g_fj_active = saved_act; armed = 0; }
+}
 static int fj_dbg(void){
     static int v = -1;
     if (v < 0){ const char *e = getenv("FORCEJOIN_DBG"); v = (e && *e && *e != '0'); }
@@ -1989,8 +2194,23 @@ static void nc_bridge_open(void){
           fprintf(stderr, "[nc] bridge socket fd=%d local=%s:%u -> %s:%u\n", fd,
                   inet_ntoa(a.sin_addr), ntohs(a.sin_port), g_nc_ip, g_nc_port); }
 }
+static int g_ncsbt = -1;
+static void nc_send_bt(CPU *c, uint32_t len){
+    uint32_t ebp = c->ebp, i;
+    if (g_ncsbt < 0) g_ncsbt = getenv("NCSBT") ? atoi(getenv("NCSBT")) : 0;
+    if (!g_ncsbt) return;
+    fprintf(stderr, "[sendbt] len=%u ret=0x%08x ebp=0x%08x ebpchain:", len, MR32(c->esp), ebp);
+    for (i = 0; i < 18u && ebp && mem_is_committed(ebp); i++){
+        uint32_t ra = MR32(ebp + 4u), nxt = MR32(ebp);
+        fprintf(stderr, " 0x%08x", ra);
+        if (nxt <= ebp) break;
+        ebp = nxt;
+    }
+    fprintf(stderr, "\n");
+}
 static void nc_send_hook(CPU *c){            /* objeto de endereco, vt+0x8 */
     uint32_t buf = MR32(c->esp + 4u), len = MR32(c->esp + 8u);
+    nc_send_bt(c, len);
     /* (card t_66db0ab8) quem manda os 2 B do respondedor no laco? */
     if (len == 2){ static int k; if (k == 6){ extern void guest_backtrace(CPU*, int);
         fprintf(stderr, "[nc] backtrace do SEND de 2 B (laco de 74 xx):\n");
@@ -2076,9 +2296,43 @@ void sub_00787765(CPU *c){
  * ATENCAO: no vt+0xc (nc_recv_hook) o original e' chamado PRIMEIRO e ja faz o
  * pop; la nao se emula nada.  Foi medido: emular nos dois trava o connect. */
 static void nc_ret8(CPU *c){ POP32(c->eip); c->esp += 8u; }
+/* (card t_4489ed5d) NOMEAR o retorno 0 do recv do transporte.
+ *
+ * Desmontado do lift (0x787a22 -> 0x787830):
+ *   ring = [this+0x28]
+ *   if (ring[+4] == 0) return 0;                  <-- L_0078783c: ANEL VAZIO
+ *   slot = ring[+0x10] + ring[+8] * 0x5e0         (0x5e0 = 0x20 + 1472)
+ *   if (flag) this->vt[0x18](this, slot+4)
+ *   n = copy(slot+0x20, buf, min(len, slot[0]))   (0x7b5cd3 -> 0x8ae82a)
+ *   ring[+8] = (ring[+8]+1) % ring[0]; ring[+4]--;
+ *   return n;
+ * Logo o handler NAO valida pacote nenhum: ele COPIA o datagrama (ate 1472 B)
+ * para o slot do anel e devolve quantos bytes copiou; 0 = nenhum datagrama
+ * disponivel.  Este probe mostra o estado do anel e os bytes que ficaram no
+ * buffer do chamador, o que separa "sem dado" de "pacote recusado". */
+static void nc_ring_probe(const char *tag, uint32_t ths, uint32_t buf,
+                          uint32_t len, uint32_t got){
+    uint32_t ring = nc_dw(ths, 0x28u);
+    uint32_t cap  = ring ? nc_dw(ring, 0x0u) : 0;
+    uint32_t cnt  = ring ? nc_dw(ring, 0x4u) : 0;
+    uint32_t idx  = ring ? nc_dw(ring, 0x8u) : 0;
+    uint32_t base = ring ? nc_dw(ring, 0x10u) : 0;
+    uint64_t slot = (base && idx < 0x1000u) ? (uint64_t)base + (uint64_t)idx * 0x5e0u : 0;
+    unsigned i;
+    fprintf(stderr, "[ncrecv] %s this=0x%08x ring=0x%08x cap=0x%08x cnt=0x%08x idx=0x%08x"
+                    " base=0x%08x slot=0x%08llx slotcap=%u got=0x%08x len=%u | buf:",
+            tag, ths, ring, cap, cnt, idx, base, (unsigned long long)slot,
+            (unsigned)(slot ? nc_dw((uint32_t)slot, 0u) : 0), got, len);
+    for (i = 0; i < 16u && i < len; i++)
+        fprintf(stderr, " %02x", mem_is_committed(buf + i) ? MR8(buf + i) : 0xee);
+    fprintf(stderr, "%s\n", len > 16u ? " ..." : "");
+}
+static int g_ncrecd = -1;
 static void nc_recv_hook(CPU *c){            /* objeto de endereco, vt+0xc */
     uint32_t buf = MR32(c->esp + 4u), len = MR32(c->esp + 8u);
+    if (g_ncrecd < 0) g_ncrecd = getenv("NCRECD") ? atoi(getenv("NCRECD")) : 0;
     if (g_nc_recv_o) g_nc_recv_o(c);
+    if (g_ncrecd) nc_ring_probe("vt+0xc", c->ecx, buf, len, c->eax);
     if (g_nc_rx && g_nc_fd >= 0 && len){
         static uint8_t tmp[2048];
         struct sockaddr_in from; socklen_t fl = sizeof from;
@@ -2120,6 +2374,8 @@ static uint32_t g_nc_recv2_a;
 static fj_fn g_nc_recv2_o;
 static void nc_recv2_hook(CPU *c){           /* objeto de endereco, vt+0x10 (flag=0) */
     uint32_t buf = MR32(c->esp + 4u), len = MR32(c->esp + 8u);
+    if (g_ncrecd < 0) g_ncrecd = getenv("NCRECD") ? atoi(getenv("NCRECD")) : 0;
+    if (g_ncrecd) nc_ring_probe("vt+0x10 PRE", c->ecx, buf, len, c->eax);
     if (g_nc_rx && g_nc_fd >= 0 && len){
         static uint8_t tmp[2048];
         struct sockaddr_in from; socklen_t fl = sizeof from;
@@ -2345,6 +2601,25 @@ static unsigned tx_rx_pass(CPU *c, const char *quem){
                   uint32_t v = (uint32_t)strtoul(es, 0, 0);
                   MR32(g_tx_conn8 + 0x14u) = v;
                   fprintf(stderr, "[tx]   NETTX_STATE: [conn+0x14]=%u (antes de dispatch)\n", v);
+              }
+          }
+          /* (card t_4489ed5d) a TABELA de handlers do GM: o dispatch 0x8e9365
+           * le 1 byte (+0x80), compara com 0x1c e indexa
+           * [conn+0x268 + type*0x18]; se [0]==0 && [8]==0 DROPA ("Dropped
+           * packet because of invalid packet type").  Dump da tabela = a lista
+           * de mensagens que o cliente ACEITA depois do join. */
+          if (g_tx_conn8){
+              static int ht = -1;
+              if (ht < 0) ht = getenv("NCHTAB") ? atoi(getenv("NCHTAB")) : 0;
+              if (ht){
+                  int t;
+                  for (t = 0; t <= 0x1c; t++){
+                      uint32_t e = g_tx_conn8 + 0x268u + (uint32_t)t * 0x18u;
+                      uint32_t f = nc_dw(e, 0u);
+                      if (f || nc_dw(e, 8u))
+                          fprintf(stderr, "[htab] type=%2d fn=0x%08x a=%u b=0x%08x\n",
+                                  t, f, (unsigned)nc_dw(e, 4u), nc_dw(e, 8u));
+                  }
               }
           }
           /* o dispatch de pacote de sistema do tick (le TYPE e chama handler) */
@@ -5346,6 +5621,25 @@ static void fj_player_tick(CPU *c, int fjn){
         if (f1e8 && guest_fn_at_addr(f1e8)){ uint32_t z[1]; z[0] = 0;
             v1e8 = guest_call_this(c, f1e8, p, z, 1);
             if (v1e8 && mem_is_committed(v1e8)) v1vt = MR32(v1e8); }
+        /* (card t_392ed144) a cadeia EXATA que 0x4882de segue: id = 0x91cb47(PCO);
+         * se id == 0 a coleta pula o push da view do player (0x48841f -> 0x4886ad).
+         * `0x91cb47` = "view de [obj]": se bit 0x1000000 de [obj+0x14] -> devolve o
+         * proprio obj; senao devolve [obj+0x1c], e se esse for 0 tenta [obj+0x34]
+         * (recursivo).  Imprime a cadeia do PCO (vt+0x54) e da FreeCamera (vt+0x1e8). */
+        { uint32_t c54vt = (c54 && mem_is_committed(c54)) ? MR32(c54) : 0u;
+          uint32_t c54_14 = (c54 && mem_is_committed(c54 + 0x14u)) ? MR32(c54 + 0x14u) : 0u;
+          uint32_t c54_1c = (c54 && mem_is_committed(c54 + 0x1cu)) ? MR32(c54 + 0x1cu) : 0u;
+          uint32_t c54_34 = (c54 && mem_is_committed(c54 + 0x34u)) ? MR32(c54 + 0x34u) : 0u;
+          uint32_t id = 0;
+          if (c54 && guest_fn_at_addr(0x0091cb47u)) id = guest_call_this(c, 0x0091cb47u, c54, 0, 0);
+          fprintf(stderr, "[plc] d=%d pco=%08x vt=%08x +14=%08x +1c=%08x +34=%08x"
+                          " -> id(0x91cb47)=%08x | cam=%08x vt=%08x +14=%08x +1c=%08x +34=%08x +24=%08x\n",
+                  fjn, c54, c54vt, c54_14, c54_1c, c54_34, id, v1e8, v1vt,
+                  (v1e8 && mem_is_committed(v1e8 + 0x14u)) ? MR32(v1e8 + 0x14u) : 0u,
+                  (v1e8 && mem_is_committed(v1e8 + 0x1cu)) ? MR32(v1e8 + 0x1cu) : 0u,
+                  (v1e8 && mem_is_committed(v1e8 + 0x34u)) ? MR32(v1e8 + 0x34u) : 0u,
+                  (v1e8 && mem_is_committed(v1e8 + 0x24u)) ? MR32(v1e8 + 0x24u) : 0u);
+          fflush(stderr); }
         fprintf(stderr, "[pl] d=%d pm=%08x p=%08x vt=%08x | +a4=%08x +b0=%08x"
                         " | vt+0x54()=%08x vt+0x1e8(0)=%08x vt=%08x | p+8=%08x p+c=%08x\n",
                 fjn, pm, p, vt, a4, b0, c54, v1e8, v1vt,
@@ -5630,6 +5924,32 @@ static void fj_runcon_tick(CPU *c, int fjn, int fjat){
             fflush(stderr);
         } } }
 }
+static void fj_scpost_tick(CPU *c, int fjn){
+    /* card t_63791db4 — SCPOST_AT=<dispatch>[,KEEP]: reposta a MENSAGEM (10,3)
+     * no barramento [0x11df164].  (10,3) e' exatamente o que o load usa para
+     * criar a logica de tela pelo registry 0x11df160->vt[0x30] (medido:
+     * "(10,3) arg=Levels/seaside_skirmish/"), e (10,5) a destroi logo depois.
+     * Repostar e' o caminho do proprio jogo para religar a UI depois que
+     * [0x115cdc8] ficou NULL.  SCPOST_KEEP=1 repete a cada 200 dispatches. */
+    static int at = -2, keep = -1, done = 0, n = 0;
+    if (at == -2){ const char *e = getenv("SCPOST_AT"); at = (e && *e) ? atoi(e) : 0;
+                   { const char *k = getenv("SCPOST_KEEP"); keep = (k && *k && *k != '0'); } }
+    if (!at) return;
+    if (!((!done && fjn >= at) || (keep && fjn >= at && (fjn % 200) == 0))) return;
+    done = 1;
+    { uint32_t bus = mem_is_committed(0x11df164u) ? MR32(0x11df164u) : 0u, vt = 0, post = 0, r;
+      uint32_t a[4];
+      if (bus && mem_is_committed(bus)) vt = MR32(bus);
+      if (vt && mem_is_committed(vt + 0x14u)) post = MR32(vt + 0x14u);
+      if (!post){ fprintf(stderr, "[scpost] bus/vt+0x14 nulo (bus=%08x vt=%08x)\n", bus, vt); fflush(stderr); return; }
+      a[0] = 10; a[1] = 3; a[2] = 0; a[3] = 0;
+      r = guest_call_this(c, post, bus, a, 4);
+      fprintf(stderr, "[scpost] #%d dispatch=%d post(10,3) bus=%08x fn=%08x -> eax=0x%08x"
+                      "  [0x115cdc8]=0x%08x\n",
+              ++n, fjn, bus, post, r, mem_is_committed(0x115cdc8u) ? MR32(0x115cdc8u) : 0u);
+      fflush(stderr); }
+}
+
 static void fj_hud_tick(CPU *c, int fjn){
     /* (card t_d0c61f18) O "cgl+0x428" do card anterior estava no objeto ERRADO.
      * 0x945dbf / 0x945e1f / 0x94cdfb / 0x949b5c sao slots da vtable
@@ -5776,6 +6096,28 @@ static void fj_hook_tick(CPU *c){
                   } } } }
         }
     }
+    /* (card t_283f7bbd) FORCEJOIN_SRV2=<dispatch>: repete a fase SERVIDOR de
+     * 0x408d3b DEPOIS do join + GM Game Start -- e' o caminho do PROPRIO ENGINE
+     * (start-game -> GameServer::start -> maplist -> Game::loadLevel 0x4e8f5f
+     * -> LevelManager::startLevel 0x51415e), sem chamar loadLevel a mao.  Usa
+     * a MESMA janela de interceptacao do getter GSIsServer das fases
+     * existentes (g_fj_active=1 + g_fj_want_server=1 -> ramo servidor). */
+    { static int s2at = -2, s2done = 0;
+      if (s2at == -2){ const char *v = getenv("FORCEJOIN_SRV2"); s2at = (v && *v) ? atoi(v) : 0; }
+      if (!s2done && s2at > 0 && fjn >= s2at){
+          int sv0 = g_fj_want_server, a0 = g_fj_active;
+          s2done = 1;
+          { uint32_t eng = mem_is_committed(0x0115CA84u) ? MR32(0x0115CA84u) : 0;
+            g_fj_want_server = 1; g_fj_active = 1;
+            fprintf(stderr, "[forcejoin] fase SERVIDOR-2 (pos-join): 0x408d3b this=0x%08x (dispatch %d)\n",
+                    eng, fjn);
+            if (eng){ uint32_t a[2]; a[0]=0; a[1]=0;
+                uint32_t r = guest_call_this(c, 0x00408d3bu, eng, a, 2);
+                fprintf(stderr, "[forcejoin] fase SERVIDOR-2 -> eax=0x%08x al=%u [0x116e390]=0x%08x\n",
+                        r, r & 0xffu, mem_is_committed(0x116e390u) ? MR32(0x116e390u) : 0); } }
+          g_fj_want_server = sv0; g_fj_active = a0;
+      }
+    }
     /* FORCEJOIN_QUIT_AT (card t_d4b723a2): a marca do quit pode ser ADIADA para
      * um dispatch posterior ao do join.  Serve para medir o que o card pede --
      * "o cliente apresenta frames depois do 900 com FORCEJOIN_QUIT=1": com o
@@ -5859,6 +6201,7 @@ static void fj_hook_tick(CPU *c){
     fj_player_tick(c, fjn);
     fj_view_tick(c, fjn, fjat);
     fj_hud_tick(c, fjn);
+    fj_scpost_tick(c, fjn);
 }
 static int g_eng_this_ = 0;
 /* (card t_d0c61f18) ultimo objeto de view de UI visto por VIEWNULL (o que o
@@ -8829,9 +9172,25 @@ int win32_ext_call(CPU *c, const char *n, uint32_t *out){
             if (pthread_mutex_trylock(m) != 0){
                 g_cs_contended++;
                 ts_set(TS_CS, A(c,0));
-                guest_yield_begin();          /* release the GIL while waiting */
-                pthread_mutex_lock(m);
-                guest_yield_end();
+                { /* card t_8c35fc50: CSWAIT=<ms> nomeia a espera longa */
+                  static long csw = -2;
+                  if (csw == -2){ const char *e = getenv("CSWAIT"); csw = (e && *e) ? atol(e) : 0; }
+                  struct timespec w0; clock_gettime(CLOCK_MONOTONIC, &w0);
+                  guest_yield_begin();          /* release the GIL while waiting */
+                  pthread_mutex_lock(m);
+                  guest_yield_end();
+                  if (csw > 0){
+                      struct timespec w1; clock_gettime(CLOCK_MONOTONIC, &w1);
+                      long ms = (long)(w1.tv_sec - w0.tv_sec) * 1000L + (w1.tv_nsec - w0.tv_nsec) / 1000000L;
+                      if (ms >= csw){
+                          size_t i = (size_t)(((char *)m - (char *)&g_cs[0].m) / (ptrdiff_t)sizeof g_cs[0]);
+                          uint32_t k = (i < MAXCS) ? g_cs[i].key : 0u, ow = (i < MAXCS) ? g_cs[i].owner : 0u;
+                          extern void guest_backtrace(CPU*, int);
+                          fprintf(stderr, "[cs] ESPERA LONGA %ld ms: cs=%08x dono=%u (eu tid=%u,"
+                                          " cs_depth=%d) -- pilha guest de quem espera:\n",
+                                  ms, k, ow, (unsigned)cur_tid(c), tl_cs_depth);
+                          guest_backtrace(c, 16); fflush(stderr);
+                      } } }
             }
             tl_cs_depth++;
             cs_owned(m, cur_tid(c), +1);
@@ -10078,4 +10437,132 @@ void sub_008e9461(CPU *c){
                 mem_is_committed(self + 0xc0u) ? nc_dw(self, 0xc0u) : 0,
                 mem_is_committed(self + 0x234u) ? nc_dw(self, 0x234u) : 0,
                 mem_is_committed(self + 0x238u) ? nc_dw(self, 0x238u) : 0);
+}
+
+
+/* ================= card t_5e62cfe8 — probe XLINETGT =================
+ * Mede o ALVO de toda chamada indireta feita com g_bfh_exline_depth > 0
+ * (ou seja, dentro da recursao de Console::execLine 0x80a45a).  Nao altera
+ * resolucao: leitura pura.
+ *  - classifica o alvo: ok-text/ok-modulo/com/win32, TEXT-SEM-LIFT(interp),
+ *    DADOS-DA-IMAGEM(.rdata), NAO-COMMITADO, DLL-SEM-LIFT, HEAP/OUTRO, NULL;
+ *  - guarda por par (site,target) contagem, profundidade maxima de execLine,
+ *    .con e ultima linha do console;
+ *  - imprime a primeira ocorrencia de cada par novo e TODO alvo suspeito
+ *    (com bytes + backtrace guest na primeira vez);
+ *  - no exit: censo por classe e top pares por frequencia.
+ * Knobs: XLINETGT=1 (default OFF), XLINETGT_MAX=N (teto de pares impressos). */
+extern uint32_t g_image_base;
+extern fj_fn guest_fn_raw(uint32_t);
+extern void guest_backtrace(CPU*, int);
+extern volatile int g_bfh_exline_depth;
+extern char g_bfh_lastline[200];
+extern char g_bfh_cur_con[192];
+static const char *xl_cls(uint32_t a, int *invalid){
+    uint32_t off = a - DISPATCH_TEXT_BASE;
+    *invalid = 0;
+    if (a == 0){ *invalid = 1; return "NULL"; }
+    if (a >= 0xE0000000u) return "com/win32(HLE)";
+    if (off < DISPATCH_TEXT_SIZE){
+        if (g_dtab[off] || guest_fn_raw(a) || guest_fn_at_addr(a)) return "ok-text";
+        *invalid = 1; return "TEXT-SEM-LIFT(interp)";
+    }
+    if (a >= g_image_base && a < g_image_base + 0x00ec3000u){
+        *invalid = 1; return "DADOS-DA-IMAGEM(.rdata/.data)";
+    }
+    if (!mem_is_committed(a)){ *invalid = 1; return "NAO-COMMITADO"; }
+    if (guest_fn_raw(a) || guest_fn_at_addr(a)) return "ok-modulo";
+    if (a >= 0x5c000000u && a < 0x80000000u){ *invalid = 1; return "DLL-SEM-LIFT"; }
+    *invalid = 1; return "HEAP/OUTRO";
+}
+static void xl_dump_bytes(uint32_t a, int n){
+    if (!mem_is_committed(a + (uint32_t)n - 1u)){ fprintf(stderr, "      bytes: NAO-COMMITADO\n"); return; }
+    fprintf(stderr, "      bytes:");
+    for (int i = 0; i < n; i++){ if (i && !(i & 15)) fprintf(stderr, "\n            "); fprintf(stderr, " %02x", MR8(a + (uint32_t)i)); }
+    fprintf(stderr, "\n      ascii: \"");
+    for (int i = 0; i < n; i++){ uint8_t ch = MR8(a + (uint32_t)i); fputc((ch >= 32 && ch < 127) ? ch : '.', stderr); }
+    fprintf(stderr, "\"\n");
+}
+#define XL_NP 192
+typedef struct { uint32_t site, tgt; long n; int dmax; const char *cls; int inv;
+                 char con[80]; char line[80]; } xl_pair;
+static xl_pair xp[XL_NP]; static int xnp, xshown, xbadshown;
+static long xl_tot, xl_bad, xl_hle;
+static void xl_census(void){
+    fprintf(stderr, "\n[xline] censo: %ld chamadas indiretas dentro de execLine, %ld com alvo suspeito;"
+                    " %d pares (site,target)\n", xl_tot, xl_bad, xnp);
+    for (int r = 0; r < 24 && r < xnp; r++){
+        int bi = -1; long bn = -1;
+        for (int i = 0; i < xnp; i++){
+            int used = 0; for (int j = 0; j < r; j++){}
+            /* selecao simples: maior n ainda nao impresso (zera apos imprimir) */
+            if (xp[i].n > bn) { bn = xp[i].n; bi = i; }
+        }
+        if (bi < 0 || bn <= 0) break;
+        fprintf(stderr, "[xline] top %2d n=%-8ld %s%-28s site=%08x target=%08x dmax=%d con=\"%s\" linha=\"%s\"\n",
+                r+1, xp[bi].n, xp[bi].inv ? "*" : " ", xp[bi].cls, xp[bi].site, xp[bi].tgt,
+                xp[bi].dmax, xp[bi].con, xp[bi].line);
+        xp[bi].n = -1;
+    }
+    fflush(stderr);
+}
+void bfh_xline_probe(CPU *c, uint32_t addr){
+    static int on = -1, maxp = 24;
+    if (on < 0){
+        const char *e = getenv("XLINETGT");
+        on = (e && *e && *e != '0') ? 1 : 0;
+        { const char *m = getenv("XLINETGT_MAX"); if (m && *m) maxp = atoi(m); }
+        if (on) atexit(xl_census);
+    }
+    if (!on || g_bfh_exline_depth <= 0) return;
+    /* Caminho rapido: import Win32/COM (>= 0xE0000000) e' SEMPRE valido e e' a
+     * esmagadora maioria das chamadas (medido: ~80 M por carga).  Contar sem
+     * classificar evita o custo de patch_at por chamada. */
+    if (addr >= 0xE0000000u){ xl_tot++; xl_hle++;
+      { static long t2; if (++t2 % 2000000 == 0)
+          fprintf(stderr, "[xline] tick tot=%ld hle=%ld suspeitos=%ld pares=%d depth=%d con=\"%s\"\n",
+                  xl_tot, xl_hle, xl_bad, xnp, g_bfh_exline_depth,
+                  g_bfh_cur_con[0] ? g_bfh_cur_con : "-"), fflush(stderr); }
+      return; }
+    xl_tot++;
+    uint32_t site = MR32(c->esp);
+    int invalid = 0;
+    const char *cls = xl_cls(addr, &invalid);
+    xl_pair *p = 0;
+    for (int i = 0; i < xnp; i++) if (xp[i].site == site && xp[i].tgt == addr){ p = &xp[i]; break; }
+    int fresh = 0;
+    if (!p && xnp < XL_NP){
+        p = &xp[xnp++]; fresh = 1;
+        p->site = site; p->tgt = addr; p->n = 0; p->dmax = 0;
+        p->cls = cls; p->inv = invalid; p->con[0] = p->line[0] = 0;
+    }
+    if (!p) return;
+    p->n++;
+    if (g_bfh_exline_depth > p->dmax) p->dmax = g_bfh_exline_depth;
+    if (fresh){
+        snprintf(p->con, sizeof p->con, "%s", g_bfh_cur_con[0] ? g_bfh_cur_con : "-");
+        snprintf(p->line, sizeof p->line, "%s", g_bfh_lastline[0] ? g_bfh_lastline : "-");
+    }
+    if (invalid) xl_bad++;
+    { static long tick; if (++tick % 100000 == 0)
+        fprintf(stderr, "[xline] tick tot=%ld suspeitos=%ld pares=%d depth=%d target=%08x %s con=\"%s\"\n",
+                xl_tot, xl_bad, xnp, g_bfh_exline_depth, addr, cls,
+                g_bfh_cur_con[0] ? g_bfh_cur_con : "-"), fflush(stderr); }
+    if (invalid && fresh && xbadshown < 24){
+        xbadshown++;
+        fprintf(stderr, "\n[xline] !!! ALVO SUSPEITO #%d depth=%d site=%08x target=%08x classe=%s\n",
+                xbadshown, g_bfh_exline_depth, site, addr, cls);
+        fprintf(stderr, "      eax=%08x ecx=%08x edx=%08x ebx=%08x esi=%08x edi=%08x esp=%08x ebp=%08x\n",
+                c->eax, c->ecx, c->edx, c->ebx, c->esi, c->edi, c->esp, c->ebp);
+        fprintf(stderr, "      arg1=%08x arg2=%08x arg3=%08x\n", MR32(c->esp+4), MR32(c->esp+8), MR32(c->esp+12));
+        fprintf(stderr, "      .con=\"%s\"\n      ultima linha=\"%s\"\n", p->con, p->line);
+        xl_dump_bytes(addr, 48);
+        guest_backtrace(c, 12);
+    }
+    if (fresh && (invalid || g_bfh_exline_depth >= 2 || xshown < maxp)){
+        if (!invalid) xshown++;
+        fprintf(stderr, "[xline] novo depth=%d site=%08x target=%08x %s%s  con=\"%s\" linha=\"%s\"\n",
+                g_bfh_exline_depth, site, addr, cls, invalid ? " (SUSPEITO)" : "", p->con, p->line);
+        fflush(stderr);
+    }
 }

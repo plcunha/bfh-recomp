@@ -23,6 +23,10 @@ Env:
   SENDACCEPT=<n>     (default 1)     quantas vezes mandar o accept
   REACCEPT=<n>       (default 0)     repete o accept em cada datagrama de tipo 1
   ACCEPTDELAY=<f>    (default 0)     atraso antes do 1º accept
+  GMSTART="d,d,…"    (default off)  manda GM type=0x12 ("Game Start Received",
+                                    wire 0x92, corpo vazio) nesses instantes
+                                    depois do ACCEPT: tira o cliente do lobby
+                                    e o poe na tela in-game (card t_4489ed5d)
 """
 import os
 import socket
@@ -340,6 +344,17 @@ while time.time() - t0 < secs:
                       % (addr[0], addr[1], len(acc), accept_delay), flush=True)
                 for d, t, h in script:
                     sched.append((time.time() + d, gm(t, h), "GM type=%d" % t, addr))
+                # (card t_4489ed5d) GMSTART="t1,t2,..." manda GM type=0x12
+                # ("Game Start Received", handler 0x8e72a0 -> sub_008e54d9) nos
+                # instantes dados (segundos depois do ACCEPT).  MEDIDO: o
+                # cliente sai do lobby e entra em IN-GAME (opcoes/scoreboard
+                # "Ingame/Scoreboard/Optionbar/*.tga") e responde com 1 byte
+                # 0x81.  NAO carrega o mundo 3D por si so (draws ficam 16).
+                if os.environ.get("GMSTART"):
+                    for s in os.environ["GMSTART"].split(","):
+                        if s.strip():
+                            sched.append((time.time() + float(s), gm(0x12, b""),
+                                          "GM GameStart(0x12)", addr))
                 if npp_send and npp_chal:
                     # dst=None -> resolvido no envio: TODAS as portas != a do transporte
                     for d in npp_times:

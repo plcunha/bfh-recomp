@@ -125,14 +125,67 @@ static inline guest_fn_t dispatch_fast(uint32_t a){
     uint32_t o = a - DISPATCH_TEXT_BASE;
     return o < DISPATCH_TEXT_SIZE ? g_dtab[o] : (guest_fn_t)0;
 }
+/* (card t_7bded549) ESP trace for the lifted RendDX9 shard.  The shards are
+ * compiled separately (gen/rdx/*.c) and linked from pre-compiled .o, so this
+ * only reaches a shard that is recompiled with -DNFSU2_ESPCHK.  rdx_espchk is
+ * in pool_fparwatch.c; it is a no-op unless RDXESP=1 in the environment. */
+void rdx_espchk(const char *what, const char *fn, int line, struct CPU *c,
+                uint32_t esp_pre, uint32_t esp_post, uint32_t val);
+/* (card t_eb093bc6) o MESMO sinal, para ebp: o crash termina em `mov esp,ebp`
+ * com ebp=1 (__EH_epilog do RendDX9).  Aqui se nomeia a instrucao que trocou um
+ * ebp de pilha por um inteiro pequeno -- so' quando havia pilha antes. */
+void rdx_ebpchk(const char *what, const char *fn, int line, struct CPU *c,
+                uint32_t ebp_pre, uint32_t ebp_now);
+void rdx_dcall(const char *fn, int line, uint32_t tgt, struct CPU *c,
+               uint32_t esp_pre, uint32_t esp_post);
+void rdx_enter(const char *fn, int line, struct CPU *c);
+void rdx_probe(const char *tag, struct CPU *c);
+int  rdx_esp_ok(uint32_t esp);
+extern int g_rdxesp_on;   /* RDXESP=1, set by a constructor in pool_fparwatch.c */
+#ifdef NFSU2_ESPCHK
+/* entry of the functions on the HUD-score path: esp/ebp at the door, so a
+ * function that is CALLED with a heap esp is visible before its first op. */
+#define RDX_ENTER() do{ if (g_rdxesp_on) rdx_enter(__func__, __LINE__, c); }while(0)
+/* leave: esp = ebp (3484 sites in shard_0015 alone) -- a heap pointer in ebp
+ * becomes esp here, silently, before any pop can show it. */
+#define ESP_SET_FROM_EBP() do{ uint32_t _e0 = (uint32_t)RG_(esp); RG_(esp) = RG_(ebp); \
+    if (g_rdxesp_on) rdx_espchk("leave", __func__, __LINE__, c, _e0, (uint32_t)RG_(esp), 0); }while(0)
+/* (card t_eb093bc6) Toda escrita de esp que NAO e' push/pop/leave: `mov esp,reg`,
+ * `mov esp,[mem]` (o restore de SEH `mov esp,[ebp-0x18]`), `pop esp`, `xchg esp,eax`
+ * e `and esp,~15`.  Sem isto o primeiro sinal de esp podre era o pop SEGUINTE, e o
+ * `pop esp` que leu um slot de struct nunca aparecia.  Custo zero sem RDXESP. */
+#define ESP_SETQ(v_) do{ uint32_t _e0 = (uint32_t)RG_(esp); uint32_t _v = (uint32_t)(v_); \
+    RG_(esp) = _v; \
+    if (g_rdxesp_on) rdx_espchk("set", __func__, __LINE__, c, _e0, _v, _v); }while(0)
+/* (card t_eb093bc6) toda escrita de ebp: `mov ebp,esp` do prologo, `pop ebp` do
+ * epilogo e os `mov ebp,reg`.  rdx_ebpchk so' loga quando um ebp de PILHA vira
+ * um valor fora das pilhas (o /Oy usa ebp como registrador generico e enche o
+ * log se comparado cegamente). */
+#define EBP_SETQ(v_) do{ uint32_t _b0 = (uint32_t)RG_(ebp); uint32_t _bv = (uint32_t)(v_); \
+    RG_(ebp) = _bv; \
+    if (g_rdxesp_on) rdx_ebpchk("ebpset", __func__, __LINE__, c, _b0, _bv); }while(0)
+#define DISPATCH_CALL(c_, t_) do { uint32_t _dc = (uint32_t)(t_); guest_fn_t _df = dispatch_fast(_dc); \
+    int _trace = g_rdxesp_on && _dc >= 0x70053000u && _dc < 0x70054000u; \
+    uint32_t _e0 = (c_)->esp; \
+    if (g_rdxesp_on && !rdx_esp_ok(_e0)) rdx_dcall(__func__, __LINE__, _dc, (c_), _e0, _e0); \
+    if (_df) _df(c_); else dispatch_indirect((c_), _dc); \
+    if (_trace) rdx_dcall(__func__, __LINE__, _dc, (c_), _e0, (c_)->esp); } while (0)
+#else
 #define DISPATCH_CALL(c_, t_) do { uint32_t _dc = (uint32_t)(t_); guest_fn_t _df = dispatch_fast(_dc); \
     if (_df) _df(c_); else dispatch_indirect((c_), _dc); } while (0)
+#endif
 #ifdef __wasm__
 #define DISPATCH_TAIL(c_, t_) { uint32_t _dc = (uint32_t)(t_); guest_fn_t _df = dispatch_fast(_dc); \
     if (_df) { __attribute__((musttail)) return _df(c_); } \
     (c_)->eip = _dc; __attribute__((musttail)) return dispatch_tail(c_); }
 #else
+#ifdef NFSU2_ESPCHK
+#define DISPATCH_TAIL(c_, t_) { uint32_t _dc = (uint32_t)(t_); uint32_t _e0 = (c_)->esp; \
+    if (g_rdxesp_on) rdx_dcall(__func__, __LINE__, _dc, (c_), _e0, _e0); \
+    dispatch_indirect((c_), _dc); return; }
+#else
 #define DISPATCH_TAIL(c_, t_) { dispatch_indirect((c_), (uint32_t)(t_)); return; }
+#endif
 #endif
 
 typedef struct CPU {
@@ -244,9 +297,23 @@ static inline uint32_t parity8(uint32_t v){ v&=0xff; v^=v>>4; v^=v>>2; v^=v>>1; 
 /* ---- stack ------------------------------------------------------------ */
 /* CRITICAL: the operand may depend on esp (example: push [esp+8], push esp).
  * x86 semantics: PUSH reads the value first, then decrements esp.        */
+#ifdef NFSU2_ESPCHK
+/* Same semantics, plus the (site, esp_pre, esp_post) pair the card needs.
+ * Every pop/leave/ret N of the recompiled shard reports when esp leaves the
+ * plausible stack (see rdx_espchk); a push with a bad esp logs BEFORE it
+ * faults in MR32, so the site survives the SIGSEGV.  The pop logs before its
+ * own load for the same reason (a pop at a bad esp is the fault itself). */
+#define PUSH32(v) do{ uint32_t _pv = (uint32_t)(v); uint32_t _e0 = RG_(esp); RG_(esp) = _e0 - 4; \
+    if (g_rdxesp_on) rdx_espchk("push", __func__, __LINE__, c, _e0, (uint32_t)RG_(esp), _pv); \
+    MR32(RG_(esp)) = _pv; }while(0)
+#define POP32(d)  do{ uint32_t _e0 = RG_(esp); \
+    if (g_rdxesp_on) rdx_espchk("pop", __func__, __LINE__, c, _e0, _e0 + 4u, 0); \
+    uint32_t _qv = MR32(_e0); RG_(esp) = _e0 + 4; (d) = _qv; }while(0)
+#else
 #define PUSH32(v) do{ uint32_t _pv = (uint32_t)(v); RG_(esp) -= 4; MR32(RG_(esp)) = _pv; }while(0)
 /* POP: esp is incremented first; the destination address uses the NEW esp (pop [esp+N]). */
 #define POP32(d)  do{ uint32_t _qv = MR32(RG_(esp)); RG_(esp) += 4; (d) = _qv; }while(0)
+#endif
 
 /* ---- conditions ------------------------------------------------------- */
 #define CC_O   (RG_(of))

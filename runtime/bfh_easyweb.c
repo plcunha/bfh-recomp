@@ -884,11 +884,13 @@ void sub_0048e0d1(CPU *c){
 }
 void sub_004e8f5f(CPU *c){
     uint32_t self = c->ecx, lv = MR32(c->esp + 4u);
+    { extern void win32_load_enter(CPU *); win32_load_enter(c); }   /* card t_8c35fc50 */
     { static int pp = -1; if (pp < 0) pp = getenv("PRESSTOP") ? 1 : 0;
       if (pp){ char t[96]; bfh_dump_str(lv, t, sizeof t);
           fprintf(stderr, "[pp] LOAD entry: Game::loadLevel(0x4e8f5f) this=0x%08x level=\"%s\"\n",
                   self, t); { extern void guest_backtrace(CPU*, int); guest_backtrace(c, 10); } fflush(stderr); } }
     sub_004e8f5f_lifted(c);
+    { extern void win32_load_exit(CPU *); win32_load_exit(c); }      /* card t_8c35fc50 */
     { static int pp = -1; if (pp < 0) pp = getenv("PRESSTOP") ? 1 : 0;
       if (pp){ fprintf(stderr, "[pp] LOAD exit: Game::loadLevel -> al=%u\n", c->eax & 0xffu);
                fflush(stderr); } }
@@ -1225,6 +1227,7 @@ void sub_70005f83(CPU *c){
  * e "abriu e nao executou" sao indistinguiveis -- e o eax daqui e' o proprio
  * `setne al` que o console devolve.  Knob: SCRDBG=1. */
 void sub_00804abf_lifted(CPU *c);
+char g_bfh_cur_con[192];   /* card t_5e62cfe8: ultimo .con aberto */
 void sub_00804abf(CPU *c){
     /* (card t_5b4f909d) O 1o argumento NAO esta em [esp]: a convencao do lift e'
      * a mesma dos outros wrappers deste arquivo ([esp] = endereco de retorno,
@@ -1236,6 +1239,8 @@ void sub_00804abf(CPU *c){
     sub_00804abf_lifted(c);
     { static int on = -1; if (on < 0) on = getenv("SCRDBG") ? 1 : 0;
       char t[192]; t[0] = 0; if (path) bfh_dump_str(path, t, sizeof t);
+      if (strstr(t, ".con"))
+          snprintf(g_bfh_cur_con, sizeof g_bfh_cur_con, "%s", t);
       if (on || strstr(t, ".con")){
           fprintf(stderr, "[script] vt+0x18 this=0x%08x path=\"%s\" -> 0x%08x ret=%08x\n",
                   self, t, c->eax, ret), fflush(stderr);
@@ -1536,6 +1541,12 @@ void sub_0080a45a_lifted(CPU *c);
  * exatamente a linha que estava sendo executada.  Guardamos o texto num global
  * (nao estatico) para o probe de recursao poder reporta-lo. */
 char g_bfh_lastline[200];
+/* (card t_5e62cfe8) Profundidade da recursao de Console::execLine e o ultimo
+ * .con aberto pelo FileManager (0x804abf) -- o par que nomeia "de qual .con e
+ * de qual linha saiu a chamada indireta".  Lidos pelo probe XLINETGT em
+ * win32_ext.c; o wrapper de execLine incrementa ANTES do corpo e decrementa
+ * depois, inclusive no caminho sem LINEDBG. */
+volatile int g_bfh_exline_depth = 0;
 static unsigned long g_line_calls;
 static unsigned long g_line_ret[8];
 static void bfh_line_census(void){
@@ -1556,7 +1567,8 @@ void sub_0080a45a(CPU *c){
         { const char *v = getenv("LINEDBG_MAX"); maxn = (v && *v) ? atoi(v) : 4000; }
         if (on > 0) atexit(bfh_line_census);
     }
-    if (!on){ sub_0080a45a_lifted(c); return; }
+    g_bfh_exline_depth++;
+    if (!on){ sub_0080a45a_lifted(c); g_bfh_exline_depth--; return; }
     {
         /* REGDBG=1 (card t_97049c84): o estado do REGISTRO de comandos do
          * console em dois pontos -- o objeto estatico em 0x11df1d0 (o
@@ -1613,6 +1625,7 @@ void sub_0080a45a(CPU *c){
             fflush(stderr);
         }
         sub_0080a45a_lifted(c);
+        g_bfh_exline_depth--;
         g_line_calls++;
         { uint32_t r = c->eax; g_line_ret[r < 8u ? r : 7u]++; }
         if (show){

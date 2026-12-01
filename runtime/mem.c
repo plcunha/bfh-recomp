@@ -202,6 +202,11 @@ static void *mprot_rearm_thread(void *a0){
     return 0;
 }
 
+/* card t_d5f6a3d7 — parar o re-arm do mprot (o storm de faults da thread de
+ * re-arme e' o que matava as rodadas longas: com um alvo quente ela protege
+ * 20k vezes/s).  Chamado pelo probe quando a janela de interesse acabou. */
+void mprot_stop(void){ g_mprot_found = 1; }
+
 void mprot_arm(uint32_t guest_addr){
     /* On Apple Silicon a page is 16 KB; take the alignment from the system value. */
     size_t ps = (size_t)getpagesize();

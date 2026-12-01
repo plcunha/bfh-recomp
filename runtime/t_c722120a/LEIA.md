@@ -13,8 +13,12 @@ O que tem aqui:
 - `excerpts/` — presents, milestones de `[faulttotal]`, rips silenciados e md5 dos dumps
   de cada rodada (CL2 default, CL3 262144, CL0B =0, CL4 variante pré-conserto).
 - frames: `frame_0850_CL2_sem_env.png`, `frame_0850_CL3_batch262144.png`,
-  `frame_0850_CL0B_batch0.png` (todos md5 `53a29ffa…`, o frame pós-conserto) e
-  `frame_0850_CL4_variante_pre_conserto.png` (md5 `71da44385f…`, o frame antigo).
+  `frame_0850_CL0B_batch0.png` (md5 `53a29ffa…`, multi-stream ON) e
+  `frame_0850_CL4_variante_pre_conserto.png` (md5 `71da44385f…`).
+- **FECHAMENTO (§9)**: `frame_0850_CL5_sem_env_71da44385f.png` (build limpo `/tmp/bfh-c730`,
+  sem nenhuma env → md5 `71da44385f`, 18.398 cores, 673 faults, 0 crash) e
+  `frame_0850_CL6_batch0.png` (mesmo build com `FAULTBATCH=0`, byte-idêntico, 31.000+ faults).
+  `src/com.c` é o fonte exato do build (knob `DECLMS`, default OFF).
 
 Binários (na VPS, fora do git): `/tmp/bfh-c722` (desta certificação),
 `/tmp/bfh-c722b` (rebuild dos shards pristinos, mesmo md5), `/tmp/bfh-c722-noms`

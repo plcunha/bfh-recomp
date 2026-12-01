@@ -57,8 +57,22 @@ static void dsp_call(CPU *c, guest_fn f, uint32_t addr){
                  e = getenv("CSALL_FIX"); fix = (e && *e && *e != '0');
                  e = getenv("CSALL_MAX"); if (e) maxsh = atol(e); }
     if (!on){ f(c); return; }
-    { uint32_t b = c->ebx, s = c->esi, d = c->edi, p = c->ebp;
+    { uint32_t b = c->ebx, s = c->esi, d = c->edi, p = c->ebp, e = c->esp;
       f(c);
+      /* card t_4dbe79ac: o esp e' o que importa neste card.  Medido: o laco do
+       * frame tem esp=0x05feeda4 e o crash pos-join acontece com esp na base do
+       * heap (0x10000004 / 0x1f7cdc70).  A faixa de pilha do guest e'
+       * 0x03xxxxxx..0x08xxxxxx (principal ~0x05f00000) e 0x58xxxxxx..0x7fxxxxxx
+       * (threads).  Aqui se marca o CALLEE que devolve o esp fora dessas faixas
+       * -- ou seja, QUEM troca o esp, com o endereco do alvo. */
+      { int e_ok = (e >= 0x03000000u && e < 0x09000000u) || (e >= 0x58000000u && e < 0x80000000u);
+        int n_ok = (c->esp >= 0x03000000u && c->esp < 0x09000000u) ||
+                   (c->esp >= 0x58000000u && c->esp < 0x80000000u);
+        if (e_ok && !n_ok && shown++ < maxsh)
+            fprintf(stderr, "[csall] ALVO=0x%08x devolve ESP FORA DA PILHA: esp %08x->%08x "
+                            "(ebp=%08x esi=%08x edi=%08x ret=%08x)\\n",
+                    addr, e, c->esp, c->ebp, c->esi, c->edi,
+                    (e >= 0x02000000u) ? MR32(e) : 0u); }
       /* O sinal que importa e' `ebp` virando um INTEIRO PEQUENO (ou saindo das
        * pilhas): e' exatamente o que a rodada TER7/TER8/TER9 mediu no crash
        * (ebp=1).  Mudanca "legitima" de ebp existe: __SEH_prolog 0x8adf27 e
@@ -311,6 +325,13 @@ int bfh_ebp_guard(CPU *c, const char *where){
           last = c->ebp; } }
     if (g_ebpguard < 0) g_ebpguard = getenv("EBPGUARD") ? atoi(getenv("EBPGUARD")) : 0;
     if (!g_ebpguard) return 0;
+    /* (card t_eb093bc6) EBPGUARD_AT=<present>: so' a partir desse present.  O
+     * guard sem janela enchia o EBPGUARD_MAX no boot (ebp=0..9 e' normal no
+     * startup do CRT) e nunca chegava no join.  Medido: o estrago e' em 401. */
+    { static long at = -1;
+      if (at < 0){ const char *e = getenv("EBPGUARD_AT"); at = (e && *e) ? atol(e) : 0; }
+      if (at > 0){ extern unsigned long com_present_total(void);
+                   if ((long)com_present_total() < at) return 0; } }
     uint32_t b = c->ebp;
     /* A zero/small ebp is normal in the CRT's own startup (it has no frame
      * pointer while it runs the initialisers), so only a value that appears
@@ -338,7 +359,68 @@ int bfh_ebp_guard(CPU *c, const char *where){
     return 1;
 }
 
+/* card t_4dbe79ac: envolve o dispatcher para medir o esp em TODO call indireto
+ * (o corpo original vira di_inner).  Medido: o crash pos-join roda com esp na
+ * base do heap; aqui o ALVO que devolve o esp fora da pilha e' nomeado. */
+static void di_inner(CPU *c, uint32_t addr);
 void dispatch_indirect(CPU *c, uint32_t addr){
+    static int on = -1; static long shown = 0, maxsh = 80;
+    { /* card t_8c35fc50: dentro de Game::loadLevel pos-join, cede o GIL por um
+         instante (knob LOADCTL em win32_ext.c) para o laco de frame tickar a
+         tela de loading do SwiffPlayer.  Fora da carga e' um load+compare. */
+      extern void win32_load_yield(CPU *);
+      win32_load_yield(c); }
+    /* card t_504589ee: DSPTGT=<lo>,<hi> — chamada INDIRETA cujo ALVO cai na
+     * faixa (ex.: o heap do guest, 0x56000000..0x57000000).  E' a medicao que
+     * nomeia o call que leva o eip para dentro de um objeto de script no
+     * caminho de carga pos-join (Game::loadLevel no GameClient): imprime o
+     * site (retorno empilhado), this (ecx), esp/ebp e os dwords da pilha. */
+    { static int don = -1; static uint32_t lo = 0, hi = 0; static long nsh = 0, max = 60;
+      static uint32_t seen_site[32], seen_tgt[32]; static int nseen = 0;
+      if (don < 0){ const char *e = getenv("DSPTGT");
+          don = (e && *e) ? 1 : 0;
+          if (don){ lo = (uint32_t)strtoul(e, 0, 16); const char *q = strchr(e, ',');
+                    hi = q ? (uint32_t)strtoul(q+1, 0, 16) : 0xFFFFFFFFu; }
+          { const char *m = getenv("DSPTGT_MAX"); if (m) max = atol(m); } }
+      if (don && addr >= lo && addr < hi){
+          uint32_t site = (c->esp >= 0x03000000u && c->esp < 0x09000000u) ? MR32(c->esp) : 0u;
+          int known = 0;
+          for (int i = 0; i < nseen; i++) if (seen_site[i] == site && seen_tgt[i] == addr) known = 1;
+          if (!known && nseen < 32){ seen_site[nseen] = site; seen_tgt[nseen] = addr; nseen++; }
+          if (!known && nsh++ < max){
+              fprintf(stderr, "[dsptgt] #%ld ALVO NO HEAP target=%08x site=%08x esp=%08x ebp=%08x"
+                              " ecx(this)=%08x edx=%08x esi=%08x edi=%08x\n",
+                      nsh, addr, site, c->esp, c->ebp, c->ecx, c->edx, c->esi, c->edi);
+              for (int k = 0; k < 8; k++)
+                  if (c->esp + 4u*(uint32_t)k < 0x09000000u)
+                      fprintf(stderr, "[dsptgt]    stk[+%02x]=%08x", 4*k, MR32(c->esp + 4u*(uint32_t)k));
+              fprintf(stderr, "\n");
+              { void *bt[24]; int nb = backtrace(bt, 24); backtrace_symbols_fd(bt, nb, 2); }
+              fflush(stderr); } } }
+    if (on < 0){ const char *e = getenv("CSALL"); on = (e && *e && *e != '0');
+                 e = getenv("CSALL_MAX"); if (e) maxsh = atol(e); }
+    if (!on){ di_inner(c, addr); return; }
+    { uint32_t e0 = c->esp;
+      di_inner(c, addr);
+      { int ok0 = (e0 >= 0x03000000u && e0 < 0x09000000u) || (e0 >= 0x58000000u && e0 < 0x80000000u);
+        int ok1 = (c->esp >= 0x03000000u && c->esp < 0x09000000u) || (c->esp >= 0x58000000u && c->esp < 0x80000000u);
+        if (ok0 && !ok1 && shown++ < maxsh)
+            fprintf(stderr, "[csall] INDIRETO 0x%08x devolve ESP FORA DA PILHA: esp %08x->%08x "
+                            "(ebp=%08x esi=%08x edi=%08x ret=%08x)\n",
+                    addr, e0, c->esp, c->ebp, c->esi, c->edi,
+                    (e0 >= 0x02000000u) ? MR32(e0) : 0u); } }
+}
+
+static void di_inner(CPU *c, uint32_t addr){
+    { /* card t_8c35fc50: BACKSTOP de GIL -- um laco de guest sem nenhuma chamada
+         Win32 (medido: a thread do NetClient, 0x0082c2b9, girando em
+         sub_0082c2b9/patch_at) segurava o GIL para sempre e a thread da carga
+         nunca voltava a rodar.  Knob GILYIELD em win32_ext.c (default 16384). */
+      { extern void guest_yield_backstop(CPU *);
+        guest_yield_backstop(c); }
+      { /* card t_5e62cfe8: alvos das chamadas indiretas dentro de execLine. */
+        extern void bfh_xline_probe(CPU *, uint32_t);
+        bfh_xline_probe(c, addr); } }
     /* ESPCHK=1: the FIRST indirect call made with a stack pointer outside the
      * guest stack window, with the HOST backtrace (each lifted function is a
      * named sub_XXXXXXXX, so the C chain names the frame that broke esp).  An
@@ -451,12 +533,14 @@ void dispatch_indirect(CPU *c, uint32_t addr){
      * pushes its own address as the return address.  Off (one compare) unless
      * the variable is set. */
     { static int on = -1; static uint32_t site_want = 0; static int shown = 0;
+      static long site_max = 40;
       if (on < 0){ const char *e = getenv("BFHSITE");
                    on = (e && *e) ? 1 : 0;
-                   if (on) site_want = (uint32_t)strtoul(e, 0, 16); }
+                   if (on) site_want = (uint32_t)strtoul(e, 0, 16);
+                   e = getenv("BFHSITE_MAX"); if (e && *e) site_max = atol(e); }
       if (on){
           uint32_t site = (c->esp >= 0x04000000u && c->esp < 0x07000000u) ? MR32(c->esp) : 0;
-          if (site == site_want && shown++ < 40){
+          if (site == site_want && shown++ < site_max){
               uint32_t vt = c->ecx ? MR32(c->ecx) : 0;
               fprintf(stderr, "[site] %08x: this=%08x vtbl=%08x target=%08x a0=%08x a1=%08x a2=%08x\n",
                       site, c->ecx, vt, addr, MR32(c->esp + 4), MR32(c->esp + 8), MR32(c->esp + 12));
@@ -566,9 +650,30 @@ void dispatch_indirect(CPU *c, uint32_t addr){
     { extern uint32_t g_image_base;
       static int gx = -1;
       if (gx < 0){ const char *e = getenv("GENEXEC"); gx = (e && *e=='0') ? 0 : 1; }
-      if (gx && addr >= g_image_base && mem_is_committed(addr) && run_generated(c, addr)){
-          g_stat_indirect_ok++; return;
-      } }
+      /* card t_4dbe79ac: este fallback aceitava QUALQUER endereco commitado
+       * acima da base da imagem -- inclusive .rdata.  Medido com o join ativo:
+       * uma chamada indireta cujo alvo era 0x00945de8, uma STRING em .rdata
+       * ("c:\monkey\bfh..."), foi entregue ao interpretador; os bytes da string
+       * viraram instrucoes, o `esp` derivou para o heap (0x1f7b475c) e o `push`
+       * seguinte escreveu em guest 0x10000000 (pagina nao commitida) --
+       * SIGSEGV com `addr = g_mem+0x10000000` em todas as caras do crash.
+       * Codigo tem de estar em .text: o do exe nasce em TEXT_BASE e os modulos
+       * liftados ja passaram por patch_at/module_fn_at acima.  Endereco que cai
+       * nos DADOS da imagem nao e' codigo gerado em tempo de execucao (esse
+       * vive no heap, >= 0x10000000) -- e' ponteiro podre de slot, e o caminho
+       * diagnosticado abaixo (que faz POP do retorno e segue) e' o correto. */
+      { int in_exe_text = (uint32_t)(addr - TEXT_BASE) < TEXT_SIZE;
+        int in_exe_image = (addr >= g_image_base && addr < g_image_base + 0x00ec3000u);
+        if (gx && in_exe_image && !in_exe_text){
+            static int shown = 0;
+            if (shown++ < 8)
+                fprintf(stderr, "[genexec] RECUSA interpretar 0x%08x (dado da imagem, nao .text) "
+                                "eip=0x%08x esp=0x%08x\n", addr, c->eip, c->esp);
+            gx = gx;   /* segue para o caminho diagnosticado */ }
+        else if (gx && addr >= g_image_base && mem_is_committed(addr) && run_generated(c, addr)){
+            g_stat_indirect_ok++; return;
+        } }
+    }
 
     /* An ILT/IAT THUNK reached by a pointer (card t_1842e036).  Its body is
      * exactly `ff 25 <imm32>` -- `jmp dword ptr [slot]` -- and the slot is an

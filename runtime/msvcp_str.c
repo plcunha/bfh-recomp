@@ -1165,6 +1165,24 @@ int msvcp90_call(CPU *c, const char *n){
     if (strstr(n, "?_Osfx@?$basic_ostream@")){ c->eax = 0; return 1; }
     if (!strcmp(n, "?uncaught_exception@std@@YA_NXZ")){ c->eax = 0; return 1; }
     g_ms_ret = c->eip; g_ms_self = c->ecx; g_ms_name = n;
+    /* (card t_ea9ec990) O fault rip `msvcp90_call+0x59d` (996 repeticoes,
+     * msvcp90_call <- msvcp_guarded <- win32_call <- di_inner <-
+     * dispatch_indirect) e' a leitura de `SIZE(c->ecx)` = MR32(ecx+20) ABAIXO,
+     * cujos argumentos sao avaliados mesmo com o log desligado: quando o guest
+     * chama o import com `this` fora da memoria mapeada (argumento podre de um
+     * CRT `_s`), o probe e' que estoura.  Aqui o probe nomeia o import e os
+     * quatro argumentos crus (dst/dstsz/src/count) e nao le o objeto. */
+    if (!mem_is_committed(c->ecx) || !mem_is_committed(c->ecx + 24u)){
+        static int nb = 0;
+        if (nb < 60){ nb++;
+            fprintf(stderr, "[ms-badthis] name=\"%s\" eip=%08x this=%08x esp=%08x"
+                            " a0(dst)=%08x a1(dstsz)=%08x a2(src)=%08x a3(count)=%08x\n",
+                    n, c->eip, c->ecx, c->esp,
+                    mem_is_committed(c->esp) ? MR32(c->esp) : 0u,
+                    mem_is_committed(c->esp + 4u) ? MR32(c->esp + 4u) : 0u,
+                    mem_is_committed(c->esp + 8u) ? MR32(c->esp + 8u) : 0u,
+                    mem_is_committed(c->esp + 12u) ? MR32(c->esp + 12u) : 0u); }
+    } else
     msvdbg_note("#%-3d %-38.38s this=%08x sz=%u esp=%08x a0=%08x ret=%08x n=%u",
                 g_msring_n, n, c->ecx, SIZE(c->ecx), c->esp, MR32(c->esp + 4), c->eip, g_ms_nargs);
     str_watch(c, n);

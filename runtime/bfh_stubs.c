@@ -25,7 +25,15 @@ void watchdog_start(void) { }
  * instead of running into the string arena at 0x6E000000. */
 #define BFH_HEAP_BASE 0x10000000u
 #define BFH_HEAP_END  0x2F000000u
-#define BFH_HEAP2_BASE 0x40000000u
+/* (card t_060d786d) 0x40000000 era o comeco desta segunda arena e TAMBEM
+ * estava dentro da faixa do gbuf do back end (com.c: buffers de Lock/textura
+ * subiam de 0x38000000 ate 0x60000000).  Os dois ponteiros bump cresciam um
+ * sobre o outro: medido com watchpoint de hardware, o D3DX escrevia os PNGs
+ * decodificados por cima dos nos da lista do RendDX9 em 0x460xxxxx e o
+ * teardown congelava.  Agora o mapa e' disjunto e o gbuf termina exatamente
+ * aqui: COM 0x30000000..0x34000000, GBUF 0x34000000..0x50000000,
+ * heap2 0x50000000..0x6D000000 (o _Static_assert de com.c trava GBUF_MAX). */
+#define BFH_HEAP2_BASE 0x50000000u
 #define BFH_HEAP2_END  0x6D000000u
 static int g_bump2_used = 0;
 static uint32_t g_bump = BFH_HEAP_BASE;
@@ -96,6 +104,25 @@ uint32_t gheap_alloc(int heap, uint32_t n, int zero){
 
 /* The module registry is real now (module.c, F2: renddx9.dll), so the
  * name/handle stubs that BFH needed while it had no lifted modules are gone. */
+
+/* (card t_b06ae0e3) Limites das DUAS arenas deste bump allocator.  O FAULTBATCH
+ * do main.c precisa delas: a faixa da rajada (0x5bd..0x5ef) esta' na arena 2
+ * (0x50000000..0x6D000000) e NAO no VA manager do heap.c, entao o recorte por
+ * heap_va_bounds caia para "1 pagina" e o commit em bloco nunca acontecia ali.
+ * Retorna 1/2 = arena que contem `a` (0 = nenhuma). Leitura pura. */
+int heap_arena_bounds(uint32_t a, uint32_t *lo, uint32_t *hi){
+    if (a >= BFH_HEAP_BASE && a < BFH_HEAP_END){
+        if (lo) *lo = BFH_HEAP_BASE;
+        if (hi) *hi = BFH_HEAP_END;
+        return 1;
+    }
+    if (a >= BFH_HEAP2_BASE && a < BFH_HEAP2_END){
+        if (lo) *lo = BFH_HEAP2_BASE;
+        if (hi) *hi = BFH_HEAP2_END;
+        return 2;
+    }
+    return 0;
+}
 
 /* --- winsock: the real layer is bfh_winsock.c (card t_1842e036) ---
  * The stub that used to live here returned 0 for every ws2_32/netapi32 name,

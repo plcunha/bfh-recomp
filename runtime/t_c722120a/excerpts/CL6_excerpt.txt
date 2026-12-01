@@ -1,0 +1,12 @@
+# CL6 — MESMO bin /tmp/bfh-c730, FAULTBATCH=0 (contraste de custo)
+
+  [census] present 840: draws=70350 shader=0 ff=70350 ui=0 lines=0 rt=70348 tris=1168547 | vsc=0 mat=0 | fx mat=8 vec=4 | xform V=0 P=0 W=0 | scene=10055/32190390 comp=196
+  [census] present 860: draws=88230 shader=0 ff=88230 ui=0 lines=0 rt=88228 tris=1367867 | vsc=0 mat=0 | fx mat=8 vec=4 | xform V=0 P=0 W=0 | scene=11955/38425830 comp=236
+[gl] frame 850 -> /tmp/matchCL6/frame_0850.png
+
+host fault lines impressas: 3830
+[faulttotal] 30000 host faults ate agora, 24 rip(s) distintos: 0x5c6d7c072851 x1 0x5c6d6057c594 x1 0x5c6d774ffcc5 x1 0x5c6d6fb0438e x1
+[faulttotal] 31000 host faults ate agora, 24 rip(s) distintos: 0x5c6d7c072851 x1 0x5c6d6057c594 x1 0x5c6d774ffcc5 x1 0x5c6d6fb0438e x1
+md5 frame_0850: 71da44385f94e33e55d21c60c81cc039  /tmp/matchCL6/frame_0850.png
+cmp CL5xCL6: BYTE-IDENTICAL
+client rc=124 (timeout 920s do runner, sem crash)

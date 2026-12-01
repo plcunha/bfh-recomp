@@ -138,6 +138,12 @@ static void *pp_hb(void *unused){
                             "ret0=%ld) end=%ld eip=0x%08x",
                     (double)(ms_now() - t0) / 1000.0, ps, com_present_swap(), l_frames,
                     g_begin, g_begin_ok, g_begin_z, g_end, cc ? cc->eip : 0u);
+            /* card t_08405ee6: os singletons que o RendDX9::Init cria (0x10023951)
+             * em 0x1043d07c / 0x1043d068 / 0x1043d06c — timeline por heartbeat. */
+            fprintf(stderr, " | SG st=0x%08x fxc=0x%08x fxm=0x%08x",
+                    mem_is_committed(0x7043d07cu) ? MR32(0x7043d07cu) : 0xDEADF00Du,
+                    mem_is_committed(0x7043d068u) ? MR32(0x7043d068u) : 0xDEADF00Du,
+                    mem_is_committed(0x7043d06cu) ? MR32(0x7043d06cu) : 0xDEADF00Du);
             if (th[0]) fprintf(stderr, " | %s", th);
             fprintf(stderr, "\n");
             nlines++;

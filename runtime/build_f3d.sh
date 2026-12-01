@@ -16,7 +16,7 @@ OUT=${OUT:-/tmp/bfh-f3d}
 # cached object of the stub must not survive in $RT, or the link fails on
 # duplicate metal_*/ws_* symbols -- the glob picks up every .o in the dir.
 rm -f "$RT/bfh_metal_stubs.o"
-SRCS="sub_008c23ca_full sub_00401078_full sub_008ba509_full sub_0067b598_full sub_0093f3ce_full sub_0040c059_full sub_004882de_full sub_missing gtrace msvcp_str win32 win32_ext bfh_winsock fileio genexec autotest debug dispatch main mem modheap module overrides vsemu com d3dxpng d3dx_hle shard_crt shard_crt2 shard_extra bfh_stubs bfh_srvimp bfh_f2_stubs bfh_gl bfh_input keyboard dikeys dinput_kbd bfh_easyweb t47_probe pool_rdxwrap pool_camera_probe pool_meshwrap pool_local_probe pool_render_probe pool_swfnat pool_presstop pool_walkprobe pool_nilfix pool_mapwrap pool_ter9 pool_treewrap"
+SRCS="sub_008c23ca_full sub_00401078_full sub_008ba509_full sub_0067b598_full sub_0093f3ce_full sub_0040c059_full sub_004882de_full sub_missing gtrace msvcp_str win32 win32_ext bfh_winsock fileio genexec autotest debug dispatch main mem modheap module overrides vsemu com d3dxpng d3dx_hle shard_crt shard_crt2 shard_extra bfh_stubs bfh_srvimp bfh_f2_stubs bfh_gl bfh_input keyboard dikeys dinput_kbd bfh_easyweb t47_probe pool_rdxwrap pool_camera_probe pool_meshwrap pool_local_probe pool_render_probe pool_campose_probe pool_swfnat pool_presstop pool_walkprobe pool_nilfix pool_mapwrap pool_ter9 pool_treewrap pool_scanprobe pool_listprobe pool_joinprobe pool_screen_probe pool_fparwatch pool_camwrite_probe"
 # (card t_cd2ae44f) sub_missing.c é GERADO: funções alcançadas só por vtable,
 # listadas em missing_targets.txt (medidas com MISSFILE=1 numa rodada).  O exe
 # não tem .reloc, então out/relocs.txt é vazio e o genall não as descobre.
@@ -108,6 +108,17 @@ if [ -f "$SH30C" ]; then
   if nm "$SH30C" | grep -q ' T sub_004882de$'; then
     objcopy --redefine-sym sub_004882de=sub_004882de_partial "$SH30C"
     echo "  objcopy $SH30C: sub_004882de -> sub_004882de_partial (collect probe)"
+  fi
+fi
+# (card t_c722120a) sub_0093f3ce tem corpo proprio em sub_0093f3ce_full.c; o
+# shard_0011 define o mesmo simbolo.  Sem este rename o link limpo morre em
+# "multiple definition of sub_0093f3ce" (a arvore antiga tinha o rename a mao).
+SH93=/tmp/bfhobj4/shard_0011.o
+if [ -f "$SH93" ]; then
+  if [ ! -f "$SH93.pristine" ]; then cp -p "$SH93" "$SH93.pristine"; fi
+  if nm "$SH93" | grep -q ' T sub_0093f3ce$'; then
+    objcopy --redefine-sym sub_0093f3ce=sub_0093f3ce_partial "$SH93"
+    echo "  objcopy $SH93: sub_0093f3ce -> sub_0093f3ce_partial (full body)"
   fi
 fi
 
@@ -305,6 +316,32 @@ if [ -f "$SH6" ] && nm "$SH6" | grep -q ' T sub_00408d3b$'; then
   echo "  objcopy $SH6: sub_00408d3b -> sub_00408d3b_lifted (server start hook)"
 fi
 SH15=/tmp/bfhobj4/shard_0015.o
+# (card t_69ad9b7b) sub_009cefde = o corpo do EXE que faz
+# `call [[this+0x6e0]]->vt[0x60]` (return address 0x9cf02e): configura a basis
+# do RenderView com a matriz de 4x4 montada na pilha.  Renomeado para
+# `_lifted` sob um wrapper em pool_campose_probe.c (knobs CPDEF/CPGATE) -- o
+# wrapper intercepta TODOS os callers, diretos e virtuais.
+SH63=/tmp/bfhobj4/shard_0063.o
+if [ -f "$SH63" ]; then
+  if [ ! -f "$SH63.pristine" ]; then cp -p "$SH63" "$SH63.pristine"; fi
+  if nm "$SH63" | grep -q ' T sub_009cefde$'; then
+    objcopy --redefine-sym sub_009cefde=sub_009cefde_lifted "$SH63"
+    echo "  objcopy $SH63: sub_009cefde -> sub_009cefde_lifted (camera basis hook)"
+  fi
+fi
+# (card t_69ad9b7b) os dois elos que FORNECEM a matriz da view do mundo:
+#   0x473d18 = Matrix4::fromTransform (copia as 4 linhas de um transform)
+#   0x6b946a = Player::vt[0x1e8] (getter da camera do jogador local)
+for pair in "shard_0045.o:sub_00473d18" "shard_0030.o:sub_006b946a"; do
+  so=${pair%%:*}; sym=${pair##*:}
+  if [ -f "/tmp/bfhobj4/$so" ]; then
+    if [ ! -f "/tmp/bfhobj4/$so.pristine" ]; then cp -p "/tmp/bfhobj4/$so" "/tmp/bfhobj4/$so.pristine"; fi
+    if nm "/tmp/bfhobj4/$so" | grep -q " T $sym\$"; then
+      objcopy --redefine-sym "$sym=${sym}_lifted" "/tmp/bfhobj4/$so"
+      echo "  objcopy $so: $sym -> ${sym}_lifted (matriz/camera hook)"
+    fi
+  fi
+done
 if [ -f "$SH15" ] && nm "$SH15" | grep -q ' T sub_004e54c0$'; then
   if [ ! -f "$SH15.pristine" ]; then cp -p "$SH15" "$SH15.pristine"; fi
   objcopy --redefine-sym sub_004e54c0=sub_004e54c0_lifted "$SH15"
@@ -776,6 +813,20 @@ for s in $SRCS; do
     nice -n 19 gcc -O0 -w -Werror=implicit-function-declaration -I. -I/root/bfh-work/nfsu2-web-src/gen/all2 -c "$src" -o "$RT/$s.o"
   fi
 done
+# (card t_c722120a) fntab.c/impargs.c do gen/all2 sao as TABELAS GLOBAIS que
+# dispatch_init consome (g_fn_addr/g_fn_ptr/g_fn_count e g_imp/g_imp_count,
+# 129051 funcoes + 621 imports).  Antes eles ficavam so como .o velho em
+# /tmp/bfhrt4; um build limpo NAO os recompilava, o link deixava os simbolos
+# indefinidos (slot 0) e dispatch_init lia g_fn_addr[i]=0 -> SIGSEGV no boot.
+GALL2=/root/bfh-work/nfsu2-web-src/gen/all2
+for s in fntab impargs; do
+  src="$GALL2/$s.c"
+  [ -f "$src" ] || continue
+  if [ ! -f "$RT/$s.o" ] || [ "$src" -nt "$RT/$s.o" ]; then
+    echo "  cc $src"
+    nice -n 19 gcc -O0 -w -Werror=implicit-function-declaration -I. -I"$GALL2" -c "$src" -o "$RT/$s.o"
+  fi
+done
 # (card t_09a57850) Wrap sub_701bf22d (RendDX9 render-object walk) with a
 # probe wrapper in pool_rdxwrap.c.  Rename the lifted body and let our
 # wrapper call it.
@@ -811,6 +862,19 @@ for spec in "0005:sub_70191b2d" "0002:sub_70212731" "0006:sub_70191f41"; do
     if nm "$shtmp" | grep -q " T $sym\$"; then
       objcopy --redefine-sym "$sym=${sym}_lifted" "$shtmp"
       echo "  objcopy $shtmp: $sym -> ${sym}_lifted (meshwrap probe)"
+    fi
+  fi
+done
+# (card t_c722120a) pool_mapwrap.c ocupa sub_701f6c0b (shard_0011) e
+# sub_701f6d98 (shard_0013) do RendDX9; o rename era manual em /tmp/rdxobj.
+# Numa arvore limpa o link morre em "multiple definition" sem isto.
+for pair in sub_701f6c0b:shard_0011 sub_701f6d98:shard_0013; do
+  sym=${pair%%:*}; shn=${pair##*:}; sh="$RDXOBJ/$shn.o"
+  if [ -f "$sh" ]; then
+    if [ ! -f "$sh.pristine" ]; then cp -p "$sh" "$sh.pristine"; fi
+    if nm "$sh" | grep -q " T $sym\$"; then
+      objcopy --redefine-sym "$sym=${sym}_lifted" "$sh"
+      echo "  objcopy $sh: $sym -> ${sym}_lifted (mapwrap probe)"
     fi
   fi
 done
@@ -895,6 +959,105 @@ for pair in sub_7059887a:shard_0014 sub_705980bd:shard_0010 sub_70569008:shard_0
     echo "  objcopy $sh: $sym -> ${sym}_lifted (avm1 timer hook)"
   fi
 done
+# (card t_49b00e8a) dar TELA VIVA ao front end pos-join.  Os dois caminhos que
+# criam a tela do front end sao chamados DIRETO/indireto, entao o hook e' wrapper
+# de simbolo:
+#   0x4074b4 setScreen  (shard_0053)      -- cria em 0x40775a via vt+0x30
+#   0x4195e0 handler de evento (shard_0031) -- (0xa,3) em 0x419824, (0xa,9) em 0x4196fb
+# Knobs: SCRTRACE=1, SCREENNEW=1|2|3 (pool_screen_probe.c).
+SHSC=/tmp/bfhobj4/shard_0053.o
+if [ -f "$SHSC" ] && nm "$SHSC" | grep -q ' T sub_004074b4$'; then
+  if [ ! -f "$SHSC.pristine" ]; then cp -p "$SHSC" "$SHSC.pristine"; fi
+  objcopy --redefine-sym sub_004074b4=sub_004074b4_lifted "$SHSC"
+  echo "  objcopy $SHSC: sub_004074b4 -> sub_004074b4_lifted (setScreen hook)"
+fi
+SHSQ=/tmp/bfhobj4/shard_0031.o
+if [ -f "$SHSQ" ] && nm "$SHSQ" | grep -q ' T sub_004195e0$'; then
+  if [ ! -f "$SHSQ.pristine" ]; then cp -p "$SHSQ" "$SHSQ.pristine"; fi
+  objcopy --redefine-sym sub_004195e0=sub_004195e0_lifted "$SHSQ"
+  echo "  objcopy $SHSQ: sub_004195e0 -> sub_004195e0_lifted (screen event hook)"
+fi
+# (card t_4dbe79ac) As duas caras do crash pos-join: 0x4886b5 (exe, chamado pelo
+# laco do frame em 0x41008e) e 0x701f5f4f (RendDX9, onde o SIGSEGV cai no `ret`).
+# pool_fparwatch.c fornece os simbolos e loga esp/ret na entrada (FPARWATCH=1).
+SHSQ2=/tmp/bfhobj4/shard_0031.o
+if [ -f "$SHSQ2" ] && nm "$SHSQ2" | grep -q ' T sub_004886b5$'; then
+  if [ ! -f "$SHSQ2.pristine" ]; then cp -p "$SHSQ2" "$SHSQ2.pristine"; fi
+  objcopy --redefine-sym sub_004886b5=sub_004886b5_lifted "$SHSQ2"
+  echo "  objcopy $SHSQ2: sub_004886b5 -> sub_004886b5_lifted (fparwatch)"
+fi
+SHRDX3=$RDXOBJ/shard_0012.o
+if [ -f "$SHRDX3" ] && nm "$SHRDX3" | grep -q ' T sub_701f5f4f$'; then
+  if [ ! -f "$SHRDX3.pristine" ]; then cp -p "$SHRDX3" "$SHRDX3.pristine"; fi
+  objcopy --redefine-sym sub_701f5f4f=sub_701f5f4f_lifted "$SHRDX3"
+  echo "  objcopy $SHRDX3: sub_701f5f4f -> sub_701f5f4f_lifted (fparwatch)"
+fi
+# O Present do swap chain sai sempre de 0x7001e2fe (EndFrame do renddx9); para
+# nomear o CHAMADOR (frame do front end x pump do join) o wrapper loga a pilha.
+SHRDXE=$RDXOBJ/shard_0005.o
+if [ -f "$SHRDXE" ] && nm "$SHRDXE" | grep -q ' T sub_70003738$'; then
+  if [ ! -f "$SHRDXE.pristine" ]; then cp -p "$SHRDXE" "$SHRDXE.pristine"; fi
+  objcopy --redefine-sym sub_70003738=sub_70003738_lifted "$SHRDXE"
+  echo "  objcopy $SHRDXE: sub_70003738 -> sub_70003738_lifted (EndFrame caller hook)"
+fi
+SHREN=/tmp/bfhobj4/shard_0020.o
+# (card t_5af57d9d) Camera::vt[0x18] (0x75163f) -> 0x750da2 -> 0x850ef1: quem
+# monta a matriz de camera+0x11c.  Os tres corpos sao chamados direto (C call)
+# dentro/entre shards, entao o instrumento e' renomear a definicao e deixar
+# pool_camwrite_probe.c ocupar o simbolo.  Knob: CW=1.
+# (card t_c722120a) Cada simbolo que pool_camwrite_probe.c ocupa tem a DEFINICAO
+# renomeada no shard que a define.  Antes o indice do shard era chutado
+# (sub_0075163f:shard_0062 etc) e um rebuild de uma arvore regenerada — em que
+# um simbolo migra de shard — deixava a colisao passar; sub_70196825 tinha ficado
+# FORA da lista e era renomeado a mao em /tmp/rdxobj/shard_0014.o (nao reproduzivel).
+# Agora varre os dois diretorios de shard e renomeia onde o `T sym` estiver; e'
+# idempotente (depois de renomeado o nm nao acha mais `T sym`).
+for sym in sub_0075163f sub_00750da2 sub_00850ef1 sub_006b3c0b sub_00465d6f \
+           sub_00758630 sub_007515a0 sub_007501fe sub_70125f2e sub_70192b63 \
+           sub_70196825 sub_700c126f sub_70120737 sub_70120a39 sub_70195573 \
+           sub_7020fab2; do
+  for sh in /tmp/bfhobj4/shard_*.o "$RDXOBJ"/shard_*.o; do
+    [ -f "$sh" ] || continue
+    if nm "$sh" 2>/dev/null | grep -q " T $sym\$"; then
+      if [ ! -f "$sh.pristine" ]; then cp -p "$sh" "$sh.pristine"; fi
+      objcopy --redefine-sym "$sym=${sym}_lifted" "$sh"
+      echo "  objcopy $sh: $sym -> ${sym}_lifted (camwrite hook)"
+    fi
+  done
+done
+if [ -f "$SHREN" ] && nm "$SHREN" | grep -q ' T sub_00472c98$'; then
+  if [ ! -f "$SHREN.pristine" ]; then cp -p "$SHREN" "$SHREN.pristine"; fi
+  objcopy --redefine-sym sub_00472c98=sub_00472c98_lifted "$SHREN"
+  echo "  objcopy $SHREN: sub_00472c98 -> sub_00472c98_lifted (scene render replay hook)"
+fi
+SHRDX2=$RDXOBJ/shard_0015.o
+if [ -f "$SHRDX2" ] && nm "$SHRDX2" | grep -q ' T sub_70006fb4$'; then
+  if [ ! -f "$SHRDX2.pristine" ]; then cp -p "$SHRDX2" "$SHRDX2.pristine"; fi
+  objcopy --redefine-sym sub_70006fb4=sub_70006fb4_lifted "$SHRDX2"
+  echo "  objcopy $SHRDX2: sub_70006fb4 -> sub_70006fb4_lifted (scene-render caller hook)"
+fi
+# (card t_533e3a12) sub_70125f2e = o TICK de render do RendDX9 (o laco que
+# percorre a lista de draw entries [scene+0x34c]+0x38 e chama o walker).  O
+# unico caller e' 0x701269ec dentro de sub_701269c0 (shard_0000): `call` direto
+# intra-DLL, invisivel para module_watch.  Renomeia a DEFINICAO no shard_0014 e
+# pool_camwrite_probe.c ocupa o simbolo (knob TK), medindo a lista na entrada
+# do tick -- antes de qualquer iteracao.
+SHTICK=$RDXOBJ/shard_0014.o
+if [ -f "$SHTICK" ] && nm "$SHTICK" | grep -q ' T sub_70125f2e$'; then
+  if [ ! -f "$SHTICK.pristine" ]; then cp -p "$SHTICK" "$SHTICK.pristine"; fi
+  objcopy --redefine-sym sub_70125f2e=sub_70125f2e_lifted "$SHTICK"
+  echo "  objcopy $SHTICK: sub_70125f2e -> sub_70125f2e_lifted (tick hook)"
+fi
+# (card t_533e3a12) sub_70192b63 = CTOR do viewport (zera o vetor de draw
+# entries em +0x3c/+0x40/+0x44).  Chamado de sub_70121e06 (shard_0008), entao
+# o rename no shard_0003 pega.  pool_camwrite_probe.c arma mprot em obj+0x40
+# (last) e o SIGSEGV nomeia quem empurra a entrada (knob VP).
+SHVP=$RDXOBJ/shard_0003.o
+if [ -f "$SHVP" ] && nm "$SHVP" | grep -q ' T sub_70192b63$'; then
+  if [ ! -f "$SHVP.pristine" ]; then cp -p "$SHVP" "$SHVP.pristine"; fi
+  objcopy --redefine-sym sub_70192b63=sub_70192b63_lifted "$SHVP"
+  echo "  objcopy $SHVP: sub_70192b63 -> sub_70192b63_lifted (viewport ctor hook)"
+fi
 nice -n 19 gcc -O0 $OBJ/*.o $RT/*.o $RDXOBJ/*.o /tmp/rdxrt/rdx_fntab.o /tmp/rdxrt/rdx_impargs.o /tmp/rdxrt/rdx_modinfo.o $SWFOBJ/*.o $DPOBJ/*.o \
     -o "$OUT" -lm -lpthread -lcrypto -lssl -lz -lpcre2-8 -lEGL -lGLESv2 -lX11 -Wl,--unresolved-symbols=ignore-all
 echo "built $OUT $(stat -c %s "$OUT") bytes"

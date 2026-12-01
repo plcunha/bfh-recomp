@@ -572,6 +572,27 @@ void sub_702161c9(CPU *c)
         }
     }
     uint32_t ebp0 = c->ebp;
+    /* (card t_58b3e962) o epilogo que o card pai mediu (ret=0x701f7d8b, dentro de
+     * sub_701f7b5d) chega com ebp=1.  Aqui se mede o estado EXATO da moldura e o
+     * que o prolog irmao (g_seh, quando SEHFIX=1) registrou, para saber se o
+     * epilogo esta' com frame errado ou se a pilha inteira ja' veio deslocada. */
+    static int m_ehlog = -1;
+    if (m_ehlog < 0) { const char *e = getenv("EHLOG"); m_ehlog = (e && *e && *e != '0') ? 1 : 0;
+                       if (m_ehlog) fprintf(stderr, "[ehlog] on\n"); }
+    if (m_ehlog && ra0 == 0x701f7d8bu) {
+        static long n = 0;
+        if (n++ < 12) {
+            fprintf(stderr, "[ehlog] #%ld ret=0x%08x esp0=0x%08x ebp0=0x%08x ebx=0x%08x esi=0x%08x edi=0x%08x slots:",
+                    n, ra0, esp0, ebp0, c->ebx, c->esi, c->edi);
+            for (int i = 0; i < 8; i++)
+                fprintf(stderr, " %08x", rd_ok(esp0 + 4u*(uint32_t)i) ? MR32(esp0 + 4u*(uint32_t)i) : 0xDEADBEEFu);
+            fprintf(stderr, "  seh_n=%d", g_sehn);
+            for (int i = g_sehn - 1; i >= 0 && i >= g_sehn - 3; i--)
+                fprintf(stderr, " [%d frame=0x%08x esp_in=0x%08x eip=0x%08x]", i,
+                        g_seh[i].ebp_frame, g_seh[i].esp_in, g_seh[i].eip);
+            fprintf(stderr, "\n");
+        }
+    }
     sub_702161c9_lifted(c);
     if (seh2_on()) {
         uint32_t cookie = MR32(0x7043a3d8u) ^ ebp0;
@@ -763,4 +784,286 @@ void sub_701c00bd(CPU *c)
         if (m_csreg) { c->esi = s0; c->edi = d0; c->ebx = b0; }
     }
     m_cs_n++;
+}
+
+/* ===================================================================
+ * card t_58b3e962 — FRONTEIRA DE ABI em sub_701f7b5d (RendDX9)
+ *
+ * Medido no card pai: o caminho EXE -> ... -> sub_701f7b5d (0x701f7b5d)
+ * chama 0x701f6c0b (o helper compilado com /Oy, `ebp` como registrador) em
+ * 0x701f7c79 e logo depois chama o __EH_epilog (0x702161c9) em 0x701f7d86,
+ * que faz `mov esp,ebp` com ebp=1 -> esp=1 e o cliente morre (rc=139).
+ *
+ * O /Oy e' callee regular: `push ebx; push ebp; push esi; ... push edi;
+ * ...; pop edi; pop esi; pop ebp; pop ebx; ret`.  Pela ABI da invocacao,
+ * ao voltar de 0x701f6c0b: ebp/ebx/esi/edi DEVEM ter o valor da entrada e
+ * esp = esp_in + 4 (o `ret` consome o endereco empilhado pelo chamador).
+ * Qualquer desvio disso e' bug do lift (bloco compartilhado / `esp` interno
+ * desalinhado), nao comportamento do guest.
+ *
+ * Este wrapper MEDE (OYDBG=1) e CORRIGE (OYABI=1) a fronteira: devolve
+ * ebp/ebx/esi/edi e, se esp veio deslocado, esp.  Roda no lugar do corpo
+ * (build_rdx_espchk4.sh faz objcopy sub_701f6c0b -> sub_701f6c0b_lifted no
+ * shard_0011.o; os call-sites ficam em shard_0001.c e resolvem para ca').
+ * =================================================================== */
+extern void sub_701f6c0b_lifted(CPU *c);
+static int m_oyabi = -1, m_oydbg = -1;
+static long m_oy_n = 0, m_oy_espdrift = 0, m_oy_ebpdrift = 0, m_oy_bad = 0;
+
+static int oy_on(void)
+{
+    if (m_oyabi < 0) {
+        const char *e = getenv("OYABI");   m_oyabi = (e && *e && *e != '0') ? 1 : 0;
+        e = getenv("OYDBG");               m_oydbg = (e && *e && *e != '0') ? 1 : 0;
+        fprintf(stderr, "[oy] OYABI=%d OYDBG=%d\n", m_oyabi, m_oydbg);
+    }
+    return m_oyabi;
+}
+
+/* =================================================================== *
+ * card t_08405ee6 — a cadeia do objeto do RendDX9 no /Oy.
+ *
+ * O card de origem (t_ea9ec990) mediu, no pos-join, vtable=0 e tgt=0 na
+ * chamada virtual dos dois helpers:
+ *
+ *   eax = [ecx+8]; eax = [eax+8]; edx = [eax]; call [edx+0x68] / [edx+0x58]
+ *   -> [oyh] vtable=0x00000000 tgt=0x00000000
+ *
+ * Saida: edx = vtable do objeto  [[ecx+8]+8].  Este probe imprime a cadeia
+ * INTEIRA na entrada do /Oy, com o numero do present, para responder por
+ * MEDICAO:
+ *   (a) a cadeia e' 0 tambem ANTES do join (=> nao e' regressao do join) ou
+ *   (b) ela e' valida antes e vira 0 depois (=> ha um escritor a nomear).
+ *
+ * Knobs: OYCHAIN=1 liga · OYCCAP=N (default 400 linhas) · OYCPER=N imprime
+ * toda N-esima invocacao mesmo sem mudanca de assinatura (default 50).
+ * =================================================================== */
+extern unsigned long com_present_total(void);
+static int m_oychain = -1;
+static long m_oyc_n = 0, m_oyc_cap = 400, m_oyc_per = 50;
+static uint32_t m_oyc_sig;
+static int m_oyc_have;
+static int m_oyc_pre, m_oyc_post;
+
+static uint32_t oyc_mem(uint32_t a)
+{
+    return (a && mem_is_committed(a)) ? MR32(a) : 0xDEADF00Du;
+}
+
+static uint32_t qd_reinit(CPU *c, uint32_t t);   /* definido abaixo (QDREFIX) */
+static int m_qdrefix = -1;
+static long m_qdrefix_n = 0;
+
+static void oych_entry(CPU *c)
+{
+    uint32_t this_, vt, p1, p1vt, p2, p2vt, sig, pres;
+    uint32_t q[4], qvt[4], q8[4], q88[4];
+    static const uint32_t qoff[4] = { 0x28u, 0x2cu, 0x30u, 0x34u };
+    int i, show;
+
+    if (m_oychain < 0) {
+        const char *e = getenv("OYCHAIN");
+        m_oychain = (e && *e && *e != '0') ? 1 : 0;
+        e = getenv("OYCCAP"); if (e && *e) m_oyc_cap = strtol(e, NULL, 0);
+        e = getenv("OYCPER"); if (e && *e) m_oyc_per = strtol(e, NULL, 0);
+        if (m_oychain) fprintf(stderr, "[oyc] OYCHAIN=1 cap=%ld per=%ld\n", m_oyc_cap, m_oyc_per);
+    }
+    if (!m_oychain) return;
+
+    this_ = c->ecx;
+    pres  = (uint32_t)com_present_total();
+    vt    = oyc_mem(this_);
+    p1    = oyc_mem(this_ + 8u);          /* [this+8]        */
+    p1vt  = oyc_mem(p1);
+    p2    = oyc_mem(p1 + 8u);             /* [[this+8]+8]    */
+    p2vt  = oyc_mem(p2);                  /* -> edx (vtable) */
+
+    sig = (this_ * 2654435761u) ^ (p1 * 2246822519u) ^ (p2 * 3266489917u) ^ p2vt;
+    for (i = 0; i < 4; i++) {
+        q[i]   = oyc_mem(this_ + qoff[i]);   /* os 4 sub-objetos do /Oy */
+        qvt[i] = oyc_mem(q[i]);
+        q8[i]  = oyc_mem(q[i] + 8u);
+        q88[i] = oyc_mem(q8[i]);
+        sig ^= (q[i] * 668265263u) ^ (q88[i] * 374761393u);
+    }
+
+    /* QDREFIX=1: handles nulos + manager do RendDX9 ja criado -> re-executa o
+     * init do proprio jogo e continua com a vtable chamavel. */
+    if (m_qdrefix < 0) {
+        const char *e = getenv("QDREFIX");
+        m_qdrefix = (e && *e && *e != '0') ? 1 : 0;
+    }
+    if (m_qdrefix && q[0] == 0u && m_qdrefix_n < 4 && mem_is_committed(0x7043d06cu) &&
+        MR32(0x7043d06cu) != 0u) {
+        qd_reinit(c, this_);
+        sig = (this_ * 2654435761u) ^ MR32(this_ + 0x28u);
+        m_oyc_have = 0;                      /* forca o dump da cadeia nova */
+    }
+
+    show = (!m_oyc_have || sig != m_oyc_sig);
+    if (!show && m_oyc_per > 0 && (m_oyc_n % m_oyc_per) == 0) show = 1;
+    /* garante amostra dos dois lados do join (FJAT=400) */
+    if (!show && pres < 400u && m_oyc_pre < 6)  { show = 1; }
+    if (!show && pres >= 402u && m_oyc_post < 6) { show = 1; }
+
+    if (show && m_oyc_n < m_oyc_cap) {
+        fprintf(stderr, "[oyc] #%ld pres=%u this=0x%08x vt=0x%08x p1[+8]=0x%08x p1vt=0x%08x"
+                        " p2[+8+8]=0x%08x p2vt=0x%08x fxm=0x%08x%s\n",
+                m_oyc_n, pres, this_, vt, p1, p1vt, p2, p2vt,
+                mem_is_committed(0x7043d06cu) ? MR32(0x7043d06cu) : 0xDEADF00Du,
+                (sig != m_oyc_sig && m_oyc_have) ? "  <<< MUDOU" : "");
+        for (i = 0; i < 4; i++)
+            fprintf(stderr, "[oyc]    q%d [+0x%02x]=0x%08x vt=0x%08x [+8]=0x%08x [+8+8]=0x%08x vt=0x%08x\n",
+                    i, qoff[i], q[i], qvt[i], q8[i], q88[i], oyc_mem(q88[i]));
+        fflush(stderr);
+    }
+    if (pres < 400u) { if (m_oyc_pre  < 6) m_oyc_pre++; }
+    else             { if (m_oyc_post < 6) m_oyc_post++; }
+    if (!m_oyc_have || sig != m_oyc_sig) { m_oyc_sig = sig; m_oyc_have = 1; }
+    m_oyc_n++;
+}
+
+/* =================================================================== *
+ * card t_08405ee6 — QuadDrawer::init (sub_701f6d98) MEDIDO.
+ *
+ * A cadeia do /Oy terminou em:
+ *   this = hfe::geom::QuadDrawer (vt 0x1039d828; +0 / +4 / +8 = 3 vptrs)
+ *   +0x28 = 0  -> o helper recebe ecx=0 e resolve vtable=0/tgt=0
+ *
+ * Quem ESCREVE +0x1c..+0x50 e' este init, chamado no fim do ctor (0x101f7a9c):
+ *   +0x18  = DXEffectManager[0x6043d06c] . GetEffect("Shaders/PortedMenuShader")
+ *   +0x1c  = effect.GetParameterByName("matWORLD")
+ *   +0x20  matVIEW   +0x24 matPROJ  +0x28 ALPHABLEND +0x2c SRCBLEND
+ *   +0x30  DESTBLEND +0x34 ALPHATEST +0x38 ALPHAFUNC +0x3c ALPHAREF
+ *   +0x40  ZMODE     +0x44 ZFUNC     +0x48 ZWRITEENABLE +0x4c ?
+ *   +0x50  ?
+ * Este wrapper imprime o manager, o effect e os 14 handles => separa
+ * "effect nao resolvido" de "parametro inexistente".
+ * Knob: QDINIT=1 (QDICAP=N linhas, default 24).
+ * =================================================================== */
+extern void sub_701f6d98_lifted(CPU *c);
+static int m_qdi = -1;
+static long m_qdi_n = 0, m_qdi_cap = 24;
+
+static void qdp_dump(const char *tag, uint32_t t)
+{
+    static const char *nm[14] = { "matWORLD","matVIEW","matPROJ","ALPHABLEND","SRCBLEND",
+                                  "DESTBLEND","ALPHATEST","ALPHAFUNC","ALPHAREF","ZMODE",
+                                  "ZFUNC","ZWRITEENABLE","?+4c","?+50" };
+    uint32_t eff;
+    int i;
+    if (!t || !mem_is_committed(t + 0x54u)) return;
+    eff = MR32(t + 0x18u);
+    fprintf(stderr, "[qdi] %s this=0x%08x vt=0x%08x effect[+18]=0x%08x effvt=0x%08x%s\n", tag, t,
+            MR32(t), eff, (eff && mem_is_committed(eff)) ? MR32(eff) : 0u,
+            eff ? "" : "   <<< EFFECT NULO (GetEffect devolveu 0)");
+    for (i = 0; i < 14; i++) {
+        uint32_t h = MR32(t + 0x1cu + (uint32_t)i * 4u);
+        uint32_t hvt = (h && mem_is_committed(h)) ? MR32(h) : 0u;
+        fprintf(stderr, "[qdi]     +0x%02x %-13s = 0x%08x vt=0x%08x%s\n",
+                0x1cu + i * 4, nm[i], h, hvt, h ? "" : "  <<< NULO");
+    }
+    fflush(stderr);
+}
+
+void sub_701f6d98(CPU *c)
+{
+    uint32_t t = c->ecx;
+    if (m_qdi < 0) {
+        const char *e = getenv("QDINIT");
+        m_qdi = (e && *e && *e != '0') ? 1 : 0;
+        e = getenv("QDICAP"); if (e && *e) m_qdi_cap = strtol(e, NULL, 0);
+    }
+    if (m_qdi && m_qdi_n < m_qdi_cap && t && mem_is_committed(t + 0x54u))
+        fprintf(stderr, "[qdi] #%ld pres=%lu ENTRADA this=0x%08x mgr[0x6043d06c]=0x%08x\n",
+                m_qdi_n, com_present_total(), t, MR32(0x7043d06cu));
+    sub_701f6d98_lifted(c);
+    if (m_qdi && m_qdi_n < m_qdi_cap) qdp_dump("SAIDA", t);
+    if (m_qdi) m_qdi_n++;
+}
+
+
+/* QDREFIX=1: re-executa o MESMO init do jogo (sub_701f6d98) no primeiro /Oy em
+ * que os handles estao nulos E o DXEffectManager (0x6043d06c) ja existe.  E' o
+ * init que o ctor do QuadDrawer chama — nao ha constante inventada: so' a
+ * ordem (tarde em vez de cedo) muda. */
+static uint32_t qd_reinit(CPU *c, uint32_t t)
+{
+    uint32_t eip0 = c->eip, ecx0 = c->ecx, esp0 = c->esp;
+    PUSH32(0x0DEAD000u);
+    c->ecx = t;
+    sub_701f6d98_lifted(c);
+    c->esp = esp0; c->eip = eip0; c->ecx = ecx0;
+    m_qdrefix_n++;
+    fprintf(stderr, "[qdrx] REINIT #%ld this=0x%08x fxm=0x%08x\n", m_qdrefix_n, t,
+            MR32(0x7043d06cu));
+    qdp_dump("POS-REINIT", t);
+    fflush(stderr);
+    return MR32(t + 0x28u);
+}
+
+void sub_701f6c0b(CPU *c)
+{
+    uint32_t e0 = c->esp, b0 = c->ebp, x0 = c->ebx, s0 = c->esi, d0 = c->edi;
+    uint32_t ra0 = rd_ok(e0) ? MR32(e0) : 0;
+    int fix = oy_on();
+    oych_entry(c);          /* card t_08405ee6: OYCHAIN=1 — cadeia [this+8]/[+8]/vt */
+    sub_701f6c0b_lifted(c);
+    int bad_esp = (c->esp != e0 + 4u);
+    int bad_ebp = (c->ebp != b0);
+    int bad_reg = (c->ebx != x0 || c->esi != s0 || c->edi != d0);
+    if (bad_esp) m_oy_espdrift++;
+    if (bad_ebp) m_oy_ebpdrift++;
+    if (bad_esp || bad_ebp || bad_reg) m_oy_bad++;
+    if (m_oydbg && m_oy_bad <= 24 && (bad_esp || bad_ebp || bad_reg))
+        fprintf(stderr, "[oy] #%ld/#%ld RUIM ret=0x%08x esp 0x%08x->0x%08x (exp 0x%08x) ebp %08x->%08x"
+                        " ebx %08x->%08x esi %08x->%08x edi %08x->%08x\n",
+                m_oy_bad, m_oy_n, ra0, e0, c->esp, e0 + 4u, b0, c->ebp,
+                x0, c->ebx, s0, c->esi, d0, c->edi);
+    if (fix) {
+        if (bad_esp) c->esp = e0 + 4u;
+        if (bad_ebp) c->ebp = b0;
+        if (bad_reg) { c->ebx = x0; c->esi = s0; c->edi = d0; }
+    }
+    m_oy_n++;
+}
+
+/* =================================================================== *
+ * card t_ea9ec990 — ONDE o esp deriva DENTRO de sub_701f6c0b (/Oy).
+ *
+ * prep_oyd_trace.py (rodado sobre o shard_0011.c preparado) envolve cada
+ * call-site do corpo com:
+ *     { _oe = esp; PUSH32(ret); FN(c); oy_chk("FN", ret, _oe, esp, 0); }
+ * _oe = esp ANTES do push do endereco de retorno; a chamada fecha correta se
+ * o callee consumir ret + args e o esp voltar a _oe.  So' loga quando o
+ * endereco de retorno cai dentro de sub_701f6c0b ([0x701f6c0b,0x701f6d61))
+ * (ou para os checkpoints sinteticos "EPI_INI", ret=0).
+ * Knobs: OYDELTA=1 liga, OYDCAP=N (default 300) limita linhas.
+ * =================================================================== */
+static int m_oyd_on = -1;
+static long m_oyd_n = 0, m_oyd_cap = 300, m_oyd_drift = 0;
+
+void oy_chk(const char *fn, unsigned ret, unsigned esp_in, unsigned esp_out, unsigned tgt)
+{
+    long delta;
+    if (m_oyd_on < 0) {
+        const char *e = getenv("OYDELTA");
+        m_oyd_on = (e && *e && *e != '0') ? 1 : 0;
+        e = getenv("OYDCAP");
+        if (e && *e) m_oyd_cap = strtol(e, NULL, 0);
+        if (m_oyd_on) fprintf(stderr, "[oyd] ON cap=%ld\n", m_oyd_cap);
+    }
+    if (!m_oyd_on) return;
+    /* aceita: o corpo do /Oy ([0x701f6c0b,0x701f6d61)), os checkpoints
+     * sinteticos (ret==0) e os call-sites dos dois helpers (tag fixo), para o
+     * trace nomear tambem o alvo virtual que nao limpa os 3 argumentos. */
+    if (ret != 0 && (ret < 0x701f6c0bu || ret >= 0x701f6d61u) &&
+        !strstr(fn, "7000b6d6") && !strstr(fn, "7000ab8c")) return;
+    delta = (long)(int)(esp_out - esp_in);
+    if (delta != 0) m_oyd_drift++;
+    if (m_oyd_n >= m_oyd_cap) return;
+    m_oyd_n++;
+    fprintf(stderr, "[oyd] #%ld %-12s ret=0x%08x esp_in=0x%08x esp_out=0x%08x delta=%+ld (0x%08x)"
+                    " tgt=0x%08x\n",
+            m_oyd_n, fn, ret, esp_in, esp_out, delta, esp_out - esp_in, tgt);
 }

@@ -3161,6 +3161,15 @@ int win32_call(CPU *c, uint32_t idx){
                       head[hn++] = (ch >= 32 && ch < 127) ? (char)ch : '.'; i++; }
               }
               head[hn] = 0;
+              /* card t_08405ee6: FXDUMP=1 grava o FONTE que o renderer entrega
+               * (o .fx do pack chega cifrado; este e' o texto ja' decifrado). */
+              { static int fd = -1, fn = 0;
+                if (fd < 0){ const char *e = ENVC("FXDUMP"); fd = (e && *e && *e != '0') ? 1 : 0; }
+                if (fd && src >= 0x1000u && len && len < 0x40000u && mem_is_committed(src) && fn < 400){
+                    char p[80]; FILE *f;
+                    snprintf(p, sizeof p, "/tmp/fxsrc/fx%03d_%u.fx", fn++, (unsigned)len);
+                    f = fopen(p, "wb");
+                    if (f){ fwrite(g_mem + src, 1, len, f); fclose(f); } } }
               fprintf(stderr, "[d3dx] %s(dev=0x%08x, %u bytes, flags=0x%x, pool=0x%08x)"
                               " -> ID3DXEffect 0x%08x [\"%s\"]\n",
                       n, dev, len, flags, pool, o, head); }

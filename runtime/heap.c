@@ -432,6 +432,26 @@ static int64_t va_region(uint32_t a){
     uint32_t g = (a - GH_BASE) / VA_GRAN;
     return vbit(g_va_bits, g) ? (int64_t)g_va_start[g] : -1;
 }
+/* (card t_4778d0e3) Para o FAULTMAP do main.c: a regiao do VA manager que
+ * CONTEM `a`, seus limites, o tipo e quantas das suas paginas de 4 KB estao
+ * marcadas como commitadas.  Leitura pura (roda dentro do handler de SIGSEGV).
+ * 0 = `a` nao esta em regiao nenhuma (nem no intervalo gerenciado). */
+int heap_va_bounds(uint32_t a, uint32_t *lo, uint32_t *hi, char *kind, unsigned *np, unsigned *npc){
+    int64_t g0 = va_region(a);
+    if (g0 < 0) return 0;
+    VaReg *R = &g_va[g0];
+    uint32_t base = GH_BASE + (uint32_t)g0 * VA_GRAN, len = R->ng * VA_GRAN;
+    unsigned n = 0, c = 0;
+    for (uint32_t p = base; p + GPAGE <= base + len; p += GPAGE){ n++; if (R->kind == VK_VIRTUAL && pcbit(p)) c++; }
+    if (lo) *lo = base;
+    if (hi) *hi = base + len;
+    if (kind) snprintf(kind, 32, "%s", R->kind == VK_SEG ? "SEG(heap)" :
+                                     R->kind == VK_LARGE ? "LARGE(heap)" :
+                                     R->kind == VK_VIRTUAL ? "VIRTUAL" : "?");
+    if (np) *np = n;
+    if (npc) *npc = (R->kind == VK_VIRTUAL) ? c : n;   /* SEG/LARGE: commitadas no caminho de alocacao */
+    return 1;
+}
 static void va_free_region(uint32_t g0){
     uint32_t ng = g_va[g0].ng, a = GH_BASE + g0 * VA_GRAN, len = ng * VA_GRAN;
     if (ng >= VA_BIG) hint_add(g0, ng);                 /* a big block's hole, kept for the next big one */

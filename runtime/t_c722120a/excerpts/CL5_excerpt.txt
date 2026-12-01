@@ -1,0 +1,17 @@
+# CL5 — build LIMPO /tmp/bfh-c730 (com.c com DECLMS default OFF), rodada SEM nenhuma env FAULTBATCH
+# bin md5: 0b1e4475a121967791070d24983811b5  /tmp/bfh-c730
+# cmd: env -u FAULTBATCH TAG=CL5 BIN=/tmp/bfh-c730 CLIT=920 R_CL_t_c722120a.sh
+
+  [census] present 840: draws=70350 shader=0 ff=70350 ui=0 lines=0 rt=70348 tris=1168547 | vsc=0 mat=0 | fx mat=8 vec=4 | xform V=0 P=0 W=0 | scene=9210/29614986 comp=183
+  [census] present 860: draws=88230 shader=0 ff=88230 ui=0 lines=0 rt=88228 tris=1367867 | vsc=0 mat=0 | fx mat=8 vec=4 | xform V=0 P=0 W=0 | scene=11110/35850426 comp=223
+[gl] frame 850 -> /tmp/matchCL5/frame_0850.png
+
+[pp] HB t=900.2s presents=965 swap=965 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x70063c6c | SG st=0x105ac0f0 fxc=0x105ac410 fxm=0x105ac5a0 | tid1608566 sw=965 dev=0
+[pp] HB t=916.2s presents=970 swap=970 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x70076ccd | SG st=0x105ac0f0 fxc=0x105ac410 fxm=0x105ac5a0 | tid1608566 sw=970 dev=0
+
+host fault lines: 673
+[faulttotal] lines: 0
+md5 frame_0850: 71da44385f94e33e55d21c60c81cc039  /tmp/matchCL5/frame_0850.png
+cores: 18398 (1280x720)
+crash markers: 0
+FROZEN beats (HB detector, igual em todos os runs): 105

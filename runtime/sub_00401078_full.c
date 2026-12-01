@@ -111,6 +111,36 @@ void sub_008ae610(CPU *c);
  * o case 0x410610 entrega como `this` de BF2Engine::startTutorial (0x40acff).
  * Imprimir os dois (o argumento da entrada e o *(this) do corpo) e' o que diz
  * qual dos dois objetos e' o engine. */
+/* card t_4dbe79ac: o par de `esp` na janela 0x410082..0x41008b.
+ *
+ * O crash medido acontece dentro de sub_004886b5 (chamado em 0x41008e) com
+ * c->esp = 0x10000004.  Entre 0x410082 e 0x41008b só existem `cmp` e `je` —
+ * nenhum push/pop —, então o par (esp antes do call do renderFrame, esp depois
+ * do retorno) separa "o renderFrame devolveu a pilha errada" de "a pilha já
+ * estava quebrada antes".  `top` é o dword no topo da pilha no ponto medido
+ * (para um stdcall saudável é o argumento/retorno esperado, não um ponteiro de
+ * heap 0x1000xxxx).
+ *
+ * FPARLOG=<present>: liga a partir do present n.  Sem a variável, custo zero. */
+static void fpar_probe(const char *tag, CPU *c, uint32_t esp_pre){
+    static int fa = -1;
+    extern unsigned long com_present_total(void);
+    if (fa == -1){ const char *v = getenv("FPARLOG"); fa = v ? atoi(v) : 0; }
+    if (fa <= 0) return;
+    {
+        unsigned long ps = com_present_total();
+        static unsigned long n = 0;
+        if (ps < (unsigned long)fa || n >= 240) return;
+        n++;
+        fprintf(stderr, "[fpar] %-8s presents=%lu esp_pre=%08x esp_post=%08x delta=%d "
+                        "ebp=%08x [0x116e390]=%08x top=%08x\n",
+                tag, ps, esp_pre, c->esp, (int)(esp_pre - c->esp), c->ebp,
+                MR32(0x116e390u),
+                mem_is_committed(c->esp) ? MR32(c->esp) : 0xdeadbeefu);
+        fflush(stderr);
+    }
+}
+
 static void vtdbg_dump(const char *tag, uint32_t o){
     if (!o || !mem_is_committed(o) || !mem_is_committed(o + 0x120u)){
         fprintf(stderr, "[vtdbg] %s ptr=0x%08x (fora do commit)\n", tag, o); return; }
@@ -140,10 +170,14 @@ static void vp1(const char *tag, unsigned v){
     static const char *seen[32]; static int cnt[32], n = 0; int i;
     for (i = 0; i < n; i++) if (seen[i] == tag) break;
     if (i == n){ if (n >= 32) return; seen[n] = tag; cnt[n] = 0; n++; }
-    if (cnt[i] >= 4) return;
     cnt[i]++;
-    fprintf(stderr, "[vp] %-24s = 0x%08x (%u)\n", tag, v, v);
-    fflush(stderr);
+    /* card t_e45b2718: as primeiras 4 de cada tag MAIS 1 a cada 2000, para
+     * ver o ESTADO das guardas depois do join (nao so' na partida). */
+    { if (cnt[i] > 4 && (cnt[i] % 2000) != 0) return;
+      extern unsigned long com_present_total(void);
+      fprintf(stderr, "[vp] %-24s = 0x%08x (%u) n=%d presents=%lu\n",
+              tag, v, v, cnt[i], com_present_total());
+      fflush(stderr); }
 }
 static void vpm(CPU *c, const char *tag){
     (void)c;
@@ -267,6 +301,8 @@ L_0040f81b:; /* --- block --- */
     { static int on = -1, n = 0;
       if (on < 0) on = getenv("VTDBG") ? 1 : 0;
       if (on && n < 6){ n++; vtdbg_dump("body-esi", c->esi); } }
+    /* PROBE t_e45b2718 (JPROBE=1): estado do laço de frame do front end */
+    { extern void jp_enter(CPU*, uint32_t); jp_enter(c, c->esi); }
     /* AUTOHOST=1: chama BF2Engine::startTutorial com este `this` (ver win32_ext.c).
      * Devolve 1 enquanto o call roda: o dispatcher devolve TRUE ao inves de sair
      * pelo flag [esi+0x48], para o laco de frame (0x402476) continuar e o engine
@@ -281,6 +317,8 @@ L_0040f81b:; /* --- block --- */
     if(CC_E) goto L_0040f848;
     goto L_0040f841;
 L_0040f841:; /* --- block --- */
+    /* PROBE t_e45b2718: early-out do laço ([esi+0x48] != 0) */
+    { extern void jp_bail48(CPU*, uint32_t); jp_bail48(c, c->esi); }
     /* 0040f841  xor al, al */
     { uint32_t _r=((uint8_t)c->eax) ^ ((uint8_t)c->eax); FLAGS_LOG_M(_r,8,0x04u); c->eax = (c->eax & 0xffffff00u) | (uint32_t)((_r)&0xffu); }
     /* 0040f843  jmp 0x410a5a */
@@ -292,6 +330,8 @@ L_0040f848:; /* --- block --- */
     if(CC_NE) goto L_0040f859;
     goto L_0040f851;
 L_0040f851:; /* --- block --- */
+    /* PROBE t_e45b2718: [esi+0x86]==0 => Sleep(100) antes de qualquer tick */
+    { extern void jp_sleep86(CPU*, uint32_t); jp_sleep86(c, c->esi); }
     /* 0040f851  push 0x64 */
     PUSH32(0x64u);
     /* 0040f853  call dword ptr [0x12b9304] */
@@ -868,6 +908,9 @@ L_0040fa85:; /* --- block --- */
     /* 0040fa93  jmp 0x40fae8 */
     goto L_0040fae8;
 L_0040fa95:; /* --- block --- */
+    /* PROBE t_e45b2718: gate do tick do frame ([esi+0x8c] == 1 => tick) */
+    { extern void jp_gate8c(CPU*, uint32_t, unsigned);
+      jp_gate8c(c, c->esi, mem_is_committed(c->esi+0x8cu) ? (unsigned)MR8(c->esi+0x8cu) : 0u); }
     /* 0040fa95  cmp dword ptr [esi + 0x8c], 1 */
     { uint32_t _a=MR32(c->esi+0x8cu),_b=0x1u,_r=_a-_b; FLAGS_SUB_M(_a,_b,_r,32,0x0cu); }
     /* 0040fa9c  jne 0x40fadb */
@@ -905,6 +948,9 @@ L_0040fa9e:; /* --- block --- */
     /* 0040facb  jmp 0x40fae8 */
     goto L_0040fae8;
 L_0040facd:; /* --- block --- */
+    /* PROBE t_e45b2718: busy-wait de frame rate + heartbeat de 2 s */
+    { extern void jp_spin(CPU*); extern void jp_hb(CPU*, uint32_t);
+      jp_spin(c); jp_hb(c, c->esi); }
     /* 0040facd  mov ecx, dword ptr [0x11df2c0] */
     c->ecx = (uint32_t)(MR32(0x11df2c0u));
     /* 0040fad3  mov eax, dword ptr [ecx] */
@@ -2327,7 +2373,10 @@ L_0040ffea:; /* --- block --- */
     /* 0041007b  mov byte ptr [ebp + 0x4b], 1 */
     MR8(c->ebp+0x4bu) = (0x1u);
     /* 0041007f  call dword ptr [edx + 0x1c] */
-    { uint32_t _ct = MR32(c->edx+0x1cu); PUSH32(0x410082u); DISPATCH_CALL(c, _ct); }
+    { extern void jp_render(CPU*, uint32_t, uint32_t);
+      jp_render(c, mem_is_committed(c->esi+0x18u) ? MR32(c->esi+0x18u) : 0u, MR32(c->edx+0x1cu)); }
+    { uint32_t _ct = MR32(c->edx+0x1cu), _sp = c->esp; PUSH32(0x410082u); DISPATCH_CALL(c, _ct);
+      fpar_probe("A-410058", c, _sp); }
     vp1("after-renderFrame", c->eax);
     /* 00410082  cmp dword ptr [0x116e390], 0 */
     { uint32_t _a=MR32(0x116e390u),_b=0x0u,_r=_a-_b; FLAGS_SUB_M(_a,_b,_r,32,0x3fu); }
@@ -2485,7 +2534,10 @@ L_0040fff3:; /* --- block --- */
     /* 0041007b  mov byte ptr [ebp + 0x4b], 1 */
     MR8(c->ebp+0x4bu) = (0x1u);
     /* 0041007f  call dword ptr [edx + 0x1c] */
-    { uint32_t _ct = MR32(c->edx+0x1cu); PUSH32(0x410082u); DISPATCH_CALL(c, _ct); }
+    { extern void jp_render(CPU*, uint32_t, uint32_t);
+      jp_render(c, mem_is_committed(c->esi+0x18u) ? MR32(c->esi+0x18u) : 0u, MR32(c->edx+0x1cu)); }
+    { uint32_t _ct = MR32(c->edx+0x1cu), _sp = c->esp; PUSH32(0x410082u); DISPATCH_CALL(c, _ct);
+      fpar_probe("B-41005d", c, _sp); }
     vp1("after-renderFrame", c->eax);
     /* 00410082  cmp dword ptr [0x116e390], 0 */
     { uint32_t _a=MR32(0x116e390u),_b=0x0u,_r=_a-_b; FLAGS_SUB_M(_a,_b,_r,32,0x3fu); }
@@ -2522,7 +2574,10 @@ L_0041005d:; /* --- block --- */
     /* 0041007b  mov byte ptr [ebp + 0x4b], 1 */
     MR8(c->ebp+0x4bu) = (0x1u);
     /* 0041007f  call dword ptr [edx + 0x1c] */
-    { uint32_t _ct = MR32(c->edx+0x1cu); PUSH32(0x410082u); DISPATCH_CALL(c, _ct); }
+    { extern void jp_render(CPU*, uint32_t, uint32_t);
+      jp_render(c, mem_is_committed(c->esi+0x18u) ? MR32(c->esi+0x18u) : 0u, MR32(c->edx+0x1cu)); }
+    { uint32_t _ct = MR32(c->edx+0x1cu), _sp = c->esp; PUSH32(0x410082u); DISPATCH_CALL(c, _ct);
+      fpar_probe("C-41005d2", c, _sp); }
     vp1("after-renderFrame", c->eax);
     /* 00410082  cmp dword ptr [0x116e390], 0 */
     { uint32_t _a=MR32(0x116e390u),_b=0x0u,_r=_a-_b; FLAGS_SUB_M(_a,_b,_r,32,0x3fu); }
@@ -2530,6 +2585,7 @@ L_0041005d:; /* --- block --- */
     if(CC_E) goto L_00410093;
     goto L_0041008b;
 L_0041008b:; /* --- block --- */
+    fpar_probe("L-41008b", c, c->esp);
     vpm(c, "at-4886b5");
     /* 0041008b  mov ecx, dword ptr [esi + 0x1c] */
     c->ecx = (uint32_t)(MR32(c->esi+0x1cu));
@@ -3248,6 +3304,9 @@ L_00410338:; /* --- block --- */
     if(CC_E) goto L_00410693;
     goto L_0041035d;
 L_0041035d:; /* --- block --- */
+    /* PROBE t_e45b2718: id de evento que chega no switch de 24 casos */
+    { extern void jp_switch(CPU*, unsigned);
+      jp_switch(c, mem_is_committed(c->ebp+8u) ? (unsigned)MR32(c->ebp+8u) : 0u); }
     /* 0041035d  mov eax, dword ptr [ebp + 8] */
     c->eax = (uint32_t)(MR32(c->ebp+0x8u));
     /* 00410360  add eax, -2 */

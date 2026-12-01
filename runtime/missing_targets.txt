@@ -206,3 +206,12 @@
 #   cmp [ecx+0x4a]; jne +; cmp [ecx+0x4b]; je -> ret 0/1   (`ret`)
 0x949b5c     # t_6473688a: metodo do objeto de view (bytes +0x48..+0x4b), de 0x00948ec7
 0x9d14bd     # t_60081e67: call indireto engolido de 0x0049a4e7 (hud/ingame); deixava os args na pilha
+# t_220eb6a4: com o byte de estado in-game ligado ([0x116f628]+0x50=1) o update
+# do mundo chama estes dois THUNKS por vtable a partir de 0x008d2725 (retorno
+# 0x008d272a, `add esp,0xc` / `ret 8` em 0x8d2742): sem corpo no lift o call e'
+# engolido, a pilha fica 8 bytes fora e o epilogo de sub_00401078 (0x410a72,
+# __security_check_cookie) morre com /GS.  Corpo: `mov eax,[esp+4]; push
+# [esp+0xc]; mov ecx,[eax+0xc]; push [esp+0xc]; add ecx,[eax+4]; call [eax+8]; ret`
+# (thunk de ajuste: this = arg0->f+0xc + arg0->f+4, metodo = arg0->f+8).
+0x8e6f4d     # t_220eb6a4: thunk de ajuste chamado de 0x008d2725 (in-game update)
+0x8e6efc     # t_220eb6a4: thunk de ajuste chamado de 0x008d2725 (in-game update)
