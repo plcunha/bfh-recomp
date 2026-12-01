@@ -1,0 +1,12 @@
+  [mpos] present=850 draw#64 decl=0x300169d0 nv=4095 chunk=(0.0,0.0) world=[0 188 0]..[128 201 88] idx=[0..32]x[0..22] S=4
+  [mpos] present=850 draw#65 decl=0x300169d0 nv=4095 chunk=(0.0,0.0) world=[0 183 0]..[256 201 152] idx=[0..64]x[0..38] S=4
+  [mpos] present=850 draw#66 decl=0x300169d0 nv=4095 chunk=(0.0,0.0) world=[0 0 0]..[512 195 256] idx=[0..128]x[0..64] S=4
+  [mpos] present=850 draw#67 decl=0x300169d0 nv=3075 chunk=(0.0,0.0) world=[0 0 240]..[512 189 512] idx=[0..128]x[60..128] S=4
+  [mpos] present=850 draw#68 decl=0x300169d0 nv=4095 chunk=(0.0,0.0) world=[0 177 0]..[128 214 88] idx=[0..32]x[0..22] S=4
+  [mpos] present=850 draw#69 decl=0x300169d0 nv=4095 chunk=(0.0,0.0) world=[0 178 0]..[256 204 152] idx=[0..64]x[0..38] S=4
+  [mpos] present=850 draw#70 decl=0x300169d0 nv=4095 chunk=(0.0,0.0) world=[0 0 0]..[512 199 256] idx=[0..128]x[0..64] S=4
+  [mpos] present=850 draw#71 decl=0x300169d0 nv=3075 chunk=(0.0,0.0) world=[0 0 240]..[512 189 512] idx=[0..128]x[60..128] S=4
+  [mpos] present=850 draw#72 decl=0x300169d0 nv=4095 chunk=(0.0,0.0) world=[0 113 0]..[128 115 88] idx=[0..32]x[0..22] S=4
+  [mpos] present=850 draw#73 decl=0x300169d0 nv=4095 chunk=(0.0,0.0) world=[0 115 0]..[256 115 152] idx=[0..64]x[0..38] S=4
+  [mpos] present=850 draw#74 decl=0x300169d0 nv=4095 chunk=(0.0,0.0) world=[0 0 0]..[512 115 256] idx=[0..128]x[0..64] S=4
+  [mpos] present=850 draw#75 decl=0x300169d0 nv=3075 chunk=(0.0,0.0) world=[0 0 240]..[512 115 512] idx=[0..128]x[60..128] S=4

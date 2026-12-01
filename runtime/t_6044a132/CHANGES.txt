@@ -1,0 +1,46 @@
+card t_6044a132 — mudancas em com.c (bfh-runtime/com.c), todas medidas
+=====================================================================
+
+Binario: /tmp/bfh-e13
+  RT=/tmp/bfhrt_d5f6 OBJ=/tmp/bfhobj4 RDXOBJ=/tmp/rdxobj_g2 \
+  DPOBJ=/tmp/dpobj_dpjt OUT=/tmp/bfh-e13 ./build_f3d.sh
+
+MEDIDO ANTES (A1, present 850): a declaracao 0x300169d0 (stride 12) e' usada por 30
+chunks de draw em rt27 e TODOS caem num sliver: 22 deles 1365/1365 sub1px, sum_px
+141,9..374,0. O parser lia `p_off=0 p_type=6` e portanto posicao = (int16@0,
+int16@2, 0) = (x, z, 0): malha DEITADA no plano z=0.
+
+DIAGNOSTICO (DECLRAW/STRMLOG, A2/A4): 0x300169d0 NAO e' outro tipo de objeto —
+`[declraw] valid=1 iface=9 size=48 vtw==g_vtab[IF_VDECL]`, 5 elementos + END, e
+`MR32(d+4)` aponta a copia feita pelo CreateVertexDeclaration. O que ela tem de
+diferente e' que a POSICAO esta repartida em QUATRO streams:
+  elem0 stream0 of0 SHORT2 us0/0  -> x, z (indices GLOBAIS da grade, 0..128)
+  elem1 stream0 of4 FLOAT2 us5/0  -> uv (x/128, z/128)
+  elem2 stream1 of0 FLOAT1 us0/1  -> y (altura, unidades de mundo)
+  elem3 stream2 of0 FLOAT4 us0/2
+  elem4 stream3 of0 FLOAT3 us3/0  -> normal
+Os quatro streams estao LIGADOS e o s1 muda de draw para draw (VB de alturas por
+patch). O parser antigo tinha `if (st != 0) continue` e o espalhamento dos indices
+copiou so' o stream 0: x e z vinham, y saia = z e z saia = 0.
+
+(1) SetStreamSource passa a guardar OS QUATRO streams (g_ss_n_vb/off/stride[4]);
+    antes so' o stream 0 era lembrado.
+(2) decl_pos_elems()/decl_pos_multistream(): leem os elementos usage=POSITION de
+    qualquer stream e dizem se a posicao e' multi-stream.
+(3) posv_fill(): posicao do vertice = x,z do POSITION0 (SHORT2, indice*STRMSCALE)
+    do stream 0 + y do POSITION1 (FLOAT1) do stream 1 (+ offset de chunk).
+(4) No espalhamento do DrawIndexedPrimitive (e no DrawPrimitive) cada vertice
+    espalhado preenche g_posv[]; draw_up usa g_posv[] no lugar do scn_decode
+    quando g_posv_n == nv. O CONSUMIDOR nao muda (scn_bb_add/cam_bb_add/scn_xform).
+    STRMSCALE=<n> troca a escala (default 4 — medido: indices globais 0..128 * 4 =
+    0..512 = a uniao do nivel do proprio jogo).
+
+Sondas novas (inertes sem env): DECLRAW=<decl|*>, STRMLOG=<decl|*>, MPOS=1,
+PDRAW=1; a linha [tri] passa a imprimir path= e posv_n=.
+
+MEDIDO DEPOIS (A5P, present 850, mesma config do E10):
+  30 chunks, 37.888 tris, sub1px 31.232 -> 3.472, gt1px 6.656 (17,6%) -> 34.416
+  (90,8%), sum_px total 19.986 -> 904.083,8 (45x), menor chunk 141,9 -> 1.693,5,
+  ndc [-0.091..0.000]x[-0.030..0.228] -> [-0.512..0.481]x[-1.165..0.345].
+  rt26@850 IDENTICO (md5 27eab8ad…); frame 0850 md5 53a29ffaf331215e8e317aadeb28a394
+  (=!= 472e83f0/eb426640/75492172/503e518a); rc=124 (timeout), 0 crash.

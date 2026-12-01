@@ -1,0 +1,18 @@
+  [declraw] decl=0x30014480 valid=1 iface=9 ref=1 flags=0x2 size=40 ep=0x37c1dcc0 vtw=0x300014b0 vtvdecl=0x300014b0
+  [declraw]   obj words: [-16]=0x00000001 [-12]=0x00000002 [-8]=0x00000000 [-4]=0x00200009 [+0]=0x300014b0 [+4]=0x37c1dcc0 [+8]=0x00000028 [+12]=0x00000000 [+16]=0x00000000 [+20]=0x00000000 [+24]=0x00000000 [+28]=0x00000000
+  [declraw]   ep+00: 00 00 00 00 04 00 00 00 00 00 04 00 00 00 00 01
+  [declraw]   ep+16: 00 00 08 00 02 00 00 02 00 00 14 00 04 00 03 00
+  [declraw]   ep+32: ff 00 00 00 11 00 00 00 00 00 00 00 00 00 00 00
+  [declraw]   ep+48: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  [declraw]   ep+64: 00 00 00 00 00 dc e3 46 00 00 00 00 00 00 00 00
+  [declraw]   elem[0] st=0 of=0    ty=4 me=0 us=0 ui=0  (bytes 00 00 00 00 04 00 00 00)
+  [declraw]   elem[1] st=0 of=4    ty=0 me=0 us=0 ui=1  (bytes 00 00 04 00 00 00 00 01)
+  [declraw]   elem[2] st=0 of=8    ty=2 me=0 us=0 ui=2  (bytes 00 00 08 00 02 00 00 02)
+  [declraw]   elem[3] st=0 of=20   ty=4 me=0 us=3 ui=0  (bytes 00 00 14 00 04 00 03 00)
+  [declraw]   elem[4] st=255 of=0    ty=17 me=0 us=0 ui=0  (bytes ff 00 00 00 11 00 00 00)
+  [declraw]   elem[5] st=0 of=0    ty=0 me=0 us=0 ui=0  (bytes 00 00 00 00 00 00 00 00)
+  [declraw]   elem[6] st=0 of=0    ty=0 me=0 us=0 ui=0  (bytes 00 00 00 00 00 00 00 00)
+  [declraw]   elem[7] st=0 of=0    ty=0 me=0 us=0 ui=0  (bytes 00 00 00 00 00 00 00 00)
+  [declraw]   elem[8] st=0 of=0    ty=0 me=220 us=227 ui=70  (bytes 00 00 00 00 00 dc e3 46)
+  [declraw]   elem[9] st=0 of=0    ty=0 me=0 us=0 ui=0  (bytes 00 00 00 00 00 00 00 00)
+  [declstat] decl=0x30014480 nv=4095 stride=24 u16@0=[0..32768] u16@2=[0..128] f32@4=[2.917e+04..3.544e+04] i16@0=[-32768..31744] i16@2=[0..128] u16@8=[0..0] u16@10=[0..0]
