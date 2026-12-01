@@ -159,3 +159,23 @@ MEDIDO, mesma build/present 800, antes e depois:
 
     antes:  cores distintas 3280   pixels pretos 89,6%
     depois: cores distintas 10898  pixels pretos  2,0%   (bbox = tela inteira)
+
+## CORRECAO da secao anterior (importante)
+
+Eu escrevi acima que o fix de cor levou o frame de 89,6% para 2,0% de preto.
+**Isso estava errado.** A comparacao de MD5 em uma rodada com dumps de menu E
+mundo no MESMO processo mostrou:
+
+    QA frame_0700  md5=999dc3fd14   10898 cores    2,0% preto   (MENU)
+    QA frame_0880  md5=10406887f3    3280 cores   89,6% preto   (MUNDO)
+    C1 frame_0800  md5=999dc3fd14   10898 cores    2,0% preto   (era o MENU)
+
+O frame "de 2,0%" era o MENU, nao o mundo. O mundo em 880 tem MD5 byte-identico
+ao frame preto do build anterior: **o fix de cor nao mudou o mundo**.
+
+Licao (a mesma de sempre, que eu repeti): numero de presente NAO identifica o
+conteudo. Dois builds dumpados em "present 800" estao em estados diferentes.
+Compare sempre pelo mesmo CONTEUDO, e quando puder, no mesmo processo.
+
+O fix `c_type=99` fica (ler a normal como D3DCOLOR esta errado de qualquer
+forma), mas esta' NAO VERIFICADO como correcao do mundo preto.
