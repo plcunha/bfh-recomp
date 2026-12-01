@@ -21,7 +21,7 @@ def main():
         base = os.path.basename(fx).rsplit('.', 1)[0]
         hp = os.path.join(OUTH, base + '.hlsl')
         open(hp, 'w', encoding='latin1').write(hlsl)
-        for entry, prof in C.entries(txt):
+        for entry, prof, _args in C.entries(txt):
             cp = os.path.join(OUTC, f'{base}_{entry}_{prof}.cso')
             batch.append(f'{hp}|{entry}|{prof}|{cp}')
             meta.append((base, entry, prof, cp))

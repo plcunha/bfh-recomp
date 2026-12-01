@@ -11,6 +11,13 @@ Uso: cg2hlsl.py <entrada.fx> <saida.hlsl>
 """
 import re, sys
 
+HLSL_KW = {
+    'true','false','NULL','if','else','for','while','do','return','break','continue',
+    'struct','switch','case','default','in','out','inout','const','static','volatile',
+    'void','float','float1','float2','float3','float4','int','bool','half','fixed',
+    'sampler','float1x1','float2x2','float3x3','float4x4',
+}
+
 TYPEMAP = [
     (r'\bvec2\b', 'float2'), (r'\bvec3\b', 'float3'), (r'\bvec4\b', 'float4'),
     (r'\bmat2x2\b', 'float2x2'), (r'\bmat2x3\b', 'float2x3'), (r'\bmat2x4\b', 'float2x4'),
@@ -180,13 +187,18 @@ def hoist_uniform_params(t, entry_args):
             mm = re.match(r'\s*([A-Za-z_]\w*)\s+([A-Za-z_]\w*)\s*$', p)
             if mm and re.fullmatch(r'(?:float|int|bool|half|fixed|sampler)'
                                    r'(?:[1-4](?:x[1-4])?)?', mm.group(1)):
-                argn = args[u] if u < len(args) else mm.group(2)
+                raw = args[u] if u < len(args) else None
+                # o argumento pode ser um LITERAL: `compile vs_1_1 VShader(0.025)`,
+                # ou uma KEYWORD: `VShader(true)` virava `bool true;`.
+                argn = (raw if (raw and re.fullmatch(r'[A-Za-z_]\w*', raw)
+                                and raw not in HLSL_KW) else mm.group(2))
                 u += 1
                 renames[mm.group(2)] = argn
                 # a global pode ja existir nos includes (viewProjMatrix esta);
                 # declarar de novo e' erro de escopo
                 if not re.search(r'\b(?:float|int|bool|half|fixed|sampler)[1-4]?'
-                                 r'(?:x[1-4])?\s+' + re.escape(argn) + r'\s*[;:]', t):
+                                 r'(?:x[1-4])?\s+' + re.escape(argn) +
+                                 r'\s*(?:\[[^\]]*\]\s*)?[;:]', t):
                     out_globals.append(f'{mm.group(1)} {argn};')
             else:
                 keep.append(p)
@@ -199,7 +211,11 @@ def hoist_uniform_params(t, entry_args):
     # Segundo passe: o regex acima termina no `{`, entao o CORPO nao esta no
     # match e o rename tem de ser feito aqui, delimitado pelas chaves.
     for fname, renames in entry_renames.items():
-        m = re.search(r'\b' + re.escape(fname) + r'\s*\([^()]*\)\s*(?::\s*\w+)?\s*\{', t2)
+        # DEFINICAO (precedida de tipo de retorno), nunca um call site: casar
+        # `fname(` solto acertava a primeira chamada e renomeava dentro do bloco
+        # errado, destruindo o efeito (fx011 caiu de 16/16 para 0/16).
+        m = re.search(r'\b[A-Za-z_]\w*(?:\d(?:x\d)?)?\s+' + re.escape(fname) +
+                      r'\s*\([^()]*\)\s*(?::\s*\w+)?\s*\{', t2)
         if not m:
             continue
         start = m.end() - 1
@@ -280,7 +296,10 @@ def cg2hlsl(text, define_macros=True, incdir=None, depth=0, seen=None, entries=N
     if define_macros:
         # `#if NVIDIA` etc. nao existem no HLSL: o compilador trata como 0, que
         # e' o ramo correto (o do hardware real, nao o do path NV).
-        t = '#define NVIDIA 1\n#define NV3X 1\n' + t
+        t = ('#define NVIDIA 1\n#define NV3X 1\n'
+             '#define D3DXFX_DONOTSAVESTATE 0\n'
+             '#define D3DXFX_DONOTSAVESHADERSTATE 0\n'
+             '#define D3DXFX_DONOTSAVESAMPLERSTATE 0\n') + t
     # colapsa linhas vazias excessivas
     t = re.sub(r'\n{3,}', '\n\n', t)
     return t
