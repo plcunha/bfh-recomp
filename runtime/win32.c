@@ -2479,6 +2479,70 @@ static int bfs_insert(CPU *c, const char *n, uint32_t *ret){
     return 1;
 }
 
+/* ---- FXINC=1: pega o texto DECIFRADO dos #include -------------------------
+ * O .fx que chega em D3DXCreateEffect e' texto claro, mas os arquivos do pack
+ * (mods/bfheroes/Shaders/*.fx) estao cifrados (`#[ 07 02 "cg"`, entropia 7.7).
+ * Quem decifra e' o objeto que o renderer passa em pInclude: aqui chamamos o
+ * mesmo Open(type, nome, parent, &data, &len) que o D3DX chamaria e gravamos o
+ * resultado. Nada e' inventado, e' o que o D3DX usaria para compilar.
+ * ORDEM DOS SLOTS (medida com FXINC=2, nao suposta): esta vtable NAO segue a
+ * ordem COM. Open = slot 0 (0x70004c32) e Close = slot 1 (thunk 14 bytes
+ * depois). O slot 3 aponta para DADOS e o despachante acusa
+ * [UNRESOLVED INDIRECT CALL] - a ordem COM ingenua (3/4) falhava calada. */
+#define FXINC_SCRATCH 0x6F002000u
+static uint32_t fxinc_cstr(const char *s, unsigned slot){
+    uint32_t base = FXINC_SCRATCH + 0x400u * (slot % 4u);
+    size_t n = strlen(s);
+    mem_commit(base, 0x400);
+    if (n > 0x3FDu) n = 0x3FDu;
+    memcpy(g_mem + base, s, n); g_mem[base + n] = 0;
+    return base; }
+static void fxinc_dump(CPU *c, uint32_t src, uint32_t len, uint32_t pInc){
+    char tmp[0x80000];
+    uint32_t vt, openf, closef, ninc = 0;
+    int slot = 0;
+    char *p;
+    if (!pInc || !src || !len || len > 0x7FFF0u || !mem_is_committed(src)) return;
+    vt = MR32(pInc);
+    if (!vt || !mem_is_committed(vt)) return;
+    openf  = MR32(vt + 0 * 4);
+    closef = MR32(vt + 1 * 4);
+    if (!openf) return;
+    memcpy(tmp, (const char *)(g_mem + src), len); tmp[len] = 0;
+    fprintf(stderr, "[fxinc] include obj=0x%08x vt=0x%08x open=0x%08x close=0x%08x\n",
+            pInc, vt, openf, closef);
+    p = tmp;
+    while ((p = strstr(p, "#include")) && slot < 16){
+        char nm[260]; int k = 0;
+        uint32_t gp, ppD = FXINC_SCRATCH + 0x1000u, ppN = FXINC_SCRATCH + 0x1010u;
+        uint32_t args[6], hr, d, n;
+        const char *b; char path[160];
+        p += 8;
+        while (*p == ' ' || *p == '\t' || *p == '\r' || *p == '\n') p++;
+        if (*p != '"') continue;
+        p++;
+        while (*p && *p != '"' && *p != '\n' && k < 259) nm[k++] = *p++;
+        nm[k] = 0;
+        if (*p == '"') p++;
+        if (!k) continue;
+        gp = fxinc_cstr(nm, (unsigned)slot++);
+        mem_commit(ppD, 4); mem_commit(ppN, 4);
+        MR32(ppD) = 0; MR32(ppN) = 0;
+        args[0] = pInc;               /* this */
+        args[1] = 0u;                 /* D3DXINC_LOCAL */
+        args[2] = gp; args[3] = src; args[4] = ppD; args[5] = ppN;
+        hr = call_guest(c, openf, 6, args);
+        d = MR32(ppD); n = MR32(ppN);
+        fprintf(stderr, "[fxinc]   %s -> hr=0x%08x data=0x%08x len=%u\n", nm, hr, d, n);
+        if (!hr && d && n && n < 0x3F000u && mem_is_committed(d)){
+            b = strrchr(nm, '/'); b = b ? b + 1 : nm;
+            snprintf(path, sizeof path, "/tmp/fxsrc/inc_%s", b);
+            { FILE *f = fopen(path, "wb");
+              if (f){ fwrite(g_mem + d, 1, n, f); fclose(f); ninc++; } }
+            if (closef){ uint32_t a2[2]; a2[0] = pInc; a2[1] = d; call_guest(c, closef, 2, a2); }
+        } }
+    fprintf(stderr, "[fxinc] total de includes gravados: %u\n", ninc); }
+
 int win32_call(CPU *c, uint32_t idx){
     if (idx >= g_nimps) return 0;
     const ImpEnt *e = &g_imps[idx];
@@ -3148,7 +3212,10 @@ int win32_call(CPU *c, uint32_t idx){
         if (perr){ mem_commit(perr,4); MR32(perr) = 0; }
         if (!dev || !src){ if (pp){ mem_commit(pp,4); MR32(pp) = 0; } r = 0x8876086cu; }
         else {
-            uint32_t o = com_d3dxeffect_new(dev, src, len, pool);
+            uint32_t o;
+            { const char *fe = ENVC("FXINC");
+              if (fe && *fe && *fe != '0') fxinc_dump(c, src, len, ARG(c,4)); }
+            o = com_d3dxeffect_new(dev, src, len, pool);
             if (pp){ mem_commit(pp,4); MR32(pp) = o; }
             { /* one line per compiled program: the first source line names the
                * .fx, and that is the evidence that the renderer is really
