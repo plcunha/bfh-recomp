@@ -597,9 +597,10 @@ static void dev_bind_texture(uint32_t stage, uint32_t tex, uint32_t site,
  * to the device directly: it is handed to the effect, and the effect's pass
  * is supposed to apply it.  So the effect object keeps the parameters it is
  * given and applies them when a pass becomes current.                        */
-#define FX_TEX_SLOTS 32
+#define FX_TEX_SLOTS 256
 static struct { uint32_t fx, param, tex; int stage; } g_fxtex[FX_TEX_SLOTS];
 static int g_fxtex_n = 0;
+static int g_fxtex_rr = 0;   /* ring de despejo quando os slots enchem */
 static unsigned g_fx_apply_n = 0;
 /* R200: the effect's parameter setters sit ABOVE the rest of the census state,
  * so their counters live here.  SetMatrix* / SetVector are what would carry a
@@ -663,8 +664,15 @@ static void fx_record_texture(uint32_t self, uint32_t param, uint32_t tex){
     for (int k = 0; k < g_fxtex_n; k++)
         if (g_fxtex[k].fx == self && g_fxtex[k].param == param){
             g_fxtex[k].tex = tex; return; }
-    if (g_fxtex_n >= FX_TEX_SLOTS) return;
-    int idx = g_fxtex_n++;
+    /* MEDIDO: com 32 slots fixos e sem despejo, esta funcao enchia e passava a
+     * DESCARTAR em silencio toda textura seguinte.  O parametro que carrega o
+     * material do mundo (TexMap, 3325 binds reais) caia justamente depois do
+     * teto: o censo do frame dava texd=0/12 -- nenhum draw com textura ligada,
+     * apesar de 3227 binds nao-zero no mesmo processo.  Ring: quando enche,
+     * sobrescreve o slot mais antigo em vez de jogar o bind fora. */
+    int idx;
+    if (g_fxtex_n < FX_TEX_SLOTS) idx = g_fxtex_n++;
+    else { idx = g_fxtex_rr; g_fxtex_rr = (g_fxtex_rr + 1) % FX_TEX_SLOTS; }
     int st = fx_stage_from_source(self, fx_hname(param));
     if (st < 0){                                  /* unknown parameter name */
         st = 0;
@@ -1915,6 +1923,8 @@ static void mpos_note(const PosEl *pe, int npe, uint32_t gi, uint32_t basev){
 static uint32_t g_ib_obj = 0;
 static uint32_t g_idx_scratch = 0;
 static uint64_t g_dip_draws = 0, g_dip_skip = 0, g_dip_tris = 0;
+/* TEXDRAWN: draws do frame com textura ligada no instante do draw */
+unsigned long long g_tex_drawn = 0, g_draw_total = 0;
 static uint32_t *g_lk_tid=0; static unsigned *g_lk_cnt=0; static uint64_t *g_lk_byt=0;
 static uint32_t *g_lock_obj=0; static unsigned *g_lock_cnt=0; static int g_lock_n=0;
 static uint64_t g_snd_bytes=0, g_snd_nonzero=0, g_snd_zero=0, g_snd_play=0;
@@ -2917,6 +2927,7 @@ static uint32_t scn_ink_best(void){
 }
 static void com_census_reset(void){
     g_cz_draw = g_cz_sh = g_cz_ff = g_cz_ui = g_cz_rt = g_cz_lines = 0;
+    g_tex_drawn = g_draw_total = 0;
     g_cz_vsc = g_cz_vscm = 0;
     g_cz_fxmat = g_cz_fxvec = 0;
     g_cz_fui_snap = 0;
@@ -2966,7 +2977,8 @@ void com_census_frame(unsigned present){
     if (on && (present <= 3u || (present % 20u) == 0u)){
         fprintf(stderr, "  [census] present %u: draws=%llu shader=%llu ff=%llu ui=%llu"
                         " lines=%llu rt=%llu tris=%ld | vsc=%llu mat=%llu | fx mat=%llu vec=%llu"
-                        " | xform V=%llu P=%llu W=%llu | scene=%llu/%llu comp=%llu\n",
+                        " | xform V=%llu P=%llu W=%llu | scene=%llu/%llu comp=%llu"
+                        " | texd=%llu/%llu\n",
                 present, (unsigned long long)g_cz_draw, (unsigned long long)g_cz_sh,
                 (unsigned long long)g_cz_ff, (unsigned long long)g_cz_ui,
                 (unsigned long long)g_cz_lines, (unsigned long long)g_cz_rt, tris,
@@ -2974,7 +2986,8 @@ void com_census_frame(unsigned present){
                 (unsigned long long)g_cz_fxmat, (unsigned long long)g_cz_fxvec,
                 (unsigned long long)g_cz_xf[0], (unsigned long long)g_cz_xf[1],
                 (unsigned long long)g_cz_xf[2],
-                g_scn_draws, g_scn_verts, g_scn_comp);
+                g_scn_draws, g_scn_verts, g_scn_comp,
+                g_tex_drawn, g_draw_total);
         if (g_cz_ui && g_cz_fui_snap)
             fprintf(stderr, "  [census]   first ui draw: vs=0x%08x(prog=%s) decl=0x%08x ps=%d site=0x%08x\n",
                     g_cz_fui_vs, (g_cz_fui_vs && g_cz_fui_vs < MAXVS && g_vsprog[g_cz_fui_vs]) ? "yes" : "NO",
@@ -6136,6 +6149,8 @@ static int draw_up(uint32_t pt, uint32_t nv, uint32_t vp, uint32_t stride){
                         s2, o2, t2, u2, i2, prog ? vs_input_reg(prog, (int)u2, (int)i2) : -2);
             }
         } }
+      { extern unsigned long long g_tex_drawn, g_draw_total;
+        g_draw_total++; if (g_cur_tex) g_tex_drawn++; }
       if (drawlog_here())
           fprintf(stderr, "  [drawlog] #%llu rt=%u tex=%u pt=%u nv=%u tris=%lu stride=%u"
                           " vs=%u decl=0x%08x nel=%d fvf=0x%08x eip=0x%08x%s\n",

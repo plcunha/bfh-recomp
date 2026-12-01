@@ -33,3 +33,23 @@ O censo diz `shader=0 ff=12`: todos os draws ja sao FIXED-FUNCTION. 96 texturas
 carregadas, 13 SetTexture, TEXCOORD presente (decl 0x30037490 t_off=16).
 Ou seja: da' para texturizar o mundo inteiro SEM compilar um unico shader -
 basta ligar a textura certa por draw no caminho fixo.
+
+## CAUSA RAIZ do mundo sem textura (medida, corrigida)
+`fx_record_texture` guardava (efeito,parametro) num array FIXO de 32 slots
+(`FX_TEX_SLOTS`) que **nunca despejava**: ao encher, `return` silencioso e toda
+textura seguinte era descartada. O parametro do material do mundo — `TexMap`,
+3325 binds nao-zero no mesmo processo — caia justamente depois do teto.
+
+Medicao que isola o defeito (contador `texd` no censo, draws com textura ligada
+no instante do draw):
+
+  antes:  texd=0/12   (0 de 12 draws com textura, apesar de 3227 binds nao-zero)
+  depois: texd=7/12   (slots 32 -> 256 + ring de despejo)
+
+Frame no present 300: md5 f3a177d8cd, **97.764 cores** (o frame de referencia
+sem textura tinha 18.398), horizonte nitido a 66% da altura, terreno vegetal
+(R~135 G~161) acima e plano claro (212,203,181) abaixo. 8 host faults, sem crash.
+
+## Pendencias
+- 5 dos 12 draws ainda sem textura (provavelmente estagios != 0 / passes de UI).
+- O gate antigo (md5 71da44385f) fica invalido: a imagem muda de proposito.
