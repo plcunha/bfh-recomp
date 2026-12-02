@@ -300,3 +300,39 @@ nao distinguidas:
   a) o jogo le o rt27 por outro caminho que nao SetTexture stage 0
      (StretchRect, D3DXLoadSurface, Present com source);
   b) o rt27 e' alvo auxiliar (shadow/nivel) e a metade visivel e' so' o rt26.
+
+## CORRECAO IMPORTANTE: o rt27 NAO alimenta a tela
+
+    [blit27] #2 present=695 origem tex=0 org=1 (1280x720) -> destino tex=27 org=2 (1280x720)
+
+`org=1` e' o back buffer, `org=2` e' superficie de textura. O jogo COPIA o back
+buffer PARA o rt27 a cada frame, e nenhum draw amostra o rt27 (0 com tex==27 ao
+longo da rodada inteira). Ou seja: o rt27 e' destino de captura, nao alvo visivel.
+Todo o diagnostico anterior ("mundo preto no rt27") media um alvo que nao chega
+a tela. O ganho de cores no rt27 veio do fix do mask ter destravado a COPIA.
+
+## Onde o mundo realmente aparece: rt26, e so' metade dele
+
+O rt26 recebe 32 draws / 32.768 tris por frame — metade do mapa (#1..#32).
+A outra metade (#33..#64) ia para o rt27 e morria ali.
+
+Experimento RTMAP=27:26 (remapeia alvo 27 -> 26), mesmo present (760), A/B:
+
+    SEM remap  rt26 = 98,5% preto,  823 cores
+    COM remap  rt26 =  0,0% preto, 5306 cores   (32 -> 65 draws, 32768 -> 66036 tris)
+
+O alvo passa a encher a tela. MAS o conteudo e' um gradiente vertical liso:
+
+    y 0-60    media (113,121,122)   claro
+    y 660-720 media ( 60, 77, 97)   escuro
+    variacao horizontal ~0 ao longo da linha
+
+Isso e' CEU/FOG cobrindo tudo, nao terreno: o backdrop esta' sendo pintado por
+cima do mapa (o mesmo modo de falha ja' documentado no codigo — "the backdrop,
+drawn after the terrain, covered the map"). O remap sozinho nao resolve.
+
+## Proximo passo decidido
+
+Remap + depth real juntos (RTMAP=27:26 SCNDEPTH=1 GLRTDEPTH=1): o ceu vai para o
+plano distante e o terreno tem que aparecer por cima. Criterio: rt26 com o
+gradiente de ceu no topo E conteudo de mapa embaixo, ink acima de 30%.

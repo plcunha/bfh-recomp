@@ -9120,6 +9120,15 @@ int com_call(CPU *c, uint32_t magic){
             if (stex && ss && mem_is_committed(ss+47)) stex |= (MR32(ss+44) & 7u) << 16;
             if (dtex && ds && mem_is_committed(ds+47)) dtex |= (MR32(ds+44) & 7u) << 16;
 #endif
+            if (stex == 27u || dtex == 27u){
+                static int n27 = 0;
+                if (n27 < 60){ n27++;
+                    uint32_t so27=(ss&&mem_is_committed(ss+43))?MR32(ss+40):0;
+                    uint32_t do27=(ds&&mem_is_committed(ds+43))?MR32(ds+40):0;
+                    fprintf(stderr,"  [blit27] #%d present=%u origem tex=%u org=%u (%ux%u) -> destino tex=%u org=%u (%ux%u)\n",
+                            n27, g_present_no, stex, so27, ss?MR32(ss+4):0, ss?MR32(ss+8):0,
+                            dtex, do27, ds?MR32(ds+4):0, ds?MR32(ds+8):0); }
+            }
             if (ENVC("BLITLOG")){
                 static int nb2=0;
                 if (nb2 < 8){ nb2++;
@@ -9189,6 +9198,15 @@ int com_call(CPU *c, uint32_t magic){
                             (unsigned long long)org[2],(unsigned long long)org[3],
                             (unsigned long long)org[4],(unsigned long long)org[7]); } }
                 uint32_t face = (surf && mem_is_committed(surf+47)) ? MR32(surf+44) : 0u;
+                { /* RTMAP=27:26 — remapeia o alvo para TESTE: se a segunda metade do
+                   * mapa (chunks #33..#64) deveria cair no mesmo alvo da primeira,
+                   * forcar aqui deve completar o mapa na tela. */
+                  const char *rm = ENVC("RTMAP");
+                  unsigned ra = 0, rb = 0;
+                  if (rm && *rm && sscanf(rm, "%u:%u", &ra, &rb) == 2 && tid == ra){
+                      static int nrm = 0; if (nrm < 8){ nrm++;
+                          fprintf(stderr, "  [rtmap] alvo %u remapeado para %u (present %u)\n", tid, rb, g_present_no); }
+                      tid = rb; } }
                 g_cur_rt = tid;
                 metal_set_render_target(tid | ((face & 7u) << 16));
 #ifdef __wasm__
