@@ -336,3 +336,18 @@ drawn after the terrain, covered the map"). O remap sozinho nao resolve.
 Remap + depth real juntos (RTMAP=27:26 SCNDEPTH=1 GLRTDEPTH=1): o ceu vai para o
 plano distante e o terreno tem que aparecer por cima. Criterio: rt26 com o
 gradiente de ceu no topo E conteudo de mapa embaixo, ink acima de 30%.
+
+## SCNDEPTH nao mudou nada (medido)
+
+RTMAP=27:26 + SCNDEPTH=1 + GLRTDEPTH=1 deu resultado IDENTICO ao remap sozinho:
+rt26@760 com 5306 cores, mesmas 6 medias por faixa (110,118,120) -> (63,80,97).
+
+Ou seja: a camada que cobre o mapa NAO e' o passe de ceu controlado por SCNDEPTH.
+Se fosse, ligar depth real teria mudado a ordem. A conclusao e' que existe outro
+desenho full-screen depois do terreno (quad fixo de fundo/fog, ou o backdrop do
+nivel) que pinta por cima e nao passa pelo caminho do ceu do passe de cena.
+
+Antes de qualquer novo fix de camera/depth, nomear ESSE draw: e' um draw com
+nv pequeno (quad), decl sem normal, provavelmente tex != 0, cobrindo a tela toda.
+A sonda [scene] atual filtra por alvo/textura — precisa de um filtro por
+"draw que cobre >80% da tela" para nomea-lo.
