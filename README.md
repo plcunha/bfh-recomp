@@ -4,8 +4,8 @@ Checkpoint do trabalho de engenharia reversa/recompilação de *Battlefield Hero
 seguindo a abordagem nfsu2.xyz: x86 → C com pilha nativa (`PUSH32(ret); sub_X(c); return;`),
 runtime HLE (`mem.c` 4 GB + `dispatch.c` + `win32.c`), D3D9→pixels HLE e backend de rede.
 
-> Repositório **privado**. Código e evidências de trabalho próprio; nenhum asset do jogo
-> é redistribuído aqui.
+> Repositório **público**. Código, ferramentas e evidências de trabalho próprio; nenhum
+> asset original do jogo é redistribuído aqui.
 
 ## Estado medido em 2026-11-27
 
@@ -35,7 +35,6 @@ runtime HLE (`mem.c` 4 GB + `dispatch.c` + `win32.c`), D3D9→pixels HLE e backe
 | `recomp/` | Pipeline de recompilação estática: `lift/lift.py` (x86→C), runtime próprio, host HLE (`host.c`, `hle_*`, `gaps.c`), inventários de funções/PEs, harness diferencial e scripts de Ghidra. Ver `recomp/README.md` |
 | `poc/` | Scripts/configs do PoC FESL (código e texto apenas) |
 | `kanban/` | Estado do board `bfh-recomp`: `kanban.db`, anexos, workspaces — 139 cards `done` com histórico, evidências e decisões |
-| `hermes/` | Skills customizadas, `AGENTS.md`/`SOUL.md`, memória **sanitizada** (sem credenciais) |
 
 ## O que NÃO foi incluído (regenerável ou inadequado para Git)
 
@@ -45,8 +44,11 @@ runtime HLE (`mem.c` 4 GB + `dispatch.c` + `win32.c`), D3D9→pixels HLE e backe
 - Assets do jogo (`client.zip`, `.dds`, `.mesh`) e perfis Chrome — não são código nosso
   e são reinstaláveis a partir dos zips originais.
 - `venv/`, `__pycache__/`, `*.pyc`, `*.o`, `*.so`.
-- Config do Hermes com valores de credenciais — a memória vai sanitizada; segredos
-  reais nunca entram neste repo.
+- Binários e assets originais do jogo que apareceram em snapshots intermediários
+  (`RendDX9.dll`, `mainMenu_west.swf`) — removidos do histórico antes da publicação.
+  O que resta são análises derivadas (`.txt`/`.tsv`/`.json`) e código próprio.
+- Configuração do ambiente de desenvolvimento e memória do agente — não fazem parte
+  deste projeto.
 
 ## Como reconstruir
 
