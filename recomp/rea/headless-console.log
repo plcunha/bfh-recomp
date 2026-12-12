@@ -1,0 +1,224 @@
+openjdk version "25.0.5.0.3" 2026-10-24
+OpenJDK Runtime Environment (build 25.0.5.0.3+1-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 25.0.5.0.3+1-1-24.04.1-Ubuntu, mixed mode)
+INFO  Using log config file: jar:file:/root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /root/bfh-work/rea/ghidra-analysis.log (LoggingInitialization)  
+INFO  Loading user preferences: /root/.config/ghidra/ghidra_12.1.4_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (1265 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Starting cache cleanup: /var/tmp/root-ghidra/fscache2 (FileCacheMaintenanceDaemon)  
+INFO  Finished cache cleanup, estimated storage used: 0 (FileCacheMaintenanceDaemon)  
+INFO  Headless startup complete (2836 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 59 extension points (20 false positives) (ClassSearcher)  
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldOffset has been called by org.apache.felix.framework.util.SecureAction (file:/root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/Base/lib/org.apache.felix.framework-7.0.5.jar)
+WARNING: Please consider reporting this to the maintainers of class org.apache.felix.framework.util.SecureAction
+WARNING: sun.misc.Unsafe::staticFieldOffset will be removed in a future release
+INFO  HEADLESS Script Paths:
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /root/bfh-work/rea
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/SwiftDemangler/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Creating project: /root/bfh-work/rea/ghidra/BFHStatic (HeadlessAnalyzer)  
+INFO  Creating project: /root/bfh-work/rea/ghidra/BFHStatic (DefaultProject)  
+INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
+INFO       project: /root/bfh-work/rea/ghidra/BFHStatic (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///root/bfh-originals/archive-org/exe/bfheroes.exe (HeadlessAnalyzer)  
+INFO  Using Loader: Portable Executable (PE) (ProgramLoader)  
+INFO  Using Language/Compiler: x86:LE:32:default:windows (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni] (ProgramLoader)  
+INFO  Additional info:
+Loading file:///root/bfh-originals/archive-org/exe/bfheroes.exe?MD5=7c0934866cb903a422723fce1f4f123d...
+[bfheroes.exe]: failed to create TerminatedCString at 012c20c4: Failed to resolve data length for TerminatedCString
+------------------------------------------------
+
+Searching 8 paths for library ADVAPI32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library CRYPT32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library DBGHELP.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library DICE_PY.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library DINPUT8.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library EASYWEB.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library GDI32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library GDIPLUS.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library IPHLPAPI.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library KERNEL32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library MEMORYDLL.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library MSVCP90.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library MSVCR90.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library NETAPI32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library OLE32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library SHELL32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library USER32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library WINHTTP.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library WS2_32.DLL...
+Library not found.
+------------------------------------------------
+
+Linking the External Programs of 'bfheroes.exe' to imported libraries...
+  [KERNEL32.DLL] -> not found in project
+  [USER32.DLL] -> not found in project
+  [SHELL32.DLL] -> not found in project
+  [MEMORYDLL.DLL] -> not found in project
+  [WINHTTP.DLL] -> not found in project
+  [IPHLPAPI.DLL] -> not found in project
+  [MSVCP90.DLL] -> not found in project
+  [MSVCR90.DLL] -> not found in project
+  [DBGHELP.DLL] -> not found in project
+  [WS2_32.DLL] -> not found in project
+  [CRYPT32.DLL] -> not found in project
+  [DICE_PY.DLL] -> not found in project
+  [DINPUT8.DLL] -> not found in project
+  [GDIPLUS.DLL] -> not found in project
+  [GDI32.DLL] -> not found in project
+  [ADVAPI32.DLL] -> not found in project
+  [OLE32.DLL] -> not found in project
+  [EASYWEB.DLL] -> not found in project
+  [NETAPI32.DLL] -> not found in project
+------------------------------------------------
+
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///root/bfh-originals/archive-org/exe/bfheroes.exe (HeadlessAnalyzer)  
+WARN  Ignoring leading '_' chars on no-return name '___raise_securityfailure' specified in file: /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/Base/data/PEFunctionsThatDoNotReturn (NoReturnFunctionAnalyzer)  
+WARN  Ignoring leading '_' chars on no-return name '___report_rangecheckfailure' specified in file: /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/Base/data/PEFunctionsThatDoNotReturn (NoReturnFunctionAnalyzer)  
+INFO  Skipping PDB processing: failed to locate PDB file in configured locations (PdbUniversalAnalyzer)  
+INFO  Use a script to set the PDB file location. I.e.,
+    PdbAnalyzer.setPdbFileOption(currentProgram, new File("/path/to/pdb/file.pdb")); or
+    PdbUniversalAnalyzer.setPdbFileOption(currentProgram, new File("/path/to/pdb/file.pdb"));
+Or set the symbol server search configuration using:    PdbPlugin.saveSymbolServerServiceConfig(...);
+ This must be done using a pre-script (prior to analysis). (PdbUniversalAnalyzer)  
+INFO  Packed database cache: /var/tmp/root-ghidra/packed-db-cache (PackedDatabaseCache)  
+INFO  hit non-returning function, restarting decompiler switch analyzer later (DecompilerSwitchAnalyzer)  
+INFO  -----------------------------------------------------
+    Call-Fixup Installer                       2.173 secs
+    Create Function                            6.253 secs
+    Decompiler Switch Analysis                21.755 secs
+    Decompiler Switch Analysis - One Time     37.672 secs
+    Disassemble                               12.047 secs
+    Disassemble Entry Points                   1.034 secs
+    Embedded Media                             0.086 secs
+    External Entry References                  0.000 secs
+    Function Start Pre Search                  0.149 secs
+    Function Start Search                     14.324 secs
+    Non-Returning Functions - Discovered       6.762 secs
+    Non-Returning Functions - Known            0.015 secs
+    PDB Universal                              0.017 secs
+    Shared Return Calls                        4.147 secs
+    Subroutine References                      2.131 secs
+    Windows x86 PE Exception Handling         24.459 secs
+    Windows x86 Thread Environment Block (TEB) Analyzer     0.019 secs
+    X86 Function Callee Purge                286.884 secs
+-----------------------------------------------------
+     Total Time   419 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+ERROR REPORT: Analysis timed out at 420 seconds. Processing not completed for file: file:///root/bfh-originals/archive-org/exe/bfheroes.exe (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: DumpBFH.java  (HeadlessAnalyzer)  
+INFO  SCRIPT: /root/bfh-work/rea/DumpBFH.java (HeadlessAnalyzer)  
+INFO  DumpBFH.java> BFH STATIC EXPORT COMPLETE: 1617 (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///root/bfh-originals/archive-org/exe/bfheroes.exe (HeadlessAnalyzer)  
+INFO  -----------------------------------------------------
+    Call-Fixup Installer                       0.011 secs
+    Create Function                            0.046 secs
+    Data Reference                             0.085 secs
+    Decompiler Switch Analysis                 6.385 secs
+    Function Start Search                      0.034 secs
+    Function Start Search After Code           0.011 secs
+    Function Start Search After Data           0.001 secs
+    Function Start Search delayed - One Time   0.001 secs
+    Non-Returning Functions - Discovered       0.071 secs
+    Reference                                  0.213 secs
+    Scalar Operand References                  0.231 secs
+    Shared Return Calls                        0.069 secs
+    Stack                                      1.126 secs
+    Subroutine References                      0.232 secs
+    Subroutine References - One Time           0.008 secs
+    WindowsResourceReference                   1.197 secs
+    X86 Function Callee Purge                  0.108 secs
+    x86 Constant Reference Analyzer            1.386 secs
+-----------------------------------------------------
+     Total Time   11 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Post-analysis succeeded for file: file:///root/bfh-originals/archive-org/exe/bfheroes.exe (HeadlessAnalyzer)  
+INFO  /bfheroes.exe: file created (root) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /bfheroes.exe (BFHStatic:/bfheroes.exe) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  

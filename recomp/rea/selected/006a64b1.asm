@@ -1,0 +1,91 @@
+006a64b1 PUSH EBP
+006a64b2 MOV EBP,ESP
+006a64b4 PUSH ECX
+006a64b5 FLD1
+006a64b7 PUSH ESI
+006a64b8 PUSH dword ptr [0x00e9958c]
+  DATA 00e9958c u32=50040 f32=7.0121E-41 f64=1.06186791400416E-309
+006a64be FSTP float ptr [EBP + -0x4]
+006a64c1 MOV ESI,ECX
+006a64c3 MOV EAX,dword ptr [ESI]
+006a64c5 CALL dword ptr [EAX + 0xc]
+006a64c8 MOV ECX,dword ptr [EAX + 0x94]
+006a64ce TEST ECX,ECX
+006a64d0 JZ 0x006a64da
+006a64d2 MOV EAX,dword ptr [ECX]
+006a64d4 CALL dword ptr [EAX + 0x70]
+006a64d7 FSTP float ptr [EBP + -0x4]
+006a64da MOV EAX,dword ptr [EBP + 0x8]
+006a64dd SUB EAX,0x0
+006a64e0 JZ 0x006a65b4
+006a64e6 DEC EAX
+006a64e7 JZ 0x006a659b
+006a64ed DEC EAX
+006a64ee JZ 0x006a6582
+006a64f4 DEC EAX
+006a64f5 JZ 0x006a6569
+006a64f7 DEC EAX
+006a64f8 JZ 0x006a6550
+006a64fa DEC EAX
+006a64fb JZ 0x006a6537
+006a64fd DEC EAX
+006a64fe JZ 0x006a651b
+006a6500 PUSH dword ptr [ESI + 0x360]
+006a6506 MOV ECX,ESI
+006a6508 CALL 0x006a64b1
+  CALL 006a64b1
+006a650d FMUL float ptr [EBP + -0x4]
+006a6510 FSTP float ptr [EBP + 0x8]
+006a6513 FLD float ptr [EBP + 0x8]
+006a6516 JMP 0x006a65cb
+006a651b MOV ECX,dword ptr [ESI + 0x1a8]
+006a6521 MOV EAX,dword ptr [ECX]
+006a6523 CALL dword ptr [EAX + 0x24c]
+006a6529 FMUL float ptr [EBP + -0x4]
+006a652c FSTP float ptr [EBP + 0x8]
+006a652f FLD float ptr [EBP + 0x8]
+006a6532 JMP 0x006a65cb
+006a6537 MOV ECX,dword ptr [ESI + 0x1a8]
+006a653d MOV EAX,dword ptr [ECX]
+006a653f CALL dword ptr [EAX + 0x248]
+006a6545 FMUL float ptr [EBP + -0x4]
+006a6548 FSTP float ptr [EBP + 0x8]
+006a654b FLD float ptr [EBP + 0x8]
+006a654e JMP 0x006a65cb
+006a6550 MOV ECX,dword ptr [ESI + 0x1a8]
+006a6556 MOV EAX,dword ptr [ECX]
+006a6558 CALL dword ptr [EAX + 0x234]
+006a655e FMUL float ptr [EBP + -0x4]
+006a6561 FSTP float ptr [EBP + 0x8]
+006a6564 FLD float ptr [EBP + 0x8]
+006a6567 JMP 0x006a65cb
+006a6569 MOV ECX,dword ptr [ESI + 0x1a8]
+006a656f MOV EAX,dword ptr [ECX]
+006a6571 CALL dword ptr [EAX + 0x238]
+006a6577 FMUL float ptr [EBP + -0x4]
+006a657a FSTP float ptr [EBP + 0x8]
+006a657d FLD float ptr [EBP + 0x8]
+006a6580 JMP 0x006a65cb
+006a6582 MOV ECX,dword ptr [ESI + 0x1a8]
+006a6588 MOV EAX,dword ptr [ECX]
+006a658a CALL dword ptr [EAX + 0x23c]
+006a6590 FMUL float ptr [EBP + -0x4]
+006a6593 FSTP float ptr [EBP + 0x8]
+006a6596 FLD float ptr [EBP + 0x8]
+006a6599 JMP 0x006a65cb
+006a659b MOV ECX,dword ptr [ESI + 0x1a8]
+006a65a1 MOV EAX,dword ptr [ECX]
+006a65a3 CALL dword ptr [EAX + 0x240]
+006a65a9 FMUL float ptr [EBP + -0x4]
+006a65ac FSTP float ptr [EBP + 0x8]
+006a65af FLD float ptr [EBP + 0x8]
+006a65b2 JMP 0x006a65cb
+006a65b4 MOV ECX,dword ptr [ESI + 0x1a8]
+006a65ba MOV EAX,dword ptr [ECX]
+006a65bc CALL dword ptr [EAX + 0x244]
+006a65c2 FMUL float ptr [EBP + -0x4]
+006a65c5 FSTP float ptr [EBP + 0x8]
+006a65c8 FLD float ptr [EBP + 0x8]
+006a65cb POP ESI
+006a65cc LEAVE
+006a65cd RET 0x4

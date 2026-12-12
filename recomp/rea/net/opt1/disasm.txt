@@ -1,0 +1,133 @@
+### 0x41ad80 - 0x41af00
+0041ad80 INT 0x15
+0041ad82 ADD dword ptr [EBX + 0xff505219],ECX
+0041ad88 XCHG EAX,EBX
+0041ad89 AND AL,0x3
+0041ad8b ADD byte ptr [EAX],AL
+0041ad8d POP EDI
+0041ad8e POP ESI
+0041ad8f POP EBX
+0041ad90 XOR EAX,EAX
+0041ad92 RET
+0041ad93 MOV EAX,dword ptr [ESP + 0x4]
+0041ad97 AND dword ptr [EAX],0x0
+0041ad9a AND dword ptr [EAX + 0x4],0x0
+0041ad9e RET 0x4
+0041ada1 PUSH 0x3c
+0041ada3 MOV EAX,0xba45ef
+0041ada8 CALL 0x008adf27
+0041adad AND dword ptr [EBP + -0x10],0x0
+0041adb1 LEA ECX,[EBP + -0x48]
+0041adb4 CALL dword ptr [0x012b952c]
+      -> 012b952c READ u32=0xeba46c ascii="l.."
+0041adba MOV ESI,EAX
+0041adbc XOR EBX,EBX
+0041adbe INC EBX
+0041adbf LEA ECX,[EBP + -0x2c]
+0041adc2 MOV dword ptr [EBP + -0x4],EBX
+0041adc5 CALL dword ptr [0x012b952c]
+      -> 012b952c READ u32=0xeba46c ascii="l.."
+0041adcb MOV ECX,dword ptr [EBP + 0x8]
+0041adce PUSH ESI
+0041adcf PUSH EAX
+0041add0 MOV byte ptr [EBP + -0x4],0x2
+0041add4 CALL 0x00411841
+0041add9 LEA ECX,[EBP + -0x2c]
+0041addc MOV dword ptr [EBP + -0x10],EBX
+0041addf MOV byte ptr [EBP + -0x4],BL
+0041ade2 CALL dword ptr [0x012b9510]
+      -> 012b9510 READ u32=0xeba210 ascii="..."
+0041ade8 LEA ECX,[EBP + -0x48]
+0041adeb MOV byte ptr [EBP + -0x4],0x0
+0041adef CALL dword ptr [0x012b9510]
+      -> 012b9510 READ u32=0xeba210 ascii="..."
+0041adf5 MOV EAX,dword ptr [EBP + 0x8]
+0041adf8 CALL 0x008adfff
+0041adfd RET 0x4
+0041ae00 TEST byte ptr [ESP + 0x4],0x1
+0041ae05 PUSH ESI
+0041ae06 MOV ESI,ECX
+0041ae08 MOV dword ptr [ESI],0xd2b214
+0041ae0e JZ 0x0041ae17
+0041ae10 PUSH ESI
+0041ae11 CALL 0x004032c2
+0041ae16 POP ECX
+0041ae17 MOV EAX,ESI
+0041ae19 POP ESI
+0041ae1a RET 0x4
+0041ae1d PUSH 0x8
+0041ae1f MOV EAX,0xba4612
+0041ae24 CALL 0x008adf27
+0041ae29 MOV ESI,ECX
+0041ae2b MOV dword ptr [EBP + -0x10],ESI
+0041ae2e MOV EAX,[0x011e23e0]
+      -> 011e23e0 READ u32=0x0 ascii=""
+0041ae33 MOV dword ptr [ESI + 0x8],EAX
+0041ae36 MOV dword ptr [ESI + 0xc],0xd2b980
+0041ae3d XOR ECX,ECX
+0041ae3f MOV dword ptr [ESI],0xd2b8fc
+0041ae45 MOV byte ptr [ESI + 0xa1],CL
+0041ae4b MOV dword ptr [ESI + 0x4],ECX
+0041ae4e MOV EAX,[0x011e23e4]
+      -> 011e23e4 READ u32=0x0 ascii=""
+0041ae53 MOV dword ptr [ESI + 0x10],EAX
+0041ae56 MOV AL,[0x011e23e8]
+      -> 011e23e8 READ u32=0x0 ascii=""
+0041ae5b PUSH 0x2
+0041ae5d MOV byte ptr [ESI + 0x14],AL
+0041ae60 POP EAX
+0041ae61 PUSH ESI
+0041ae62 MOV dword ptr [EBP + -0x4],ECX
+0041ae65 MOV dword ptr [ESI + 0x18],EAX
+0041ae68 MOV dword ptr [ESI + 0x1c],EAX
+0041ae6b MOV dword ptr [ESI + 0x4c],0xd2b5e4
+0041ae72 MOV byte ptr [ESI + 0xa0],CL
+0041ae78 CALL 0x00419e49
+0041ae7d SUB ESP,0x1c
+0041ae80 MOV EAX,0xd2b26c
+0041ae85 MOV ECX,ESP
+0041ae87 MOV dword ptr [EBP + -0x14],ESP
+0041ae8a MOV EDI,0xd2b54c
+0041ae8f PUSH EAX
+0041ae90 MOV dword ptr [ESI + 0x50],EAX
+0041ae93 MOV dword ptr [ESI + 0x54],EDI
+0041ae96 CALL dword ptr [0x012b9514]
+      -> 012b9514 READ u32=0xeba25a ascii="Z.."
+0041ae9c MOV ECX,ESI
+0041ae9e CALL 0x00416cc1
+0041aea3 SUB ESP,0x1c
+0041aea6 MOV ECX,ESP
+0041aea8 MOV dword ptr [EBP + -0x14],ESP
+0041aeab PUSH EDI
+0041aeac MOV dword ptr [ESI + 0x78],EAX
+0041aeaf CALL dword ptr [0x012b9514]
+      -> 012b9514 READ u32=0xeba25a ascii="Z.."
+0041aeb5 MOV ECX,ESI
+0041aeb7 CALL 0x00416cc1
+0041aebc MOV dword ptr [ESI + 0x7c],EAX
+0041aebf MOV EAX,ESI
+0041aec1 CALL 0x008adfff
+0041aec6 RET
+0041aec7 PUSH EBP
+0041aec8 MOV EBP,ESP
+0041aeca PUSH ECX
+0041aecb MOV ECX,dword ptr [EBP + 0x8]
+0041aece AND dword ptr [EBP + -0x4],0x0
+0041aed2 CALL dword ptr [0x012b952c]
+      -> 012b952c READ u32=0xeba46c ascii="l.."
+0041aed8 MOV EAX,dword ptr [EBP + 0x8]
+0041aedb LEAVE
+0041aedc RET 0x4
+0041aedf XOR EAX,EAX
+0041aee1 CMP dword ptr [0x0115cdcc],EAX
+      -> 0115cdcc READ u32=0x0 ascii=""
+0041aee7 SETNZ AL
+0041aeea RET
+0041aeeb XOR AL,AL
+0041aeed RET
+0041aeee XOR AL,AL
+0041aef0 RET 0x4
+0041aef3 PUSH 0x20
+0041aef5 MOV EAX,0xba4636
+0041aefa CALL 0x008adf90
+0041aeff MOV ESI,ECX

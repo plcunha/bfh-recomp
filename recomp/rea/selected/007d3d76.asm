@@ -1,0 +1,13 @@
+007d3d76 PUSH EBP
+007d3d77 MOV EBP,ESP
+007d3d79 FLD float ptr [EBP + 0x8]
+007d3d7c FLD1
+007d3d7e FSUBRP
+007d3d80 FLD float ptr [EBP + 0x8]
+007d3d83 FMUL double ptr [0x00df3598]
+  DATA 00df3598 u32=0 f32=0.0 f64=25.0
+007d3d89 FADDP
+007d3d8b FSTP float ptr [EBP + 0x8]
+007d3d8e FLD float ptr [EBP + 0x8]
+007d3d91 POP EBP
+007d3d92 RET 0x4

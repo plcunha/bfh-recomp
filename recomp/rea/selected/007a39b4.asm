@@ -1,0 +1,234 @@
+007a39b4 PUSH 0x34
+007a39b6 MOV EAX,0xc4f830
+007a39bb CALL 0x008adf27
+  CALL 008adf27
+007a39c0 MOV ESI,ECX
+007a39c2 MOV EAX,dword ptr [EBP + 0x8]
+007a39c5 XOR EBX,EBX
+007a39c7 MOV dword ptr [ESI + 0x10],EAX
+007a39ca CMP dword ptr [ESI + 0x24],EBX
+007a39cd JZ 0x007a3c4a
+007a39d3 MOV ECX,dword ptr [0x0116f628]
+  DATA 0116f628 u32=0 f32=0.0 f64=0.0
+007a39d9 MOV EAX,dword ptr [ECX]
+007a39db CALL dword ptr [EAX + 0x158]
+007a39e1 TEST AL,AL
+007a39e3 JZ 0x007a3c4a
+007a39e9 MOV ECX,dword ptr [ESI + 0x24]
+007a39ec FLD float ptr [ESI + 0x1c]
+007a39ef MOV EAX,dword ptr [ECX]
+007a39f1 FSTP float ptr [EBP + 0x8]
+007a39f4 CALL dword ptr [EAX + 0x60]
+007a39f7 MOV dword ptr [EBP + -0x2c],EBX
+007a39fa MOV dword ptr [EBP + -0x28],EBX
+007a39fd MOV dword ptr [EBP + -0x24],EBX
+007a3a00 PUSH 0x1000200
+007a3a05 LEA ECX,[EBP + -0x20]
+007a3a08 MOV dword ptr [EBP + -0x4],EBX
+007a3a0b CALL 0x00920419
+  CALL 00920419
+007a3a10 MOV ECX,dword ptr [ESI + 0x24]
+007a3a13 MOV EAX,dword ptr [ECX]
+007a3a15 CALL dword ptr [EAX + 0x54]
+007a3a18 FLD float ptr [ESI + 0x18]
+007a3a1b MOV ECX,dword ptr [0x011fd0ac]
+  DATA 011fd0ac u32=0 f32=0.0 f64=0.0
+007a3a21 MOV EDI,dword ptr [ECX]
+007a3a23 MOV EDX,dword ptr [EAX]
+007a3a25 PUSH EBX
+007a3a26 LEA ECX,[EBP + -0x20]
+007a3a29 PUSH ECX
+007a3a2a LEA ECX,[EBP + -0x30]
+007a3a2d PUSH ECX
+007a3a2e PUSH ECX
+007a3a2f MOV ECX,EAX
+007a3a31 FSTP float ptr [ESP]
+007a3a34 ADD EDI,0x4c
+007a3a37 CALL dword ptr [EDX + 0x60]
+007a3a3a MOV ECX,dword ptr [0x011fd0ac]
+007a3a40 PUSH EAX
+007a3a41 CALL dword ptr [EDI]
+007a3a43 MOV EAX,dword ptr [EBP + -0x2c]
+007a3a46 MOV dword ptr [EBP + -0x10],EAX
+007a3a49 JMP 0x007a3b6b
+007a3a4e MOV EAX,dword ptr [EBP + -0x10]
+007a3a51 MOV EDI,dword ptr [EAX]
+007a3a53 MOV ECX,dword ptr [EDI + 0x24]
+007a3a56 MOV EAX,dword ptr [ECX]
+007a3a58 CALL dword ptr [EAX + 0x10]
+007a3a5b CMP EAX,dword ptr [0x00e99668]
+  DATA 00e99668 u32=38035 f32=5.3298E-41 f64=8.0716475915529E-310
+007a3a61 JNZ 0x007a3aca
+007a3a63 LEA ECX,[EDI + 0x194]
+007a3a69 MOV EAX,dword ptr [ECX]
+007a3a6b CALL dword ptr [EAX + 0x10]
+007a3a6e MOV EDI,EAX
+007a3a70 TEST EDI,EDI
+007a3a72 JZ 0x007a3b64
+007a3a78 MOV EAX,dword ptr [EDI]
+007a3a7a MOV ECX,EDI
+007a3a7c CALL dword ptr [EAX + 0x7c]
+007a3a7f TEST AL,AL
+007a3a81 JZ 0x007a3b64
+007a3a87 MOV EBX,dword ptr [ESI + 0x24]
+007a3a8a CMP EBX,EDI
+007a3a8c JZ 0x007a3b64
+007a3a92 MOV EAX,dword ptr [EDI]
+007a3a94 MOV ECX,EDI
+007a3a96 CALL dword ptr [EAX + 0x108]
+007a3a9c MOV EDX,dword ptr [EBX]
+007a3a9e MOV ECX,EBX
+007a3aa0 MOV dword ptr [EBP + -0x14],EAX
+007a3aa3 CALL dword ptr [EDX + 0x108]
+007a3aa9 MOV ECX,dword ptr [EBP + -0x14]
+007a3aac CMP EAX,ECX
+007a3aae JNZ 0x007a3b64
+007a3ab4 PUSH EDI
+007a3ab5 MOV ECX,ESI
+007a3ab7 CALL 0x007a3187
+  CALL 007a3187
+007a3abc FLD float ptr [ESI + 0x20]
+007a3abf FADD float ptr [EBP + 0x8]
+007a3ac2 FSTP float ptr [EBP + 0x8]
+007a3ac5 JMP 0x007a3b64
+007a3aca PUSH dword ptr [0x00e9982c]
+  DATA 00e9982c u32=50373 f32=7.0588E-41 f64=1.06901903982136E-309
+007a3ad0 MOV EAX,dword ptr [EDI]
+007a3ad2 MOV ECX,EDI
+007a3ad4 CALL dword ptr [EAX + 0xc]
+007a3ad7 TEST EAX,EAX
+007a3ad9 JZ 0x007a3b64
+007a3adf MOV EDX,dword ptr [EAX]
+007a3ae1 MOV ECX,EAX
+007a3ae3 CALL dword ptr [EDX + 0x68]
+007a3ae6 MOV dword ptr [EBP + -0x18],EAX
+007a3ae9 MOV EAX,dword ptr [EAX + 0x4]
+007a3aec MOV ECX,dword ptr [EAX]
+007a3aee MOV dword ptr [EBP + -0x14],ECX
+007a3af1 JMP 0x007a3b60
+007a3af3 MOV EDI,dword ptr [ECX + 0x10]
+007a3af6 TEST EDI,EDI
+007a3af8 JZ 0x007a3b4f
+007a3afa MOV EAX,dword ptr [EDI]
+007a3afc PUSH 0x0
+007a3afe MOV ECX,EDI
+007a3b00 CALL dword ptr [EAX + 0x18]
+007a3b03 TEST AL,AL
+007a3b05 JZ 0x007a3b4f
+007a3b07 MOV EAX,dword ptr [EDI]
+007a3b09 MOV ECX,EDI
+007a3b0b CALL dword ptr [EAX + 0x10]
+007a3b0e MOV EDI,EAX
+007a3b10 TEST EDI,EDI
+007a3b12 JZ 0x007a3b4f
+007a3b14 MOV EAX,dword ptr [EDI]
+007a3b16 MOV ECX,EDI
+007a3b18 CALL dword ptr [EAX + 0x7c]
+007a3b1b TEST AL,AL
+007a3b1d JZ 0x007a3b4f
+007a3b1f MOV ECX,dword ptr [ESI + 0x24]
+007a3b22 CMP ECX,EDI
+007a3b24 JZ 0x007a3b4f
+007a3b26 MOV EAX,dword ptr [ECX]
+007a3b28 CALL dword ptr [EAX + 0x108]
+007a3b2e MOV EBX,EAX
+007a3b30 MOV EAX,dword ptr [EDI]
+007a3b32 MOV ECX,EDI
+007a3b34 CALL dword ptr [EAX + 0x108]
+007a3b3a CMP EBX,EAX
+007a3b3c JNZ 0x007a3b4f
+007a3b3e PUSH EDI
+007a3b3f MOV ECX,ESI
+007a3b41 CALL 0x007a3187
+007a3b46 FLD float ptr [ESI + 0x20]
+007a3b49 FADD float ptr [EBP + 0x8]
+007a3b4c FSTP float ptr [EBP + 0x8]
+007a3b4f LEA ECX,[EBP + -0x14]
+007a3b52 CALL 0x0046b872
+  CALL 0046b872
+007a3b57 MOV EAX,dword ptr [EBP + -0x18]
+007a3b5a MOV EAX,dword ptr [EAX + 0x4]
+007a3b5d MOV ECX,dword ptr [EBP + -0x14]
+007a3b60 CMP ECX,EAX
+007a3b62 JNZ 0x007a3af3
+007a3b64 ADD dword ptr [EBP + -0x10],0x4
+007a3b68 MOV EAX,dword ptr [EBP + -0x10]
+007a3b6b CMP EAX,dword ptr [EBP + -0x28]
+007a3b6e JNZ 0x007a3a4e
+007a3b74 MOV EAX,dword ptr [ESI + 0x10]
+007a3b77 TEST EAX,EAX
+007a3b79 JZ 0x007a3c42
+007a3b7f MOV EAX,dword ptr [EAX + 0x24]
+007a3b82 MOV EDX,dword ptr [EAX]
+007a3b84 MOV ECX,EAX
+007a3b86 CALL dword ptr [EDX + 0x10]
+007a3b89 CMP EAX,dword ptr [0x00e99668]
+007a3b8f JNZ 0x007a3c42
+007a3b95 MOV ECX,dword ptr [ESI + 0x24]
+007a3b98 MOV EAX,dword ptr [ECX]
+007a3b9a CALL dword ptr [EAX + 0xc4]
+007a3ba0 MOV ECX,EAX
+007a3ba2 CALL 0x004f853e
+  CALL 004f853e
+007a3ba7 FLD float ptr [EBP + 0x8]
+007a3baa MOV ECX,dword ptr [0x0116f628]
+007a3bb0 PUSH 0x1
+007a3bb2 PUSH 0x0
+007a3bb4 PUSH 0x0
+007a3bb6 PUSH 0x18
+007a3bb8 PUSH 0x49
+007a3bba PUSH dword ptr [ESI + 0x24]
+007a3bbd MOV EBX,EAX
+007a3bbf MOV EAX,dword ptr [ECX]
+007a3bc1 PUSH ECX
+007a3bc2 FSTP float ptr [ESP]
+007a3bc5 PUSH dword ptr [ESI + 0x10]
+007a3bc8 CALL dword ptr [EAX + 0x11c]
+007a3bce MOV byte ptr [EBP + 0xb],0x0
+007a3bd2 TEST EBX,EBX
+007a3bd4 JZ 0x007a3c42
+007a3bd6 MOV EAX,dword ptr [EBX]
+007a3bd8 LEA ECX,[EBP + -0x40]
+007a3bdb PUSH ECX
+007a3bdc MOV ECX,EBX
+007a3bde CALL dword ptr [EAX + 0x4c]
+007a3be1 MOV EAX,dword ptr [EBP + -0x3c]
+007a3be4 MOV byte ptr [EBP + -0x4],0x1
+007a3be8 MOV dword ptr [EBP + -0x14],EAX
+007a3beb CMP EAX,dword ptr [EBP + -0x38]
+007a3bee JZ 0x007a3c3a
+007a3bf0 MOV EDI,dword ptr [EAX]
+007a3bf2 TEST EDI,EDI
+007a3bf4 JZ 0x007a3c1d
+007a3bf6 MOV EAX,dword ptr [EDI]
+007a3bf8 MOV ECX,EDI
+007a3bfa CALL dword ptr [EAX + 0x4]
+007a3bfd CMP AX,0x2
+007a3c01 JNZ 0x007a3c1d
+007a3c03 FLDZ
+007a3c05 FSTP float ptr [EDI + 0xc]
+007a3c08 MOV ECX,dword ptr [0x0116f628]
+007a3c0e PUSH dword ptr [ESI + 0x24]
+007a3c11 MOV EAX,dword ptr [ECX]
+007a3c13 CALL dword ptr [EAX + 0xf8]
+007a3c19 MOV byte ptr [EBP + 0xb],0x1
+007a3c1d MOV EAX,dword ptr [EBP + -0x14]
+007a3c20 ADD EAX,0x4
+007a3c23 MOV dword ptr [EBP + -0x14],EAX
+007a3c26 CMP EAX,dword ptr [EBP + -0x38]
+007a3c29 JNZ 0x007a3bf0
+007a3c2b CMP byte ptr [EBP + 0xb],0x0
+007a3c2f JZ 0x007a3c3a
+007a3c31 MOV EAX,dword ptr [EBX]
+007a3c33 PUSH 0x1
+007a3c35 MOV ECX,EBX
+007a3c37 CALL dword ptr [EAX + 0x5c]
+007a3c3a LEA ECX,[EBP + -0x40]
+007a3c3d CALL 0x006c2498
+  CALL 006c2498
+007a3c42 LEA ECX,[EBP + -0x30]
+007a3c45 CALL 0x004140da
+  CALL 004140da
+007a3c4a CALL 0x008adfff
+  CALL 008adfff
+007a3c4f RET 0x4

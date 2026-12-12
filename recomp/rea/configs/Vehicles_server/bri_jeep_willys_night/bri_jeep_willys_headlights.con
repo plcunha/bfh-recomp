@@ -1,0 +1,8 @@
+GeometryTemplate.create BundledMesh bri_jeep_willys_headlights
+
+ObjectTemplate.create SimpleObject bri_jeep_willys_headlights
+ObjectTemplate.saveInSeparateFile 1
+ObjectTemplate.creator DICE-SBARSKY1:sbarsky
+ObjectTemplate.geometry bri_jeep_willys_headlights
+
+include bri_jeep_willys_headlights.tweak

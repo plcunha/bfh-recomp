@@ -1,0 +1,137 @@
+rem *** Generated with Bf2Editor.exe [created: 2004/10/13 15:1]
+ObjectTemplate.activeSafe Camera SoldierCamera
+ObjectTemplate.modifiedByUser LJO
+ObjectTemplate.saveInSeparateFile 1
+ObjectTemplate.hasMobilePhysics 0
+rem -------------------------------------
+ObjectTemplate.addTemplate S_SoldierCamera_RotationRpm
+rem -------------------------------------
+ObjectTemplate.CVMInside 1
+ObjectTemplate.CVMFlyBy 0
+ObjectTemplate.CVMChase 1
+ObjectTemplate.CVMFrontChase 0
+ObjectTemplate.CVMNose 0
+ObjectTemplate.CVMTrace 0
+ObjectTemplate.CVMExternTrace 0
+ObjectTemplate.followStiffness 15
+ObjectTemplate.cameraShakeSensitivity 0.2
+ObjectTemplate.cameraEaseOutTime 2
+ObjectTemplate.aimInterpolateDistance 0
+
+ObjectTemplate.cameraExpShakeTime 0.4
+ObjectTemplate.cameraExpShakeAmp 9
+ObjectTemplate.cameraExpShakeFreq 3.5
+ObjectTemplate.cameraExpShakeDistMod 1.2
+ObjectTemplate.cameraExpShakeDelay 0.8
+
+ObjectTemplate.crouchWalkCamHeight 0.5
+ObjectTemplate.crouchWalkCamHeightSpeed 0.01
+
+rem --------------- Stand ----------------------
+ObjectTemplate.setChaseDistance 3.8 0
+ObjectTemplate.setIntermediateDistance 20 0
+ObjectTemplate.setMoveToIntermediateSpeed 1.5 0
+ObjectTemplate.setMinChaseDistance 0.5 0
+ObjectTemplate.setZoomChaseDistance 1.0 0
+ObjectTemplate.setChaseAngle 0.0/0.15/0.0 0
+ObjectTemplate.setMinChaseAngle 0.0/0.15/0.0 0
+ObjectTemplate.setZoomChaseAngle 0.0/0.15/0.0 0
+ObjectTemplate.setChaseOffset 0.0/0.6/0.0 0
+ObjectTemplate.setMinChaseOffset 0.0/0/0.0 0
+ObjectTemplate.setZoomChaseOffset 0.0/0/0.0 0
+ObjectTemplate.setVanityCamDistance 2 0
+ObjectTemplate.setVanityCamHeight 0.7 0
+ObjectTemplate.setVanityCamLookHeight 0.4 0
+
+
+rem --------------- Crouch ----------------------
+ObjectTemplate.setChaseDistance 3.8 1
+ObjectTemplate.setIntermediateDistance 20 1
+ObjectTemplate.setMoveToIntermediateSpeed 1.5 1
+ObjectTemplate.setMinChaseDistance 0.5 1
+ObjectTemplate.setZoomChaseDistance 0.4 1
+ObjectTemplate.setChaseAngle 0.0/0.15/0.0 1
+ObjectTemplate.setMinChaseAngle 0.0/0.15/0 1
+ObjectTemplate.setZoomChaseAngle 0.0/0.15/0 1
+ObjectTemplate.setChaseOffset 0.0/0.6/0 1
+ObjectTemplate.setMinChaseOffset 0/0/0 1
+ObjectTemplate.setZoomChaseOffset 0.0/0/0.0 1
+ObjectTemplate.setVanityCamDistance 2 1
+ObjectTemplate.setVanityCamHeight 0 1
+ObjectTemplate.setVanityCamLookHeight 0 1
+
+
+rem --------------- Prone ----------------------
+ObjectTemplate.setChaseDistance 0.5 2
+ObjectTemplate.setIntermediateDistance 20 2
+ObjectTemplate.setMoveToIntermediateSpeed 1.5 2
+ObjectTemplate.setMinChaseDistance 0.5 2
+ObjectTemplate.setZoomChaseDistance 0.4 2
+ObjectTemplate.setChaseAngle 0.0/0.0/0 2
+ObjectTemplate.setMinChaseAngle 0.0/0.0/0 2
+ObjectTemplate.setZoomChaseAngle 0.0/0.0/0 2
+ObjectTemplate.setChaseOffset 0/0.2/0 2
+ObjectTemplate.setMinChaseOffset 0.2/0.5/0 2
+ObjectTemplate.setZoomChaseOffset 0.36/0/0 2
+ObjectTemplate.setVanityCamDistance 2 2
+ObjectTemplate.setVanityCamHeight 0.7 2
+ObjectTemplate.setVanityCamLookHeight 0.4 2
+
+
+rem --------------- Swim ----------------------
+ObjectTemplate.setChaseDistance 3.8 3
+ObjectTemplate.setIntermediateDistance 20 3
+ObjectTemplate.setMoveToIntermediateSpeed 1.5 3
+ObjectTemplate.setMinChaseDistance 0.5 3
+ObjectTemplate.setZoomChaseDistance 0.4 3
+ObjectTemplate.setChaseAngle 0.0/0.15/0.0 3
+ObjectTemplate.setMinChaseAngle 0.0/0.15/0.0 3
+ObjectTemplate.setZoomChaseAngle 0.0/0.0/0 3
+ObjectTemplate.setChaseOffset 0/0.6/0.0 3
+ObjectTemplate.setMinChaseOffset 0/0/0.0 3
+ObjectTemplate.setZoomChaseOffset 0.36/0/0.0 3
+ObjectTemplate.setVanityCamDistance 2 3
+ObjectTemplate.setVanityCamHeight 0.7 3
+ObjectTemplate.setVanityCamLookHeight 0.4 3
+
+
+rem --------------- Vehicle ----------------------
+ObjectTemplate.setChaseDistance 3.8 4
+ObjectTemplate.setIntermediateDistance 20 4
+ObjectTemplate.setMoveToIntermediateSpeed 1.5 4
+ObjectTemplate.setMinChaseDistance 0.5 4
+ObjectTemplate.setZoomChaseDistance 1.0 4
+ObjectTemplate.setChaseAngle 0.0/0.15/0.0 4
+ObjectTemplate.setMinChaseAngle 0.0/0.15/0.0 4
+ObjectTemplate.setZoomChaseAngle 0.0/0.15/0.0 4
+ObjectTemplate.setChaseOffset 0.0/0.6/0.0 4
+ObjectTemplate.setMinChaseOffset 0.0/0/0.0 4
+ObjectTemplate.setZoomChaseOffset 0.0/0/0.0 4
+ObjectTemplate.setVanityCamDistance 3 4
+ObjectTemplate.setVanityCamHeight 0.5 4
+ObjectTemplate.setVanityCamLookHeight 0.5 4
+
+
+rem --------------- Parachute ----------------------
+ObjectTemplate.setChaseDistance 3.8 5
+ObjectTemplate.setIntermediateDistance 20 5
+ObjectTemplate.setMoveToIntermediateSpeed 1.5 5
+ObjectTemplate.setMinChaseDistance 0.5 5
+ObjectTemplate.setZoomChaseDistance 1.0 5
+ObjectTemplate.setChaseAngle 0.0/0.15/0.0 5
+ObjectTemplate.setMinChaseAngle 0.0/0.15/0.0 5
+ObjectTemplate.setZoomChaseAngle 0.0/0.15/0.0 5
+ObjectTemplate.setChaseOffset 0.0/0.6/0.0 5
+ObjectTemplate.setMinChaseOffset 0.0/0/0.0 5
+ObjectTemplate.setZoomChaseOffset 0.0/0/0.0 5
+ObjectTemplate.setVanityCamDistance 0 5
+ObjectTemplate.setVanityCamHeight -1 5
+ObjectTemplate.setVanityCamLookHeight -1.4 5
+
+
+
+ObjectTemplate.worldFOV 0.8
+ObjectTemplate.insideFOV 1.0
+
+ObjectTemplate.activeSafe Sound S_SoldierCamera_RotationRpm
+ObjectTemplate.modifiedByUser LJO

@@ -1,0 +1,2 @@
+00831d86 MOV EAX,dword ptr [ECX + 0x10]
+00831d89 RET

@@ -1,0 +1,2 @@
+00708842 MOV EAX,dword ptr [ECX + 0x1c]
+00708845 RET

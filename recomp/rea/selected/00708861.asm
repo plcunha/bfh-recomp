@@ -1,0 +1,2 @@
+00708861 MOV AL,byte ptr [ECX + 0x65]
+00708864 RET

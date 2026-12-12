@@ -1,0 +1,77 @@
+rem *** Generated with Bf2Editor.exe [created: 2006/8/2 5:19]
+ObjectTemplate.activeSafe GenericFireArm Stealth_BRI_lvl3
+ObjectTemplate.saveInSeparateFile 1
+rem ---BeginComp:WeaponHud ---
+ObjectTemplate.createComponent WeaponHud
+ObjectTemplate.weaponHud.weaponIcon Ingame/Abilities/ability2136.tga
+ObjectTemplate.weaponHud.selectIcon Ingame/Abilities/ability2136.tga
+ObjectTemplate.weaponHud.notSelectedIcon Ingame/Abilities/ability2136n.tga
+ObjectTemplate.weaponHud.hudName "KILLMESSAGE_WEAPON_Stealth"
+ObjectTemplate.weaponHud.guiIndex 0
+ObjectTemplate.weaponHud.altGuiIndex 0
+ObjectTemplate.weaponHud.hasFireRate 0
+ObjectTemplate.weaponHud.disableOnSprint 1
+ObjectTemplate.weaponHud.descrString DESCRIPTION_WEAPON_Stealth
+ObjectTemplate.weaponHud.showBatteryIconInHud 1
+rem ---EndComp ---
+rem ---BeginComp:SingleFireComp ---
+ObjectTemplate.createComponent SingleFireComp
+ObjectTemplate.fire.fireInput PIFire
+rem ObjectTemplate.fire.fireOnEnable 1
+ObjectTemplate.fire.forcedWeaponList 2
+rem ---EndComp ---
+rem ---BeginComp:Ability ---
+ObjectTemplate.createComponent Ability
+ObjectTemplate.ability.addWeaponTemplate Stomp
+ObjectTemplate.ability.userEffect EffectUnique_03 5
+rem ---EndComp ---
+rem ---BeginComp:CamouflageAmmoComp ---
+ObjectTemplate.createComponent CamouflageAmmoComp
+ObjectTemplate.ammo.autoReload 1
+ObjectTemplate.ammo.canBeDisabled 0
+ObjectTemplate.ammo.continous 1
+ObjectTemplate.ammo.detectionRadiusRank 1
+ObjectTemplate.ammo.detectionRadiusAlways 11
+ObjectTemplate.ammo.disableOnFire 1
+ObjectTemplate.ammo.instantReloadOnEnable 1
+ObjectTemplate.ammo.magSize -1
+ObjectTemplate.ammo.nrOfMags -1
+ObjectTemplate.ammo.reloadTime 0
+ObjectTemplate.ammo.reloadWithoutPlayer 1
+ObjectTemplate.ammo.usageInterval 21
+rem ---EndComp ---
+rem ---BeginComp:HelpHud ---
+ObjectTemplate.createComponent HelpHud
+ObjectTemplate.HelpHud.helpStringKey "HUD_HELP_WEAPON_Stealth"
+ObjectTemplate.HelpHud.helpSoundKey "HUD_HELP_WEAPON_Stealth"
+rem ---EndComp ---
+rem ---BeginComp:DefaultSoundComp ---
+ObjectTemplate.createComponent DefaultSoundComp
+ObjectTemplate.sound.noisy 0
+rem ---EndComp ---
+rem ---BeginComp:DefaultAnimationComp ---
+ObjectTemplate.createComponent DefaultAnimationComp
+ObjectTemplate.animation.loopingFire 1
+rem ---EndComp ---
+rem -------------------------------------
+ObjectTemplate.addTemplate S_Stealth_BRI_lvl3_Deploy3P
+rem -------------------------------------
+ObjectTemplate.itemIndex 1
+ObjectTemplate.altItemIndex 10
+ObjectTemplate.delayToUse 0.7
+ObjectTemplate.allowEmoteAnimation 1
+ObjectTemplate.allowInWater 1
+
+ObjectTemplate.activeSafe Sound S_Stealth_BRI_lvl3_Deploy3P
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename "Sound\West\Abilities\West_SFX_Ability_Com_Stealth_Activate_01.wav"
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 1
+ObjectTemplate.stopType 0
+ObjectTemplate.volume 1
+ObjectTemplate.pitch 1.0
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.minDistance 3
+ObjectTemplate.halfVolumeDistance 8
+ObjectTemplate.soundRadius 0.5

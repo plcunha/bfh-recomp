@@ -32,6 +32,7 @@ runtime HLE (`mem.c` 4 GB + `dispatch.c` + `win32.c`), D3D9→pixels HLE e backe
 | Pasta | O que é |
 |-------|---------|
 | `runtime/` | Código C/H do lift + HLE, servidores Python de teste (R83/R100/fesl), scripts de rodada, ~123 relatórios `R*_EVIDENCIA.md`, PNGs de captura |
+| `recomp/` | Pipeline de recompilação estática: `lift/lift.py` (x86→C), runtime próprio, host HLE (`host.c`, `hle_*`, `gaps.c`), inventários de funções/PEs, harness diferencial e scripts de Ghidra. Ver `recomp/README.md` |
 | `poc/` | Scripts/configs do PoC FESL (código e texto apenas) |
 | `kanban/` | Estado do board `bfh-recomp`: `kanban.db`, anexos, workspaces — 139 cards `done` com histórico, evidências e decisões |
 | `hermes/` | Skills customizadas, `AGENTS.md`/`SOUL.md`, memória **sanitizada** (sem credenciais) |

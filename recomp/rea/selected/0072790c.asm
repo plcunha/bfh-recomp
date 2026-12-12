@@ -1,0 +1,2 @@
+0072790c MOV EAX,dword ptr [ECX + 0x28]
+0072790f RET

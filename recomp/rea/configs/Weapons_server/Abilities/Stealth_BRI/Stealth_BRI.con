@@ -1,0 +1,4 @@
+ObjectTemplate.create GenericFireArm Stealth_BRI
+ObjectTemplate.saveInSeparateFile 1
+
+include Stealth_BRI.tweak

@@ -1,0 +1,109 @@
+GeometryTemplate.create BundledMesh bri_plane_spitfire
+CollisionManager.createTemplate bri_plane_spitfire
+
+ObjectTemplate.create PlayerControlObject bri_plane_spitfire
+ObjectTemplate.saveInSeparateFile 1
+ObjectTemplate.creator DICE-DMOD2:dmod
+ObjectTemplate.collisionMesh bri_plane_spitfire
+ObjectTemplate.mapMaterial 0 spitfire_glass_c 18
+ObjectTemplate.mapMaterial 1 spitfire_rubber 29
+ObjectTemplate.mapMaterial 2 spitfire_metal 28
+ObjectTemplate.mapMaterial 3 seat 1016
+ObjectTemplate.mapMaterial 4 wreckMaterial 60
+ObjectTemplate.mapMaterial 5 wheel 29
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometry bri_plane_spitfire
+ObjectTemplate.addTemplate BRI_Plane_Spitfire_LandingGear_Right
+ObjectTemplate.setPosition 0.6084/0.2414/1.2812
+ObjectTemplate.setRotation 0/-28.0000/0
+ObjectTemplate.addTemplate BRI_Plane_Spitfire_LandingGear_Left
+ObjectTemplate.setPosition -0.6125/0.2414/1.2812
+ObjectTemplate.setRotation 0/-28.0000/0
+ObjectTemplate.addTemplate BRI_Plane_Spitfire_Aileron_Right
+ObjectTemplate.setPosition 2.2242/0.3655/0.3547
+ObjectTemplate.setRotation -15.8939/0.9228/3.2372
+ObjectTemplate.addTemplate BRI_Plane_Spitfire_Aileron_Left
+ObjectTemplate.setPosition -2.2242/0.3655/0.3547
+ObjectTemplate.setRotation 15.8939/0.9228/-3.2372
+ObjectTemplate.addTemplate BRI_Plane_Spitfire_Elevator
+ObjectTemplate.setPosition 0/1.1298/-2.4829
+ObjectTemplate.addTemplate BRI_Plane_Spitfire_Rudder
+ObjectTemplate.setPosition 0/1.3957/-2.5348
+ObjectTemplate.addTemplate BRI_Plane_Spitfire_Nav_Back
+ObjectTemplate.setPosition 0/0.3960/-2.3289
+
+ObjectTemplate.create LandingGear BRI_Plane_Spitfire_LandingGear_Right
+ObjectTemplate.collisionPart 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 1
+ObjectTemplate.addTemplate BRI_Plane_Spitfire_Wheel_Right
+ObjectTemplate.setPosition -0.0307/-0.6105/-0.2827
+
+ObjectTemplate.create Spring BRI_Plane_Spitfire_Wheel_Right
+ObjectTemplate.collisionPart 2
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 2
+
+ObjectTemplate.create LandingGear BRI_Plane_Spitfire_LandingGear_Left
+ObjectTemplate.collisionPart 3
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 3
+ObjectTemplate.addTemplate BRI_Plane_Spitfire_Wheel_Left
+ObjectTemplate.setPosition 0.0230/-0.6140/-0.2831
+
+ObjectTemplate.create Spring BRI_Plane_Spitfire_Wheel_Left
+ObjectTemplate.collisionPart 4
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 4
+
+ObjectTemplate.create RotationalBundle BRI_Plane_Spitfire_Aileron_Right
+ObjectTemplate.collisionPart 5
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 5
+
+ObjectTemplate.create RotationalBundle BRI_Plane_Spitfire_Aileron_Left
+ObjectTemplate.collisionPart 6
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 6
+
+ObjectTemplate.create RotationalBundle BRI_Plane_Spitfire_Elevator
+ObjectTemplate.collisionPart 7
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 7
+
+ObjectTemplate.create RotationalBundle BRI_Plane_Spitfire_Rudder
+ObjectTemplate.collisionPart 8
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 8
+
+ObjectTemplate.create RotationalBundle BRI_Plane_Spitfire_Nav_Back
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 9
+ObjectTemplate.addTemplate BRI_Plane_Spitfire_Wheel_Back
+
+ObjectTemplate.create Spring BRI_Plane_Spitfire_Wheel_Back
+ObjectTemplate.collisionPart 10
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 10
+
+include bri_plane_spitfire.tweak

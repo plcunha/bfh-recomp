@@ -1,0 +1,1967 @@
+[
+  {
+    "name": "BF2VoipServer.dll",
+    "size": 66048,
+    "compressed": 30304
+  },
+  {
+    "name": "BFAudio.dll",
+    "size": 311296,
+    "compressed": 139163
+  },
+  {
+    "name": "bfheroes.exe",
+    "size": 14020096,
+    "compressed": 3635939
+  },
+  {
+    "name": "bfheroes.exe.bak",
+    "size": 14020096,
+    "compressed": 3635950
+  },
+  {
+    "name": "BFMFC.DLL",
+    "size": 3765048,
+    "compressed": 2014992
+  },
+  {
+    "name": "binkw32.dll",
+    "size": 358963,
+    "compressed": 135430
+  },
+  {
+    "name": "CoreDLL.dll",
+    "size": 3584,
+    "compressed": 1179
+  },
+  {
+    "name": "d3dx9_29.dll",
+    "size": 2332368,
+    "compressed": 1072613
+  },
+  {
+    "name": "d3dx9d_29.dll",
+    "size": 4009680,
+    "compressed": 1475296
+  },
+  {
+    "name": "dbghelp.dll",
+    "size": 719360,
+    "compressed": 329547
+  },
+  {
+    "name": "debug.log",
+    "size": 4134,
+    "compressed": 282
+  },
+  {
+    "name": "dice_py.dll",
+    "size": 1581056,
+    "compressed": 610462
+  },
+  {
+    "name": "EasyWeb.dll",
+    "size": 11336192,
+    "compressed": 4992459
+  },
+  {
+    "name": "generate_md5.py",
+    "size": 5989,
+    "compressed": 1790
+  },
+  {
+    "name": "icudt42.dll",
+    "size": 10941440,
+    "compressed": 4678584
+  },
+  {
+    "name": "InstallationData.xml",
+    "size": 385,
+    "compressed": 224
+  },
+  {
+    "name": "Memory.dll",
+    "size": 40960,
+    "compressed": 11881
+  },
+  {
+    "name": "MemoryDll.dll",
+    "size": 59904,
+    "compressed": 15772
+  },
+  {
+    "name": "mfc70.dll",
+    "size": 974848,
+    "compressed": 472048
+  },
+  {
+    "name": "MFC71.dll",
+    "size": 1060864,
+    "compressed": 513642
+  },
+  {
+    "name": "mss32.dll",
+    "size": 370688,
+    "compressed": 171081
+  },
+  {
+    "name": "msvci70.dll",
+    "size": 54784,
+    "compressed": 22397
+  },
+  {
+    "name": "msvcp70.dll",
+    "size": 487424,
+    "compressed": 128525
+  },
+  {
+    "name": "msvcp71.dll",
+    "size": 499712,
+    "compressed": 130573
+  },
+  {
+    "name": "msvcp80.dll",
+    "size": 548864,
+    "compressed": 145840
+  },
+  {
+    "name": "msvcp80d.dll",
+    "size": 1028096,
+    "compressed": 244868
+  },
+  {
+    "name": "msvcr70.dll",
+    "size": 344064,
+    "compressed": 180258
+  },
+  {
+    "name": "msvcr71.dll",
+    "size": 348160,
+    "compressed": 181130
+  },
+  {
+    "name": "msvcr80.dll",
+    "size": 626688,
+    "compressed": 317078
+  },
+  {
+    "name": "msvcr80d.dll",
+    "size": 1171456,
+    "compressed": 464539
+  },
+  {
+    "name": "MySql.Data.dll",
+    "size": 424448,
+    "compressed": 171571
+  },
+  {
+    "name": "PCRegExp.dll",
+    "size": 90112,
+    "compressed": 33190
+  },
+  {
+    "name": "RendDX9.dll",
+    "size": 4745216,
+    "compressed": 1362023
+  },
+  {
+    "name": "SoundEngine.dll",
+    "size": 326144,
+    "compressed": 128464
+  },
+  {
+    "name": "SwiffPlayer.dll",
+    "size": 1374720,
+    "compressed": 452157
+  },
+  {
+    "name": "zlib122.dll",
+    "size": 98304,
+    "compressed": 52448
+  },
+  {
+    "name": "mods/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/AI/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/AI/AIBehaviours.ai",
+    "size": 22895,
+    "compressed": 2637
+  },
+  {
+    "name": "mods/bfheroes/AI/AIDefault.ai",
+    "size": 1166,
+    "compressed": 453
+  },
+  {
+    "name": "mods/bfheroes/AI/AIDefaultMultiplayer.ai",
+    "size": 526,
+    "compressed": 160
+  },
+  {
+    "name": "mods/bfheroes/AI/AIDefaultStrategies.ai",
+    "size": 2608,
+    "compressed": 532
+  },
+  {
+    "name": "mods/bfheroes/AI/AIDefaultStrategiesAdd.ai",
+    "size": 505,
+    "compressed": 174
+  },
+  {
+    "name": "mods/bfheroes/AI/AIMultiplayer.ai",
+    "size": 9,
+    "compressed": 9
+  },
+  {
+    "name": "mods/bfheroes/AI/AIPathfinding.ai",
+    "size": 223,
+    "compressed": 106
+  },
+  {
+    "name": "mods/bfheroes/AI/AIRadioMessages.ai",
+    "size": 1253,
+    "compressed": 333
+  },
+  {
+    "name": "mods/bfheroes/AI/AutoControllers.ai",
+    "size": 5115,
+    "compressed": 1577
+  },
+  {
+    "name": "mods/bfheroes/AI/BotNames.ai",
+    "size": 3398,
+    "compressed": 681
+  },
+  {
+    "name": "mods/bfheroes/AI/soldier.con",
+    "size": 198,
+    "compressed": 151
+  },
+  {
+    "name": "mods/bfheroes/AI/vehicle.con",
+    "size": 232,
+    "compressed": 144
+  },
+  {
+    "name": "mods/bfheroes/BandwidthOptimizationSettings.con",
+    "size": 999,
+    "compressed": 301
+  },
+  {
+    "name": "mods/bfheroes/ClientArchives.con",
+    "size": 1014,
+    "compressed": 213
+  },
+  {
+    "name": "mods/bfheroes/Common_client.zip",
+    "size": 5890125,
+    "compressed": 5890125
+  },
+  {
+    "name": "mods/bfheroes/Common_server.zip",
+    "size": 33686,
+    "compressed": 33686
+  },
+  {
+    "name": "mods/bfheroes/Fonts_client.zip",
+    "size": 12625262,
+    "compressed": 12625262
+  },
+  {
+    "name": "mods/bfheroes/Fonts_server.zip",
+    "size": 12018,
+    "compressed": 12018
+  },
+  {
+    "name": "mods/bfheroes/GameLogicInit.con",
+    "size": 1716,
+    "compressed": 494
+  },
+  {
+    "name": "mods/bfheroes/Ingame.mep",
+    "size": 130,
+    "compressed": 67
+  },
+  {
+    "name": "mods/bfheroes/Init.con",
+    "size": 1240,
+    "compressed": 527
+  },
+  {
+    "name": "mods/bfheroes/Levels/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/heat/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/heat/archive.md5",
+    "size": 410,
+    "compressed": 232
+  },
+  {
+    "name": "mods/bfheroes/Levels/heat/client.zip",
+    "size": 17826118,
+    "compressed": 17826118
+  },
+  {
+    "name": "mods/bfheroes/Levels/heat/Info/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/heat/Info/heat.desc",
+    "size": 421,
+    "compressed": 271
+  },
+  {
+    "name": "mods/bfheroes/Levels/heat/server.zip",
+    "size": 256242,
+    "compressed": 256242
+  },
+  {
+    "name": "mods/bfheroes/Levels/heat_snow/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/heat_snow/archive.md5",
+    "size": 460,
+    "compressed": 242
+  },
+  {
+    "name": "mods/bfheroes/Levels/heat_snow/client.zip",
+    "size": 5263382,
+    "compressed": 5263382
+  },
+  {
+    "name": "mods/bfheroes/Levels/heat_snow/Info/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/heat_snow/Info/heat_snow.desc",
+    "size": 422,
+    "compressed": 271
+  },
+  {
+    "name": "mods/bfheroes/Levels/heat_snow/server.zip",
+    "size": 28272,
+    "compressed": 28272
+  },
+  {
+    "name": "mods/bfheroes/Levels/lake/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/lake/archive.md5",
+    "size": 410,
+    "compressed": 233
+  },
+  {
+    "name": "mods/bfheroes/Levels/lake/client.zip",
+    "size": 22481239,
+    "compressed": 22481239
+  },
+  {
+    "name": "mods/bfheroes/Levels/lake/Info/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/lake/Info/lake.desc",
+    "size": 453,
+    "compressed": 276
+  },
+  {
+    "name": "mods/bfheroes/Levels/lake/server.zip",
+    "size": 312347,
+    "compressed": 312347
+  },
+  {
+    "name": "mods/bfheroes/Levels/lake_night/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/lake_night/archive.md5",
+    "size": 470,
+    "compressed": 241
+  },
+  {
+    "name": "mods/bfheroes/Levels/lake_night/client.zip",
+    "size": 5671153,
+    "compressed": 5671153
+  },
+  {
+    "name": "mods/bfheroes/Levels/lake_night/Info/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/lake_night/Info/lake_night.desc",
+    "size": 456,
+    "compressed": 279
+  },
+  {
+    "name": "mods/bfheroes/Levels/lake_night/server.zip",
+    "size": 27949,
+    "compressed": 27949
+  },
+  {
+    "name": "mods/bfheroes/Levels/lake_snow/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/lake_snow/archive.md5",
+    "size": 460,
+    "compressed": 242
+  },
+  {
+    "name": "mods/bfheroes/Levels/lake_snow/client.zip",
+    "size": 6588412,
+    "compressed": 6588412
+  },
+  {
+    "name": "mods/bfheroes/Levels/lake_snow/Info/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/lake_snow/Info/lake_snow.desc",
+    "size": 456,
+    "compressed": 278
+  },
+  {
+    "name": "mods/bfheroes/Levels/lake_snow/server.zip",
+    "size": 37012,
+    "compressed": 37012
+  },
+  {
+    "name": "mods/bfheroes/Levels/Mayhem/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/Mayhem/archive.md5",
+    "size": 430,
+    "compressed": 235
+  },
+  {
+    "name": "mods/bfheroes/Levels/Mayhem/client.zip",
+    "size": 16153460,
+    "compressed": 16153460
+  },
+  {
+    "name": "mods/bfheroes/Levels/Mayhem/Info/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/Mayhem/Info/Mayhem.desc",
+    "size": 416,
+    "compressed": 267
+  },
+  {
+    "name": "mods/bfheroes/Levels/Mayhem/server.zip",
+    "size": 183721,
+    "compressed": 183721
+  },
+  {
+    "name": "mods/bfheroes/Levels/ruin/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/ruin/archive.md5",
+    "size": 410,
+    "compressed": 236
+  },
+  {
+    "name": "mods/bfheroes/Levels/ruin/client.zip",
+    "size": 15841761,
+    "compressed": 15841761
+  },
+  {
+    "name": "mods/bfheroes/Levels/ruin/Info/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/ruin/Info/ruin.desc",
+    "size": 422,
+    "compressed": 270
+  },
+  {
+    "name": "mods/bfheroes/Levels/ruin/server.zip",
+    "size": 206908,
+    "compressed": 206908
+  },
+  {
+    "name": "mods/bfheroes/Levels/seaside_skirmish/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/seaside_skirmish/archive.md5",
+    "size": 530,
+    "compressed": 250
+  },
+  {
+    "name": "mods/bfheroes/Levels/seaside_skirmish/client.zip",
+    "size": 24567164,
+    "compressed": 24567164
+  },
+  {
+    "name": "mods/bfheroes/Levels/seaside_skirmish/Info/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/seaside_skirmish/Info/seaside_skirmish.desc",
+    "size": 601,
+    "compressed": 293
+  },
+  {
+    "name": "mods/bfheroes/Levels/seaside_skirmish/server.zip",
+    "size": 427921,
+    "compressed": 427921
+  },
+  {
+    "name": "mods/bfheroes/Levels/seaside_skirmish_night/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/seaside_skirmish_night/archive.md5",
+    "size": 590,
+    "compressed": 253
+  },
+  {
+    "name": "mods/bfheroes/Levels/seaside_skirmish_night/client.zip",
+    "size": 7054117,
+    "compressed": 7054117
+  },
+  {
+    "name": "mods/bfheroes/Levels/seaside_skirmish_night/Info/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/seaside_skirmish_night/Info/seaside_skirmish_night.desc",
+    "size": 448,
+    "compressed": 292
+  },
+  {
+    "name": "mods/bfheroes/Levels/seaside_skirmish_night/server.zip",
+    "size": 40514,
+    "compressed": 40514
+  },
+  {
+    "name": "mods/bfheroes/Levels/Smack2/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/Smack2/archive.md5",
+    "size": 430,
+    "compressed": 233
+  },
+  {
+    "name": "mods/bfheroes/Levels/Smack2/client.zip",
+    "size": 15743250,
+    "compressed": 15743250
+  },
+  {
+    "name": "mods/bfheroes/Levels/Smack2/Info/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/Smack2/Info/Smack2.desc",
+    "size": 425,
+    "compressed": 272
+  },
+  {
+    "name": "mods/bfheroes/Levels/Smack2/server.zip",
+    "size": 106213,
+    "compressed": 106213
+  },
+  {
+    "name": "mods/bfheroes/Levels/smack2_night/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/smack2_night/archive.md5",
+    "size": 490,
+    "compressed": 243
+  },
+  {
+    "name": "mods/bfheroes/Levels/smack2_night/client.zip",
+    "size": 2601451,
+    "compressed": 2601451
+  },
+  {
+    "name": "mods/bfheroes/Levels/smack2_night/Info/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/smack2_night/Info/Smack2_night.desc",
+    "size": 437,
+    "compressed": 277
+  },
+  {
+    "name": "mods/bfheroes/Levels/smack2_night/server.zip",
+    "size": 30192,
+    "compressed": 30192
+  },
+  {
+    "name": "mods/bfheroes/Levels/smack2_snow/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/smack2_snow/archive.md5",
+    "size": 480,
+    "compressed": 243
+  },
+  {
+    "name": "mods/bfheroes/Levels/smack2_snow/client.zip",
+    "size": 4894351,
+    "compressed": 4894351
+  },
+  {
+    "name": "mods/bfheroes/Levels/smack2_snow/Info/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/smack2_snow/Info/Smack2_snow.desc",
+    "size": 430,
+    "compressed": 276
+  },
+  {
+    "name": "mods/bfheroes/Levels/smack2_snow/server.zip",
+    "size": 24825,
+    "compressed": 24825
+  },
+  {
+    "name": "mods/bfheroes/Levels/village/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/village/archive.md5",
+    "size": 440,
+    "compressed": 236
+  },
+  {
+    "name": "mods/bfheroes/Levels/village/client.zip",
+    "size": 18060493,
+    "compressed": 18060493
+  },
+  {
+    "name": "mods/bfheroes/Levels/village/Info/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/village/Info/Village.desc",
+    "size": 418,
+    "compressed": 272
+  },
+  {
+    "name": "mods/bfheroes/Levels/village/server.zip",
+    "size": 87615,
+    "compressed": 87615
+  },
+  {
+    "name": "mods/bfheroes/Levels/village_snow/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/village_snow/archive.md5",
+    "size": 490,
+    "compressed": 245
+  },
+  {
+    "name": "mods/bfheroes/Levels/village_snow/client.zip",
+    "size": 3664573,
+    "compressed": 3664573
+  },
+  {
+    "name": "mods/bfheroes/Levels/village_snow/Info/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/village_snow/Info/Village_snow.desc",
+    "size": 428,
+    "compressed": 280
+  },
+  {
+    "name": "mods/bfheroes/Levels/village_snow/server.zip",
+    "size": 27268,
+    "compressed": 27268
+  },
+  {
+    "name": "mods/bfheroes/Levels/woodlands/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/woodlands/archive.md5",
+    "size": 460,
+    "compressed": 241
+  },
+  {
+    "name": "mods/bfheroes/Levels/woodlands/client.zip",
+    "size": 26261332,
+    "compressed": 26261332
+  },
+  {
+    "name": "mods/bfheroes/Levels/woodlands/Info/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/woodlands/Info/woodlands.desc",
+    "size": 424,
+    "compressed": 270
+  },
+  {
+    "name": "mods/bfheroes/Levels/woodlands/server.zip",
+    "size": 388583,
+    "compressed": 388583
+  },
+  {
+    "name": "mods/bfheroes/Levels/woodlands_snow/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/woodlands_snow/archive.md5",
+    "size": 510,
+    "compressed": 245
+  },
+  {
+    "name": "mods/bfheroes/Levels/woodlands_snow/client.zip",
+    "size": 11155609,
+    "compressed": 11155609
+  },
+  {
+    "name": "mods/bfheroes/Levels/woodlands_snow/Info/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Levels/woodlands_snow/Info/woodlands_snow.desc",
+    "size": 426,
+    "compressed": 275
+  },
+  {
+    "name": "mods/bfheroes/Levels/woodlands_snow/server.zip",
+    "size": 50947,
+    "compressed": 50947
+  },
+  {
+    "name": "mods/bfheroes/Localization/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Localization/strings.csv",
+    "size": 1667058,
+    "compressed": 134625
+  },
+  {
+    "name": "mods/bfheroes/Logs/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/gnhfgnfgn_222034_2026_07_13_22_39_42.txt",
+    "size": 210,
+    "compressed": 126
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/gnhfgnfgn_222034_2026_07_13_22_42_04.txt",
+    "size": 134,
+    "compressed": 66
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_06_30_19_54_11.txt",
+    "size": 380,
+    "compressed": 138
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_06_30_19_55_01.txt",
+    "size": 544,
+    "compressed": 145
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_06_30_20_03_02.txt",
+    "size": 380,
+    "compressed": 136
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_05_01_15_18.txt",
+    "size": 544,
+    "compressed": 147
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_05_01_19_33.txt",
+    "size": 544,
+    "compressed": 147
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_05_01_23_04.txt",
+    "size": 462,
+    "compressed": 141
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_05_01_26_32.txt",
+    "size": 380,
+    "compressed": 139
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_05_01_29_44.txt",
+    "size": 380,
+    "compressed": 137
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_05_01_31_32.txt",
+    "size": 134,
+    "compressed": 65
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_05_01_31_46.txt",
+    "size": 380,
+    "compressed": 139
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_05_01_50_17.txt",
+    "size": 380,
+    "compressed": 137
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_05_02_12_50.txt",
+    "size": 380,
+    "compressed": 138
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_05_03_37_22.txt",
+    "size": 380,
+    "compressed": 138
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_07_18_37_45.txt",
+    "size": 380,
+    "compressed": 139
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_07_18_38_32.txt",
+    "size": 298,
+    "compressed": 132
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_07_18_51_03.txt",
+    "size": 380,
+    "compressed": 138
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_07_18_51_43.txt",
+    "size": 298,
+    "compressed": 133
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_07_19_09_35.txt",
+    "size": 708,
+    "compressed": 157
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_07_19_36_16.txt",
+    "size": 380,
+    "compressed": 139
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_07_19_39_36.txt",
+    "size": 3439,
+    "compressed": 292
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_07_22_46_33.txt",
+    "size": 708,
+    "compressed": 151
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_07_23_12_53.txt",
+    "size": 1692,
+    "compressed": 196
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_07_23_55_11.txt",
+    "size": 462,
+    "compressed": 141
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_07_23_56_09.txt",
+    "size": 7514,
+    "compressed": 403
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_08_18_35_40.txt",
+    "size": 626,
+    "compressed": 150
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_08_18_54_21.txt",
+    "size": 7596,
+    "compressed": 405
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_19_05_42.txt",
+    "size": 134,
+    "compressed": 66
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_19_07_17.txt",
+    "size": 134,
+    "compressed": 66
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_19_07_54.txt",
+    "size": 298,
+    "compressed": 135
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_19_08_22.txt",
+    "size": 380,
+    "compressed": 138
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_19_13_05.txt",
+    "size": 380,
+    "compressed": 138
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_19_15_02.txt",
+    "size": 544,
+    "compressed": 145
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_19_21_15.txt",
+    "size": 298,
+    "compressed": 133
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_19_26_35.txt",
+    "size": 298,
+    "compressed": 136
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_19_28_26.txt",
+    "size": 298,
+    "compressed": 134
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_19_29_57.txt",
+    "size": 298,
+    "compressed": 136
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_19_31_44.txt",
+    "size": 298,
+    "compressed": 135
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_19_35_01.txt",
+    "size": 298,
+    "compressed": 133
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_19_39_34.txt",
+    "size": 298,
+    "compressed": 132
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_19_40_30.txt",
+    "size": 134,
+    "compressed": 66
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_19_41_16.txt",
+    "size": 298,
+    "compressed": 133
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_19_42_57.txt",
+    "size": 872,
+    "compressed": 163
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_19_47_00.txt",
+    "size": 544,
+    "compressed": 145
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_19_49_20.txt",
+    "size": 790,
+    "compressed": 161
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_20_04_43.txt",
+    "size": 380,
+    "compressed": 138
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_20_06_55.txt",
+    "size": 626,
+    "compressed": 155
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_20_43_08.txt",
+    "size": 1674,
+    "compressed": 220
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_22_40_27.txt",
+    "size": 134,
+    "compressed": 66
+  },
+  {
+    "name": "mods/bfheroes/Logs/Backend/_222034_2026_07_13_22_42_24.txt",
+    "size": 134,
+    "compressed": 66
+  },
+  {
+    "name": "mods/bfheroes/Logs/Voip/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Logs/Voip/ReadMe.txt",
+    "size": 301,
+    "compressed": 180
+  },
+  {
+    "name": "mods/bfheroes/Menu/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/Cursor/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/Cursor/cursor_arrow.ani",
+    "size": 59088,
+    "compressed": 7212
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/Cursor/cursor_busy.ani",
+    "size": 59088,
+    "compressed": 12219
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/Cursor/cursor_keybinding.ani",
+    "size": 17292,
+    "compressed": 2093
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/images/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/images/staticAds/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/images/staticAds/4players_banner.png",
+    "size": 59423,
+    "compressed": 59433
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/images/staticAds/Ad-Game_500.jpg",
+    "size": 97358,
+    "compressed": 72364
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/images/staticAds/Ad-Game_728.jpg",
+    "size": 55513,
+    "compressed": 36720
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/images/staticAds/bfheroes.png",
+    "size": 48090,
+    "compressed": 48100
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/images/staticAds/bfheroes_banner.png",
+    "size": 48090,
+    "compressed": 48100
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/images/staticAds/bfh_300x250.png",
+    "size": 88014,
+    "compressed": 88029
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/images/staticAds/bfh_468x60.png",
+    "size": 48090,
+    "compressed": 48100
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/images/staticAds/bfh_500x350.png",
+    "size": 239007,
+    "compressed": 239020
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/images/staticAds/bfh_728x90.png",
+    "size": 86159,
+    "compressed": 86118
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/images/staticAds/branzone_banner.png",
+    "size": 36211,
+    "compressed": 36221
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/images/staticAds/eliottness_banner.png",
+    "size": 53745,
+    "compressed": 53755
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/images/staticAds/i3d_banner.png",
+    "size": 51823,
+    "compressed": 51833
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/images/staticAds/leetservers_banner.png",
+    "size": 30322,
+    "compressed": 30322
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/images/staticAds/mammothmedia_banner.png",
+    "size": 39216,
+    "compressed": 39226
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/images/staticAds/Multiplay_banner.png",
+    "size": 56696,
+    "compressed": 56706
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/images/staticAds/myis_banner.png",
+    "size": 21256,
+    "compressed": 21256
+  },
+  {
+    "name": "mods/bfheroes/Menu/External/FlashMenu/images/staticAds/Thumbs.db",
+    "size": 6144,
+    "compressed": 3627
+  },
+  {
+    "name": "mods/bfheroes/Menu_client.zip",
+    "size": 20307143,
+    "compressed": 20307143
+  },
+  {
+    "name": "mods/bfheroes/Menu_server.zip",
+    "size": 863985,
+    "compressed": 863985
+  },
+  {
+    "name": "mods/bfheroes/Mod.desc",
+    "size": 235,
+    "compressed": 169
+  },
+  {
+    "name": "mods/bfheroes/mugshot.png",
+    "size": 75626,
+    "compressed": 74632
+  },
+  {
+    "name": "mods/bfheroes/Objects/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Objects/Common_client.zip",
+    "size": 290355,
+    "compressed": 290355
+  },
+  {
+    "name": "mods/bfheroes/Objects/Common_server.zip",
+    "size": 102855,
+    "compressed": 102855
+  },
+  {
+    "name": "mods/bfheroes/Objects/Effects_client.zip",
+    "size": 3087408,
+    "compressed": 3087408
+  },
+  {
+    "name": "mods/bfheroes/Objects/Effects_server.zip",
+    "size": 708089,
+    "compressed": 708089
+  },
+  {
+    "name": "mods/bfheroes/Objects/Items_client.zip",
+    "size": 152346503,
+    "compressed": 152346503
+  },
+  {
+    "name": "mods/bfheroes/Objects/Items_server.zip",
+    "size": 935860,
+    "compressed": 935860
+  },
+  {
+    "name": "mods/bfheroes/Objects/Kits_client.zip",
+    "size": 827770,
+    "compressed": 827770
+  },
+  {
+    "name": "mods/bfheroes/Objects/Kits_server.zip",
+    "size": 18861,
+    "compressed": 18861
+  },
+  {
+    "name": "mods/bfheroes/Objects/Roads_client.zip",
+    "size": 339658,
+    "compressed": 339658
+  },
+  {
+    "name": "mods/bfheroes/Objects/Roads_server.zip",
+    "size": 1746,
+    "compressed": 1746
+  },
+  {
+    "name": "mods/bfheroes/Objects/Soldiers_client.zip",
+    "size": 766992,
+    "compressed": 766992
+  },
+  {
+    "name": "mods/bfheroes/Objects/Soldiers_server.zip",
+    "size": 5727601,
+    "compressed": 5727601
+  },
+  {
+    "name": "mods/bfheroes/Objects/StaticObjects_client.zip",
+    "size": 66055392,
+    "compressed": 66055392
+  },
+  {
+    "name": "mods/bfheroes/Objects/StaticObjects_server.zip",
+    "size": 2125994,
+    "compressed": 2125994
+  },
+  {
+    "name": "mods/bfheroes/Objects/Vegitation_client.zip",
+    "size": 4913789,
+    "compressed": 4913789
+  },
+  {
+    "name": "mods/bfheroes/Objects/Vegitation_server.zip",
+    "size": 202044,
+    "compressed": 202044
+  },
+  {
+    "name": "mods/bfheroes/Objects/Vehicles_client.zip",
+    "size": 5829368,
+    "compressed": 5829368
+  },
+  {
+    "name": "mods/bfheroes/Objects/Vehicles_server.zip",
+    "size": 682246,
+    "compressed": 682246
+  },
+  {
+    "name": "mods/bfheroes/Objects/Water_client.zip",
+    "size": 659,
+    "compressed": 659
+  },
+  {
+    "name": "mods/bfheroes/Objects/Water_server.zip",
+    "size": 973,
+    "compressed": 973
+  },
+  {
+    "name": "mods/bfheroes/Objects/Weapons_client.zip",
+    "size": 7642368,
+    "compressed": 7642368
+  },
+  {
+    "name": "mods/bfheroes/Objects/Weapons_server.zip",
+    "size": 969702,
+    "compressed": 969702
+  },
+  {
+    "name": "mods/bfheroes/python/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/python/game/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/python/game/gamemodes/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/python/game/gamemodes/gpm_coop.py",
+    "size": 18476,
+    "compressed": 4816
+  },
+  {
+    "name": "mods/bfheroes/python/game/gamemodes/gpm_cq.py",
+    "size": 21813,
+    "compressed": 5783
+  },
+  {
+    "name": "mods/bfheroes/python/game/gamemodes/gpm_hoth.py",
+    "size": 10341,
+    "compressed": 2730
+  },
+  {
+    "name": "mods/bfheroes/python/game/gamemodes/gpm_msg.py",
+    "size": 11552,
+    "compressed": 2782
+  },
+  {
+    "name": "mods/bfheroes/python/game/gamemodes/gpm_sl.py",
+    "size": 11548,
+    "compressed": 2779
+  },
+  {
+    "name": "mods/bfheroes/python/game/gamemodes/gpm_sp.py",
+    "size": 18570,
+    "compressed": 4826
+  },
+  {
+    "name": "mods/bfheroes/python/game/gamemodes/gpm_tdm.py",
+    "size": 4940,
+    "compressed": 1396
+  },
+  {
+    "name": "mods/bfheroes/python/game/gamemodes/gpm_tut.py",
+    "size": 11801,
+    "compressed": 2805
+  },
+  {
+    "name": "mods/bfheroes/python/game/gamemodes/__init__.py",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/python/game/scoringCommon.py",
+    "size": 34373,
+    "compressed": 7526
+  },
+  {
+    "name": "mods/bfheroes/python/game/__init__.py",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/ServerArchives.con",
+    "size": 908,
+    "compressed": 194
+  },
+  {
+    "name": "mods/bfheroes/Settings/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Settings/admin/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Settings/admin/default.cfg.sample",
+    "size": 63,
+    "compressed": 58
+  },
+  {
+    "name": "mods/bfheroes/Settings/AliasedCommands.con",
+    "size": 3029,
+    "compressed": 867
+  },
+  {
+    "name": "mods/bfheroes/Settings/BackendSettings.con",
+    "size": 79,
+    "compressed": 75
+  },
+  {
+    "name": "mods/bfheroes/Settings/Controls.con",
+    "size": 6086,
+    "compressed": 806
+  },
+  {
+    "name": "mods/bfheroes/Settings/CustomizationManager.con",
+    "size": 133,
+    "compressed": 98
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/Controls/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/Controls/Air.con",
+    "size": 4389,
+    "compressed": 704
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/Controls/Common.con",
+    "size": 5324,
+    "compressed": 774
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/Controls/Common_Japanese.con",
+    "size": 5421,
+    "compressed": 789
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/Controls/Helicopter.con",
+    "size": 4493,
+    "compressed": 733
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/Controls/Infantry.con",
+    "size": 2718,
+    "compressed": 478
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/Controls/Land.con",
+    "size": 4487,
+    "compressed": 728
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/Controls/Sea.con",
+    "size": 4486,
+    "compressed": 728
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/Controls.con",
+    "size": 3091,
+    "compressed": 486
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/GeneralOptions.con",
+    "size": 58,
+    "compressed": 53
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/GeneralOptionsHigh.con",
+    "size": 415,
+    "compressed": 184
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/GeneralOptionsLow.con",
+    "size": 413,
+    "compressed": 183
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/GeneralOptionsMedium.con",
+    "size": 415,
+    "compressed": 184
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/Profile.con",
+    "size": 43,
+    "compressed": 38
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/Sound.con",
+    "size": 49,
+    "compressed": 44
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/SoundHigh.con",
+    "size": 442,
+    "compressed": 225
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/SoundLow.con",
+    "size": 442,
+    "compressed": 223
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/SoundMedium.con",
+    "size": 442,
+    "compressed": 223
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/Video.con",
+    "size": 49,
+    "compressed": 44
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/VideoCustom.con",
+    "size": 287,
+    "compressed": 178
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/VideoHigh.con",
+    "size": 308,
+    "compressed": 194
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/VideoLow.con",
+    "size": 306,
+    "compressed": 181
+  },
+  {
+    "name": "mods/bfheroes/Settings/Default/VideoMedium.con",
+    "size": 308,
+    "compressed": 190
+  },
+  {
+    "name": "mods/bfheroes/Settings/EABackend/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Settings/EABackend/EloInitializeAll.con",
+    "size": 3383,
+    "compressed": 541
+  },
+  {
+    "name": "mods/bfheroes/Settings/EABackend/EloRanking.con",
+    "size": 761,
+    "compressed": 185
+  },
+  {
+    "name": "mods/bfheroes/Settings/EABackend/GameManager.con",
+    "size": 872,
+    "compressed": 347
+  },
+  {
+    "name": "mods/bfheroes/Settings/EABackend/JoinBookmark.con",
+    "size": 139,
+    "compressed": 88
+  },
+  {
+    "name": "mods/bfheroes/Settings/EABackend/JoinEmptyServer.con",
+    "size": 1446,
+    "compressed": 425
+  },
+  {
+    "name": "mods/bfheroes/Settings/EABackend/JoinFriend.con",
+    "size": 133,
+    "compressed": 82
+  },
+  {
+    "name": "mods/bfheroes/Settings/EABackend/JoinServer.con",
+    "size": 1101,
+    "compressed": 327
+  },
+  {
+    "name": "mods/bfheroes/Settings/EABackend/MapProperties.con",
+    "size": 684,
+    "compressed": 248
+  },
+  {
+    "name": "mods/bfheroes/Settings/EABackend/PlayNow.con",
+    "size": 2960,
+    "compressed": 735
+  },
+  {
+    "name": "mods/bfheroes/Settings/EABackend/ServerGame.con",
+    "size": 3241,
+    "compressed": 1027
+  },
+  {
+    "name": "mods/bfheroes/Settings/GeneralOptions.con",
+    "size": 58,
+    "compressed": 53
+  },
+  {
+    "name": "mods/bfheroes/Settings/InGameEventPriorities.con",
+    "size": 1799,
+    "compressed": 406
+  },
+  {
+    "name": "mods/bfheroes/Settings/InGameEventSettings.con",
+    "size": 9582,
+    "compressed": 1172
+  },
+  {
+    "name": "mods/bfheroes/Settings/maplist.con",
+    "size": 37,
+    "compressed": 37
+  },
+  {
+    "name": "mods/bfheroes/Settings/ProfanityFilters/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Settings/ProfanityFilters/Filter01.txt",
+    "size": 7404,
+    "compressed": 3370
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profile.con",
+    "size": 42,
+    "compressed": 37
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/Custom/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/Custom/Controls/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/Custom/Controls/Air.con",
+    "size": 3597,
+    "compressed": 609
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/Custom/Controls/Common.con",
+    "size": 5410,
+    "compressed": 786
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/Custom/Controls/Infantry.con",
+    "size": 3861,
+    "compressed": 632
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/Custom/Controls/Land.con",
+    "size": 3468,
+    "compressed": 584
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/Custom/GeneralOptions.con",
+    "size": 699,
+    "compressed": 300
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/Custom/ServerList.con",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/Custom/Video.con",
+    "size": 295,
+    "compressed": 180
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/Custom/VideoCustom.con",
+    "size": 308,
+    "compressed": 194
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/Default/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/Default/Controls/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/Default/Controls/Air.con",
+    "size": 3597,
+    "compressed": 609
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/Default/Controls/Common.con",
+    "size": 5410,
+    "compressed": 786
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/Default/Controls/Infantry.con",
+    "size": 3861,
+    "compressed": 632
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/Default/Controls/Land.con",
+    "size": 3468,
+    "compressed": 584
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/Default/GeneralOptions.con",
+    "size": 415,
+    "compressed": 184
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/Default/Sound.con",
+    "size": 442,
+    "compressed": 225
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/Default/Video.con",
+    "size": 308,
+    "compressed": 194
+  },
+  {
+    "name": "mods/bfheroes/Settings/Profiles/Default/VideoCustom.con",
+    "size": 308,
+    "compressed": 194
+  },
+  {
+    "name": "mods/bfheroes/Settings/RankSettings.con",
+    "size": 678,
+    "compressed": 148
+  },
+  {
+    "name": "mods/bfheroes/Settings/ServerSettings.con",
+    "size": 751,
+    "compressed": 386
+  },
+  {
+    "name": "mods/bfheroes/Settings/ServerSettingsDesc.csv",
+    "size": 11820,
+    "compressed": 3832
+  },
+  {
+    "name": "mods/bfheroes/Settings/ServerSettingsDesc.dat",
+    "size": 18212,
+    "compressed": 3529
+  },
+  {
+    "name": "mods/bfheroes/Settings/ServerSettingsDesc.xls",
+    "size": 30720,
+    "compressed": 7140
+  },
+  {
+    "name": "mods/bfheroes/Settings/Sound.con",
+    "size": 3324,
+    "compressed": 1224
+  },
+  {
+    "name": "mods/bfheroes/Settings/Usersettings.con",
+    "size": 1924,
+    "compressed": 538
+  },
+  {
+    "name": "mods/bfheroes/Settings/Video.con",
+    "size": 49,
+    "compressed": 44
+  },
+  {
+    "name": "mods/bfheroes/Settings/VideoDefault.con",
+    "size": 183,
+    "compressed": 121
+  },
+  {
+    "name": "mods/bfheroes/Shaders_client.zip",
+    "size": 718895,
+    "compressed": 718895
+  },
+  {
+    "name": "mods/bfheroes/Sound_client.zip",
+    "size": 121400401,
+    "compressed": 121400401
+  },
+  {
+    "name": "mods/bfheroes/Sound_server.zip",
+    "size": 22703,
+    "compressed": 22703
+  },
+  {
+    "name": "python/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "python/bf2/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "python/bf2/Abilities.py",
+    "size": 4,
+    "compressed": 4
+  },
+  {
+    "name": "python/bf2/AbilitiesDB.py",
+    "size": 11599,
+    "compressed": 1678
+  },
+  {
+    "name": "python/bf2/Customization.py",
+    "size": 324,
+    "compressed": 215
+  },
+  {
+    "name": "python/bf2/GameLogic.py",
+    "size": 5091,
+    "compressed": 1064
+  },
+  {
+    "name": "python/bf2/Missions.py",
+    "size": 34599,
+    "compressed": 7869
+  },
+  {
+    "name": "python/bf2/MissionsDB.py",
+    "size": 68863,
+    "compressed": 3722
+  },
+  {
+    "name": "python/bf2/ObjectManager.py",
+    "size": 411,
+    "compressed": 190
+  },
+  {
+    "name": "python/bf2/PlayerManager.py",
+    "size": 12489,
+    "compressed": 3241
+  },
+  {
+    "name": "python/bf2/stats/",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "python/bf2/stats/constants.py",
+    "size": 76783,
+    "compressed": 7007
+  },
+  {
+    "name": "python/bf2/stats/elo.py",
+    "size": 1527,
+    "compressed": 516
+  },
+  {
+    "name": "python/bf2/stats/medals.py",
+    "size": 21619,
+    "compressed": 5625
+  },
+  {
+    "name": "python/bf2/stats/medal_defs.py",
+    "size": 189353,
+    "compressed": 5636
+  },
+  {
+    "name": "python/bf2/stats/medal_logic.py",
+    "size": 17371,
+    "compressed": 2642
+  },
+  {
+    "name": "python/bf2/stats/stats.py",
+    "size": 40722,
+    "compressed": 9461
+  },
+  {
+    "name": "python/bf2/stats/__init__.py",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "python/bf2/Timer.py",
+    "size": 621,
+    "compressed": 270
+  },
+  {
+    "name": "python/bf2/TriggerManager.py",
+    "size": 548,
+    "compressed": 192
+  },
+  {
+    "name": "python/bf2/Weapons.py",
+    "size": 1152,
+    "compressed": 364
+  },
+  {
+    "name": "python/bf2/WeaponsDB.py",
+    "size": 56610,
+    "compressed": 7169
+  },
+  {
+    "name": "python/bf2/__init__.py",
+    "size": 3562,
+    "compressed": 1120
+  },
+  {
+    "name": "_SERVER_ERR.txt",
+    "size": 0,
+    "compressed": 0
+  },
+  {
+    "name": "AIDLL.dll",
+    "size": 1363968,
+    "compressed": 512354
+  },
+  {
+    "name": "avcodec-52.dll",
+    "size": 681472,
+    "compressed": 251658
+  },
+  {
+    "name": "avformat-52.dll",
+    "size": 96256,
+    "compressed": 51246
+  },
+  {
+    "name": "avutil-50.dll",
+    "size": 55808,
+    "compressed": 31305
+  },
+  {
+    "name": "BF2OpenAL.dll",
+    "size": 413696,
+    "compressed": 189205
+  }
+]

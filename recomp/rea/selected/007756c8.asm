@@ -1,0 +1,4 @@
+007756c8 CMP byte ptr [ECX + 0xc],0x0
+007756cc JZ 0x007756d2
+007756ce MOV byte ptr [ECX + 0xc],0x0
+007756d2 RET

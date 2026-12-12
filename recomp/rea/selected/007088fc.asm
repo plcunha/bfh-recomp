@@ -1,0 +1,6 @@
+007088fc FLDZ
+007088fe MOV EAX,dword ptr [ESP + 0x4]
+00708902 FST float ptr [EAX]
+00708904 FST float ptr [EAX + 0x4]
+00708907 FSTP float ptr [EAX + 0x8]
+0070890a RET 0x4

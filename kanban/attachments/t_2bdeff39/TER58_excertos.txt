@@ -1,0 +1,82 @@
+[gl] frame rt26@400(32d,32768t): 1280x720 sampled=57600 distinct=162 nonuniform_px=16406/57600 (28.5%) mean=(60.5,63.4,69.5) bbox=[336,48..944,668]
+[gl] frame rt27@400(33d,33268t): 1280x720 sampled=57600 distinct=286 nonuniform_px=16530/57600 (28.7%) mean=(60.7,63.7,69.7) bbox=[0,48..944,716]
+[gl] frame BACKBUF@400: 1280x720 sampled=57600 distinct=4096 nonuniform_px=36857/57600 (64.0%) mean=(117.7,114.0,110.4) bbox=[0,0..1276,716]
+  [tri] t0 obj/clip: (0.865213 0.907419 1.00238 w=1)->(0.0338 -0.7664) | (0.865672 0.9079 1.00291 w=1)->(0.0040 -0.7677) | (0.861172 0.903181 0.997699 w=1)->(0.0182 -0.7524) area_ndc=0.000218712 px=50.3911
+  [tri] t1 obj/clip: (0.869713 0.912138 1.00759 w=1)->(0.0197 -0.7817) | (0.865672 0.9079 1.00291 w=1)->(0.0040 -0.7677) | (0.865213 0.907419 1.00238 w=1)->(0.0338 -0.7664) area_ndc=0.000218712 px=50.3911
+  [tri] t2 obj/clip: (0.869713 0.912138 1.00759 w=1)->(0.0197 -0.7817) | (0.870172 0.91262 1.00813 w=1)->(-0.0101 -0.7830) | (0.865672 0.9079 1.00291 w=1)->(0.0040 -0.7677) area_ndc=0.000218711 px=50.391
+  [tri] present=400 draw#1 rt=26 scn=1 pt=4 nv=4095 stride=24 nt=1365 zero=0 sub1px=0 gt1px=1365 behindv=0 sum_px=72253.4 ndc=[-0.477..0.461]x[-0.870..-0.173]
+  [tri]   raw v0: 000c1000(1.10777e-39) 46e40000(29184) 00000000(0) 00000000(0) 00000000(0) ff7ffd7f(-3.40269e+38)
+  [tri]   raw v1: 00100c00(1.47367e-39) 46e40c00(29190) 00000000(0) 00000000(0) 00000000(0) ff57f77f(-2.87069e+38)
+  [tri]   raw v2: 00101000(1.47511e-39) 46e40c00(29190) 00000000(0) 00000000(0) 00000000(0) ff57f77f(-2.87069e+38)
+  [tri]   dumped VBO nv=4095 stride=24 decl=0x3000f340 ep=0x3bc1dcc0
+  [tri]   decode A u16pair x=e01 z=e23 +y@4: verts=4095 bbox=[0 2.917e+04 0..3.277e+04 3.544e+04 128] tris=1365 zero=0 gt1px=443 sum_px=7556 (0.0 screens)
+  [tri]   decode B u8int+frac x=e1+e0/255 z=e2+e3/255 +y@4: verts=4095 bbox=[0 2.917e+04 0..128 3.544e+04 128] tris=1365 zero=0 gt1px=100 sum_px=1093 (0.0 screens)
+  [tri]   decode C u16pair/16 +y@4: verts=4095 bbox=[0 2.917e+04 0..2048 3.544e+04 8] tris=1365 zero=0 gt1px=474 sum_px=12119 (0.0 screens)
+  [tri]   decode D u16pair/256 +y@4: verts=4095 bbox=[0 2.917e+04 0..128 3.544e+04 0.5] tris=1365 zero=0 gt1px=88 sum_px=754 (0.0 screens)
+  [tri]   decode E u8 only x=e1 z=e2 +y@4: verts=4095 bbox=[0 2.917e+04 0..128 3.544e+04 128] tris=1365 zero=0 gt1px=100 sum_px=1093 (0.0 screens)
+  [tri] t0 obj/clip: (0.756294 0.793187 0.876194 w=1)->(0.4327 -0.3966) | (0.752253 0.788948 0.871513 w=1)->(0.4170 -0.3826) | (0.751794 0.788467 0.870981 w=1)->(0.4468 -0.3813) area_ndc=0.000218711 px=50.3909
+  [tri] t1 obj/clip: (0.756294 0.793187 0.876194 w=1)->(0.4327 -0.3966) | (0.756753 0.793668 0.876726 w=1)->(0.4029 -0.3979) | (0.752253 0.788948 0.871513 w=1)->(0.4170 -0.3826) area_ndc=0.000218711 px=50.3911
+  [tri] t2 obj/clip: (0.760794 0.797906 0.881408 w=1)->(0.4185 -0.4119) | (0.756753 0.793668 0.876726 w=1)->(0.4029 -0.3979) | (0.756294 0.793187 0.876194 w=1)->(0.4327 -0.3966) area_ndc=0.000218711 px=50.3911
+  [tri]   raw v0: 00047800(4.1039e-40) 46e3e800(29172) 00000000(0) 00000000(0) 00000000(0) ff7ffd7f(-3.40269e+38)
+  [tri]   raw v1: 00087800(7.77732e-40) 46e3f400(29178) 00000000(0) 00000000(0) 00000000(0) ff7ffd7f(-3.40269e+38)
+  [tri]   raw v2: 00047c00(4.11825e-40) 46e3e800(29172) 00000000(0) 00000000(0) 00000000(0) ff7ffd7f(-3.40269e+38)
+  [tri]   dumped VBO nv=2049 stride=24 decl=0x3000f340 ep=0x3bc1dcc0
+  [tri]   decode A u16pair x=e01 z=e23 +y@4: verts=2049 bbox=[1.638e+04 2.917e+04 0..3.277e+04 4.159e+04 128] tris=683 zero=0 gt1px=664 sum_px=205026 (0.2 screens)
+  [tri]   decode B u8int+frac x=e1+e0/255 z=e2+e3/255 +y@4: verts=2049 bbox=[64 2.917e+04 0..128 4.159e+04 128] tris=683 zero=0 gt1px=306 sum_px=2216 (0.0 screens)
+  [tri]   decode C u16pair/16 +y@4: verts=2049 bbox=[1024 2.917e+04 0..2048 4.159e+04 8] tris=683 zero=0 gt1px=486 sum_px=22290 (0.0 screens)
+  [tri]   decode D u16pair/256 +y@4: verts=2049 bbox=[64 2.917e+04 0..128 4.159e+04 0.5] tris=683 zero=0 gt1px=283 sum_px=1393 (0.0 screens)
+  [tri]   decode E u8 only x=e1 z=e2 +y@4: verts=2049 bbox=[64 2.917e+04 0..128 4.159e+04 128] tris=683 zero=0 gt1px=306 sum_px=2216 (0.0 screens)
+  [tri] present=400 draw#5 rt=26 scn=1 pt=4 nv=4095 stride=24 nt=1365 zero=0 sub1px=4 gt1px=1361 behindv=0 sum_px=119245.7 ndc=[-0.477..0.461]x[-0.870..0.193]
+  [tri] present=400 draw#6 rt=26 scn=1 pt=4 nv=2049 stride=24 nt=683 zero=0 sub1px=0 gt1px=683 behindv=0 sum_px=35030.0 ndc=[-0.250..0.477]x[-0.441..0.106]
+  [tri] present=400 draw#7 rt=26 scn=1 pt=4 nv=4095 stride=24 nt=1365 zero=0 sub1px=4 gt1px=1361 behindv=0 sum_px=155021.1 ndc=[-0.477..0.461]x[-0.860..0.289]
+  [tri] present=400 draw#8 rt=26 scn=1 pt=4 nv=2049 stride=24 nt=683 zero=0 sub1px=5 gt1px=678 behindv=0 sum_px=36200.4 ndc=[-0.250..0.477]x[-0.405..0.471]
+  [tri] present=400 draw#9 rt=26 scn=1 pt=4 nv=4095 stride=24 nt=1365 zero=0 sub1px=1 gt1px=1364 behindv=0 sum_px=79142.9 ndc=[-0.477..0.461]x[-0.860..0.186]
+  [tri] present=400 draw#10 rt=26 scn=1 pt=4 nv=2049 stride=24 nt=683 zero=0 sub1px=3 gt1px=680 behindv=0 sum_px=67039.8 ndc=[-0.250..0.477]x[-0.394..0.413]
+  [tri] present=400 draw#11 rt=26 scn=1 pt=4 nv=4095 stride=24 nt=1365 zero=0 sub1px=6 gt1px=1359 behindv=0 sum_px=112344.4 ndc=[-0.477..0.461]x[-0.860..0.232]
+  [tri] present=400 draw#12 rt=26 scn=1 pt=4 nv=2049 stride=24 nt=683 zero=0 sub1px=4 gt1px=679 behindv=0 sum_px=41451.8 ndc=[-0.250..0.477]x[-0.073..0.501]
+  [tri] present=400 draw#13 rt=26 scn=1 pt=4 nv=4095 stride=24 nt=1365 zero=0 sub1px=2 gt1px=1363 behindv=0 sum_px=97087.3 ndc=[-0.477..0.461]x[-0.773..0.201]
+  [tri] present=400 draw#14 rt=26 scn=1 pt=4 nv=2049 stride=24 nt=683 zero=0 sub1px=0 gt1px=683 behindv=0 sum_px=45717.6 ndc=[-0.250..0.477]x[-0.030..0.582]
+  [tri] present=400 draw#15 rt=26 scn=1 pt=4 nv=4095 stride=24 nt=1365 zero=0 sub1px=0 gt1px=1365 behindv=0 sum_px=75460.0 ndc=[-0.477..0.461]x[-0.519..0.288]
+  [tri] present=400 draw#16 rt=26 scn=1 pt=4 nv=2049 stride=24 nt=683 zero=0 sub1px=1 gt1px=682 behindv=0 sum_px=50004.1 ndc=[-0.250..0.477]x[0.023..0.572]
+  [tri] present=400 draw#17 rt=26 scn=1 pt=4 nv=4095 stride=24 nt=1365 zero=0 sub1px=0 gt1px=1365 behindv=0 sum_px=112666.8 ndc=[-0.477..0.461]x[-0.870..0.416]
+  [tri] present=400 draw#18 rt=26 scn=1 pt=4 nv=2049 stride=24 nt=683 zero=0 sub1px=0 gt1px=683 behindv=0 sum_px=64257.5 ndc=[-0.250..0.477]x[-0.271..0.654]
+  [tri] present=400 draw#19 rt=26 scn=1 pt=4 nv=4095 stride=24 nt=1365 zero=0 sub1px=3 gt1px=1362 behindv=0 sum_px=109688.8 ndc=[-0.477..0.461]x[-0.826..0.337]
+  [tri] present=400 draw#50 rt=27 scn=1 pt=4 nv=2049 stride=24 nt=683 zero=0 sub1px=0 gt1px=683 behindv=0 sum_px=64257.5 ndc=[-0.250..0.477]x[-0.271..0.654]
+  [tri] present=400 draw#51 rt=27 scn=1 pt=4 nv=4095 stride=24 nt=1365 zero=0 sub1px=3 gt1px=1362 behindv=0 sum_px=109688.8 ndc=[-0.477..0.461]x[-0.826..0.337]
+  [tri] present=400 draw#52 rt=27 scn=1 pt=4 nv=2049 stride=24 nt=683 zero=0 sub1px=1 gt1px=682 behindv=0 sum_px=34651.2 ndc=[-0.250..0.477]x[0.148..0.595]
+  [tri] present=400 draw#53 rt=27 scn=1 pt=4 nv=4095 stride=24 nt=1365 zero=0 sub1px=1 gt1px=1364 behindv=0 sum_px=57166.3 ndc=[-0.477..0.461]x[-0.147..0.407]
+  [tri] present=400 draw#54 rt=27 scn=1 pt=4 nv=2049 stride=24 nt=683 zero=0 sub1px=2 gt1px=681 behindv=0 sum_px=27625.9 ndc=[-0.250..0.477]x[0.243..0.658]
+  [tri] present=400 draw#55 rt=27 scn=1 pt=4 nv=4095 stride=24 nt=1365 zero=0 sub1px=0 gt1px=1365 behindv=0 sum_px=65766.0 ndc=[-0.477..0.461]x[-0.278..0.347]
+  [tri] present=400 draw#56 rt=27 scn=1 pt=4 nv=2049 stride=24 nt=683 zero=0 sub1px=0 gt1px=683 behindv=0 sum_px=27641.6 ndc=[-0.250..0.477]x[0.155..0.603]
+  [tri] present=400 draw#57 rt=27 scn=1 pt=4 nv=4095 stride=24 nt=1365 zero=0 sub1px=10 gt1px=1355 behindv=0 sum_px=79712.5 ndc=[-0.477..0.461]x[-0.461..0.460]
+  [tri] present=400 draw#58 rt=27 scn=1 pt=4 nv=2049 stride=24 nt=683 zero=0 sub1px=0 gt1px=683 behindv=0 sum_px=32447.2 ndc=[-0.250..0.477]x[0.010..0.554]
+  [tri] present=400 draw#59 rt=27 scn=1 pt=4 nv=4095 stride=24 nt=1365 zero=0 sub1px=7 gt1px=1358 behindv=0 sum_px=78188.5 ndc=[-0.477..0.461]x[-0.350..0.476]
+  [tri] present=400 draw#60 rt=27 scn=1 pt=4 nv=2049 stride=24 nt=683 zero=0 sub1px=0 gt1px=683 behindv=0 sum_px=40716.6 ndc=[-0.250..0.477]x[0.051..0.861]
+  [tri] present=400 draw#61 rt=27 scn=1 pt=4 nv=4095 stride=24 nt=1365 zero=0 sub1px=12 gt1px=1353 behindv=0 sum_px=60748.7 ndc=[-0.477..0.461]x[-0.348..0.244]
+  [tri] present=400 draw#62 rt=27 scn=1 pt=4 nv=2049 stride=24 nt=683 zero=0 sub1px=0 gt1px=683 behindv=0 sum_px=46179.2 ndc=[-0.250..0.477]x[-0.110..0.501]
+  [tri] present=400 draw#63 rt=27 scn=1 pt=4 nv=4095 stride=24 nt=1365 zero=0 sub1px=0 gt1px=1365 behindv=0 sum_px=95015.7 ndc=[-0.477..0.461]x[-0.378..0.609]
+  [tri] present=400 draw#64 rt=27 scn=1 pt=4 nv=2049 stride=24 nt=683 zero=0 sub1px=0 gt1px=683 behindv=0 sum_px=39266.8 ndc=[-0.250..0.477]x[0.028..0.838]
+  [tri] present=400 draw#65 rt=27 scn=0 pt=4 nv=1500 stride=32 nt=500 zero=20 sub1px=34 gt1px=446 behindv=0 sum_px=13788.4 ndc=[-1.076..-0.924]x[0.862..1.167]
+  [tri] present=400 draw#66 rt=0 scn=0 pt=5 nv=3 stride=24 nt=1 zero=0 sub1px=0 gt1px=1 behindv=0 sum_px=460800.0 ndc=[-1.000..1.000]x[-1.000..1.000]
+[gl] frame AFTERBLIT@400: 1280x720 sampled=57600 distinct=4096 nonuniform_px=36857/57600 (64.0%) mean=(117.7,114.0,110.4) bbox=[0,0..1276,716]
+  [tri] SUMMARY present=400 tris=66037 zero=20 sub1px=176 gt1px=65841 behindv=0 sum_px=4734289.1
+  [blit]   v0 clip=(-1.0738 1.0000 0.5000 1.0000) rgba=(0.451 0.165 0.992 0.247) uv=(1.49797 0.99904)
+  [blit]   v1 clip=(-1.0000 1.1667 0.5000 1.0000) rgba=(0.506 0.035 0.118 0.718) uv=(1.00468 0.99904)
+  [blit]   v0 clip=(-0.9977 0.9960 0.5000 1.0000) rgba=(0.502 0.000 0.000 0.647) uv=(0.00000 0.00000)
+  [blit]   v1 clip=(-1.0023 1.0040 0.5000 1.0000) rgba=(0.502 0.000 0.000 0.647) uv=(1.00000 1.00000)
+  [comp] present=401 idx=2 blit quad fit: raw x[-1.00078..2.99922] y[-2.99861..1.00139] -> [-1,1] (sx=0.5 sy=0.5)
+  [blit]   v0 clip=(-1.0000 1.0000 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.00000 0.00000) tex[v]=  0,  0,  0,  0 tex[1-v]=128,  0,  0,165
+  [blit]   v1 clip=(1.0000 1.0000 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(2.00000 0.00000) tex[v]=OUT(u! v)
+  [comp] present=401 idx=3 nv=3 pt=5 stride=24 tex=27 p_off=0 p_type=3 t_off=16 t_type=1 depth=0x11 blend=0x0
+  [comp] present=401 idx=3 blit quad fit: raw x[-23.2674..23.2674] y[-23.2674..23.2674] -> [-1,1] (sx=0.0429786 sy=0.0429786)
+  [blit]   v0 clip=(1.0000 1.0000 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.00000 0.00000) tex[v]=  0,  0,  0,  0 tex[1-v]=128,  0,  0,165
+  [blit]   v1 clip=(-1.0000 -1.0000 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(1.00000 1.00000) tex[v]=  0,  0,  0,  0 tex[1-v]=  0,  0,  0,  0
+  [comp] present=401 idx=4 nv=6 pt=4 stride=32 tex=27 p_off=0 p_type=2 t_off=24 t_type=1 depth=0x11 blend=0x0
+  [blit]   v0 clip=(-1.0738 1.0000 0.5000 1.0000) rgba=(0.451 0.165 0.992 0.247) uv=(1.49797 0.99904)
+  [blit]   v1 clip=(-1.0000 1.1667 0.5000 1.0000) rgba=(0.506 0.035 0.118 0.718) uv=(1.00468 0.99904)
+  [blit]   v0 clip=(-0.9977 0.9960 0.5000 1.0000) rgba=(0.502 0.000 0.000 0.647) uv=(0.00000 0.00000)
+  [blit]   v1 clip=(-1.0023 1.0040 0.5000 1.0000) rgba=(0.502 0.000 0.000 0.647) uv=(1.00000 1.00000)
+  [blit]   v0 clip=(-1.0000 1.0000 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.00000 0.00000) tex[v]=  0,  0,  0,  0 tex[1-v]=128,  0,  0,165
+  [blit]   v1 clip=(1.0000 1.0000 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(2.00000 0.00000) tex[v]=OUT(u! v)
+  [blit]   v0 clip=(1.0000 1.0000 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(0.00000 0.00000) tex[v]=  0,  0,  0,  0 tex[1-v]=128,  0,  0,165
+  [blit]   v1 clip=(-1.0000 -1.0000 0.0000 1.0000) rgba=(1.000 1.000 1.000 1.000) uv=(1.00000 1.00000) tex[v]=  0,  0,  0,  0 tex[1-v]=  0,  0,  0,  0

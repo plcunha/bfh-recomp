@@ -1,0 +1,3 @@
+00706883 MOV EAX,dword ptr [ESP + 0x4]
+00706887 MOV dword ptr [ECX + 0xc],EAX
+0070688a RET 0x4

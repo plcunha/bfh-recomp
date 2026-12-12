@@ -1,0 +1,4 @@
+ObjectTemplate.create GenericFireArm HealArea_lvl4
+ObjectTemplate.saveInSeparateFile 1
+
+include HealArea_lvl4.tweak

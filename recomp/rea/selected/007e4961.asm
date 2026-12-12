@@ -1,0 +1,20 @@
+007e4961 FLD float ptr [0x00e5c2b0]
+  DATA 00e5c2b0 u32=3245059604 f32=-14.73 f64=1.603272469E-314
+007e4967 MOV EAX,ECX
+007e4969 MOV dword ptr [EAX],0xe5c24c
+007e496f MOV dword ptr [EAX + 0x4],0x1
+007e4976 FSTP float ptr [EAX + 0x8]
+007e4979 FLDZ
+007e497b FST float ptr [EAX + 0xc]
+007e497e FST float ptr [EAX + 0x10]
+007e4981 FST float ptr [EAX + 0x14]
+007e4984 FST float ptr [EAX + 0x18]
+007e4987 FST float ptr [EAX + 0x1c]
+007e498a FST float ptr [EAX + 0x20]
+007e498d FST float ptr [EAX + 0x24]
+007e4990 FST float ptr [EAX + 0x28]
+007e4993 FSTP float ptr [EAX + 0x2c]
+007e4996 FLD float ptr [0x00d51258]
+  DATA 00d51258 u32=1148846080 f32=1000.0 f64=5.676053805E-315
+007e499c FSTP float ptr [EAX + 0x30]
+007e499f RET

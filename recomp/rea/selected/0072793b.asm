@@ -1,0 +1,2 @@
+0072793b AND dword ptr [ECX + 0x120],0x0
+00727942 RET 0x4

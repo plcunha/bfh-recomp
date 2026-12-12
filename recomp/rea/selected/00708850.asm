@@ -1,0 +1,5 @@
+00708850 MOV EAX,dword ptr [ESP + 0x4]
+00708854 MOV dword ptr [ECX + 0x2c],EAX
+00708857 MOV EAX,dword ptr [ESP + 0x8]
+0070885b MOV dword ptr [ECX + 0x30],EAX
+0070885e RET 0x8

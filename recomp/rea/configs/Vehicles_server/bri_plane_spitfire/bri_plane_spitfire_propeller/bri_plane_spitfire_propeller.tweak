@@ -1,0 +1,20 @@
+rem *** Generated with Bf2Editor.exe [created: 2007/11/14 9:58]
+GeometryTemplate.setSpecularStaticGloss 1 0 0 0
+GeometryTemplate.compressVertexData 1
+GeometryTemplate.maxTextureRepeat 16
+ObjectTemplate.activeSafe Rotor bri_plane_spitfire_propeller
+ObjectTemplate.creator DICE-DMOD2:dmod
+ObjectTemplate.modifiedByUser "dmod"
+ObjectTemplate.saveInSeparateFile 1
+ObjectTemplate.castsDynamicShadow 1
+ObjectTemplate.cullRadiusScale 4
+ObjectTemplate.geometry bri_plane_spitfire_propeller
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.changeLodAt 0.15
+ObjectTemplate.tolerance 0
+ObjectTemplate.rotationSpeedMod -0.7
+ObjectTemplate.rotationSpeedModBlur -0.9
+ObjectTemplate.rotationAxle 2
+ObjectTemplate.engineName bri_plane_spitfire_dummyengine

@@ -1,0 +1,821 @@
+
+/root/bfh-originals/archive-org/exe/bfheroes.exe:     file format pei-i386
+
+Characteristics 0x103
+	relocations stripped
+	executable
+	32 bit words
+
+Time/Date		Fri Mar 18 13:34:15 2011
+Magic			010b	(PE32)
+MajorLinkerVersion	9
+MinorLinkerVersion	0
+SizeOfCode		0091da00
+SizeOfInitializedData	00441000
+SizeOfUninitializedData	00000000
+AddressOfEntryPoint	004ae4ff
+BaseOfCode		00001000
+BaseOfData		0091f000
+ImageBase		00400000
+SectionAlignment	00001000
+FileAlignment		00000200
+MajorOSystemVersion	5
+MinorOSystemVersion	0
+MajorImageVersion	0
+MinorImageVersion	0
+MajorSubsystemVersion	5
+MinorSubsystemVersion	0
+Win32Version		00000000
+SizeOfImage		00ec3000
+SizeOfHeaders		00000400
+CheckSum		00d664d3
+Subsystem		00000002	(Windows GUI)
+DllCharacteristics	00008100
+					NX_COMPAT
+					TERMINAL_SERVICE_AWARE
+SizeOfStackReserve	00100000
+SizeOfStackCommit	00001000
+SizeOfHeapReserve	00100000
+SizeOfHeapCommit	00001000
+LoaderFlags		00000000
+NumberOfRvaAndSizes	00000010
+
+The Data Directory
+Entry 0 00000000 00000000 Export Directory [.edata (or where ever we found it)]
+Entry 1 00eb8000 00000190 Import Directory [parts of .idata]
+Entry 2 00ec1000 0000131c Resource Directory [.rsrc]
+Entry 3 00000000 00000000 Exception Directory [.pdata]
+Entry 4 00000000 00000000 Security Directory
+Entry 5 00000000 00000000 Base Relocation Directory [.reloc]
+Entry 6 00924d40 0000001c Debug Directory
+Entry 7 00000000 00000000 Description Directory
+Entry 8 00000000 00000000 Special Directory
+Entry 9 00000000 00000000 Thread Storage Directory [.tls]
+Entry a 00ad6338 00000040 Load Configuration Directory
+Entry b 00000000 00000000 Bound Import Directory
+Entry c 00eb905c 00000ecc Import Address Table Directory
+Entry d 00000000 00000000 Delay Import Directory
+Entry e 00000000 00000000 CLR Runtime Header
+Entry f 00000000 00000000 Reserved
+
+There is an import table in .idata at 0x12b8000
+
+The Import Tables (interpreted .idata section contents)
+ vma:            Hint    Time      Forward  DLL       First
+                 Table   Stamp     Chain    Name      Thunk
+ 00eb8000	00eb830c 00000000 00000000 00eb9f50 00eb91d8
+
+	DLL Name: KERNEL32.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	ebe4f6	 1161  WriteConsoleOutputCharacterA
+	ebe516	  961  SetConsoleTitleA
+	ebe4da	  939  SetConsoleCursorPosition
+	ebe4c6	  525  GetNumberFormatA
+	ebe4b4	  430  GetDateFormatA
+	ebe52a	  935  SetConsoleCtrlHandler
+	ebe542	  959  SetConsoleScreenBufferSize
+	ebe560	  963  SetConsoleWindowInfo
+	ebe578	  951  SetConsoleMode
+	ebe58a	  571  GetStdHandle
+	ebe59a	   14  AllocConsole
+	ebe5aa	  329  FreeConsole
+	ebe5b8	  861  ReadConsoleInputA
+	ebe4a2	  616  GetTimeFormatA
+	ebe2ee	  486  GetLastError
+	ebe5cc	  765  LocalFree
+	ebe5d8	  327  FormatMessageA
+	ebe5ea	  453  GetExitCodeProcess
+	ebe600	  853  QueryPerformanceFrequency
+	ebe61c	  852  QueryPerformanceCounter
+	ebe636	 1035  SetThreadPriority
+	ebe64a	  428  GetCurrentThread
+	ebe65e	  163  CreateThread
+	ebe66e	 1165  WriteFile
+	ebe67a	  991  SetFilePointer
+	ebe68c	  468  GetFileSize
+	ebe69a	  532  GetOverlappedResult
+	ebe6b0	  476  GetFullPathNameA
+	ebe6c4	  113  CreateDirectoryW
+	ebe6d8	  195  DeleteFileW
+	ebe6e6	  790  MoveFileW
+	ebe2fe	  139  CreateMutexA
+	ebe6fe	  872  ReadFile
+	ebe70a	  281  FindClose
+	ebe716	  292  FindFirstFileW
+	ebe728	  424  GetCurrentDirectoryW
+	ebe740	  127  CreateFileW
+	ebe74e	  301  FindNextChangeNotification
+	ebe76c	  423  GetCurrentDirectoryA
+	ebe784	  304  FindNextFileW
+	ebe794	  282  FindCloseChangeNotification
+	ebe7b2	  283  FindFirstChangeNotificationA
+	ebe7d2	  891  ReleaseSemaphore
+	ebe7e6	  429  GetCurrentThreadId
+	ebe7fc	 1146  WideCharToMultiByte
+	ebe812	  794  MultiByteToWideChar
+	ebe828	  554  GetProcessTimes
+	ebe83a	  612  GetThreadTimes
+	ebe84c	  454  GetExitCodeThread
+	ebe860	  332  FreeLibrary
+	ebe86e	  544  GetProcAddress
+	ebe880	  753  LoadLibraryA
+	ebe890	  190  DeleteCriticalSection
+	ebe8a8	  751  LeaveCriticalSection
+	ebe8c0	  217  EnterCriticalSection
+	ebe8d8	  692  InitializeCriticalSection
+	ebe8f4	 1070  TerminateThread
+	ebe906	  629  GetVersionExA
+	ebe916	  754  LoadLibraryExA
+	ebe928	  373  GetComputerNameA
+	ebe93c	  701  InterlockedExchange
+	ebe952	  698  InterlockedCompareExchange
+	ebe970	  569  GetStartupInfoA
+	ebe30e	  887  ReleaseMutex
+	ebe31e	  488  GetLocaleInfoA
+	ebe330	  500  GetModuleFileNameA
+	ebe982	 1069  TerminateProcess
+	ebe996	 1086  UnhandledExceptionFilter
+	ebe9b2	 1045  SetUnhandledExceptionFilter
+	ebe9d0	  721  IsDebuggerPresent
+	ebe9e4	  826  OutputDebugStringA
+	ebe9fa	  437  GetDiskFreeSpaceExA
+	ebe346	 1206  lstrlenW
+	ebe352	 1014  SetPriorityClass
+	ebe366	  425  GetCurrentProcess
+	ebe37a	 1057  Sleep
+	ebe382	  426  GetCurrentProcessId
+	ebe398	 1067  SystemTimeToTzSpecificLocalTime
+	ebe3ba	  272  FileTimeToSystemTime
+	ebe3d2	  614  GetTickCount
+	ebe3e2	  502  GetModuleHandleA
+	ebe3f6	  645  GlobalAlloc
+	ebe404	  663  GlobalUnlock
+	ebe414	  656  GlobalLock
+	ebe422	  657  GlobalMemoryStatus
+	ebe438	  591  GetSystemTimeAsFileTime
+	ebe452	 1018  SetProcessWorkingSetSize
+	ebe46e	  652  GlobalFree
+	ebfa0c	  302  FindNextFileA
+	ebfa1c	  285  FindFirstFileA
+	ebe47c	 1124  WaitForSingleObject
+	eb9f42	  807  OpenEventA
+	eb9f36	  979  SetEvent
+	ebe6f2	  101  CopyFileW
+	eb9f28	   67  CloseHandle
+	ebe492	  114  CreateEventA
+
+ 00eb8014	00eb8c0c 00000000 00000000 00eba010 00eb9ad8
+
+	DLL Name: USER32.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	ebecf0	  310  GetKeyboardState
+	ebecdc	  496  MapVirtualKeyExA
+	ebecd0	  715  ToAsciiEx
+	ebecc0	  680  SetWindowRgn
+	ebecae	  676  SetWindowLongA
+	ebec9c	  385  GetWindowLongA
+	ebec8e	   14  BeginPaint
+	ebec82	  213  EndPaint
+	ebed04	  306  GetKeyboardLayout
+	ebec62	  587  ReleaseCapture
+	ebec56	  553  PtInRect
+	ebec48	  615  SetCapture
+	ebec34	  734  UnregisterClassA
+	ebec28	  470  LoadIconA
+	ebec06	  564  RegisterClassExA
+	ebebf4	  103  CreateWindowExA
+	ebebe4	  392  GetWindowRect
+	ebebd2	  149  DefWindowProcA
+	ebebc2	  160  DestroyWindow
+	ebebb0	  683  SetWindowTextA
+	ebeba0	  626  SetCursorPos
+	ebeb90	  527  OpenClipboard
+	ebeb72	  438  IsClipboardFormatAvailable
+	ebeb5e	  271  GetClipboardData
+	ebeb4c	   71  CloseClipboard
+	ebeb3a	  206  EmptyClipboard
+	ebeb26	  621  SetClipboardData
+	eba002	  504  MessageBoxA
+	eb9fee	  256  GetAsyncKeyState
+	eb9fe0	  305  GetKeyState
+	eb9fd4	  605  SendInput
+	eb9fba	  585  RegisterWindowMessageA
+	eb9faa	  539  PeekMessageA
+	eb9f96	  725  TranslateMessage
+	eb9f82	  168  DispatchMessageA
+	eb9f76	  292  GetFocus
+	eb9f5e	  708  SystemParametersInfoA
+	ebec74	  517  MoveWindow
+	ebeb10	  467  LoadCursorFromFileA
+	ebeb02	  472  LoadImageA
+	ebeaf6	  530  OpenIcon
+	ebeae8	   73  CloseWindow
+	ebec1a	  466  LoadCursorA
+	ebeadc	  624  SetCursor
+	ebea10	  696  ShowWindow
+	ebea1e	  445  IsIconic
+	ebea2a	  606  SendMessageA
+	ebea3a	  241  FindWindowExA
+	ebea4a	  776  wsprintfW
+	ebea56	  544  PostQuitMessage
+	ebea68	  691  ShowCursor
+	ebea76	  269  GetClientRect
+	ebea86	  367  GetSystemMetrics
+	ebea9a	  679  SetWindowPos
+	ebeaaa	  745  UpdateWindow
+	ebeaba	  633  SetFocus
+	ebeac6	  634  SetForegroundWindow
+
+ 00eb8028	00eb8bd0 00000000 00000000 00eba02c 00eb9a9c
+
+	DLL Name: SHELL32.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	eba01c	  276  ShellExecuteA
+	ebee3a	  169  SHFileOperationW
+	ebee28	  278  ShellExecuteExA
+	ebee4e	  192  SHGetFolderPathW
+
+ 00eb803c	00eb8b2c 00000000 00000000 00eba0e6 00eb99f8
+
+	DLL Name: MemoryDll.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	ebefd0	    9  ?get_accumulated_allocation_call_count@memory@hfe@dice@@YAHXZ
+	ebee84	   31  ?set_max_alloc_size@memory@hfe@dice@@YAXI@Z
+	ebeeb2	   25  ?nextVisualFrame@memory@hfe@dice@@YAXXZ
+	ebeedc	   17  ?histogramCurrentUsedMemory@memory@hfe@dice@@YAIXZ
+	eba0c0	    1  ?bf_free@memory@hfe@dice@@YAXPAX@Z
+	eba098	    2  ?bf_malloc@memory@hfe@dice@@YAPAXIH@Z
+	ebef12	   26  ?register_err_callback@memory@hfe@dice@@YAXP6AX_NPBD@Z@Z
+	ebef4e	    6  ?getCrashLocation@memory@hfe@dice@@YAPAXXZ
+	ebef7c	   24  ?nextPhysicFrame@memory@hfe@dice@@YAXXZ
+	ebefa6	    8  ?getStatus@memory@hfe@dice@@YAPADPBD@Z
+	ebf010	   13  ?get_total_allocation_call_count@memory@hfe@dice@@YAHXZ
+	ebf04a	   10  ?get_accumulated_bytes_allocated@memory@hfe@dice@@YA_JXZ
+	ebf086	   14  ?get_total_bytes_allocated@memory@hfe@dice@@YAHXZ
+	eba06c	    0  ?addMemoryName@memory@hfe@dice@@YAHPBD@Z
+	eba038	   23  ?memory_update_modules@memory@hfe@dice@@YAXPBD@Z
+
+ 00eb8050	00eb8d48 00000000 00000000 00eba1da 00eb9c14
+
+	DLL Name: WINHTTP.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	eba1b6	   21  WinHttpReadData
+	eba10a	   26  WinHttpSetOption
+	eba11e	   15  WinHttpOpen
+	eba12c	    8  WinHttpConnect
+	eba13e	   28  WinHttpSetTimeouts
+	eba154	   16  WinHttpOpenRequest
+	eba16a	   23  WinHttpSendRequest
+	eba180	    4  WinHttpAddRequestHeaders
+	eba19c	   22  WinHttpReceiveResponse
+	eba0f4	    7  WinHttpCloseHandle
+	eba1c8	    9  WinHttpCrackUrl
+
+ 00eb8064	00eb82d4 00000000 00000000 00eba202 00eb91a0
+
+	DLL Name: IPHLPAPI.DLL
+	vma:  Hint/Ord Member-Name Bound-To
+	ebf244	   58  GetAdaptersInfo
+	eba1f4	   74  GetIfTable
+	eba1e6	   71  GetIfEntry
+
+ 00eb8078	00eb8504 00000000 00000000 00ebd760 00eb93d0
+
+	DLL Name: MSVCP90.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	ebc35a	 3085  ?widen@?$basic_ios@DU?$char_traits@D@std@@@std@@QBEDD@Z
+	ebc394	  799  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@P6AAAVios_base@1@AAV21@@Z@Z
+	ebc3ec	 2774  ?replace@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@IIABV12@@Z
+	ebc448	 2037  ?find@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEIPBGI@Z
+	ebc498	 2061  ?find_first_of@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z
+	ebc4f2	 2766  ?replace@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@IIPBD@Z
+	ebc54c	 1532  ?allocate@?$allocator@D@std@@QAEPADI@Z
+	ebc576	 1691  ?deallocate@?$allocator@D@std@@QAEXPADI@Z
+	ebc5a2	 1681  ?cout@std@@3V?$basic_ostream@DU?$char_traits@D@std@@@1@A
+	ebc5de	 2763  ?replace@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@IIABV12@@Z
+	ebc63a	 2031  ?find@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIABV12@I@Z
+	ebc68e	  788  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@F@Z
+	ebc6ce	  863  ??Y?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@D@Z
+	ebc71e	  368  ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@II@Z
+	ebc770	 2800  ?resize@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z
+	ebc7c0	  744  ??5?$basic_istream@DU?$char_traits@D@std@@@std@@QAEAAV01@AAN@Z
+	ebc802	  692  ??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@D@Z
+	ebc852	 2058  ?find_first_of@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIABV12@I@Z
+	ebc8ae	 1645  ?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z
+	ebc904	 1479  ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEX_NI@Z
+	ebc954	 1541  ?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z
+	ebc9aa	 2796  ?reserve@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z
+	ebc9fa	 1600  ?begin@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QBE?AV?$_String_const_iterator@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ
+	ebca8e	 1968  ?end@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QBE?AV?$_String_const_iterator@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ
+	ebcb20	 1520  ?_Xran@_String_base@std@@SAXXZ
+	ebcb42	 1565  ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z
+	ebcb9a	 1717  ?destroy@?$allocator@G@std@@QAEXPAG@Z
+	ebcbc2	 1534  ?allocate@?$allocator@G@std@@QAEPAGI@Z
+	ebcbec	 1692  ?deallocate@?$allocator@G@std@@QAEXPAGI@Z
+	ebcc18	 1666  ?construct@?$allocator@G@std@@QAEXPAGABG@Z
+	ebcc46	  801  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@PBX@Z
+	ebcc88	 2049  ?find_first_not_of@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z
+	ebcce6	 1641  ?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHABV12@@Z
+	ebcd3c	 1544  ?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z
+	ebcd94	 2117  ?get@?$basic_istream@DU?$char_traits@D@std@@@std@@QAEHXZ
+	ebcdd0	 2610  ?peek@?$basic_istream@DU?$char_traits@D@std@@@std@@QAEHXZ
+	ebce0c	 2648  ?push_back@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z
+	ebce5e	 2099  ?flush@std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@1@AAV21@@Z
+	ebcea4	  195  ??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@D@Z
+	ebcf56	  412  ??0?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@H@Z
+	ebcfe4	  220  ??$pow@M@std@@YA?AV?$complex@M@0@ABV10@ABM@Z
+	ebd014	   91  ??$?GM@std@@YA?AV?$complex@M@0@ABV10@@Z
+	ebd03e	   81  ??$?DM@std@@YA?AV?$complex@M@0@ABV10@0@Z
+	ebd06a	  130  ??$?KM@std@@YA?AV?$complex@M@0@ABV10@ABM@Z
+	ebd098	   90  ??$?GM@std@@YA?AV?$complex@M@0@ABV10@0@Z
+	ebd0c4	  112  ??$?HM@std@@YA?AV?$complex@M@0@ABV10@0@Z
+	ebd0f0	  239  ??$sqrt@M@std@@YA?AV?$complex@M@0@ABV10@@Z
+	ebd11e	 3123  _FInf
+	ebd126	 1029  ??_D?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAEXXZ
+	ebd162	 1635  ?close@?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAEXXZ
+	ebd1a0	  335  ??0?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAE@PBDHH@Z
+	ebd1e0	 2190  ?getline@?$basic_istream@DU?$char_traits@D@std@@@std@@QAEAAV12@PADH@Z
+	ebd228	    5  ??$?5GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z
+	ebd2d2	 2984  ?substr@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QBE?AV12@II@Z
+	ebd328	  155  ??$?ODU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z
+	ebd3a2	  866  ??Y?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@G@Z
+	ebd3f2	 1550  ?append@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@PBG@Z
+	ebd448	  867  ??Y?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@PBG@Z
+	ebd49a	 2553  ?open@?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAEXPBDHH@Z
+	ebd4dc	 1613  ?clear@?$basic_ios@DU?$char_traits@D@std@@@std@@QAEXH_N@Z
+	ebd518	  338  ??0?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAE@XZ
+	ebd552	 2087  ?find_last_of@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEIGI@Z
+	ebd5a8	 2497  ?npos@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@2IB
+	ebd5f2	  107  ??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@G@Z
+	ebd670	 2812  ?rfind@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEIPBGI@Z
+	ebd6c2	 2191  ?getline@?$basic_istream@DU?$char_traits@D@std@@@std@@QAEAAV12@PADHD@Z
+	ebd70c	 2806  ?rfind@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIABV12@I@Z
+	ebf8e6	 2690  ?putback@?$basic_istream@DU?$char_traits@D@std@@@std@@QAEAAV12@D@Z
+	ebf8ba	 1346  ?_Ios_base_dtor@ios_base@std@@CAXPAV12@@Z
+	ebf89c	  671  ??1strstreambuf@std@@UAE@XZ
+	ebf864	  907  ??_7?$basic_istream@DU?$char_traits@D@std@@@std@@6B@
+	ebf84c	  973  ??_7ios_base@std@@6B@
+	ebf818	  901  ??_7?$basic_ios@DU?$char_traits@D@std@@@std@@6B@
+	ebf7ae	  320  ??0?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z
+	ebf78c	  568  ??0strstreambuf@std@@QAE@PBDH@Z
+	ebf756	  583  ??1?$basic_ios@DU?$char_traits@D@std@@@std@@UAE@XZ
+	ebf71c	  589  ??1?$basic_istream@DU?$char_traits@D@std@@@std@@UAE@XZ
+	ebf6c6	 1647  ?compare@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEHABV12@@Z
+	ebf672	 2011  ?erase@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@II@Z
+	ebf626	  371  ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ID@Z
+	eba210	  607  ??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+	eba25a	  374  ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z
+	eba2a6	 1026  ??_D?$basic_istringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ
+	eba2f8	 1035  ??_D?$basic_ostringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ
+	eba34a	  691  ??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z
+	eba39e	 2965  ?str@?$basic_ostringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+	eba42c	  802  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@_J@Z
+	eba46c	  379  ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+	eba4b6	  356  ??0?$basic_ostringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@H@Z
+	eba508	  747  ??5?$basic_istream@DU?$char_traits@D@std@@@std@@QAEAAV01@AA_J@Z
+	eba54a	  328  ??0?$basic_istringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@H@Z
+	ebc30c	 1620  ?clear@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXXZ
+	eba5d8	  367  ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z
+	eba628	  608  ??1?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@XZ
+	eba672	  694  ??4?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@ABV01@@Z
+	eba6c6	 1370  ?_Lock@_Mutex@std@@QAEXXZ
+	eba6e2	 1497  ?_Unlock@_Mutex@std@@QAEXXZ
+	eba700	 2096  ?flush@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@XZ
+	eba742	 1408  ?_Osfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEXXZ
+	eba780	 3059  ?uncaught_exception@std@@YA_NXZ
+	eba7a2	 2899  ?setstate@?$basic_ios@DU?$char_traits@D@std@@@std@@QAEXH_N@Z
+	eba7e2	 2949  ?sputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHPBDH@Z
+	eba826	 2946  ?sputc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QAEHD@Z
+	eba866	 1480  ?_Tidy@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@IAEX_NI@Z
+	eba8b6	 1548  ?append@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV12@IG@Z
+	eba90c	 2797  ?reserve@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z
+	eba95c	 1598  ?begin@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+	eba9f0	 1966  ?end@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+	ebaa82	  106  ??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@0@Z
+	ebab00	  108  ??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@PBG@Z
+	ebab80	  387  ??0?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@PBG@Z
+	ebabcc	  392  ??0?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@XZ
+	ebac16	  105  ??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z
+	ebac96	  862  ??Y?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z
+	ebacea	  101  ??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z
+	ebad68	  103  ??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z
+	ebade8	  137  ??$?MDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z
+	ebae62	 2989  ?swap@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXAAV12@@Z
+	ebaeb4	  693  ??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z
+	ebaf06	   45  ??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z
+	ebaf82	  864  ??Y?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z
+	ebafd4	  696  ??4?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@PBG@Z
+	ebb026	 1038  ??_D?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ
+	ebb076	 2977  ?str@?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+	ebb104	  413  ??0?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@H@Z
+	ebb154	 2809  ?rfind@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z
+	ebb1a6	 2496  ?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB
+	ebb1f0	   63  ??$?9DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z
+	ebb26c	    2  ??$?5DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z
+	ebb316	  739  ??5?$basic_istream@DU?$char_traits@D@std@@@std@@QAEAAV01@AAH@Z
+	ebb358	  743  ??5?$basic_istream@DU?$char_traits@D@std@@@std@@QAEAAV01@AAM@Z
+	ebb39a	  749  ??5?$basic_istream@DU?$char_traits@D@std@@@std@@QAEAAV01@AA_N@Z
+	ebb3dc	   22  ??$?6DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z
+	ebb486	  790  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@H@Z
+	ebb4c6	  804  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@_N@Z
+	ebb506	  794  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@M@Z
+	ebb546	  740  ??5?$basic_istream@DU?$char_traits@D@std@@@std@@QAEAAV01@AAI@Z
+	ebb588	    0  ??$?5DU?$char_traits@D@std@@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAD@Z
+	ebb5e8	  791  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@I@Z
+	ebb628	  797  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@P6AAAV01@AAV01@@Z@Z
+	ebb678	 1971  ?endl@std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@1@AAV21@@Z
+	ebb6be	   62  ??$?9DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z
+	ebb738	  380  ??0?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@ABV01@@Z
+	ebb788	  110  ??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@PBGABV10@@Z
+	ebb808	   65  ??$?9GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z
+	ebb882	 2034  ?find@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z
+	ebb8d4	  795  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@N@Z
+	ebb914	  793  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@K@Z
+	ebf92c	  738  ??5?$basic_istream@DU?$char_traits@D@std@@@std@@QAEAAV01@AAG@Z
+	ebb954	 2976  ?str@?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z
+	ebb9e2	 2908  ?setw@std@@YA?AU?$_Smanip@H@1@H@Z
+	ebba06	 2891  ?setiosflags@std@@YA?AU?$_Smanip@H@1@H@Z
+	ebba32	 2008  ?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z
+	ebba86	 1539  ?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@@Z
+	ebbae0	 2983  ?substr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV12@II@Z
+	ebbb36	  102  ??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@D@Z
+	ebbbb4	  750  ??5?$basic_istream@DU?$char_traits@D@std@@@std@@QAEAAV01@P6AAAV01@AAV01@@Z@Z
+	ebbc04	 3099  ?ws@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@1@AAV21@@Z
+	ebbc48	 2757  ?rend@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$reverse_iterator@V?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@XZ
+	ebbcee	 2713  ?rbegin@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$reverse_iterator@V?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@XZ
+	ebbd96	  194  ??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z
+	ebbe46	 1017  ??_D?$basic_ifstream@DU?$char_traits@D@std@@@std@@QAEXXZ
+	ebbe82	  296  ??0?$basic_ifstream@DU?$char_traits@D@std@@@std@@QAE@PBDHH@Z
+	ebbec2	   44  ??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z
+	ebbf3c	 1564  ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD@Z
+	ebbf92	 1643  ?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIABV12@II@Z
+	ebbfec	  376  ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBDI@Z
+	ebc03a	  789  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV01@G@Z
+	ebc07a	 2006  ?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@0@Z
+	ebc14e	 1597  ?begin@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+	ebc1dc	 1965  ?end@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+	ebc268	 1543  ?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD@Z
+	ebc2be	 1619  ?clear@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ
+	ebf256	  865  ??Y?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEAAV01@ABV01@@Z
+	ebf2aa	 2035  ?find@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEIABV12@I@Z
+	ebf2fe	 2036  ?find@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEIGI@Z
+	ebf34c	 1039  ??_D?$basic_stringstream@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXXZ
+	ebf39c	  414  ??0?$basic_stringstream@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QAE@ABV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@1@H@Z
+	ebf42a	   66  ??$?9GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@PBG@Z
+	ebf4a6	   48  ??$?8GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@PBG@Z
+	ebf522	 2811  ?rfind@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEIGI@Z
+	ebf5cc	 2309  ?insert@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@IABV12@@Z
+	ebf572	 2064  ?find_first_of@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QBEIPBGI@Z
+
+ 00eb808c	00eb889c 00000000 00000000 00ebdb70 00eb9768
+
+	DLL Name: MSVCR90.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	ebdd02	   54  ?_type_info_dtor_internal_method@type_info@@QAEXXZ
+	ebdcf2	  319  _controlfp_s
+	ebdce0	  523  _invoke_watson
+	ebdcca	  331  _crt_debugger_hook
+	ebdcb6	   67  ?terminate@@YAXXZ
+	ebdca4	  224  __set_app_type
+	ebfa3c	 1375  strrchr
+	ebdc96	  207  __p__fmode
+	ebdc86	  203  __p__commode
+	ebdc76	  267  _adjust_fdiv
+	ebdc62	  227  __setusermatherr
+	ebdc4c	  316  _configthreadlocale
+	ebdc3e	  517  _initterm_e
+	ebdc32	  516  _initterm
+	ebdc28	  253  _acmdln
+	ebdc1a	  549  _ismbblead
+	ebdc0c	  102  _XcptFilter
+	ebdc02	  300  _cexit
+	ebdbf2	  159  __getmainargs
+	ebdbe4	  277  _amsg_exit
+	ebdbca	  371  _except_handler4_common
+	ebdbb8	  352  _decode_pointer
+	ebdbae	  796  _onexit
+	ebdba6	  630  _lock
+	ebdb94	  362  _encode_pointer
+	ebdb86	  150  __dllonexit
+	ebdb7c	  998  _unlock
+	ebdb66	  479  _getcwd
+	ebdb5e	 1250  fread
+	ebdb54	 1339  remove
+	ebdb4a	 1340  rename
+	ebdb40	  309  _chmod
+	ebdb1c	  292  _beginthreadex
+	ebdb0e	 1408  vswprintf_s
+	ebdb02	  932  _strnicmp
+	ebdaf6	 1073  _wcsicmp
+	ebdaea	 1372  strncpy_s
+	ebdade	 1362  strcpy_s
+	ebdad6	 1323  modf
+	ebdaca	  793  _mktime64
+	ebdac0	 1358  strchr
+	ebdab6	 1370  strncmp
+	ebdaac	 1276  isalpha
+	ebdaa4	 1247  fputs
+	ebda9c	 1258  fseek
+	ebda94	 1260  ftell
+	ebda8c	 1237  fgets
+	ebda80	 1063  _wassert
+	ebda76	   77  _CIexp
+	ebda6c	   81  _CIpow
+	ebda62	   79  _CIlog
+	ebda58	   85  _CItan
+	ebda4e	   82  _CIsin
+	ebda44	   73  _CIatan
+	ebda3a	   75  _CIcos
+	ebda30	 1320  memmove
+	ebda26	  404  _finite
+	ebda1e	  821  _read
+	ebda14	 1160  _write
+	ebda0a	 1326  printf
+	ebda00	  284  _atoi64
+	ebd9f6	 1263  fwrite
+	ebd9ec	   72  _CIasin
+	ebd9e2	 1371  strncpy
+	ebd9d8	 1350  sprintf
+	ebd9ce	   71  _CIacos
+	ebd9c2	  873  _snprintf
+	ebd9ba	 1252  free
+	ebd9b0	 1307  malloc
+	ebd9a8	 1353  srand
+	ebd9a0	 1336  rand
+	ebd998	 1216  atol
+	ebd98e	   84  _CIsqrt
+	ebd984	   78  _CIfmod
+	ebd97c	 1221  ceil
+	ebd970	   74  _CIatan2
+	ebd966	 1318  memcpy
+	ebd95c	 1284  isspace
+	ebd950	  501  _gmtime64
+	ebd946	 1394  tolower
+	ebd93e	 1228  exit
+	ebd934	 1275  isalnum
+	ebd928	  922  _stricmp
+	ebd91a	 1407  vsprintf_s
+	ebd90e	 1355  sscanf_s
+	ebd906	 1214  atof
+	ebd8fe	 1215  atoi
+	ebd8f2	 1321  memmove_s
+	ebd8de	 1395  toupper
+	ebd8d0	  354  _difftime64
+	ebd8c8	 1240  floor
+	ebd8be	 1231  fclose
+	ebd8b6	 1302  ldiv
+	ebd894	    8  ??0exception@std@@QAE@ABV01@@Z
+	ebd886	 1034  _vsnprintf
+	ebd87a	 1351  sprintf_s
+	ebd870	 1244  fprintf
+	ebd866	 1234  fflush
+	ebd85a	 1366  strftime
+	ebd84e	  811  _purecall
+	ebd846	 1242  fopen
+	ebd82a	    9  ??0exception@std@@QAE@XZ
+	ebd80e	   13  ??1exception@std@@UAE@XZ
+	ebd7ee	   70  ?what@exception@std@@UBEPBDXZ
+	ebd7ce	    6  ??0exception@std@@QAE@ABQBD@Z
+	ebd7be	  628  _localtime64
+	ebd7a8	   90  _CxxThrowException
+	ebd79e	 1322  memset
+	ebd796	  380  _exit
+	ebd780	  115  __CxxFrameHandler3
+	ebd776	 1377  strstr
+	ebd76c	  970  _time64
+	ebdb2e	  629  _localtime64_s
+	ebf96e	  787  _mkdir
+	ebf978	  613  _itoa
+	ebf980	 1379  strtok
+	ebf98a	 1374  strpbrk
+	ebf994	 1406  vsprintf
+	ebf9a0	 1208  asctime
+	ebf9aa	 1282  isprint
+	ebf9b4	  305  _chdir
+	ebf9be	 1338  realloc
+	ebf9c8	 1233  ferror
+	ebf9d2	  901  _splitpath
+	ebf9e0	 1382  strtoul
+	ebf9ea	 1381  strtol
+	ebfa2e	 1048  _vswprintf
+	ebd8e8	 1354  sscanf
+
+ 00eb80a0	00eb8e88 00000000 00000000 00ebdd4c 00eb9d54
+
+	DLL Name: dbghelp.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	ebdd38	   27  MiniDumpWriteDump
+
+ 00eb80b4	00eb8da8 00000000 00000000 00ebddf2 00eb9c74
+
+	DLL Name: WS2_32.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	8000006f	  111  <none>
+	80000070	  112  <none>
+	8000000f	   15  <none>
+	80000009	    9  <none>
+	8000000e	   14  <none>
+	8000000b	   11  <none>
+	80000008	    8  <none>
+	80000073	  115  <none>
+	80000034	   52  <none>
+	80000074	  116  <none>
+	8000000c	   12  <none>
+	80000003	    3  <none>
+	8000000a	   10  <none>
+	80000015	   21  <none>
+	80000014	   20  <none>
+	80000010	   16  <none>
+	80000011	   17  <none>
+	80000002	    2  <none>
+	80000007	    7  <none>
+	80000006	    6  <none>
+	80000005	    5  <none>
+	8000000d	   13  <none>
+	80000004	    4  <none>
+	ebddd8	   44  WSAGetOverlappedResult
+	ebddbc	   89  WSAWaitForMultipleEvents
+	ebddac	   72  WSAResetEvent
+	ebdd9e	   70  WSARecvFrom
+	ebdd94	   68  WSARecv
+	ebdd86	   78  WSASetEvent
+	ebdd76	   27  WSACloseEvent
+	80000016	   22  <none>
+	ebdd64	   32  WSACreateEvent
+	80000012	   18  <none>
+	80000039	   57  <none>
+	ebdd58	   54  WSAIoctl
+	80000017	   23  <none>
+	80000001	    1  <none>
+	80000013	   19  <none>
+
+ 00eb80c8	00eb81f0 00000000 00000000 00ebde28 00eb90bc
+
+	DLL Name: CRYPT32.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	ebde12	  215  CryptUnprotectData
+	ebddfe	  186  CryptProtectData
+
+ 00eb80dc	00eb8eb8 00000000 00000000 00ebe1aa 00eb9d84
+
+	DLL Name: dice_py.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	ebe194	  288  PyLong_FromLongLong
+	ebde46	  254  PyInt_FromLong
+	ebde58	  571  PyTuple_SetItem
+	ebde6a	  570  PyTuple_New
+	ebde78	  793  _Py_NoneStruct
+	ebde8a	  101  PyErr_Occurred
+	ebde9c	  250  PyInt_AsLong
+	ebdeac	  120  PyErr_SetString
+	ebdebe	  175  PyExc_RuntimeError
+	ebded4	  576  PyType_IsSubtype
+	ebdee8	  258  PyInt_Type
+	ebdef6	  206  PyFloat_AsDouble
+	ebdf0a	  212  PyFloat_Type
+	ebdf1a	  505  PyString_AsString
+	ebdf3e	  516  PyString_FromString
+	ebdf54	   92  PyErr_Clear
+	ebdf62	  210  PyFloat_FromDouble
+	ebdf78	  413  PyObject_GetAttrString
+	ebdf92	  568  PyTuple_GetItem
+	ebdfa4	  102  PyErr_Print
+	ebdfb2	  398  PyObject_CallObject
+	ebdfc8	  696  Py_InitModule4
+	ebdfda	  394  PyObject_CallFunction
+	ebdff2	   31  PyCallable_Check
+	ebe006	   75  PyDict_GetItemString
+	ebe01e	  326  PyModule_GetDict
+	ebe032	  243  PyImport_ImportModule
+	ebe04a	  434  PyObject_SetAttrString
+	ebdf2e	  523  PyString_Type
+	ebde34	  715  Py_VerboseFlag
+	ebe064	  396  PyObject_CallMethod
+	ebe07a	  572  PyTuple_Size
+	ebe08a	  678  Py_Finalize
+	ebe098	  699  Py_IsInitialized
+	ebe0ac	   39  PyClass_New
+	ebe0ba	   80  PyDict_New
+	ebe0c8	  469  PyRun_SimpleString
+	ebe0de	  697  Py_Initialize
+	ebe0ee	  703  Py_NoSiteFlag
+	ebe0fe	   96  PyErr_Format
+	ebe10e	    7  PyBool_FromLong
+	ebe120	  573  PyTuple_Type
+	ebe130	  320  PyMethod_New
+	ebe140	   21  PyCFunction_NewEx
+	ebe154	   23  PyCObject_AsVoidPtr
+	ebe16a	   28  PyCObject_Type
+	ebe17c	   24  PyCObject_FromVoidPtr
+
+ 00eb80f0	00eb8224 00000000 00000000 00ebe1cc 00eb90f0
+
+	DLL Name: DINPUT8.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	ebe1b6	    0  DirectInput8Create
+
+ 00eb8104	00eb8fc4 00000000 00000000 00ebe2e2 00eb9e90
+
+	DLL Name: gdiplus.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	ebe244	   81  GdipCreateBitmapFromStream
+	ebe2d0	   54  GdipCloneImage
+	ebe1d8	  237  GdipFree
+	ebe1e4	   33  GdipAlloc
+	ebe1f0	  144  GdipDeleteGraphics
+	ebe206	  152  GdipDisposeImage
+	ebe21a	  300  GdipGetImageWidth
+	ebe22e	  290  GdipGetImageHeight
+	ebe262	   82  GdipCreateBitmapFromStreamICM
+	ebe282	  629  GdiplusStartup
+	ebe294	  628  GdiplusShutdown
+	ebe2a6	   91  GdipCreateFromHDC
+	ebe2ba	  184  GdipDrawImageRectI
+
+ 00eb8118	00eb82a0 00000000 00000000 00ebed42 00eb916c
+
+	DLL Name: GDI32.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	ebed2c	   79  CreateRoundRectRgn
+	ebed18	   82  CreateSolidBrush
+
+ 00eb812c	00eb8190 00000000 00000000 00ebee1a 00eb905c
+
+	DLL Name: ADVAPI32.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	ebedae	  601  RegOpenKeyA
+	ebeda0	  554  RegCloseKey
+	ebedbc	  602  RegOpenKeyExA
+	ebedcc	  282  FreeSid
+	ebedd6	   77  CheckTokenMembership
+	ebed4c	  199  CryptReleaseContext
+	ebed62	  172  CryptAcquireContextA
+	ebed7a	  189  CryptGenRandom
+	ebee0a	  584  RegEnumKeyExA
+	ebedee	   31  AllocateAndInitializeSid
+	ebed8c	  615  RegQueryValueExA
+
+ 00eb8140	00eb902c 00000000 00000000 00ebee7a 00eb9ef8
+
+	DLL Name: ole32.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	ebee62	  133  CreateStreamOnHGlobal
+
+ 00eb8154	00eb8254 00000000 00000000 00ebf238 00eb9120
+
+	DLL Name: EasyWeb.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	ebf0ba	   19  ??1IEasyScriptObject@web@easy@@UAE@XZ
+	ebf0e2	   45  ?set@Variant@web@easy@@QAEX_N@Z
+	ebf104	   41  ?set@Variant@web@easy@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+	ebf212	   32  ??_7IEasyScriptObject@web@easy@@6B@
+	ebf1ae	   50  ?toString@Variant@web@easy@@QBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+	ebf188	   49  ?toInteger@Variant@web@easy@@QBEHXZ
+	ebf164	   46  ?setNull@Variant@web@easy@@QAEXXZ
+
+ 00eb8168	00eb8ba0 00000000 00000000 00ebf9fe 00eb9a6c
+
+	DLL Name: NETAPI32.dll
+	vma:  Hint/Ord Member-Name Bound-To
+	ebf9f4	  274  Netbios
+
+ 00eb817c	00000000 00000000 00000000 00000000 00000000
+
+There is a debug directory in .rdata at 0xd24d40
+
+Type                Size     Rva      Offset
+  2        CodeView 00000064 00b2cd10 00b2bb10
+(format RSDS signature f9647c88666a4651a6438b59b3cb47ef age 1 pdb c:\monkey\bfh_main.heroes.game\Projects\BFH\BFH_MainBranch\bin\BFHeroes.pdb)
+
+The .rsrc Resource Directory section:
+000  Type Table: Char: 0, Time: 00000000, Ver: 4/0, Num Names: 0, IDs: 4
+010   Entry: ID: 0x000002, Value: 0x80000030
+030    Name Table: Char: 0, Time: 00000000, Ver: 4/0, Num Names: 0, IDs: 1
+040     Entry: ID: 0x00008c, Value: 0x80000098
+098      Language Table: Char: 0, Time: 00000000, Ver: 4/0, Num Names: 0, IDs: 1
+0a8       Entry: ID: 0x00041d, Value: 0x000110
+110        Leaf: Addr: 0xec1160, Size: 0x000230, Codepage: 1252
+018   Entry: ID: 0x000003, Value: 0x80000048
+048    Name Table: Char: 0, Time: 00000000, Ver: 4/0, Num Names: 0, IDs: 2
+058     Entry: ID: 0x000001, Value: 0x800000b0
+0b0      Language Table: Char: 0, Time: 00000000, Ver: 4/0, Num Names: 0, IDs: 1
+0c0       Entry: ID: 0x00041d, Value: 0x000120
+120        Leaf: Addr: 0xec1390, Size: 0x0008a8, Codepage: 1252
+060     Entry: ID: 0x000002, Value: 0x800000c8
+0c8      Language Table: Char: 0, Time: 00000000, Ver: 4/0, Num Names: 0, IDs: 1
+0d8       Entry: ID: 0x00041d, Value: 0x000130
+130        Leaf: Addr: 0xec1c38, Size: 0x000468, Codepage: 1252
+020   Entry: ID: 0x00000e, Value: 0x80000068
+068    Name Table: Char: 0, Time: 00000000, Ver: 4/0, Num Names: 0, IDs: 1
+078     Entry: ID: 0x000065, Value: 0x800000e0
+0e0      Language Table: Char: 0, Time: 00000000, Ver: 4/0, Num Names: 0, IDs: 1
+0f0       Entry: ID: 0x00041d, Value: 0x000140
+140        Leaf: Addr: 0xec20a0, Size: 0x000022, Codepage: 1252
+028   Entry: ID: 0x000018, Value: 0x80000080
+080    Name Table: Char: 0, Time: 00000000, Ver: 4/0, Num Names: 0, IDs: 1
+090     Entry: ID: 0x000001, Value: 0x800000f8
+0f8      Language Table: Char: 0, Time: 00000000, Ver: 4/0, Num Names: 0, IDs: 1
+108       Entry: ID: 0x000409, Value: 0x000150
+150        Leaf: Addr: 0xec20c4, Size: 0x000256, Codepage: 1252
+ Resources start at offset: 0x160
+

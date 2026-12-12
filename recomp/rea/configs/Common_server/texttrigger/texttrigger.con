@@ -1,0 +1,12 @@
+GeometryTemplate.create BundledMesh texttrigger
+CollisionManager.createTemplate texttrigger
+
+ObjectTemplate.create PlayerControlObject texttrigger
+ObjectTemplate.saveInSeparateFile 1
+ObjectTemplate.creator DICE-DMOD2:dmod
+ObjectTemplate.collisionMesh texttrigger
+ObjectTemplate.mapMaterial 0 CollisionMaterial 0
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometry texttrigger

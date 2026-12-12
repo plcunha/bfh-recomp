@@ -1,0 +1,5 @@
+  [stats] present=360 draws=4265 settex ok=8896 null=1844 zero=5567 stage!=0=14 tex0=0x00000000 metal0=0 vs=1 ps=1 stage=0,0,0 fxtex=4 loop peek=0 hit=12 getmsg=11357 dispatch=12 msgs=12
+  [stats] present=420 draws=5735 settex ok=8896 null=1846 zero=5567 stage!=0=28 tex0=0x00000000 metal0=0 vs=1 ps=1 stage=0,0,0 fxtex=4 loop peek=0 hit=12 getmsg=11417 dispatch=12 msgs=12
+  [stats] present=3600 draws=18455 settex ok=8896 null=1846 zero=5567 stage!=0=28 tex0=0x00000000 metal0=0 vs=1 ps=1 stage=0,0,0 fxtex=4 loop peek=0 hit=12 getmsg=14597 dispatch=12 msgs=12
+  [stats] present=4200 draws=20855 settex ok=8896 null=1846 zero=5567 stage!=0=28 tex0=0x00000000 metal0=0 vs=1 ps=1 stage=0,0,0 fxtex=4 loop peek=0 hit=12 getmsg=15197 dispatch=12 msgs=12
+  [stats] present=5700 draws=26855 settex ok=8896 null=1846 zero=5567 stage!=0=28 tex0=0x00000000 metal0=0 vs=1 ps=1 stage=0,0,0 fxtex=4 loop peek=0 hit=12 getmsg=16697 dispatch=12 msgs=12

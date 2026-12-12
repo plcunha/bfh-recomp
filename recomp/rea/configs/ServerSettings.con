@@ -1,0 +1,32 @@
+sv.ranked 1
+sv.serverName "A Battlefield Heroes Server"
+sv.serverCommunity "Heroes SV"
+sv.password ""
+sv.serverPort 18567
+sv.prodDataCenter "iad"
+sv.welcomeMessage "Hello Heroes!"
+sv.punkBuster 0
+sv.maxPlayers 16
+sv.numPlayersNeededToStart 1
+sv.notEnoughPlayersRestartDelay 4
+sv.startDelay 10
+sv.endDelay 10
+sv.spawnTime 6
+sv.endOfRoundDelay 15
+sv.ticketRatio 100
+sv.roundsPerMap 3
+sv.adminScript "default"
+sv.timeBeforeRestartMap 30
+sv.teamRatioPercent 100
+sv.sponsorText ""
+sv.sponsorLogoURL ""
+sv.communityLogoURL ""
+sv.radioSpamInterval 5
+sv.radioMaxSpamFlagCount 5
+sv.radioBlockedDurationTime 10
+sv.numReservedSlots 0
+sv.vipSlotsTeam1 0
+sv.vipSlotsTeam2 0
+sv.easyzone 0
+sv.easyzoneMaxLevel 10
+sv.serverType public

@@ -1,0 +1,14 @@
+{
+  "exe": "/root/bfh-originals/archive-org/exe/bfheroes.exe",
+  "sha256": "08b1bbaa715cea270aae1718c2f0bfbca336708ded47c2ff53d82ad8cc101ac7",
+  "size": 14020096,
+  "zip_sha256": "58d78a511bf070f581705674e52bbf663ad2b01fd70e6963b642cdc02951e337",
+  "zip_members": 393,
+  "archive_exe_sha256": "08b1bbaa715cea270aae1718c2f0bfbca336708ded47c2ff53d82ad8cc101ac7",
+  "same_exe_as_archive": true,
+  "version_claim": "1.42.217478.0 supplied by request",
+  "version_text_matches": [
+    "1.42.217478.0 "
+  ],
+  "static_only": true
+}

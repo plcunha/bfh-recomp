@@ -1,0 +1,910 @@
+rem *** Generated with Bf2Editor.exe [created: 2008/1/29 11:11]
+GeometryTemplate.setSubGeometryLodDistance 1 0 30
+GeometryTemplate.setSubGeometryLodDistance 1 1 60
+GeometryTemplate.setSubGeometryLodDistance 1 2 90
+GeometryTemplate.setSubGeometryLodDistance 2 0 15
+GeometryTemplate.setSubGeometryLodDistance 2 1 40
+GeometryTemplate.compressVertexData 1
+GeometryTemplate.maxTextureRepeat 16
+ObjectTemplate.activeSafe PlayerControlObject bri_plane_spitfire
+ObjectTemplate.creator DICE-DMOD2:dmod
+ObjectTemplate.modifiedByUser "nnolby"
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.saveInSeparateFile 1
+ObjectTemplate.castsDynamicShadow 1
+ObjectTemplate.cullRadiusScale 2.5
+ObjectTemplate.defaultCameraMode CVMChase
+rem ---BeginComp:Armor ---
+ObjectTemplate.createComponent Armor
+ObjectTemplate.armor.maxHitPoints 190
+ObjectTemplate.armor.hitPoints 190
+ObjectTemplate.armor.defaultMaterial 28
+ObjectTemplate.armor.hpLostWhileUpSideDown 30
+ObjectTemplate.armor.hpLostWhileInWater 0
+ObjectTemplate.armor.hpLostWhileInDeepWater 20
+ObjectTemplate.armor.hpLostWhileCriticalDamage 0.2
+ObjectTemplate.armor.waterDamageDelay 1
+ObjectTemplate.armor.waterLevel -1
+ObjectTemplate.armor.explosionForce 15
+ObjectTemplate.armor.explosionForceMod 7
+ObjectTemplate.armor.explosionForceMax 4000
+ObjectTemplate.armor.explosionDamage 25
+ObjectTemplate.armor.explosionRadius 15
+ObjectTemplate.armor.explosionMaterial 99
+ObjectTemplate.armor.wreckExplosionForce 7
+ObjectTemplate.armor.wreckExplosionDamage 200
+ObjectTemplate.armor.wreckExplosionRadius 5
+ObjectTemplate.armor.wreckExplosionMaterial 30
+ObjectTemplate.armor.wreckHitPoints 1000
+ObjectTemplate.armor.timeToStayAsWreck 15
+ObjectTemplate.armor.criticalDamage 20
+ObjectTemplate.armor.canBeRepaired 1
+ObjectTemplate.armor.addArmorEffect 30 e_dstate_jets_firesmoke 0/0/0 0/0/0
+ObjectTemplate.armor.addArmorEffect 0 p_wreck_bri_plane_spitfire 0/0/0 0/0/0
+ObjectTemplate.armor.addArmorEffect 0 e_sfx_exp_close 0/0/0 0/0/0
+ObjectTemplate.armor.addArmorEffect 0 e_sfx_exp_distant 0/0/0 0/0/0
+ObjectTemplate.armor.addArmorEffectSpectacular 0 p_wreck_bri_plane_spitfire 0/0/0 0/0/0
+ObjectTemplate.armor.addArmorEffect -1 e_dstate_jets_firesmoke 0/0.55051/0 0/0/0
+ObjectTemplate.armor.addArmorEffect -100 e_sfx_exp_close 0/0/0 0/0/0
+ObjectTemplate.armor.addArmorEffect -100 e_exp_medium 0/0.24/0.31 0/-90/0
+rem ---EndComp ---
+rem ---BeginComp:Radio ---
+ObjectTemplate.createComponent Radio
+ObjectTemplate.Radio.spottedMessage air_spotted
+ObjectTemplate.Radio.delay 2
+rem ---EndComp ---
+rem ---BeginComp:HelpHud ---
+ObjectTemplate.createComponent HelpHud
+ObjectTemplate.HelpHud.helpStringKey "WEST_HUD_HELP_TUTORIAL_18"
+ObjectTemplate.HelpHud.helpSoundKey "WEST_HUD_HELP_TUTORIAL_18"
+ObjectTemplate.HelpHud.closeToHelpStringKeyNeutral "WEST_HUD_HELP_TUTORIAL_17"
+ObjectTemplate.HelpHud.closeToDistance 10
+rem ---EndComp ---
+rem ---BeginComp:VehicleHud ---
+ObjectTemplate.createComponent VehicleHud
+ObjectTemplate.vehicleHud.hudName "Spitfire MK.Vb"
+ObjectTemplate.vehicleHud.miniMapIcon Ingame\Vehicles\Icons\Minimap\mini_Plane.dds
+ObjectTemplate.vehicleHud.miniMapInfo Icon
+ObjectTemplate.vehicleHud.vehicleIconPos 35/19
+ObjectTemplate.vehicleHud.vehicleType 4
+ObjectTemplate.vehicleHud.useSelectionIcons 0
+ObjectTemplate.vehicleHud.canBeSpotted 1
+ObjectTemplate.vehicleHud.vehicleIcon Ingame\Vehicles\Icons\Hud\VehicleIcons\vehicleIcon_plane.tga
+rem ---EndComp ---
+rem ---BeginComp:StatusEffect ---
+ObjectTemplate.createComponent StatusEffect
+ObjectTemplate.statusGLEffect.effectName LevelUp	 E_Ability_LevelUp
+ObjectTemplate.statusGLEffect.effectName EffectCommon_01 E_Ability_Bandage_Shooter
+ObjectTemplate.statusGLEffect.effectName EffectCommon_02 E_Ability_BurningBullets_Victim
+ObjectTemplate.statusGLEffect.effectName EffectCommon_03 E_Ability_MarkTarget_Vehicle_Victim
+ObjectTemplate.statusGLEffect.effectName EffectCommon_04 E_Ability_Repair_Shooter
+rem ---EndComp ---
+rem ---BeginComp:Score ---
+ObjectTemplate.createComponent Score
+ObjectTemplate.score.xpDamageMod 1.0
+rem ---EndComp ---
+ObjectTemplate.geometry bri_plane_spitfire
+ObjectTemplate.setCollisionMesh bri_plane_spitfire
+ObjectTemplate.mapMaterial 0 spitfire_glass_c 18
+ObjectTemplate.mapMaterial 1 spitfire_rubber 29
+ObjectTemplate.mapMaterial 2 spitfire_metal 28
+ObjectTemplate.mapMaterial 3 seat 1016
+ObjectTemplate.mapMaterial 4 wreckMaterial 60
+ObjectTemplate.mapMaterial 5 wheel 29
+ObjectTemplate.drag 0.05
+ObjectTemplate.mass 10000
+ObjectTemplate.inertiaModifier 0.75/1.1/1.1
+ObjectTemplate.gravityModifier 1
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.centerOfMassOffset 0/0/-0.29
+rem -------------------------------------
+ObjectTemplate.addTemplate S_bri_plane_spitfire_Ambient
+ObjectTemplate.addTemplate S_bri_plane_spitfire_AmbientDamaged
+ObjectTemplate.addTemplate bri_plane_spitfire_DriverEntry
+ObjectTemplate.setPosition 0/1/-0.2
+ObjectTemplate.addTemplate bri_plane_spitfire_DummyEngine
+ObjectTemplate.setPosition 0/0.602/3.122
+ObjectTemplate.addTemplate bri_plane_spitfire_Physics_Rudder
+ObjectTemplate.setPosition 0/1.1/-2.6305
+ObjectTemplate.setRotation 0/0/-90
+ObjectTemplate.addTemplate bri_plane_spitfire_Physics_PhyTailFlap_2
+ObjectTemplate.setPosition 0/0.34762/-3.4
+ObjectTemplate.setRotation 0/0.5/0
+ObjectTemplate.addTemplate bri_plane_spitfire_Physics_BodyWingVertical
+ObjectTemplate.setPosition 0/-0.4/1
+ObjectTemplate.setRotation 0/0/-90
+ObjectTemplate.addTemplate bri_plane_spitfire_Physics_PhyFlapsL
+ObjectTemplate.setPosition -2.5/-0.3/-0.3
+ObjectTemplate.addTemplate bri_plane_spitfire_Physics_PhyFlapsR
+ObjectTemplate.setPosition 2.5/-0.3/-0.3
+ObjectTemplate.addTemplate bri_plane_spitfire_PhysicsEngine
+ObjectTemplate.setPosition 0/-0.1/2.65
+ObjectTemplate.addTemplate bri_plane_spitfire_WingMG
+ObjectTemplate.addTemplate bri_plane_spitfire_WingDriver01
+ObjectTemplate.setPosition 2.5/0.6/1.2
+ObjectTemplate.addTemplate bri_plane_spitfire_WingDriver02
+ObjectTemplate.setPosition -2.5/0.6/1.2
+ObjectTemplate.addTemplate BRI_Plane_Spitfire_PilotCamera
+ObjectTemplate.setPosition 0/1/0
+ObjectTemplate.setRotation 0/6/0
+ObjectTemplate.addTemplate e_contrail
+ObjectTemplate.setPosition 3.56829/0.45300/1.07161
+ObjectTemplate.addTemplate e_contrail
+ObjectTemplate.setPosition -3.56829/0.45300/1.07161
+rem -------------------------------------
+ObjectTemplate.soldierExitPosition 2/3/-2
+ObjectTemplate.altSoldierExitPosition 2/1.5/-4
+ObjectTemplate.transferCameraRotation 0/0/1
+ObjectTemplate.hasRestrictedExit 1
+ObjectTemplate.exitSpeedMod 0.5
+ObjectTemplate.seatInformation bri_plane_spitfire 0/1.3/0.35 0/0/0
+rem ObjectTemplate.seatAnimationSystem Objects/Vehicles/Common/Animations/3p_aircraftPilot_A_animSys.inc
+ObjectTemplate.soundFilter airplane
+ObjectTemplate.shakeFactor 10
+ObjectTemplate.sprintRecoverTime 1
+ObjectTemplate.sprintDissipationTime 100000
+ObjectTemplate.sprintLimit 0.2
+ObjectTemplate.sprintFactor 0.6
+ObjectTemplate.vehicleCategory VCAir
+ObjectTemplate.controlsCategory VCAir
+ObjectTemplate.setVehicleType VTFighter
+ObjectTemplate.listenerObstruction 0.7
+ObjectTemplate.damagedAmbientSoundLimit 0.15
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_Ambient
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_AmbientDamaged
+
+ObjectTemplate.activeSafe LandingGear BRI_Plane_Spitfire_LandingGear_Right
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+rem -------------------------------------
+ObjectTemplate.addTemplate S_BRI_Plane_Spitfire_LandingGear_Right_RotationRpm
+rem -------------------------------------
+ObjectTemplate.setMinRotation 0/0/8
+ObjectTemplate.setMaxRotation 0/28/94
+ObjectTemplate.setMaxSpeed 0/30/60
+ObjectTemplate.setAcceleration 0/22/60
+ObjectTemplate.setGearDownHeight 40
+ObjectTemplate.setGearUpHeight 10
+ObjectTemplate.setGearDownSpeed 35
+ObjectTemplate.setGearUpSpeed 10
+ObjectTemplate.restoreRotationOnExit 1
+
+ObjectTemplate.activeSafe Sound S_BRI_Plane_Spitfire_LandingGear_Right_RotationRpm
+
+ObjectTemplate.activeSafe Spring BRI_Plane_Spitfire_Wheel_Right
+ObjectTemplate.setNetworkableInfo SpringInfo
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 16
+rem -------------------------------------
+ObjectTemplate.addTemplate S_BRI_Plane_Spitfire_Wheel_Right_Rotation
+rem -------------------------------------
+ObjectTemplate.setStrength 100
+ObjectTemplate.setDamping 10
+
+ObjectTemplate.activeSafe Sound S_BRI_Plane_Spitfire_Wheel_Right_Rotation
+
+ObjectTemplate.activeSafe LandingGear BRI_Plane_Spitfire_LandingGear_Left
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+rem -------------------------------------
+ObjectTemplate.addTemplate S_BRI_Plane_Spitfire_LandingGear_Left_RotationRpm
+rem -------------------------------------
+ObjectTemplate.setMinRotation 0/0/-94
+ObjectTemplate.setMaxRotation 0/28/-8
+ObjectTemplate.setMaxSpeed 0/30/-60
+ObjectTemplate.setAcceleration 0/22/60
+ObjectTemplate.setGearDownHeight 40
+ObjectTemplate.setGearUpHeight 10
+ObjectTemplate.setGearDownSpeed 35
+ObjectTemplate.setGearUpSpeed 10
+ObjectTemplate.restoreRotationOnExit 1
+
+ObjectTemplate.activeSafe Sound S_BRI_Plane_Spitfire_LandingGear_Left_RotationRpm
+
+ObjectTemplate.activeSafe Spring BRI_Plane_Spitfire_Wheel_Left
+ObjectTemplate.setNetworkableInfo SpringInfo
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 16
+rem -------------------------------------
+ObjectTemplate.addTemplate S_BRI_Plane_Spitfire_Wheel_Left_Rotation
+rem -------------------------------------
+ObjectTemplate.setStrength 100
+ObjectTemplate.setDamping 10
+
+ObjectTemplate.activeSafe Sound S_BRI_Plane_Spitfire_Wheel_Left_Rotation
+
+ObjectTemplate.activeSafe RotationalBundle BRI_Plane_Spitfire_Aileron_Right
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+rem -------------------------------------
+ObjectTemplate.addTemplate S_BRI_Plane_Spitfire_Aileron_Right_RotationRpm
+rem -------------------------------------
+ObjectTemplate.setMinRotation 0/-13/0
+ObjectTemplate.setMaxRotation 0/13/0
+ObjectTemplate.setMaxSpeed 0/13/0
+ObjectTemplate.setAcceleration 0/26/0
+ObjectTemplate.setInputToPitch PIRoll
+ObjectTemplate.setAutomaticReset 1
+
+ObjectTemplate.activeSafe Sound S_BRI_Plane_Spitfire_Aileron_Right_RotationRpm
+
+ObjectTemplate.activeSafe RotationalBundle BRI_Plane_Spitfire_Aileron_Left
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+rem -------------------------------------
+ObjectTemplate.addTemplate S_BRI_Plane_Spitfire_Aileron_Left_RotationRpm
+rem -------------------------------------
+ObjectTemplate.setMinRotation 0/-13/0
+ObjectTemplate.setMaxRotation 0/13/0
+ObjectTemplate.setMaxSpeed 0/13/0
+ObjectTemplate.setAcceleration 0/-26/0
+ObjectTemplate.setInputToPitch PIRoll
+ObjectTemplate.setAutomaticReset 1
+
+ObjectTemplate.activeSafe Sound S_BRI_Plane_Spitfire_Aileron_Left_RotationRpm
+
+ObjectTemplate.activeSafe RotationalBundle BRI_Plane_Spitfire_Elevator
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+rem -------------------------------------
+ObjectTemplate.addTemplate S_BRI_Plane_Spitfire_Elevator_RotationRpm
+rem -------------------------------------
+ObjectTemplate.setMinRotation 0/-11/0
+ObjectTemplate.setMaxRotation 0/30/0
+ObjectTemplate.setMaxSpeed 0/22/0
+ObjectTemplate.setAcceleration 0/22/0
+ObjectTemplate.setInputToPitch PIPitch
+ObjectTemplate.setAutomaticReset 1
+ObjectTemplate.rememberExcessInput 1
+
+ObjectTemplate.activeSafe Sound S_BRI_Plane_Spitfire_Elevator_RotationRpm
+
+ObjectTemplate.activeSafe RotationalBundle BRI_Plane_Spitfire_Rudder
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+rem -------------------------------------
+ObjectTemplate.addTemplate S_BRI_Plane_Spitfire_Rudder_RotationRpm
+rem -------------------------------------
+ObjectTemplate.setMinRotation -13/0/0
+ObjectTemplate.setMaxRotation 13/0/0
+ObjectTemplate.setMaxSpeed 13/0/0
+ObjectTemplate.setAcceleration -30/0/0
+ObjectTemplate.setInputToYaw PIYaw
+ObjectTemplate.setAutomaticReset 1
+ObjectTemplate.rememberExcessInput 1
+
+ObjectTemplate.activeSafe Sound S_BRI_Plane_Spitfire_Rudder_RotationRpm
+
+ObjectTemplate.activeSafe RotationalBundle BRI_Plane_Spitfire_Nav_Back
+ObjectTemplate.hasMobilePhysics 1
+rem -------------------------------------
+ObjectTemplate.addTemplate S_BRI_Plane_Spitfire_Nav_Back_RotationRpm
+rem -------------------------------------
+
+ObjectTemplate.activeSafe Sound S_BRI_Plane_Spitfire_Nav_Back_RotationRpm
+
+ObjectTemplate.activeSafe Spring BRI_Plane_Spitfire_Wheel_Back
+ObjectTemplate.setNetworkableInfo SpringInfo
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 16
+rem -------------------------------------
+ObjectTemplate.addTemplate S_BRI_Plane_Spitfire_Wheel_Back_Rotation
+ObjectTemplate.addTemplate web_wheelBig
+rem -------------------------------------
+ObjectTemplate.setStrength 100
+ObjectTemplate.setDamping 10
+ObjectTemplate.fixAxisSpring 1
+
+ObjectTemplate.activeSafe Sound S_BRI_Plane_Spitfire_Wheel_Back_Rotation
+
+ObjectTemplate.create EntryPoint BRI_Plane_Spitfire_DriverEntry
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setEntryRadius 5
+
+ObjectTemplate.create Engine bri_plane_spitfire_dummyengine
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.hasMobilePhysics 1
+rem -------------------------------------
+ObjectTemplate.addTemplate S_bri_plane_spitfire_dummyengine_RotationRpm
+ObjectTemplate.addTemplate S_bri_plane_spitfire_dummyengine_Idle
+ObjectTemplate.addTemplate S_bri_plane_spitfire_dummyengine_Rpm1
+ObjectTemplate.addTemplate S_bri_plane_spitfire_dummyengine_Rpm2
+ObjectTemplate.addTemplate S_bri_plane_spitfire_dummyengine_Load
+ObjectTemplate.addTemplate bri_plane_spitfire_propeller
+ObjectTemplate.setPosition 0/0.31/-0.5
+ObjectTemplate.addTemplate e_exhaust_small
+ObjectTemplate.setPosition 0.435/0.2/-0.535
+ObjectTemplate.setRotation -45/30/0
+ObjectTemplate.addTemplate e_exhaust_small
+ObjectTemplate.setPosition -0.435/0.2/-0.535
+ObjectTemplate.setRotation 45/30/0
+rem -------------------------------------
+ObjectTemplate.setMinRotation 0/0/55
+ObjectTemplate.setMaxRotation 0/0/300
+ObjectTemplate.setMaxSpeed 0/0/500
+ObjectTemplate.setAcceleration 0/0/20
+ObjectTemplate.setInputToRoll PIThrottle
+ObjectTemplate.setAutomaticReset 1
+ObjectTemplate.restoreRotationOnExit 1
+ObjectTemplate.setEngineType c_ETPlane
+ObjectTemplate.setTorque 1
+ObjectTemplate.setDifferential 1
+ObjectTemplate.setGearUp 0.7
+ObjectTemplate.setGearDown 0.3
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_dummyengine_RotationRpm
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_dummyengine_Idle
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_dummyengine_Rpm1
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_dummyengine_Rpm2
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_dummyengine_Load
+
+ObjectTemplate.create Wing bri_plane_spitfire_Physics_Rudder
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.hasMobilePhysics 1
+rem -------------------------------------
+ObjectTemplate.addTemplate S_bri_plane_spitfire_Physics_Rudder_RotationRpm
+rem -------------------------------------
+ObjectTemplate.setMinRotation 0/-30/0
+ObjectTemplate.setMaxRotation 0/30/0
+ObjectTemplate.setMaxSpeed 0/60/0
+ObjectTemplate.setAcceleration 0/150/0
+ObjectTemplate.setInputToPitch PIYaw
+ObjectTemplate.setAutomaticReset 1
+ObjectTemplate.setPositionOffset 0/0/0
+ObjectTemplate.setWingLift 10
+ObjectTemplate.setFlapLift 3
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_Physics_Rudder_RotationRpm
+
+ObjectTemplate.create RotationalBundle bri_plane_spitfire_Physics_PhyTailFlap_2
+ObjectTemplate.hasMobilePhysics 1
+rem -------------------------------------
+ObjectTemplate.addTemplate bri_plane_spitfire_Physics_PhyTailFlap_3
+rem -------------------------------------
+ObjectTemplate.setMinRotation 0/0/0
+ObjectTemplate.setMaxRotation 0/2/0
+ObjectTemplate.setMaxSpeed 0/10/0
+ObjectTemplate.setAcceleration 0/5/0
+ObjectTemplate.setInputToPitch PIRoll
+ObjectTemplate.setAutomaticReset 1
+ObjectTemplate.rememberExcessInput 1
+
+ObjectTemplate.create RotationalBundle bri_plane_spitfire_Physics_PhyTailFlap_3
+ObjectTemplate.hasMobilePhysics 1
+rem -------------------------------------
+ObjectTemplate.addTemplate bri_plane_spitfire_Physics_PhyTailFlap
+rem -------------------------------------
+ObjectTemplate.setMinRotation 0/0/0
+ObjectTemplate.setMaxRotation 0/2/0
+ObjectTemplate.setMaxSpeed 0/10/0
+ObjectTemplate.setAcceleration 0/-5/0
+ObjectTemplate.setInputToPitch PIRoll
+ObjectTemplate.setAutomaticReset 1
+ObjectTemplate.rememberExcessInput 1
+
+ObjectTemplate.create Wing bri_plane_spitfire_Physics_PhyTailFlap
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.hasMobilePhysics 1
+rem -------------------------------------
+ObjectTemplate.addTemplate S_bri_plane_spitfire_Physics_PhyTailFlap_RotationRpm
+rem -------------------------------------
+ObjectTemplate.setMinRotation 0/-35/0
+ObjectTemplate.setMaxRotation 0/45/0
+ObjectTemplate.setMaxSpeed 0/60/0
+ObjectTemplate.setAcceleration 0/60/0
+ObjectTemplate.setInputToPitch PIPitch
+ObjectTemplate.setAutomaticReset 1
+ObjectTemplate.setPositionOffset 0/0/0
+ObjectTemplate.setWingLift 30
+ObjectTemplate.setFlapLift 8
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_Physics_PhyTailFlap_RotationRpm
+
+ObjectTemplate.create Wing bri_plane_spitfire_Physics_BodyWingVertical
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.hasMobilePhysics 0
+rem -------------------------------------
+ObjectTemplate.addTemplate S_bri_plane_spitfire_Physics_BodyWingVertical_RotationRpm
+rem -------------------------------------
+ObjectTemplate.setAutomaticReset 1
+ObjectTemplate.setPositionOffset 0/0/0
+ObjectTemplate.setWingLift 12
+ObjectTemplate.setFlapLift 0
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_Physics_BodyWingVertical_RotationRpm
+
+ObjectTemplate.create Wing bri_plane_spitfire_Physics_PhyFlapsL
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.hasMobilePhysics 1
+rem -------------------------------------
+ObjectTemplate.addTemplate S_bri_plane_spitfire_Physics_PhyFlapsL_RotationRpm
+rem -------------------------------------
+ObjectTemplate.setMinRotation 0/-30/0
+ObjectTemplate.setMaxRotation 0/30/0
+ObjectTemplate.setMaxSpeed 0/200/0
+ObjectTemplate.setAcceleration 0/-150/0
+ObjectTemplate.setInputToPitch PIRoll
+ObjectTemplate.setAutomaticReset 1
+ObjectTemplate.setPositionOffset 0/0/2.2
+ObjectTemplate.setWingLift 9
+ObjectTemplate.setFlapLift 8
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_Physics_PhyFlapsL_RotationRpm
+
+ObjectTemplate.create Wing bri_plane_spitfire_Physics_PhyFlapsR
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.hasMobilePhysics 1
+rem -------------------------------------
+ObjectTemplate.addTemplate S_bri_plane_spitfire_Physics_PhyFlapsR_RotationRpm
+rem -------------------------------------
+ObjectTemplate.setMinRotation 0/-30/0
+ObjectTemplate.setMaxRotation 0/30/0
+ObjectTemplate.setMaxSpeed 0/200/0
+ObjectTemplate.setAcceleration 0/150/0
+ObjectTemplate.setInputToPitch PIRoll
+ObjectTemplate.setAutomaticReset 1
+ObjectTemplate.setPositionOffset 0/0/2.2
+ObjectTemplate.setWingLift 9
+ObjectTemplate.setFlapLift 8
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_Physics_PhyFlapsR_RotationRpm
+
+ObjectTemplate.create Engine bri_plane_spitfire_PhysicsEngine
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.createdInEditor 1
+rem ---BeginComp:WindAffector ---
+rem ---EndComp ---
+ObjectTemplate.hasMobilePhysics 1
+rem -------------------------------------
+ObjectTemplate.addTemplate S_bri_plane_spitfire_PhysicsEngine_RotationRpm
+ObjectTemplate.addTemplate S_bri_plane_spitfire_PhysicsEngine_Idle
+ObjectTemplate.setRotation 179/0/0
+ObjectTemplate.addTemplate S_bri_plane_spitfire_PhysicsEngine_Rpm1
+ObjectTemplate.setRotation 179/0/0
+ObjectTemplate.addTemplate S_bri_plane_spitfire_PhysicsEngine_Rpm2
+ObjectTemplate.addTemplate S_bri_plane_spitfire_PhysicsEngine_Load
+rem -------------------------------------
+ObjectTemplate.setMinRotation 0/0/-1000
+ObjectTemplate.setMaxRotation 0/0/5000
+ObjectTemplate.setMaxSpeed 0/0/100
+ObjectTemplate.setAcceleration 0/0/375
+ObjectTemplate.deAcceleration 0/0/1000
+ObjectTemplate.setInputToRoll PIThrottle
+ObjectTemplate.setAutomaticReset 1
+ObjectTemplate.setUseDeAcceleration 1
+ObjectTemplate.restoreRotationOnExit 1
+ObjectTemplate.setEngineType c_ETPlane
+ObjectTemplate.setTorque 500
+ObjectTemplate.setDifferential 100
+ObjectTemplate.setGearUp 0.7
+ObjectTemplate.setGearDown 0.3
+ObjectTemplate.noPropellerEffectAtSpeed 18
+ObjectTemplate.noEffectAtPerpSpeed 10
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_PhysicsEngine_RotationRpm
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_PhysicsEngine_Idle
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename "sound\west\vehicles\english\plane\west_sfx_vehicle_gb_pln_bri_spitfire_startidleoff_01.wav"
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 1
+ObjectTemplate.stopType 2
+ObjectTemplate.volume 0.28
+ObjectTemplate.pitch 1.1
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.pitchEnvelope 0/1/0/3/0/3/0/1/0/0.5/2.3/0/1/3/0/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/3/0/1/0/0/0.8/0/1/1/0/
+ObjectTemplate.minDistance 20
+ObjectTemplate.halfVolumeDistance 40
+ObjectTemplate.coneDirection 0.0174525/0/-0.999848
+ObjectTemplate.coneInnerAngle 100
+ObjectTemplate.coneOuterAngle 180
+ObjectTemplate.coneOuterVolume 0.7
+ObjectTemplate.soundRadius 10
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_PhysicsEngine_Rpm1
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename "sound\west\vehicles\english\plane\west_sfx_vehicle_gb_pln_bri_spitfire_fly_01.wav"
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 1
+ObjectTemplate.stopType 0
+ObjectTemplate.volume 0.37
+ObjectTemplate.pitch 0.9
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.pitchEnvelope 0/1/0/3/0/3/0/0.5/0/0.5/1.15/0/1/1.8/0/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/3/0.01/0/0/0.5/0.8/0/1/1/0/
+ObjectTemplate.minDistance 20
+ObjectTemplate.halfVolumeDistance 50
+ObjectTemplate.coneDirection 0.0174525/0/-0.999848
+ObjectTemplate.coneInnerAngle 140
+ObjectTemplate.coneOuterVolume 0.7
+ObjectTemplate.soundRadius 10
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_PhysicsEngine_Rpm2
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename "sound\west\vehicles\english\plane\west_sfx_vehicle_gb_pln_bri_spitfire_distant_01.wav"
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 1
+ObjectTemplate.stopType 0
+ObjectTemplate.volume 0.35
+ObjectTemplate.pitch 0.9
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.pitchEnvelope 0/1/0/3/0/3/0/0.5/0/0.5/1.15/0/1/1.8/0/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/3/0.01/0/0/0.5/0.8/0/1/1/0/
+ObjectTemplate.minDistance 30
+ObjectTemplate.halfVolumeDistance 100
+ObjectTemplate.soundRadius 10
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_PhysicsEngine_Load
+
+ObjectTemplate.create GenericFireArm bri_plane_spitfire_WingMG
+ObjectTemplate.createdInEditor 1
+rem ---BeginComp:WeaponHud ---
+ObjectTemplate.createComponent WeaponHud
+ObjectTemplate.weaponHud.weaponIcon Ingame\Weapons\Icons\Hud\bomb.tga
+ObjectTemplate.weaponHud.hudName "WEST_KILLMESSAGE_VEHICLE_Spitfire"
+ObjectTemplate.weaponHud.guiIndex 12
+rem ---EndComp ---
+rem ---BeginComp:MultiFireComp ---
+ObjectTemplate.createComponent MultiFireComp
+ObjectTemplate.fire.roundsPerMinute 360
+ObjectTemplate.fire.fireInCameraDof 1
+ObjectTemplate.fire.addBarrelName bri_plane_spitfire_WingMG_barrel1
+ObjectTemplate.fire.addBarrelName bri_plane_spitfire_WingMG_barrel2
+ObjectTemplate.fire.criticalHitChance 0.09
+ObjectTemplate.fire.criticalHitDamage 12
+rem ---EndComp ---
+rem ---BeginComp:DefaultAmmoComp ---
+ObjectTemplate.createComponent DefaultAmmoComp
+ObjectTemplate.ammo.nrOfMags -1
+ObjectTemplate.ammo.magSize -1
+ObjectTemplate.ammo.reloadTime 0
+ObjectTemplate.ammo.autoReload 1
+ObjectTemplate.ammo.reloadWithoutPlayer 1
+rem ---EndComp ---
+rem ---BeginComp:WeaponBasedRecoilComp ---
+ObjectTemplate.createComponent WeaponBasedRecoilComp
+ObjectTemplate.recoil.cameraRecoilSpeed 8
+ObjectTemplate.recoil.cameraRecoilSize 1
+rem ---EndComp ---
+rem ---BeginComp:SimpleDeviationComp ---
+ObjectTemplate.createComponent SimpleDeviationComp
+ObjectTemplate.deviation.minDev 0.25
+rem ---EndComp ---
+rem ---BeginComp:DefaultSoundComp ---
+ObjectTemplate.createComponent DefaultSoundComp
+rem ---EndComp ---
+rem ---BeginComp:DefaultAnimationComp ---
+ObjectTemplate.createComponent DefaultAnimationComp
+rem ---EndComp ---
+ObjectTemplate.hasMobilePhysics 1
+rem -------------------------------------
+ObjectTemplate.addTemplate S_bri_plane_spitfire_WingMG_Fire1P
+ObjectTemplate.addTemplate S_bri_plane_spitfire_WingMG_Fire1P_Outdoor
+ObjectTemplate.addTemplate S_bri_plane_spitfire_WingMG_Fire3P
+ObjectTemplate.addTemplate S_bri_plane_spitfire_WingMG_BoltClick
+ObjectTemplate.addTemplate S_bri_plane_spitfire_WingMG_TriggerClick
+ObjectTemplate.addTemplate S_bri_plane_spitfire_WingMG_SwitchFireRate
+ObjectTemplate.addTemplate S_bri_plane_spitfire_WingMG_Reload1P
+ObjectTemplate.addTemplate S_bri_plane_spitfire_WingMG_Reload3P
+ObjectTemplate.addTemplate S_bri_plane_spitfire_WingMG_Deploy1P
+ObjectTemplate.addTemplate S_bri_plane_spitfire_WingMG_Deploy3P
+ObjectTemplate.addTemplate S_bri_plane_spitfire_WingMG_Zoom
+ObjectTemplate.addTemplate S_bri_plane_spitfire_WingMG_CriticalShotFire
+ObjectTemplate.addTemplate S_bri_plane_spitfire_WingMG_CriticalShotHit
+ObjectTemplate.addTemplate bri_plane_spitfire_WingMG_barrel1
+ObjectTemplate.setPosition 1.46/0.32/2.07
+ObjectTemplate.setRotation -0.75/5/0
+ObjectTemplate.addTemplate bri_plane_spitfire_WingMG_barrel2
+ObjectTemplate.setPosition -1.46/0.32/2.07
+ObjectTemplate.setRotation 0.75/5/0
+rem -------------------------------------
+ObjectTemplate.projectileTemplate bri_plane_spitfire_WingMG_Projectile
+ObjectTemplate.keepProjectiles 5
+ObjectTemplate.velocity 800
+ObjectTemplate.allowEmoteAnimation 1
+
+ObjectTemplate.create GenericProjectile bri_plane_spitfire_WingMG_Projectile
+ObjectTemplate.createNotInGrid 1
+ObjectTemplate.createdInEditor 1
+rem ---BeginComp:DefaultCollisionComp ---
+ObjectTemplate.createComponent DefaultCollisionComp
+rem ---EndComp ---
+rem ---BeginComp:DefaultDetonationComp ---
+ObjectTemplate.createComponent DefaultDetonationComp
+ObjectTemplate.detonation.explosionMaterial 37
+ObjectTemplate.detonation.explosionRadius 4
+ObjectTemplate.detonation.explosionForce 1
+ObjectTemplate.detonation.explosionDamage 25
+ObjectTemplate.detonation.endEffectTemplate e_exp_AA_Small
+ObjectTemplate.detonation.useMMOnEndEffect 1
+ObjectTemplate.detonation.detectionRadius 1.5
+ObjectTemplate.detonation.maxDepthForExplosion 2
+ObjectTemplate.detonation.canPickup 1
+ObjectTemplate.detonation.criticalHitSplashDamage 5
+rem ---EndComp ---
+rem ---BeginComp:DefaultProjSoundComp ---
+ObjectTemplate.createComponent DefaultProjSoundComp
+rem ---EndComp ---
+rem ---BeginComp:DefaultRicochetComp ---
+ObjectTemplate.createComponent DefaultRicochetComp
+rem ---EndComp ---
+rem ---BeginComp:DefaultPenetrateComp ---
+ObjectTemplate.createComponent DefaultPenetrateComp
+rem ---EndComp ---
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Point
+ObjectTemplate.collisionGroups 8
+ObjectTemplate.material 42
+rem -------------------------------------
+ObjectTemplate.addTemplate S_bri_plane_spitfire_WingMG_Projectile_Looping
+rem -------------------------------------
+ObjectTemplate.timeToLive CRD_NONE/.24/0/0
+ObjectTemplate.material 42
+ObjectTemplate.hasOnTimeEffect 1
+ObjectTemplate.tracerScaler 60
+ObjectTemplate.maxTracerScaler 0.25
+ObjectTemplate.minTracerScaler 1
+ObjectTemplate.tracerSizeModifier 0.4
+ObjectTemplate.tracerTemplate p_tracer2_eu
+ObjectTemplate.tracerConvergeDistance -1
+ObjectTemplate.initialMinDamage 15
+ObjectTemplate.initialMaxDamage 15
+ObjectTemplate.mediumDistance 50
+ObjectTemplate.mediumMinDamage 8
+ObjectTemplate.mediumMaxDamage 12  
+ObjectTemplate.longDistance 200
+ObjectTemplate.longMinDamage 8
+ObjectTemplate.longMaxDamage 12
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_WingMG_Fire1P
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename "sound\west\weaponry\english\lmg\west_sfx_weapon_gb_lmg_lewis_fire_3p.wav"
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 0
+ObjectTemplate.stopType 2
+ObjectTemplate.volume 1
+ObjectTemplate.pitch 1
+ObjectTemplate.pan 0.7
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.pitchEnvelope 0/1/0.9/1.1/1/1/0/0.985/1.03/
+ObjectTemplate.volumeEnvelope 0/1/0/1/1/1/0/0.9/1/
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_WingMG_Fire1P_Outdoor
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_WingMG_Fire3P
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename "sound\west\weaponry\english\lmg\west_sfx_weapon_gb_lmg_lewis_fire_3p.wav"
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 1
+ObjectTemplate.stopType 2
+ObjectTemplate.volume 1
+ObjectTemplate.pitch 1.05
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.pitchEnvelope 0/1/0.9/1.1/1/1/0/0.97/1.03/
+ObjectTemplate.volumeEnvelope 0/1/0/1/1/1/0/0.86/1/
+ObjectTemplate.minDistance 10
+ObjectTemplate.halfVolumeDistance 20
+ObjectTemplate.soundRadius 10
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_WingMG_CriticalShotFire
+ObjectTemplate.modifiedByUser nfe
+ObjectTemplate.soundFilename "Sound\West\Weaponry\Common\Critical\West_SFX_Common_Critical_Shot_Fire_3P.wav"
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 1
+ObjectTemplate.stopType 1
+ObjectTemplate.volume 0.7
+ObjectTemplate.pitch 1
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.minDistance 3
+ObjectTemplate.halfVolumeDistance 8
+ObjectTemplate.soundRadius 0.5
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_WingMG_CriticalShotHit
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename "Sound\West\Weaponry\Common\Critical\West_SFX_Common_Critical_Shot_Hit_3P.wav"
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 0
+ObjectTemplate.stopType 1
+ObjectTemplate.volume 1
+ObjectTemplate.pitch 1
+ObjectTemplate.pan 0.5
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.volumeEnvelope 0/1/0/1/1/1/0/0.9/1/
+ObjectTemplate.minDistance 1.5
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_WingMG_BoltClick
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_WingMG_TriggerClick
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_WingMG_SwitchFireRate
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_WingMG_Reload1P
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_WingMG_Reload3P
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_WingMG_Deploy1P
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_WingMG_Deploy3P
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_WingMG_Zoom
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_WingMG_CriticalShotFire
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_WingMG_CriticalShotHit
+
+ObjectTemplate.create Bundle bri_plane_spitfire_WingMG_barrel1
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.hasMobilePhysics 0
+rem -------------------------------------
+ObjectTemplate.addTemplate e_muzz_plane
+rem -------------------------------------
+
+ObjectTemplate.create Bundle bri_plane_spitfire_WingMG_barrel2
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.hasMobilePhysics 0
+rem -------------------------------------
+ObjectTemplate.addTemplate e_muzz_plane
+rem -------------------------------------
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_WingMG_Projectile_Looping
+
+ObjectTemplate.create PlayerControlObject bri_plane_spitfire_WingDriver01
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.castsDynamicShadow 1
+ObjectTemplate.defaultCameraMode CVMChase
+rem ---BeginComp:VehicleHud ---
+ObjectTemplate.createComponent VehicleHud
+ObjectTemplate.vehicleHud.miniMapInfo Icon
+ObjectTemplate.vehicleHud.useChildHud 1
+ObjectTemplate.vehicleHud.vehicleIconPos 35/4
+ObjectTemplate.vehicleHud.useSelectionIcons 1
+ObjectTemplate.vehicleHud.canBeSpotted 1
+rem ---EndComp ---
+ObjectTemplate.hasMobilePhysics 0
+rem -------------------------------------
+ObjectTemplate.addTemplate S_bri_plane_spitfire_WingDriver01_Ambient
+ObjectTemplate.addTemplate S_bri_plane_spitfire_WingDriver01_AmbientDamaged
+rem -------------------------------------
+ObjectTemplate.soldierExitPosition 2/1.5/-4
+ObjectTemplate.altSoldierExitPosition -2/1.5/-4
+ObjectTemplate.hasRestrictedExit 1
+ObjectTemplate.seatInformation bri_plane_spitfire_WingDriver01 0/0.55/0.15 0/0/0
+rem ObjectTemplate.seatAnimationSystem Objects/Vehicles/Common/Animations/3p_passenger_A_animSys.inc
+ObjectTemplate.seatLookLimitRight 35
+ObjectTemplate.seatLookLimitLeft -50
+ObjectTemplate.seatRotateBodyStartRight 25
+ObjectTemplate.seatRotateBodyStartLeft -25
+ObjectTemplate.seatLookLimitUp -30
+ObjectTemplate.seatLookLimitDown 50
+ObjectTemplate.vehicleCategory VCAir
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_WingDriver01_Ambient
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_WingDriver01_AmbientDamaged
+
+ObjectTemplate.create PlayerControlObject bri_plane_spitfire_WingDriver02
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.castsDynamicShadow 1
+ObjectTemplate.defaultCameraMode CVMChase
+rem ---BeginComp:VehicleHud ---
+ObjectTemplate.createComponent VehicleHud
+ObjectTemplate.vehicleHud.miniMapInfo Icon
+ObjectTemplate.vehicleHud.useChildHud 1
+ObjectTemplate.vehicleHud.vehicleIconPos 35/34
+ObjectTemplate.vehicleHud.useSelectionIcons 1
+ObjectTemplate.vehicleHud.canBeSpotted 1
+rem ---EndComp ---
+ObjectTemplate.hasMobilePhysics 0
+rem -------------------------------------
+ObjectTemplate.addTemplate S_bri_plane_spitfire_WingDriver02_Ambient
+ObjectTemplate.addTemplate S_bri_plane_spitfire_WingDriver02_AmbientDamaged
+rem -------------------------------------
+ObjectTemplate.soldierExitPosition -2/1.5/-4
+ObjectTemplate.altSoldierExitPosition 2/1.5/-4
+ObjectTemplate.hasRestrictedExit 1
+ObjectTemplate.seatInformation bri_plane_spitfire_WingDriver02 0/0.55/0.15 0/0/0
+rem ObjectTemplate.seatAnimationSystem Objects/Vehicles/Common/Animations/3p_passenger_A_animSys.inc
+ObjectTemplate.seatLookLimitRight 50
+ObjectTemplate.seatLookLimitLeft -35
+ObjectTemplate.seatRotateBodyStartRight 45
+ObjectTemplate.seatRotateBodyStartLeft -45
+ObjectTemplate.seatLookLimitUp -30
+ObjectTemplate.seatLookLimitDown 50
+ObjectTemplate.vehicleCategory VCAir
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_WingDriver02_Ambient
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_WingDriver02_AmbientDamaged
+
+ObjectTemplate.create Camera bri_plane_spitfire_PilotCamera
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.hasMobilePhysics 1
+rem -------------------------------------
+ObjectTemplate.addTemplate S_bri_plane_spitfire_PilotCamera_RotationRpm
+rem -------------------------------------
+ObjectTemplate.setMinRotation 0/0/0
+ObjectTemplate.setMaxRotation 0/0/0
+ObjectTemplate.setMaxSpeed 0/0/0
+ObjectTemplate.setAcceleration 0/0/0
+ObjectTemplate.setLesserYawAtSpeed 50
+ObjectTemplate.restoreRotationOnExit 1
+ObjectTemplate.cameraShakeStartSpeed 25
+ObjectTemplate.cameraShakeMaxSpeed 100
+ObjectTemplate.bounceLength 0
+ObjectTemplate.bounceStrength 15
+ObjectTemplate.bounceDamping 15
+ObjectTemplate.followStiffness 6
+ObjectTemplate.CVMInside 0
+ObjectTemplate.CVMFlyBy 0
+ObjectTemplate.CVMChase 1
+ObjectTemplate.CVMFrontChase 0
+ObjectTemplate.CVMNose 0
+ObjectTemplate.CVMTrace 0
+ObjectTemplate.CVMExternTrace 0
+rem ObjectTemplate.allowCameraShake 1
+ObjectTemplate.cameraExpShakeTime 0.4
+ObjectTemplate.cameraExpShakeAmp 9
+ObjectTemplate.cameraExpShakeFreq 3.5
+ObjectTemplate.cameraExpShakeDistMod 1.2
+ObjectTemplate.setChaseDistance 8
+ObjectTemplate.cameraEaseOutTime 2
+ObjectTemplate.setIntermediateDistance 4
+ObjectTemplate.setMoveToIntermediateSpeed 1.5
+ObjectTemplate.setChaseAngle 0
+ObjectTemplate.setMinChaseAngle 0.0/0.0/0.0
+ObjectTemplate.setChaseOffset 0/1/0
+ObjectTemplate.setVanityCamDistance 3 4
+ObjectTemplate.setVanityCamHeight 2 4
+ObjectTemplate.setVanityCamLookHeight 0 4
+ObjectTemplate.worldFOV 0.8
+ObjectTemplate.insideFOV 1.1
+ObjectTemplate.allowInsideDynamicLights 1
+ObjectTemplate.allowInsideStaticSun 1
+ObjectTemplate.insideStaticSunDirection -0.25/-0.5/2
+ObjectTemplate.insideStaticSunColor 0/0/0
+ObjectTemplate.insideStaticSunDamageColor 1/0/0
+ObjectTemplate.insideDamageFrequency 7
+ObjectTemplate.insideDamageThreshold 0.15
+ObjectTemplate.insideStaticSunAmbientColor 0/0/0
+ObjectTemplate.takeOverInput 0
+ObjectTemplate.cockpitSubGeom 0
+ObjectTemplate.transferParentRotation 0/0/0.6
+ObjectTemplate.toggleMouseLook 1
+
+ObjectTemplate.activeSafe Sound S_bri_plane_spitfire_PilotCamera_RotationRpm

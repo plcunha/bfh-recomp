@@ -1,0 +1,2 @@
+006f9923 FLD float ptr [ECX + 0x480]
+006f9929 RET

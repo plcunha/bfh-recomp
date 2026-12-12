@@ -1,0 +1,14 @@
+rem *** Generated with Bf2Editor.exe [created: 2010/1/8 17:25]
+GeometryTemplate.maxSkip3pLods 2
+GeometryTemplate.setSubGeometryLodDistance 0 0 20
+GeometryTemplate.compressVertexData 1
+GeometryTemplate.maxTextureRepeat 16
+GeometryTemplate.hasAdditiveAlpha 1
+ObjectTemplate.activeSafe SimpleObject bri_jeep_willys_headlights
+ObjectTemplate.creator DICE-SBARSKY1:sbarsky
+ObjectTemplate.modifiedByUser "sbarsky"
+ObjectTemplate.saveInSeparateFile 1
+ObjectTemplate.cullRadiusScale 5
+ObjectTemplate.geometry bri_jeep_willys_headlights
+ObjectTemplate.hasMobilePhysics 0
+

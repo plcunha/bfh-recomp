@@ -1,0 +1,123 @@
+module=PCRegExp.dll
+imageBase=10000000
+lang=x86:LE:32:default
+section=Headers start=10000000 size=1024 perm=r--
+section=.text start=10001000 size=57344 perm=r-x
+section=.rdata start=1000f000 size=12288 perm=r--
+section=.data start=10012000 size=11056 perm=rw-
+section=.idata start=10015000 size=5120 perm=rw-
+section=.rsrc start=10017000 size=1024 perm=r--
+section=.reloc start=10018000 size=3072 perm=r--
+section=tdb start=ffdff000 size=4096 perm=rw-
+functions=337
+functionBytes=31742
+medianSize=12
+p90Size=154
+maxSize=5849
+importlib=KERNEL32.DLL count=13
+importlib=MSVCR90.DLL count=52
+importlib=_Mutex count=2
+importlib=basic_ios<char,std::char_traits<char>_> count=1
+importlib=basic_ostream<char,std::char_traits<char>_> count=2
+importlib=basic_streambuf<char,std::char_traits<char>_> count=2
+importlib=basic_string<char,std::char_traits<char>,std::allocator<char>_> count=9
+importlib=basic_stringstream<char,std::char_traits<char>,std::allocator<char>_> count=3
+importlib=exception count=5
+importlib=memory count=3
+importlib=std count=2
+importlib=type_info count=1
+import=KERNEL32.DLL!GetCurrentProcess
+import=KERNEL32.DLL!GetCurrentProcessId
+import=KERNEL32.DLL!GetCurrentThreadId
+import=KERNEL32.DLL!GetSystemTimeAsFileTime
+import=KERNEL32.DLL!GetTickCount
+import=KERNEL32.DLL!InterlockedCompareExchange
+import=KERNEL32.DLL!InterlockedExchange
+import=KERNEL32.DLL!IsDebuggerPresent
+import=KERNEL32.DLL!QueryPerformanceCounter
+import=KERNEL32.DLL!SetUnhandledExceptionFilter
+import=KERNEL32.DLL!Sleep
+import=KERNEL32.DLL!TerminateProcess
+import=KERNEL32.DLL!UnhandledExceptionFilter
+import=MSVCR90.DLL!_CxxThrowException
+import=MSVCR90.DLL!__CppXcptFilter
+import=MSVCR90.DLL!__CxxFrameHandler3
+import=MSVCR90.DLL!__clean_type_info_names_internal
+import=MSVCR90.DLL!__dllonexit
+import=MSVCR90.DLL!__iob_func
+import=MSVCR90.DLL!_adjust_fdiv
+import=MSVCR90.DLL!_amsg_exit
+import=MSVCR90.DLL!_crt_debugger_hook
+import=MSVCR90.DLL!_errno
+import=MSVCR90.DLL!_lock
+import=MSVCR90.DLL!_malloc_crt
+import=MSVCR90.DLL!_onexit
+import=MSVCR90.DLL!_unlock
+import=MSVCR90.DLL!atoi
+import=MSVCR90.DLL!decode_pointer
+import=MSVCR90.DLL!encode_pointer
+import=MSVCR90.DLL!encoded_null
+import=MSVCR90.DLL!except_handler4_common
+import=MSVCR90.DLL!exit
+import=MSVCR90.DLL!fclose
+import=MSVCR90.DLL!fflush
+import=MSVCR90.DLL!fgets
+import=MSVCR90.DLL!fopen
+import=MSVCR90.DLL!fprintf
+import=MSVCR90.DLL!free
+import=MSVCR90.DLL!initterm
+import=MSVCR90.DLL!initterm_e
+import=MSVCR90.DLL!isalnum
+import=MSVCR90.DLL!isalpha
+import=MSVCR90.DLL!iscntrl
+import=MSVCR90.DLL!isdigit
+import=MSVCR90.DLL!isgraph
+import=MSVCR90.DLL!islower
+import=MSVCR90.DLL!isprint
+import=MSVCR90.DLL!ispunct
+import=MSVCR90.DLL!isspace
+import=MSVCR90.DLL!isupper
+import=MSVCR90.DLL!isxdigit
+import=MSVCR90.DLL!malloc
+import=MSVCR90.DLL!memcpy
+import=MSVCR90.DLL!memmove
+import=MSVCR90.DLL!memset
+import=MSVCR90.DLL!printf
+import=MSVCR90.DLL!sprintf
+import=MSVCR90.DLL!strchr
+import=MSVCR90.DLL!strerror
+import=MSVCR90.DLL!strncmp
+import=MSVCR90.DLL!strncpy
+import=MSVCR90.DLL!terminate
+import=MSVCR90.DLL!tolower
+import=MSVCR90.DLL!toupper
+import=_Mutex!_Lock
+import=_Mutex!_Unlock
+import=basic_ios<char,std::char_traits<char>_>!setstate
+import=basic_ostream<char,std::char_traits<char>_>!_Osfx
+import=basic_ostream<char,std::char_traits<char>_>!flush
+import=basic_streambuf<char,std::char_traits<char>_>!sputc
+import=basic_streambuf<char,std::char_traits<char>_>!sputn
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!basic_string<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!basic_string<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!basic_string<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!clear
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!npos
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!operator=
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!substr
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!swap
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!~basic_string<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>!`vbase_destructor'
+import=basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>!basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>!str
+import=exception!exception
+import=exception!exception
+import=exception!exception
+import=exception!what
+import=exception!~exception
+import=memory!addMemoryName
+import=memory!bf_free
+import=memory!bf_malloc
+import=std!operator<<<char,std::char_traits<char>,std::allocator<char>_>
+import=std!uncaught_exception
+import=type_info!_type_info_dtor_internal_method

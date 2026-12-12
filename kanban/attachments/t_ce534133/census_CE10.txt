@@ -1,0 +1,8 @@
+  [census] present 340: draws=12 shader=0 ff=12 ui=11 lines=0 rt=0 tris=376 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0 | scene=0/0 comp=0
+  [census] present 400: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0 | scene=3325/9922332 comp=49
+  [census] present 420: draws=4 shader=0 ff=4 ui=0 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0 | scene=3428/10149054 comp=88
+  [census] present 2000: draws=4 shader=0 ff=4 ui=0 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0 | scene=6588/12528534 comp=3248
+  [census] present 3400: draws=4 shader=0 ff=4 ui=0 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0 | scene=9388/14636934 comp=6048
+  [census] present 4000: draws=4 shader=0 ff=4 ui=0 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0 | scene=10588/15540534 comp=7248
+  [census] present 4200: draws=4 shader=0 ff=4 ui=0 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0 | scene=10988/15841734 comp=7648
+  [census] present 5000: draws=4 shader=0 ff=4 ui=0 lines=0 rt=2 tris=505 | vsc=0 mat=0 | fx mat=0 vec=0 | xform V=0 P=0 W=0 | scene=12588/17046534 comp=9248

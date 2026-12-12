@@ -1,0 +1,37 @@
+=== presents 200-260s (TER24) ===
+[pp] HB t=220.1s presents=401 swap=401 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x0082c17d | tid2610142 sw=401 dev=0
+[pp] HB t=222.1s presents=401 swap=401 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x0082c17d | tid2610142 sw=401 dev=0
+[tree] NODE0 this=0x461db0a4 ret=0x006d7f4c depth=0 esp=0x05fee87c -- _Myhead._Parent NULL (mapa zerado): tratado como vazio, sem recursao
+[tree] NODE0 this=0x461db098 ret=0x006d7f4c depth=0 esp=0x05fee87c -- _Myhead._Parent NULL (mapa zerado): tratado como vazio, sem recursao
+[tree2] NODE0 this=0x461db08c ret=0x006d86ab depth=0 esp=0x05fee87c -- _Myhead._Parent NULL (mapa zerado): tratado como vazio
+[tree] NODE0 this=0x461db1a4 ret=0x006d7f4c depth=0 esp=0x05fee87c -- _Myhead._Parent NULL (mapa zerado): tratado como vazio, sem recursao
+[tree] NODE0 this=0x461db198 ret=0x006d7f4c depth=0 esp=0x05fee87c -- _Myhead._Parent NULL (mapa zerado): tratado como vazio, sem recursao
+[tree2] NODE0 this=0x461db18c ret=0x006d86ab depth=0 esp=0x05fee87c -- _Myhead._Parent NULL (mapa zerado): tratado como vazio
+[pp] HB t=224.1s presents=401 swap=401 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x00938c1c | tid2610142 sw=401 dev=0
+[pp] HB t=226.1s presents=401 swap=401 frames=349 begin=348(ok=348 ret0=0) end=348 eip=0x00938c1c | tid2610142 sw=401 dev=0
+
+=== clrspin ===
+[clrspin] it=1 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=2 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=3 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=4 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=5 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=6 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=7 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=8 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=9 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=10 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=11 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=12 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=13 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=14 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=15 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=16 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=17 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=18 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=19 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] it=20 node=0x45b44960 val28=0x7bcf7bae key16=0xffffffff end=0x105ae400 esp=0x05fee8d8
+[clrspin] CAP 200001 iteracoes: node=0x45b44960 -- sai do laco de clear
+
+=== faulttotal/fatal ===
+399

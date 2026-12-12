@@ -1,0 +1,409 @@
+GeometryTemplate.setSubGeometryLodDistance 1 0 10		
+GeometryTemplate.setSubGeometryLodDistance 1 1 20
+ObjectTemplate.active british_male_commando
+ObjectTemplate.networkableInfo BasicInfo
+ObjectTemplate.hasMobilePhysics 1
+rem ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.collisionGroups 16
+ObjectTemplate.CullRadiusScale 2.5
+ObjectTemplate.castsDynamicShadow 1
+ObjectTemplate.aiTemplate Soldier
+ObjectTemplate.defaultCameraMode CVMChase
+ObjectTemplate.SoldierTimeToEnableWeapon 1.25
+ObjectTemplate.SoldierSpeedFactor 1
+ObjectTemplate.SoldierJumpFactor 1
+ObjectTemplate.SoldierJumpLengthFactor 0.98
+ObjectTemplate.SoldierAcceleration 0.3
+ObjectTemplate.SoldierDeceleration 0.3
+ObjectTemplate.SoldierSkyDiveAtSpeed -10
+ObjectTemplate.SoldierSkyDiveSpeed 25
+ObjectTemplate.SoldierSprintSpeed 6.3
+ObjectTemplate.SoldierRunspeed 5.5
+ObjectTemplate.SoldierWalkSpeed 1.5
+ObjectTemplate.SoldierCrouchSpeed 2
+ObjectTemplate.SoldierCrawlSpeed 0.8
+ObjectTemplate.SoldierSwimSpeed 2.1
+ObjectTemplate.SoldierSwimCrawlSpeed 3.645
+ObjectTemplate.SoldierInAirSpeed 1
+ObjectTemplate.SoldierSprintRecoverTime 120
+ObjectTemplate.SoldierSprintDissipationTime 10
+ObjectTemplate.SoldierSprintLimit 0.5
+ObjectTemplate.FireDelayAfterJump 0.7
+ObjectTemplate.ProneDelayAfterJump 0.15
+ObjectTemplate.JumpDelayAfterProne 0.8
+ObjectTemplate.StandDelayFromProne 0.45
+ObjectTemplate.ProneDelayFromStand 0.65
+ObjectTemplate.SprintRechargeDelayAfterJump 0.7
+ObjectTemplate.FireDelayFromProne 0.6
+ObjectTemplate.CollisionModifierTank 35
+ObjectTemplate.CollisionModifierJeep 15
+ObjectTemplate.CollisionModifierPlane 20
+ObjectTemplate.VehicleCrushImpulseModifier 200
+ObjectTemplate.VehicleCollisionAngleLeftRight 180
+ObjectTemplate.VehicleCollisionAngleUpMin 60
+ObjectTemplate.VehicleCollisionAngleUpMax 120
+
+
+rem ObjectTemplate.MaxYawSpringLength 100
+rem ObjectTemplate.YawSpringStrength 0.05
+rem ObjectTemplate.MaxHeadTurnAngle 13
+rem ObjectTemplate.TorsoCameraLock 0
+
+rem For adding lightflare at item index 7 --jkj 
+ObjectTemplate.inventorySize 12
+
+ObjectTemplate.manDownCameraOffsetInDof 0.11
+ObjectTemplate.manDownCameraOffsetInUp  0.5
+ObjectTemplate.ragdollLandedDelay 4
+
+ObjectTemplate.westRig 1
+
+ObjectTemplate.drag 1.0
+ObjectTemplate.mass 100
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.hasResponsePhysics 1
+ObjectTemplate.SprintRecoverTime 1
+ObjectTemplate.SprintDissipationTime 0
+ObjectTemplate.SprintLimit 0
+ObjectTemplate.SprintLossAtJump 1
+rem ObjectTemplate.Grip 20
+
+rem ---BeginComp:Armor ---
+ObjectTemplate.createComponent Armor
+ObjectTemplate.armor.maxHitPoints 80
+ObjectTemplate.armor.hitPoints 80
+ObjectTemplate.armor.wreckhitpoints 320 
+ObjectTemplate.armor.defaultMaterial 24
+ObjectTemplate.armor.explosionForceMod 25
+ObjectTemplate.armor.explosionForceMax 1000
+ObjectTemplate.armor.TimeToStayAsWreck 6
+ObjectTemplate.armor.timeToStayafterDestroyed 1
+ObjectTemplate.armor.angleMod 1
+ObjectTemplate.armor.wreckExplosionForceMod 0
+ObjectTemplate.armor.wreckExplosionForceMax 0
+rem ---EndComp ---
+
+rem ---BeginComp:Score ---
+ObjectTemplate.createComponent Score
+ObjectTemplate.score.xpDamageMod 1.0
+ObjectTemplate.score.xpHealMod 1.0
+rem ---EndComp ---
+
+rem ---BeginComp:StatusEffect ---
+ObjectTemplate.createComponent StatusEffect
+ObjectTemplate.statusGLEffect.effectName LevelUp E_Ability_LevelUp
+ObjectTemplate.statusGLEffect.effectName Immortal E_Ability_HeroShield_Shooter
+ObjectTemplate.statusGLEffect.effectName EffectCommon_01 E_Ability_Bandage_Shooter
+ObjectTemplate.statusGLEffect.effectName EffectCommon_02 E_Ability_BurningBullets_Victim
+ObjectTemplate.statusGLEffect.effectName EffectCommon_03 E_Ability_MarkTarget_Victim
+ObjectTemplate.statusGLEffect.effectName EffectCommon_04 E_Ability_Repair_Shooter
+ObjectTemplate.statusGLEffect.effectName EffectCommon_05 E_Ability_KnifeIncDMG_Victim
+ObjectTemplate.statusGLEffect.effectName EffectCommon_06 E_Ability_HeroShield_Shooter
+ObjectTemplate.statusGLEffect.effectName EffectCommon_07 E_Ability_LegIt_Shooter
+ObjectTemplate.statusGLEffect.effectName EffectCommon_08 E_Ability_HeroShield_Share
+ObjectTemplate.statusGLEffect.effectName EffectCommon_09 E_Ability_Heal_Victim
+ObjectTemplate.statusGLEffect.effectName EffectCommon_10 E_Ability_ExplosiveKeg_Victim
+ObjectTemplate.statusGLEffect.effectName EffectCommon_11 E_Ability_SpringBoot_Shooter
+ObjectTemplate.statusGLEffect.effectName EffectCommon_12 E_JetPack
+ObjectTemplate.statusGLEffect.effectName EffectCommon_13 E_Exp_gas_victim
+ObjectTemplate.statusGLEffect.effectName EffectUnique_01 E_Ability_SniperIncDMG_Shooter
+ObjectTemplate.statusGLEffect.effectName EffectUnique_02 E_Ability_KnifeIncDMG_Shooter
+ObjectTemplate.statusGLEffect.effectName EffectUnique_03 E_Ability_Stealth_Shooter
+ObjectTemplate.statusGLEffect.effectName EffectUnique_04 E_Ability_Escape_Shooter
+ObjectTemplate.statusGLEffect.effectName EffectUnique_05 E_Ability_MarkTarget_Shooter
+ObjectTemplate.statusGLEffect.effectName EffectUnique_06 E_Ability_GravityGrenade_Shooter
+ObjectTemplate.statusGLEffect.effectName PrestigeLevelUp E_Ability_PrestigeUp
+rem ---EndComp ---
+
+rem ---BeginComp:Radio ---
+ObjectTemplate.createComponent Radio
+ObjectTemplate.Radio.spottedMessage infantry_spotted
+rem ---EndComp ---
+
+rem ---BeginComp:Nametag ---
+ObjectTemplate.createComponent Nametag
+rem ---EndComp ---
+
+rem ---Portrait Offsets and light---
+ObjectTemplate.PortraitCameraOffset 1/1.4/1.9
+ObjectTemplate.PortraitCameraTarget 0.025/1.68/0
+ObjectTemplate.PortraitLightPosition -0.5/0.2/0
+rem ---End Portrait Offsets ---
+
+ObjectTemplate.collisionMesh Soldier_CollisionMesh
+rem *** Animation ****
+ObjectTemplate.skeleton1P Objects/Soldiers/british_male_soldier/british_male_soldier.ske
+ObjectTemplate.skeleton3P Objects/Soldiers/british_male_soldier/british_male_soldier.ske
+ObjectTemplate.animationSystem1P Objects/Soldiers/british_male_soldier/AnimationSystem1p.inc
+ObjectTemplate.animationSystem3P Objects/Soldiers/british_male_soldier/AnimationSystem3p.inc
+rem Stand
+ObjectTemplate.poseCameraPosition 0 0/0.47/0.1
+rem Crouch
+ObjectTemplate.poseCameraPosition 1 0/-0.05/0.1
+rem Prone
+ObjectTemplate.poseCameraPosition 2 0/-0.63/0.1
+
+rem *** Vehicle Animations ***
+ObjectTemplate.addVehicleAnimationSystem bri_jeep_willys Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_driver_A_animSys.inc
+ObjectTemplate.addVehicleAnimationSystem Willys_CoDriver Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_passenger_A_animSys.inc
+ObjectTemplate.addVehicleAnimationSystem Willys_Passenger Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_coDriver_A_animSys.inc
+
+rem ** Night jeep Willys ***
+ObjectTemplate.addVehicleAnimationSystem bri_jeep_willys_night Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_driver_A_animSys.inc
+ObjectTemplate.addVehicleAnimationSystem Willys_night_CoDriver Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_passenger_A_animSys.inc
+ObjectTemplate.addVehicleAnimationSystem Willys_night_Passenger Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_coDriver_A_animSys.inc
+
+ObjectTemplate.addVehicleAnimationSystem BRI_Tank_Sherman_2ndPos Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_tanktop_b_animSys.inc
+ObjectTemplate.addVehicleAnimationSystem BRI_Tank_Sherman_TUT_2ndPos Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_tanktop_b_animSys.inc
+
+ObjectTemplate.addVehicleAnimationSystem bri_plane_spitfire Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_aircraftPilot_A_animSys.inc
+ObjectTemplate.addVehicleAnimationSystem bri_plane_spitfire_WingDriver01 Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_aircraftCoPilot_A_animSys.inc
+ObjectTemplate.addVehicleAnimationSystem bri_plane_spitfire_WingDriver02 Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_aircraftCoPilot_B_animSys.inc
+
+ObjectTemplate.addVehicleAnimationSystem ger_jeep_kubelwagen Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_driver_A_animSys.inc
+ObjectTemplate.addVehicleAnimationSystem ger_jeep_kubelwagen_CoDriver Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_passenger_A_animSys.inc
+ObjectTemplate.addVehicleAnimationSystem ger_jeep_kubelwagen_Passenger Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_coDriver_A_animSys.inc
+
+rem *** Night Jeep kubelwagen ***
+ObjectTemplate.addVehicleAnimationSystem ger_jeep_kubelwagen_night Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_driver_A_animSys.inc
+ObjectTemplate.addVehicleAnimationSystem ger_jeep_kubelwagen_night_CoDriver Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_passenger_A_animSys.inc
+ObjectTemplate.addVehicleAnimationSystem ger_jeep_kubelwagen_night_Passenger Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_coDriver_A_animSys.inc
+
+ObjectTemplate.addVehicleAnimationSystem ger_tank_panzeriv_01_cupola Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_tanktop_b_animSys.inc
+ObjectTemplate.addVehicleAnimationSystem ger_tank_panzeriv_TUT_cupola Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_tanktop_b_animSys.inc
+
+ObjectTemplate.addVehicleAnimationSystem ger_plane_messerschmitt Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_aircraftPilot_A_animSys.inc
+ObjectTemplate.addVehicleAnimationSystem ger_plane_messerschmitt_WingDriver01 Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_aircraftCoPilot_A_animSys.inc
+ObjectTemplate.addVehicleAnimationSystem ger_plane_messerschmitt_WingDriver02 Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_aircraftCoPilot_B_animSys.inc
+
+ObjectTemplate.addVehicleAnimationSystem parachute Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_parachute_animSys.inc
+ObjectTemplate.addVehicleAnimationSystem COM_AA_Turret Objects/soldiers/british_male_soldier/Animations/Vehicles/3p_gunturret_A_animSys.inc
+
+rem *** Ladder Animations ***
+ObjectTemplate.addVehicleAnimationSystem LadderContainer Objects/soldiers/british_male_soldier/Animations/Ladder/animationSystem.inc	
+
+rem boneName, material, offset, radius, length
+ObjectTemplate.setSkeletonCollisionBone LeftUpLeg 24 0/0/0 0.12 -0.35 2
+ObjectTemplate.setSkeletonCollisionBone RightUpLeg 24 0/0/0 0.12 0.35 2
+ 
+ObjectTemplate.setSkeletonCollisionBone LeftLeg 77 0/0.0/0.0 0.14 -0.32 2
+ObjectTemplate.setSkeletonCollisionBone RightLeg 77 0/0.0/0.0 0.14 0.32 2
+ 
+ObjectTemplate.setSkeletonCollisionBone Head 25 -0.05/-0.02/0 0.14 0.17 0
+ObjectTemplate.setSkeletonCollisionBone Spine 24 0.0/0.02/0 0.19 -0.20 0
+ObjectTemplate.setSkeletonCollisionBone Spine1 24 -0.17/0.04/0 0.22 -0.18 0
+ 
+ObjectTemplate.setSkeletonCollisionBone RightArm 77 -0.01/0.0/0 0.10 -0.33 0
+ObjectTemplate.setSkeletonCollisionBone RightForeArmRoll 77 -0.13/0/0 0.08 -0.2 0
+ 
+ObjectTemplate.setSkeletonCollisionBone LeftArm 77 -0.32/0.0/0 0.10 -0.33 0
+ObjectTemplate.setSkeletonCollisionBone LeftForeArm 77 -0.2/0/0 0.08 -0.2 0
+
+ObjectTemplate.addTemplate SoldierCamera
+ObjectTemplate.setPosition 0/4.1/0
+ObjectTemplate.addTemplate e_sold_swim
+
+
+ObjectTemplate.active S_british_male_commando_Death
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.soundFilename Sound\VO\English\West\Pain\West_VOX_GB_Emote_Die_01.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Die_02.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Die_03.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Die_04.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Die_05.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Die_06.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Die_07.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Die_08.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Die_09.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Die_10.wav
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 1
+ObjectTemplate.volume 1 
+ObjectTemplate.reverbLevel 0.8
+ObjectTemplate.position 0/0.8/0
+ObjectTemplate.pitch 1.0
+ObjectTemplate.pitchEnvelope 0/1/0.9/1.1/1/1/0/0.98/1.03/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/0/
+ObjectTemplate.minDistance 2
+ObjectTemplate.halfVolumeDistance 6
+
+ObjectTemplate.active S_british_male_commando_Skydiving
+ObjectTemplate.soundFilename Sound\VO\English\West\Pain\West_VOX_GB_Emote_Skydive_01.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Skydive_06.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Skydive_07.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Skydive_08.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Skydive_09.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Skydive_10.wav
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 1
+ObjectTemplate.volume 1 
+ObjectTemplate.reverbLevel 0.8
+ObjectTemplate.position 0/0.8/0
+ObjectTemplate.pitch 1.0
+ObjectTemplate.pitchEnvelope 0/1/0.9/1.1/1/1/0/0.98/1.03/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/0/
+ObjectTemplate.minDistance 2
+ObjectTemplate.halfVolumeDistance 6
+
+ObjectTemplate.active S_british_male_commando_Jump
+ObjectTemplate.soundFilename Sound\VO\English\West\Pain\West_VOX_GB_Emote_Jump_01.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Jump_02.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Jump_03.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Jump_04.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Jump_05.wav
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 1
+ObjectTemplate.volume 1 
+ObjectTemplate.reverbLevel 0.8
+ObjectTemplate.position 0/0.8/0
+ObjectTemplate.pitch 1.0
+ObjectTemplate.pitchEnvelope 0/1/0.9/1.1/1/1/0/0.98/1.03/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/0/
+ObjectTemplate.minDistance 2
+ObjectTemplate.halfVolumeDistance 6
+
+ObjectTemplate.active S_british_male_commando_Land
+ObjectTemplate.soundFilename Sound\VO\English\West\Pain\West_VOX_GB_Emote_Land_01.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Land_02.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Land_03.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Land_04.wav,Sound\VO\English\West\Pain\West_VOX_GB_Emote_Land_05.wav
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 1
+ObjectTemplate.volume 1 
+ObjectTemplate.reverbLevel 0.8
+ObjectTemplate.position 0/0.8/0
+ObjectTemplate.pitch 1.0
+ObjectTemplate.pitchEnvelope 0/1/0.9/1.1/1/1/0/0.98/1.03/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/0/
+ObjectTemplate.minDistance 2
+ObjectTemplate.halfVolumeDistance 6
+
+ObjectTemplate.active S_british_male_commando_Parachute_Deploy
+ObjectTemplate.soundFilename Sound\West\Character\Common\West_SFX_Character_Common_Parachute_Open.wav
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 1
+ObjectTemplate.volume 1 
+ObjectTemplate.reverbLevel 0.8
+ObjectTemplate.position 0/0.8/0
+ObjectTemplate.pitch 1.0
+ObjectTemplate.pitchEnvelope 0/1/0.9/1.1/1/1/0/0.98/1.03/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/0/
+ObjectTemplate.minDistance 2
+ObjectTemplate.halfVolumeDistance 6
+
+ObjectTemplate.active S_british_male_commando_Parachute_Ride
+rem ObjectTemplate.soundFilename Sound\West\Character\Common\West_SFX_Character_Common_Parachute_Ride.wav
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 1
+ObjectTemplate.volume 0.8 
+ObjectTemplate.stopType 2
+ObjectTemplate.reverbLevel 0.8
+ObjectTemplate.position 0/0.8/0
+ObjectTemplate.pitch 1.0
+ObjectTemplate.pitchEnvelope 0/1/0.9/1.1/1/1/0/0.98/1.03/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/0/
+ObjectTemplate.minDistance 2
+ObjectTemplate.halfVolumeDistance 6
+
+ObjectTemplate.active S_british_male_commando_Parachute_Freefall
+rem ObjectTemplate.soundFilename Sound\West\Character\Common\West_SFX_Character_Common_Parachute_Freefall.wav
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 1
+ObjectTemplate.volume 1 
+ObjectTemplate.stopType 2
+ObjectTemplate.reverbLevel 0.8
+ObjectTemplate.position 0/0.8/0
+ObjectTemplate.pitch 1.0
+ObjectTemplate.pitchEnvelope 0/1/0.9/1.1/1/1/0/0.98/1.03/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/0/
+ObjectTemplate.minDistance 2
+ObjectTemplate.halfVolumeDistance 6
+
+ObjectTemplate.active S_british_male_commando_Swim
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.soundFilename "Sound\West\Character\Common\West_SFX_Character_swim_stroke_01.wav,Sound\West\Character\Common\West_SFX_Character_swim_stroke_02.wav,Sound\West\Character\Common\West_SFX_Character_swim_stroke_03.wav"
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 1
+ObjectTemplate.volume 0.86
+ObjectTemplate.reverbLevel 0.8
+ObjectTemplate.position 0/0/0
+ObjectTemplate.pitchEnvelope 0/1/0.9/1.1/1/1/0/0.99/1.01/
+ObjectTemplate.minDistance 2.5
+ObjectTemplate.halfVolumeDistance 3.8
+ObjectTemplate.randomMode 2
+
+ObjectTemplate.active S_british_male_commando_Swim_Sprint
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.soundFilename "Sound\West\Character\Common\West_SFX_Character_swim_sprint_01.wav,Sound\West\Character\Common\West_SFX_Character_swim_sprint_02.wav,Sound\West\Character\Common\West_SFX_Character_swim_sprint_03.wav"
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 1
+ObjectTemplate.volume 0.96
+ObjectTemplate.reverbLevel 0.8
+ObjectTemplate.position 0/0/0
+ObjectTemplate.pitchEnvelope 0/1/0.9/1.1/1/1/0/0.99/1.01/
+ObjectTemplate.minDistance 2.5
+ObjectTemplate.halfVolumeDistance 4.5
+ObjectTemplate.randomMode 2
+
+ObjectTemplate.active S_british_male_commando_Swim_Still
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.soundFilename "Sound\West\Character\Common\West_SFX_Character_swim_still_01.wav,Sound\West\Character\Common\West_SFX_Character_swim_still_02.wav,Sound\West\Character\Common\West_SFX_Character_swim_still_03.wav"
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 1
+ObjectTemplate.volume 0.63 
+ObjectTemplate.reverbLevel 0.8
+ObjectTemplate.position 0/0/0
+ObjectTemplate.pitchEnvelope 0/1/0.9/1.1/1/1/0/0.99/1.01/
+ObjectTemplate.minDistance 1.5
+ObjectTemplate.halfVolumeDistance 2.5
+ObjectTemplate.randomMode 2
+
+
+ObjectTemplate.active S_british_male_commando_Victim_MarkTarget
+ObjectTemplate.soundFilename Sound\West\Abilities\West_SFX_Ability_Com_Target_Reveal_01.wav
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 1
+ObjectTemplate.volume 1 
+ObjectTemplate.reverbLevel 0.8
+ObjectTemplate.position 0/0.8/0
+ObjectTemplate.pitch 1.0
+ObjectTemplate.pitchEnvelope 0/1/0.9/1.1/1/1/0/0.98/1.03/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/0/
+ObjectTemplate.minDistance 2
+ObjectTemplate.halfVolumeDistance 6
+
+ObjectTemplate.active S_british_male_commando_Victim_BurningBullets
+ObjectTemplate.soundFilename Sound\West\Abilities\West_SFX_Ability_Victim_OnFire_01.wav
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 1
+ObjectTemplate.volume 1 
+ObjectTemplate.reverbLevel 0.8
+ObjectTemplate.position 0/0.8/0
+ObjectTemplate.pitch 1.0
+ObjectTemplate.pitchEnvelope 0/1/0.9/1.1/1/1/0/0.98/1.03/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/0/
+ObjectTemplate.minDistance 2
+ObjectTemplate.halfVolumeDistance 6
+
+ObjectTemplate.active S_british_male_commando_Victim_PoisonBlade
+ObjectTemplate.soundFilename Sound\West\Abilities\West_SFX_Ability_Victim_Poisoned_01.wav
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 1
+ObjectTemplate.volume 1 
+ObjectTemplate.reverbLevel 0.8
+ObjectTemplate.position 0/0.8/0
+ObjectTemplate.pitch 1.0
+ObjectTemplate.pitchEnvelope 0/1/0.9/1.1/1/1/0/0.98/1.03/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/0/
+ObjectTemplate.minDistance 2
+ObjectTemplate.halfVolumeDistance 6
+
+
+beginrem
+ObjectTemplate.active S_Allied_Revive
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.soundFilename Sound/Soldier/Cough/cough_01.wav,Sound/Soldier/Cough/cough_02.wav,Sound/Soldier/Cough/cough_03.wav,Sound/Soldier/Cough/cough_04.wav
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 1
+ObjectTemplate.volume 0.75 
+ObjectTemplate.reverbLevel 0.8
+ObjectTemplate.position 0/0/0
+ObjectTemplate.pitch 0.88
+ObjectTemplate.pitchEnvelope 0/1/0.9/1.1/1/1/0/0.85/0.88/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/0/
+ObjectTemplate.minDistance 1.5
+
+ObjectTemplate.active S_Allied_Crouch
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.soundFilename "sound/soldier/footsteps/crouch_01.wav"
+ObjectTemplate.minDistance 2.5
+ObjectTemplate.halfVolumeDistance 3
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 1
+ObjectTemplate.pitch 1
+ObjectTemplate.volume 0.45
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.position 0/-0.9/0.2
+ObjectTemplate.volumeEnvelope 0/1/0/1/1/1/0/0.97/1/
+ObjectTemplate.soundRadius 0.5
+ObjectTemplate.randomMode 2
+endrem

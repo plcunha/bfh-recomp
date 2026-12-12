@@ -1,0 +1,2 @@
+00831341 MOV AL,byte ptr [ECX + 0x54]
+00831344 RET

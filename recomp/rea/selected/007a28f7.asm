@@ -1,0 +1,32 @@
+007a28f7 PUSH EBP
+007a28f8 MOV EBP,ESP
+007a28fa FLD float ptr [EBP + 0xc]
+007a28fd PUSH ESI
+007a28fe PUSH dword ptr [EBP + 0x28]
+007a2901 MOV ESI,ECX
+007a2903 PUSH ECX
+007a2904 PUSH ECX
+007a2905 FSTP float ptr [ESP + 0x4]
+007a2909 FLD float ptr [EBP + 0x8]
+007a290c FSTP float ptr [ESP]
+007a290f CALL 0x007a2195
+  CALL 007a2195
+007a2914 FLD float ptr [EBP + 0x10]
+007a2917 MOV EAX,dword ptr [EBP + 0x2c]
+007a291a FSTP float ptr [ESI + 0x18]
+007a291d MOV dword ptr [ESI + 0x28],EAX
+007a2920 FLD float ptr [EBP + 0x14]
+007a2923 MOV EAX,dword ptr [EBP + 0x24]
+007a2926 FSTP float ptr [ESI + 0x1c]
+007a2929 MOV dword ptr [ESI + 0x30],EAX
+007a292c FLD float ptr [EBP + 0x18]
+007a292f MOV dword ptr [ESI],0xe43408
+007a2935 FSTP float ptr [ESI + 0x20]
+007a2938 MOV EAX,ESI
+007a293a FLD float ptr [EBP + 0x1c]
+007a293d FSTP float ptr [ESI + 0x24]
+007a2940 FLD float ptr [EBP + 0x20]
+007a2943 FSTP float ptr [ESI + 0x2c]
+007a2946 POP ESI
+007a2947 POP EBP
+007a2948 RET 0x28

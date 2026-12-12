@@ -1,0 +1,11 @@
+0070be8c CALL 0x0070bbab
+  CALL 0070bbab
+0070be91 TEST EAX,EAX
+0070be93 JZ 0x0070bea7
+0070be95 FLD float ptr [ESP + 0x4]
+0070be99 MOV EDX,dword ptr [EAX]
+0070be9b PUSH ECX
+0070be9c MOV ECX,EAX
+0070be9e FSTP float ptr [ESP]
+0070bea1 CALL dword ptr [EDX + 0xac]
+0070bea7 RET 0x4

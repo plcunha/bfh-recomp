@@ -1,0 +1,2 @@
+00708831 MOV byte ptr [ECX + 0x71],0x1
+00708835 RET

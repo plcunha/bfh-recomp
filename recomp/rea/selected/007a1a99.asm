@@ -1,0 +1,6 @@
+007a1a99 FLD float ptr [ESP + 0x4]
+007a1a9d PUSH ECX
+007a1a9e FSTP float ptr [ESP]
+007a1aa1 CALL 0x007a194e
+  CALL 007a194e
+007a1aa6 RET 0x4

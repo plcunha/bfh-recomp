@@ -1,0 +1,150 @@
+module=SoundEngine.dll
+imageBase=10000000
+lang=x86:LE:32:default
+section=Headers start=10000000 size=1024 perm=r--
+section=.text start=10001000 size=238592 perm=r-x
+section=.rdata start=1003c000 size=31744 perm=r--
+section=.data start=10044000 size=51164 perm=rw-
+section=.idata start=10051000 size=6144 perm=rw-
+section=.rsrc start=10053000 size=2048 perm=r--
+section=.reloc start=10054000 size=9216 perm=r--
+section=tdb start=ffdff000 size=4096 perm=rw-
+functions=2571
+functionBytes=154280
+medianSize=7
+p90Size=149
+maxSize=2687
+importlib=DSOUND.DLL count=1
+importlib=KERNEL32.DLL count=23
+importlib=MSVCR90.DLL count=63
+importlib=_Mutex count=2
+importlib=basic_ios<char,std::char_traits<char>_> count=1
+importlib=basic_ostream<char,std::char_traits<char>_> count=2
+importlib=basic_streambuf<char,std::char_traits<char>_> count=2
+importlib=basic_string<char,std::char_traits<char>,std::allocator<char>_> count=7
+importlib=basic_stringstream<char,std::char_traits<char>,std::allocator<char>_> count=3
+importlib=exception count=5
+importlib=memory count=3
+importlib=std count=8
+importlib=type_info count=1
+import=DSOUND.DLL!Ordinal_2
+import=KERNEL32.DLL!CloseHandle
+import=KERNEL32.DLL!CreateThread
+import=KERNEL32.DLL!FreeLibrary
+import=KERNEL32.DLL!GetCurrentProcess
+import=KERNEL32.DLL!GetCurrentProcessId
+import=KERNEL32.DLL!GetCurrentThread
+import=KERNEL32.DLL!GetCurrentThreadId
+import=KERNEL32.DLL!GetProcAddress
+import=KERNEL32.DLL!GetSystemTimeAsFileTime
+import=KERNEL32.DLL!GetTickCount
+import=KERNEL32.DLL!InterlockedCompareExchange
+import=KERNEL32.DLL!InterlockedExchange
+import=KERNEL32.DLL!InterlockedIncrement
+import=KERNEL32.DLL!IsDebuggerPresent
+import=KERNEL32.DLL!LoadLibraryA
+import=KERNEL32.DLL!OutputDebugStringA
+import=KERNEL32.DLL!QueryPerformanceCounter
+import=KERNEL32.DLL!SetThreadPriority
+import=KERNEL32.DLL!SetUnhandledExceptionFilter
+import=KERNEL32.DLL!Sleep
+import=KERNEL32.DLL!TerminateProcess
+import=KERNEL32.DLL!UnhandledExceptionFilter
+import=KERNEL32.DLL!WaitForSingleObject
+import=MSVCR90.DLL!_CIacos
+import=MSVCR90.DLL!_CIasin
+import=MSVCR90.DLL!_CIatan
+import=MSVCR90.DLL!_CIatan2
+import=MSVCR90.DLL!_CIcos
+import=MSVCR90.DLL!_CIexp
+import=MSVCR90.DLL!_CIlog
+import=MSVCR90.DLL!_CIlog10
+import=MSVCR90.DLL!_CIpow
+import=MSVCR90.DLL!_CIsin
+import=MSVCR90.DLL!_CIsqrt
+import=MSVCR90.DLL!_CxxThrowException
+import=MSVCR90.DLL!__CppXcptFilter
+import=MSVCR90.DLL!__CxxFrameHandler3
+import=MSVCR90.DLL!__clean_type_info_names_internal
+import=MSVCR90.DLL!__dllonexit
+import=MSVCR90.DLL!_adjust_fdiv
+import=MSVCR90.DLL!_amsg_exit
+import=MSVCR90.DLL!_crt_debugger_hook
+import=MSVCR90.DLL!_errno
+import=MSVCR90.DLL!_finite
+import=MSVCR90.DLL!_lock
+import=MSVCR90.DLL!_malloc_crt
+import=MSVCR90.DLL!_onexit
+import=MSVCR90.DLL!_unlock
+import=MSVCR90.DLL!_vsnprintf
+import=MSVCR90.DLL!atof
+import=MSVCR90.DLL!atol
+import=MSVCR90.DLL!calloc
+import=MSVCR90.DLL!ceil
+import=MSVCR90.DLL!decode_pointer
+import=MSVCR90.DLL!encode_pointer
+import=MSVCR90.DLL!encoded_null
+import=MSVCR90.DLL!except_handler4_common
+import=MSVCR90.DLL!exit
+import=MSVCR90.DLL!fclose
+import=MSVCR90.DLL!floor
+import=MSVCR90.DLL!fopen
+import=MSVCR90.DLL!fprintf
+import=MSVCR90.DLL!fread
+import=MSVCR90.DLL!free
+import=MSVCR90.DLL!frexp
+import=MSVCR90.DLL!fseek
+import=MSVCR90.DLL!ftell
+import=MSVCR90.DLL!initterm
+import=MSVCR90.DLL!initterm_e
+import=MSVCR90.DLL!ldexp
+import=MSVCR90.DLL!malloc
+import=MSVCR90.DLL!memchr
+import=MSVCR90.DLL!memcpy
+import=MSVCR90.DLL!memmove
+import=MSVCR90.DLL!memmove_s
+import=MSVCR90.DLL!memset
+import=MSVCR90.DLL!perror
+import=MSVCR90.DLL!purecall
+import=MSVCR90.DLL!qsort
+import=MSVCR90.DLL!rand
+import=MSVCR90.DLL!realloc
+import=MSVCR90.DLL!sprintf
+import=MSVCR90.DLL!strtok
+import=MSVCR90.DLL!terminate
+import=MSVCR90.DLL!tolower
+import=MSVCR90.DLL!toupper
+import=_Mutex!_Lock
+import=_Mutex!_Unlock
+import=basic_ios<char,std::char_traits<char>_>!setstate
+import=basic_ostream<char,std::char_traits<char>_>!_Osfx
+import=basic_ostream<char,std::char_traits<char>_>!flush
+import=basic_streambuf<char,std::char_traits<char>_>!sputc
+import=basic_streambuf<char,std::char_traits<char>_>!sputn
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!basic_string<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!basic_string<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!basic_string<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!operator+=
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!operator=
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!operator=
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!~basic_string<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>!`vbase_destructor'
+import=basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>!basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>!str
+import=exception!exception
+import=exception!exception
+import=exception!exception
+import=exception!what
+import=exception!~exception
+import=memory!addMemoryName
+import=memory!bf_free
+import=memory!bf_malloc
+import=std!operator!=<char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator!=<char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator+<char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator<<char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator==<char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator==<char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator==<char,std::char_traits<char>,std::allocator<char>_>
+import=std!uncaught_exception
+import=type_info!_type_info_dtor_internal_method

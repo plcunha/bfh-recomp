@@ -1,0 +1,9 @@
+// 006f993f FUN_006f993f [[006f993f, 006f9945]]
+
+float10 __fastcall FUN_006f993f(int param_1)
+
+{
+  return (float10)*(float *)(param_1 + 0x490);
+}
+
+

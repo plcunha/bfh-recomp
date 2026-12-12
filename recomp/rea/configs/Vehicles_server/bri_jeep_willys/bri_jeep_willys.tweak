@@ -1,0 +1,553 @@
+rem *** Generated with Bf2Editor.exe [created: 2007/12/3 10:30]
+GeometryTemplate.setSubGeometryLodDistance 1 0 20
+GeometryTemplate.setSubGeometryLodDistance 1 1 50
+GeometryTemplate.setSubGeometryLodDistance 1 2 100
+GeometryTemplate.compressVertexData 1
+GeometryTemplate.maxTextureRepeat 16
+ObjectTemplate.activeSafe PlayerControlObject bri_jeep_willys
+ObjectTemplate.networkableInfo BasicInfo
+ObjectTemplate.saveInSeparateFile 1
+ObjectTemplate.castsDynamicShadow 1
+ObjectTemplate.cullRadiusScale 2.5
+ObjectTemplate.defaultCameraMode CVMChase
+rem ---BeginComp:Armor ---
+ObjectTemplate.createComponent Armor
+ObjectTemplate.armor.maxHitPoints 120
+ObjectTemplate.armor.hitPoints 120
+ObjectTemplate.armor.defaultMaterial 4500
+ObjectTemplate.armor.hpLostWhileUpSideDown 10
+ObjectTemplate.armor.hpLostWhileInWater 10
+ObjectTemplate.armor.hpLostWhileInDeepWater 20
+ObjectTemplate.armor.hpLostWhileCriticalDamage 0.3
+ObjectTemplate.armor.waterDamageDelay 5
+ObjectTemplate.armor.deepWaterDamageDelay 3
+ObjectTemplate.armor.waterLevel 0
+ObjectTemplate.armor.deepWaterLevel 0.7
+ObjectTemplate.armor.explosionForce 10
+ObjectTemplate.armor.explosionForceMod 15
+ObjectTemplate.armor.explosionForceMax 6000
+ObjectTemplate.armor.explosionDamage 25
+ObjectTemplate.armor.explosionRadius 10
+ObjectTemplate.armor.explosionMaterial 101
+ObjectTemplate.armor.wreckExplosionForce 7
+ObjectTemplate.armor.wreckExplosionDamage 50
+ObjectTemplate.armor.wreckExplosionRadius 2
+ObjectTemplate.armor.wreckExplosionMaterial 30
+ObjectTemplate.armor.wreckHitPoints 1000
+ObjectTemplate.armor.timeToStayAsWreck 15
+ObjectTemplate.armor.criticalDamage 20
+ObjectTemplate.armor.canBeRepaired 1
+ObjectTemplate.armor.addArmorEffect 30 e_dstate_land_mediumSmoke 0/0.583/0.725 0/0/0
+ObjectTemplate.armor.addArmorEffect 0 p_wreck_bri_jeep_willy 0/0/0 0/0/0
+ObjectTemplate.armor.addArmorEffect 0 e_sfx_exp_close 0/0/0 0/0/0
+ObjectTemplate.armor.addArmorEffect 0 e_sfx_exp_distant 0/0/0 0/0/0
+ObjectTemplate.armor.addArmorEffect -1 e_dstate_static_fire 0/0.583/0.725 0/0/0
+ObjectTemplate.armor.addArmorEffect -100 e_sfx_exp_close 0/0/0 0/0/0
+ObjectTemplate.armor.addArmorEffect -100 e_exp_medium 0/0.24/0.31 0/0/0
+rem ---EndComp ---
+rem ---BeginComp:Score ---
+ObjectTemplate.createComponent Score
+ObjectTemplate.score.xpDamageMod 1.0
+rem ---EndComp ---
+rem ---BeginComp:Radio ---
+ObjectTemplate.createComponent Radio
+ObjectTemplate.Radio.spottedMessage vehicle_spotted
+ObjectTemplate.Radio.delay 2
+rem ---EndComp ---
+rem ---BeginComp:HelpHud ---
+ObjectTemplate.createComponent HelpHud
+ObjectTemplate.HelpHud.helpStringKey "WEST_HUD_HELP_TUTORIAL_06"
+ObjectTemplate.HelpHud.helpSoundKey "WEST_HUD_HELP_TUTORIAL_06"
+ObjectTemplate.HelpHud.closeToHelpStringKeyNeutral "WEST_HUD_HELP_TUTORIAL_05"
+ObjectTemplate.HelpHud.closeToDistance 20
+rem ---EndComp ---
+rem ---BeginComp:StatusEffect ---
+ObjectTemplate.createComponent StatusEffect
+ObjectTemplate.statusGLEffect.effectName LevelUp	 E_Ability_LevelUp
+ObjectTemplate.statusGLEffect.effectName EffectCommon_01 E_Ability_Bandage_Shooter
+ObjectTemplate.statusGLEffect.effectName EffectCommon_02 E_Ability_BurningBullets_Victim
+ObjectTemplate.statusGLEffect.effectName EffectCommon_03 E_Ability_MarkTarget_Vehicle_Victim
+ObjectTemplate.statusGLEffect.effectName EffectCommon_04 E_Ability_Repair_Shooter
+rem ---EndComp ---
+rem ---BeginComp:VehicleHud ---
+ObjectTemplate.createComponent VehicleHud
+ObjectTemplate.vehicleHud.hudName "WEST_KILLMESSAGE_VEHICLE_Willys"
+rem ObjectTemplate.vehicleHud.typeIcon Ingame\Vehicles\Icons\Hud\MenuIcons\menuIcon_jeep.tga
+ObjectTemplate.vehicleHud.miniMapIcon Ingame\Vehicles\Icons\Minimap\mini_Jeep.dds
+ObjectTemplate.vehicleHud.miniMapInfo Icon
+ObjectTemplate.vehicleHud.vehicleIconPos 41/32
+ObjectTemplate.vehicleHud.vehicleType 3
+ObjectTemplate.vehicleHud.useSelectionIcons 0
+ObjectTemplate.vehicleHud.canBeSpotted 1
+ObjectTemplate.vehicleHud.vehicleIcon Ingame\Vehicles\Icons\Hud\VehicleIcons\vehicleIcon_jeep.tga
+rem ---EndComp ---
+ObjectTemplate.geometry bri_jeep_willys
+ObjectTemplate.setCollisionMesh bri_jeep_willys
+ObjectTemplate.mapMaterial 0 Metal 4500
+ObjectTemplate.mapMaterial 1 glassHeadLights 18
+ObjectTemplate.mapMaterial 2 thinMetal 4500
+ObjectTemplate.mapMaterial 3 rubber 4550
+ObjectTemplate.mapMaterial 4 ClothSeat 1002
+ObjectTemplate.mapMaterial 5 wreck 60
+ObjectTemplate.mapMaterial 6 HardPlastic 4500
+ObjectTemplate.mapMaterial 7 springMaterial 4550
+ObjectTemplate.drag .5
+ObjectTemplate.mass 300
+ObjectTemplate.gravityModifier 1
+ObjectTemplate.centerOfCollisionOffset 0/1/0
+objectTemplate.centerofMassOffset 0/-0.3/0
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.material 4500
+rem -------------------------------------
+ObjectTemplate.addTemplate S_bri_jeep_willys_Ambient
+ObjectTemplate.addTemplate S_bri_jeep_willys_AmbientDamaged
+ObjectTemplate.addTemplate Willys_DriverCamera_Rotation
+ObjectTemplate.addTemplate Willys_EntryPoint
+ObjectTemplate.setPosition 0/1/-0.2
+ObjectTemplate.addTemplate Willys_CoDriver
+ObjectTemplate.addTemplate Willys_Passenger
+ObjectTemplate.addTemplate Car_horn
+ObjectTemplate.addTemplate e_amphib_wake_small
+ObjectTemplate.setPosition 0/0/1.33025
+ObjectTemplate.addTemplate e_sinking_vehicle
+ObjectTemplate.setPosition 0/0/0
+rem -------------------------------------
+ObjectTemplate.soldierExitPosition -1.5/1/0
+ObjectTemplate.altSoldierExitPosition 0/.2/-2.5
+ObjectTemplate.exitSpeedMod 0.2
+ObjectTemplate.disableSpawnPointsOnEnter 1
+ObjectTemplate.regulatePitchInput PIMouseLookY
+ObjectTemplate.regulatePitch 0/0
+ObjectTemplate.regulateRollInput PIRoll
+ObjectTemplate.regulateRoll 0/0
+ObjectTemplate.seatInformation bri_jeep_willys -0.4/1/-0.33 0/0/0
+rem ObjectTemplate.seatAnimationSystem Objects/Vehicles/Common/Animations/3p_driver_A_animSys.inc
+ObjectTemplate.soundFilter vehicle
+ObjectTemplate.sprintFactor 1
+ObjectTemplate.controlsCategory VCLand
+ObjectTemplate.setVehicleType VTScoutCar
+ObjectTemplate.groundContactVolume 1
+ObjectTemplate.hasRestrictedExit 1
+ObjectTemplate.vehicleCollisionModifier 50 20 45
+
+ObjectTemplate.activeSafe Sound S_bri_jeep_willys_Ambient
+
+ObjectTemplate.activeSafe Sound S_bri_jeep_willys_AmbientDamaged
+
+ObjectTemplate.activeSafe RotationalBundle Willys_SteeringWheel
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.castsDynamicShadow 1
+rem ---BeginComp:Ik ---
+ObjectTemplate.createComponent Ik
+ObjectTemplate.ik.positionLeft -0.138171/0.133828/-0.079256
+ObjectTemplate.ik.rotationLeft -110/-70/-35
+ObjectTemplate.ik.poleVectorLeft -0.0905176/-0.0233396/-9.87202e-006
+ObjectTemplate.ik.positionRight 0.233937/-0.0399873/-0.0997978
+ObjectTemplate.ik.rotationRight -110/19/105
+ObjectTemplate.ik.poleVectorRight 0.020372/-0.046427/-0.197873
+rem ---EndComp ---
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+rem -------------------------------------
+ObjectTemplate.addTemplate S_Willys_SteeringWheel_RotationRpm
+rem -------------------------------------
+ObjectTemplate.setMinRotation -65/0/0
+ObjectTemplate.setMaxRotation 65/0/0
+ObjectTemplate.setMaxSpeed -90/0/0
+ObjectTemplate.setAcceleration 250/0/0
+ObjectTemplate.setInputToYaw PIYaw
+ObjectTemplate.setAutomaticReset 1
+rem ObjectTemplate.setLesserYawAtSpeed 1 -- Cannot have this set while using soldier animations (see screwy code handling this parameter)
+
+ObjectTemplate.activeSafe Sound S_Willys_SteeringWheel_RotationRpm
+
+ObjectTemplate.activeSafe Engine Willys_Engine
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.setNetworkableInfo BasicInfo
+rem -------------------------------------
+ObjectTemplate.addTemplate S_Willys_Engine_RotationRpm
+ObjectTemplate.addTemplate S_Willys_Engine_Idle
+ObjectTemplate.addTemplate S_Willys_Engine_Rpm1
+ObjectTemplate.addTemplate S_Willys_Engine_Rpm2
+ObjectTemplate.addTemplate S_Willys_Engine_Load
+ObjectTemplate.addTemplate e_exhaust_small
+ObjectTemplate.setPosition 0.16/-0.2/-1.46
+ObjectTemplate.setRotation 0.0/-90/0.0
+rem -------------------------------------
+ObjectTemplate.setMinRotation 0/0/-1
+ObjectTemplate.setMaxRotation 0/0/1
+ObjectTemplate.setMaxSpeed 0/0/10000
+ObjectTemplate.setAcceleration 0/0/18
+ObjectTemplate.setInputToRoll PIThrottle
+ObjectTemplate.setAutomaticReset 1
+ObjectTemplate.setEngineType c_ETNewCar2
+ObjectTemplate.setTorque 800
+ObjectTemplate.setDifferential 20
+ObjectTemplate.numberOfGears 2
+ObjectTemplate.setGearUp 0.1
+ObjectTemplate.setGearDown 0.9
+ObjectTemplate.setGearChangeTime 0.8
+ObjectTemplate.setGearRatios .8 0.6 0.5 0.3 0.2
+ObjectTemplate.spinWhenNoEngineInAir 1
+ObjectTemplate.newCar2.minRpm 50
+ObjectTemplate.newCar2.maxRpm 5500
+ObjectTemplate.newCar2.useClutchedTorque 1
+ObjectTemplate.newCar2.wheelInertia 2
+ObjectTemplate.newCar2.engineFeedbackMod 0.2
+ObjectTemplate.newCar2.brakeTorque 2500
+ObjectTemplate.newCar2.engineBrakeTorque 600
+ObjectTemplate.newCar2.frictionTorque 100
+ObjectTemplate.newCar2.frictionMod 1
+ObjectTemplate.newCar2.slopeTorqueMod 0
+ObjectTemplate.newCar2.wheelLongFrictionMod 2.2
+ObjectTemplate.newCar2.wheelLongDriveFrictionMod 1.4
+ObjectTemplate.newCar2.wheelLongPeakAt 0.1
+ObjectTemplate.newCar2.wheelLongMinDynamicFriction 0.7
+ObjectTemplate.newCar2.wheelLongScale 0.1
+ObjectTemplate.newCar2.wheelLatFrictionMod 3
+ObjectTemplate.newCar2.wheelLatDriveFrictionMod 1
+ObjectTemplate.newCar2.wheelLatPeakAt 0.1
+ObjectTemplate.newCar2.wheelLatMinDynamicFriction 0.7
+ObjectTemplate.newCar2.wheelLatScale 0.1
+ObjectTemplate.audio.newStyleAudio 1
+
+ObjectTemplate.activeSafe Sound S_Willys_Engine_RotationRpm
+
+ObjectTemplate.activeSafe Sound S_Willys_Engine_Idle
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename "Sound\West\Vehicles\English\Jeep\West_SFX_Vehicle_GB_JEP_Bri_Jeep_Willys_StartIdleStop_01.wav"
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 1
+ObjectTemplate.stopType 2
+ObjectTemplate.volume 0.7
+ObjectTemplate.pitch 1.2
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.pitchEnvelope 0/1/0/1.5/0/2/0.0/0.7/0/1/1.5/0/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/3/0/1/0/0.5/1/0/1/1/0/
+ObjectTemplate.minDistance 6
+ObjectTemplate.halfVolumeDistance 20
+ObjectTemplate.soundRadius 1.5
+
+ObjectTemplate.activeSafe Sound S_Willys_Engine_Rpm1
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename "Sound\West\Vehicles\English\Jeep\West_SFX_Vehicle_GB_JEP_Bri_Jeep_Willys_Drive_01.wav"
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 1
+ObjectTemplate.stopType 0
+ObjectTemplate.volume 0.63
+ObjectTemplate.pitch 0.7
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.pitchEnvelope 0/1/0/1.5/0/2/0.0/0.25/0/1.0/1.0/0/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/3/0/0/0/0.05/0.5/0/1.0/0.9/0/
+ObjectTemplate.minDistance 6
+ObjectTemplate.halfVolumeDistance 20
+ObjectTemplate.soundRadius 1.5
+
+ObjectTemplate.activeSafe Sound S_Willys_Engine_Rpm2
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename "Sound\West\Vehicles\English\Jeep\West_SFX_Vehicle_GB_JEP_Bri_Jeep_Willys_Drive_01.wav"
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 1
+ObjectTemplate.stopType 0
+ObjectTemplate.volume 0.5
+ObjectTemplate.pitch 1.0
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.pitchEnvelope 0/1/0/1.5/0/2/0.0/0.25/0/1.0/1.0/0/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/3/0.0/0/0/0.1/0.7/0/1.0/1/0/
+ObjectTemplate.minDistance 6
+ObjectTemplate.halfVolumeDistance 20
+ObjectTemplate.soundRadius 1.5
+
+ObjectTemplate.activeSafe Sound S_Willys_Engine_Load
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename ""
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 1
+ObjectTemplate.stopType 1
+ObjectTemplate.volume 0.4
+ObjectTemplate.pitch 1.5
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.minDistance 2
+ObjectTemplate.halfVolumeDistance 2.5
+ObjectTemplate.soundRadius 1.5
+
+ObjectTemplate.activeSafe RotationalBundle Willys_Nav_Front_Right
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.hasMobilePhysics 1
+rem -------------------------------------
+ObjectTemplate.addTemplate S_Willys_Nav_Front_Right_RotationRpm
+rem -------------------------------------
+ObjectTemplate.setMinRotation -35/0/0
+ObjectTemplate.setMaxRotation 35/0/0
+ObjectTemplate.setMaxSpeed 1/0/0
+ObjectTemplate.setAcceleration 75/0/0
+ObjectTemplate.setInputToYaw PIYaw
+ObjectTemplate.setAutomaticReset 1
+ObjectTemplate.snapToZeroOnNoInput 1
+
+ObjectTemplate.activeSafe Sound S_Willys_Nav_Front_Right_RotationRpm
+
+ObjectTemplate.activeSafe spring Willys_Wheel_Front_Right
+ObjectTemplate.setNetworkableInfo SpringInfo
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 8
+rem -------------------------------------
+ObjectTemplate.addTemplate S_Willys_Wheel_Front_Right_Rotation
+ObjectTemplate.addTemplate web_wheelBig
+rem -------------------------------------
+ObjectTemplate.setStrength 50
+ObjectTemplate.setDamping 7
+
+ObjectTemplate.activeSafe Sound S_Willys_Wheel_Front_Right_Rotation
+
+ObjectTemplate.activeSafe RotationalBundle Willys_Nav_Front_Left
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.hasMobilePhysics 1
+rem -------------------------------------
+ObjectTemplate.addTemplate S_Willys_Nav_Front_Left_RotationRpm
+rem -------------------------------------
+ObjectTemplate.setMinRotation -35/0/0
+ObjectTemplate.setMaxRotation 35/0/0
+ObjectTemplate.setMaxSpeed 1/0/0
+ObjectTemplate.setAcceleration 75/0/0
+ObjectTemplate.setInputToYaw PIYaw
+ObjectTemplate.setAutomaticReset 1
+ObjectTemplate.snapToZeroOnNoInput 1
+
+ObjectTemplate.activeSafe Sound S_Willys_Nav_Front_Left_RotationRpm
+
+ObjectTemplate.activeSafe Spring Willys_Wheel_Front_Left
+ObjectTemplate.setNetworkableInfo SpringInfo
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 8
+rem -------------------------------------
+ObjectTemplate.addTemplate S_Willys_Wheel_Front_Left_Rotation
+ObjectTemplate.addTemplate web_wheelBig
+rem -------------------------------------
+ObjectTemplate.setStrength 50
+ObjectTemplate.setDamping 7
+
+ObjectTemplate.activeSafe Sound S_Willys_Wheel_Front_Left_Rotation
+
+ObjectTemplate.activeSafe RotationalBundle Willys_Nav_Back_Left
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.hasMobilePhysics 1
+rem -------------------------------------
+ObjectTemplate.addTemplate S_Willys_Nav_Back_Left_RotationRpm
+rem -------------------------------------
+ObjectTemplate.setMinRotation -30/0/0
+ObjectTemplate.setMaxRotation 30/0/0
+ObjectTemplate.setMaxSpeed 1/0/0
+ObjectTemplate.setAcceleration 200/0/0
+ObjectTemplate.setAutomaticReset 1
+ObjectTemplate.snapToZeroOnNoInput 1
+
+ObjectTemplate.activeSafe Sound S_Willys_Nav_Back_Left_RotationRpm
+
+ObjectTemplate.activeSafe Spring Willys_Wheel_Back_Left
+ObjectTemplate.setNetworkableInfo SpringInfo
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 16
+rem -------------------------------------
+ObjectTemplate.addTemplate S_Willys_Wheel_Back_Left_Rotation
+ObjectTemplate.addTemplate web_wheelBig
+rem -------------------------------------
+ObjectTemplate.setStrength 50
+ObjectTemplate.setDamping 6
+
+ObjectTemplate.activeSafe Sound S_Willys_Wheel_Back_Left_Rotation
+
+ObjectTemplate.activeSafe RotationalBundle Willys_Nav_Back_Right
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.hasMobilePhysics 1
+rem -------------------------------------
+ObjectTemplate.addTemplate S_Willys_Nav_Back_Right_RotationRpm
+rem -------------------------------------
+ObjectTemplate.setMinRotation -30/0/0
+ObjectTemplate.setMaxRotation 30/0/0
+ObjectTemplate.setMaxSpeed 1/0/0
+ObjectTemplate.setAcceleration 200/0/0
+ObjectTemplate.setAutomaticReset 1
+ObjectTemplate.snapToZeroOnNoInput 1
+
+ObjectTemplate.activeSafe Sound S_Willys_Nav_Back_Right_RotationRpm
+
+ObjectTemplate.activeSafe Spring Willys_Wheel_Back_Right
+ObjectTemplate.setNetworkableInfo SpringInfo
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 16
+rem -------------------------------------
+ObjectTemplate.addTemplate S_Willys_Wheel_Back_Right_Rotation
+ObjectTemplate.addTemplate web_wheelBig
+rem -------------------------------------
+ObjectTemplate.setStrength 50
+ObjectTemplate.setDamping 6
+
+ObjectTemplate.activeSafe Sound S_Willys_Wheel_Back_Right_Rotation
+
+ObjectTemplate.create RotationalBundle Willys_DriverCamera_Rotation
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.networkableInfo BasicInfo
+rem -------------------------------------
+ObjectTemplate.addTemplate S_Willys_DriverCamera_Rotation_RotationRpm
+ObjectTemplate.addTemplate Willys_DriverCamera
+rem -------------------------------------
+ObjectTemplate.setMinRotation -8/0/0
+ObjectTemplate.setMaxRotation 8/0/0
+ObjectTemplate.setMaxSpeed 90/8/0
+ObjectTemplate.setAcceleration -12/8/0
+ObjectTemplate.setInputToYaw PIYaw
+ObjectTemplate.setInputToPitch PICameraY	
+ObjectTemplate.ignoreParentRotation 0/0/0
+ObjectTemplate.AutomaticReset 1
+ObjectTemplate.PivotPosition 0/0/0
+ObjectTemplate.restoreRotationOnExit 1
+
+ObjectTemplate.activeSafe Sound S_Willys_DriverCamera_Rotation_RotationRpm
+
+ObjectTemplate.create Camera Willys_DriverCamera
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.networkableInfo BasicInfo
+rem -------------------------------------
+ObjectTemplate.addTemplate S_Willys_DriverCamera_RotationRpm
+rem -------------------------------------
+ObjectTemplate.setMinRotation -30/10/0
+ObjectTemplate.setMaxRotation 30/10/0
+ObjectTemplate.setMaxSpeed 0/0/0
+ObjectTemplate.setAcceleration 0/500/0
+ObjectTemplate.setInputToYaw PIMouseLookX
+ObjectTemplate.regulateVECTOR -0.1/0.1/0
+ObjectTemplate.restoreRotationOnExit 1
+ObjectTemplate.cameraShakeStartSpeed 25
+ObjectTemplate.cameraShakeMaxSpeed 35
+ObjectTemplate.bounceLength 0.1
+ObjectTemplate.bounceStrength 15
+ObjectTemplate.bounceDamping 15
+ObjectTemplate.followStiffness 1
+ObjectTemplate.CVMInside 0
+ObjectTemplate.CVMFlyBy 0
+ObjectTemplate.CVMChase 1
+ObjectTemplate.CVMFrontChase 0
+ObjectTemplate.CVMNose 0
+ObjectTemplate.CVMTrace 0
+ObjectTemplate.CVMExternTrace 0
+ObjectTemplate.setChaseDistance 4.5
+ObjectTemplate.setIntermediateDistance 4
+ObjectTemplate.setMoveToIntermediateSpeed 1.5
+ObjectTemplate.cameraEaseOutTime 2
+ObjectTemplate.setChaseAngle 0/0.2/0
+ObjectTemplate.setMinChaseAngle 0.0/0.0/0.0
+ObjectTemplate.setChaseOffset 0/1.9/-1
+ObjectTemplate.setVanityCamDistance 2 4
+ObjectTemplate.setVanityCamHeight 1.5 4
+ObjectTemplate.setVanityCamLookHeight 0.5 4
+ObjectTemplate.worldFOV 1
+ObjectTemplate.insideFOV 1.1
+ObjectTemplate.allowInsideDynamicLights 1
+ObjectTemplate.allowInsideStaticSun 0
+ObjectTemplate.insideStaticSunDirection 0/-1/0
+ObjectTemplate.insideStaticSunColor 1/1/1
+ObjectTemplate.insideStaticSunDamageColor 1/1/1
+ObjectTemplate.insideDamageFrequency 3
+ObjectTemplate.insideDamageThreshold 0.1
+ObjectTemplate.insideStaticSunAmbientColor 0.7/0.7/0.7
+ObjectTemplate.takeOverInput 0
+ObjectTemplate.cameraExpShakeTime 0.4
+ObjectTemplate.cameraExpShakeAmp 9
+ObjectTemplate.cameraExpShakeFreq 3.5
+ObjectTemplate.cameraExpShakeDistMod 1.2
+ObjectTemplate.cameraExpShakeDelay 0.8
+
+ObjectTemplate.activeSafe Sound S_Willys_DriverCamera_RotationRpm
+
+ObjectTemplate.create EntryPoint Willys_EntryPoint
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setEntryRadius 2.25
+
+ObjectTemplate.create PlayerControlObject Willys_CoDriver
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.castsDynamicShadow 1
+ObjectTemplate.defaultCameraMode CVMChase
+rem ---BeginComp:VehicleHud ---
+ObjectTemplate.createComponent VehicleHud
+ObjectTemplate.vehicleHud.miniMapInfo Icon
+ObjectTemplate.vehicleHud.useChildHud 1
+ObjectTemplate.vehicleHud.vehicleIconPos 41/8
+ObjectTemplate.vehicleHud.useSelectionIcons 1
+ObjectTemplate.vehicleHud.canBeSpotted 1
+rem ---EndComp ---
+ObjectTemplate.hasMobilePhysics 0
+rem -------------------------------------
+ObjectTemplate.addTemplate S_Willys_CoDriver_Ambient
+ObjectTemplate.addTemplate S_Willys_CoDriver_AmbientDamaged
+rem -------------------------------------
+ObjectTemplate.seatInformation Willys_CoDriver 0.35/1/-0.1 0/0/0
+ObjectTemplate.soldierExitPosition 1.5/1/0
+ObjectTemplate.altSoldierExitPosition 0/.2/-2.5
+ObjectTemplate.exitSpeedMod 0.2
+ObjectTemplate.hasRestrictedExit 1
+rem ObjectTemplate.seatAnimationSystem Objects/Vehicles/Common/Animations/3p_passenger_A_animSys.inc
+ObjectTemplate.seatLookLimitRight 90
+ObjectTemplate.seatLookLimitLeft -45
+ObjectTemplate.seatRotateBodyStartRight 25
+ObjectTemplate.seatRotateBodyStartLeft -25
+ObjectTemplate.seatLookLimitUp -25
+ObjectTemplate.seatLookLimitDown 20
+
+ObjectTemplate.activeSafe Sound S_Willys_CoDriver_Ambient
+
+ObjectTemplate.activeSafe Sound S_Willys_CoDriver_AmbientDamaged
+
+ObjectTemplate.create PlayerControlObject Willys_Passenger
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.castsDynamicShadow 1
+ObjectTemplate.defaultCameraMode CVMChase
+rem ---BeginComp:VehicleHud ---
+ObjectTemplate.createComponent VehicleHud
+ObjectTemplate.vehicleHud.miniMapInfo Icon
+ObjectTemplate.vehicleHud.useChildHud 1
+ObjectTemplate.vehicleHud.vehicleIconPos 56/20
+ObjectTemplate.vehicleHud.useSelectionIcons 1
+ObjectTemplate.vehicleHud.canBeSpotted 1
+rem ---EndComp ---
+ObjectTemplate.hasMobilePhysics 0
+rem -------------------------------------
+ObjectTemplate.addTemplate S_Willys_Passenger_Ambient
+ObjectTemplate.addTemplate S_Willys_Passenger_AmbientDamaged
+rem -------------------------------------
+ObjectTemplate.seatInformation Willys_Passenger 0/1.1/-1 0/0/0
+ObjectTemplate.soldierExitPosition -1.5/1/0
+ObjectTemplate.altSoldierExitPosition 0/.2/-2.5
+ObjectTemplate.exitSpeedMod 0.2
+ObjectTemplate.hasRestrictedExit 1
+rem ObjectTemplate.seatAnimationSystem Objects/Vehicles/Common/Animations/3p_passenger_A_animSys.inc
+ObjectTemplate.seatLookLimitRight 90
+ObjectTemplate.seatLookLimitLeft -90
+ObjectTemplate.seatRotateBodyStartRight 25
+ObjectTemplate.seatRotateBodyStartLeft -25
+ObjectTemplate.seatLookLimitUp -25
+ObjectTemplate.seatLookLimitDown 15
+
+ObjectTemplate.activeSafe Sound S_Willys_Passenger_Ambient
+
+ObjectTemplate.activeSafe Sound S_Willys_Passenger_AmbientDamaged
+

@@ -1,0 +1,8 @@
+rem GeometryTemplate.create SkinnedMesh german_male_soldier
+
+ObjectTemplate.create Soldier german_male_soldier
+ObjectTemplate.saveInSeparateFile 1
+ObjectTemplate.creator JSA-2:jsa
+rem ObjectTemplate.geometry german_male_soldier
+
+include german_male_soldier.tweak

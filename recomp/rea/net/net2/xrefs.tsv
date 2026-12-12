@@ -1,0 +1,32 @@
+# 0x00431441 registry mentions transport vtable
+# 0x00431492 registry mentions transport vtable
+# 0x00435a31 registry mentions peer vtable
+# 0x00435a3b registry mentions peer vtable
+# 0x008358f1 peer vt+0x10
+# 0x00835888 peer vt+0x0c?
+# 0x008359b6 peer
+# 0x00835b59 peer vt+0x00
+# 0x00835832 peer
+# 0x00835882 peer
+# 0x008359d7 peer
+# 0x00835982 peer
+# 0x00835a27 peer
+# 0x00835a2a peer
+# 0x00835a4d peer
+# 0x00831423 transport ctor
+0x00831423	00835916	008358f1	UNCONDITIONAL_CALL
+0x00831423	008358a9	00835888	UNCONDITIONAL_CALL
+0x00831423	008359a3	00835982	UNCONDITIONAL_CALL
+# 0x008317d8 create+bind
+0x008317d8	00831933	NOFUNC	UNCONDITIONAL_CALL
+0x008317d8	008359b6	008359b6	UNCONDITIONAL_CALL
+# 0x0083186d ?
+0x0083186d	008358ce	00835888	UNCONDITIONAL_CALL
+# 0x00831817 socket AF_INET SOCK_DGRAM
+# 0x00831894 socket AF_INET SOCK_DGRAM
+# 0x008316f9 recv without origin
+# 0x00831655 setAddress
+# 0x008313a5 getAddress
+# 0x00831341 connected flag
+# 0x008317b4 setConnected
+# 0x00831d86 peer list size

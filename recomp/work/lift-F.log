@@ -1,0 +1,21 @@
+[mem] start: 33 MB
+[mem] after Lifter(): 99 MB
+8853 functions extended past their Ghidra ranges
+[mem] after extend_functions: 162 MB
+0 functions discovered from seeds
+[mem] after discover(init_table): 162 MB
+6814 relocation targets look like uncovered code
+6814 functions discovered from seeds
+[mem] after discover(reloc_code_seeds): 162 MB
+305 functions discovered from seeds
+27593 unreached code fragments joined to the function before them (1178998 bytes)
+[mem] after absorb_gaps (123804 fns): 222 MB
+37501 mid-function call targets, 33 uncovered call targets
+[mem] iter: after call-target pass (123804 fns): 437 MB
+33 functions discovered from seeds
+37505 mid-function call targets, 0 uncovered call targets
+[mem] iter: after call-target pass (123837 fns): 439 MB
+hand-written functions not used, this client differs: {}
+123837 functions, 686186 labels, 237 files
+unimplemented: {'in': 1}
+coverage: 7664886/9558447 code bytes lifted (80.2%), 277 non-padding gaps totalling 1890465 bytes (see lift/gen-exe-F/gaps.txt)

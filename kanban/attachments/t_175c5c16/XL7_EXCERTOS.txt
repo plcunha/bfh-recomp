@@ -1,0 +1,51 @@
+### XL7 (join ANTES da carga) — ordem completa
+34287:[rdx] EndFrame #199 this=1059dd40 caller=0x7018a547 presents=198
+34288:[forcejoin] fase CLIENTE: 0x408d3b this=0x1003ed60 (dispatch 200)
+42798:[forcejoin] NetClient::connect -> eax=0x00000000  estado: +0xbc(adapter)=0x1c674dd0 adapter+0xa0=2 +0xd8(addr)=0x1c75ac10 +0xb8=3 +0xb4=0
+42800:[forcejoin] join -> eax=0x00000001 (+0x1c agora=0x1c674c50)
+42803:[forcejoin] fase CLIENTE -> eax=0x1004ae01 al=1 [0x116e390]=0x1c670270
+44773:[forcejoin] fase SERVIDOR: 0x408d3b this=0x1003ed60 (dispatch 350)
+45449:[loadctl] ENTER tid=1 eip=0x004e589c esp=0x05feea74 presents=349 (a carga comeca; o laco de frame so' roda se o GIL for cedido)
+78517:[loadctl] EXIT em 285.9s: eax=0x00000001, 244273 cedidas de GIL em 62594990 chamadas indiretas, presents=665 -> a carga RETORNOU
+78519:[forcejoin] fase SERVIDOR -> eax=0x56904f01 al=1 [0x116e390]=0x1cce7600
+
+### XL7 — [rnd] primeiros renders pos-carga (mgr) e um tardio
+31158:[rnd] render #1 caller=0x00410082 this=100e5f60 [+0]=00d45718 [+0xc]=fffffffe [+1c]=00000001 mgr=00000000 a0=20000000 a1=3fb11111 a2=00000000 presents=0
+31159:[rnd] render #1 this=100e5f60 a0=20000000 a1=3fb11111 a2=00000000 presents=0
+79078:[rnd] render #2 caller=0x00410082 this=100e5f60 [+0]=00d45718 [+0xc]=fffffffe [+1c]=00000000 mgr=1e1d7160 a0=20000000 a1=3fb11111 a2=00000000 presents=665
+79080:[rnd] render #2 this=100e5f60 a0=20000000 a1=3fb11111 a2=00000000 presents=665
+81757:[rnd] render #59 caller=0x00410082 this=100e5f60 [+0]=00d45718 [+0xc]=fffffffe [+1c]=00000000 mgr=1e1d7160 a0=00000000 a1=3fa9a000 a2=00000000 presents=722
+81799:[rnd] render #60 caller=0x00410082 this=100e5f60 [+0]=00d45718 [+0xc]=fffffffe [+1c]=00000000 mgr=1e1d7160 a0=00000000 a1=3fa9e000 a2=00000000 presents=723
+
+### XL7 — censo: primeiro nivel, um no meio, ultimo
+80057:  [census] present 680: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=1115/3186660 comp=15
+90790:  [census] present 1000: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=21915/66581220 comp=335
+146697:  [census] present 3000: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=151915/462797220 comp=2335
+229909:  [census] present 5960: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=344315/1049196900 comp=5295
+
+### XL7 — contagem: censos com draws=66/tris=66037
+66/66037 = 265   total de censos = 301
+
+### XL7 — [gl] frames (dimensao/cores) e md5
+[gl] frame #680: 1280x720 sampled=57600 distinct=299 nonuniform_px=57599/57600 (100.0%) mean=(151.8,159.2,174.1) bbox=[0,0..1276,716]
+[gl] frame #1400: 1280x720 sampled=57600 distinct=299 nonuniform_px=57599/57600 (100.0%) mean=(151.8,159.2,174.1) bbox=[0,0..1276,716]
+
+### XL7 — servidor: cliente conectado (datagramas do cliente recebidos)
+RX #264 from 127.0.0.1:45714 len=12 low-nibble=7 t=+558.8s | 77 16 00 00 00 00 00 b7 32 0c 00 00
+total 264 datagram(s), accept enviado 1
+
+### XL6 (join DEPOIS da carga) — o desmonte em 711->712
+35986:[forcejoin] fase SERVIDOR: 0x408d3b this=0x1003ed60 (dispatch 350)
+36519:[loadctl] ENTER tid=1 eip=0x004e589c esp=0x05feea74 presents=349 (a carga comeca; o laco de frame so' roda se o GIL for cedido)
+66583:[loadctl] EXIT em 277.3s: eax=0x00000001, 244034 cedidas de GIL em 62534278 chamadas indiretas, presents=662 -> a carga RETORNOU
+66585:[forcejoin] fase SERVIDOR -> eax=0x56908f01 al=1 [0x116e390]=0x1cb8b7d0
+69494:[forcejoin] fase CLIENTE: 0x408d3b this=0x1003ed60 (dispatch 400)
+77488:[forcejoin] join -> eax=0x00000001 (+0x1c agora=0x56e4a660)
+77491:[forcejoin] fase CLIENTE -> eax=0x1004ae01 al=1 [0x116e390]=0x56e487d0
+
+69489:[rnd] render #51 caller=0x00410082 this=100e5f60 [+0]=00d45718 [+0xc]=fffffffe [+1c]=00000000 mgr=1e07b400 a0=00000000 a1=3fa9d400 a2=00000000 presents=711
+77511:[rnd] render #52 caller=0x00410082 this=100e5f60 [+0]=00d45718 [+0xc]=fffffffe [+1c]=00000000 mgr=56e48b00 a0=20000000 a1=3fb11111 a2=00000000 presents=712
+69491:  [scnpersp] present=711 draw#64 decl=0x300029c0 slot=1 PERSPECTIVE eye-inside fov-derived bbox mn=(-780.6 -960.3 
+77519:  [scnpersp] present=712 draw#8 decl=0x300029c0 slot=1 PERSPECTIVE eye-inside fov-derived bbox mn=(-780.6 -960.3 -
+69016:  [census] present 700: draws=66 shader=0 ff=66 ui=0 lines=0 rt=65 tris=66037 | vsc=0 mat=0 | fx mat=3 vec=4 | xform V=0 P=0 W=0 | scene=2610/7743144 comp=38
+77731:  [census] present 720: draws=16 shader=0 ff=16 ui=0 lines=0 rt=10 tris=4613 | vsc=0 mat=0 | fx mat=15 vec=4 | xform V=0 P=0 W=0 | scene=3470/10221576 comp=66

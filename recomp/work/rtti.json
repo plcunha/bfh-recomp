@@ -1,0 +1,74 @@
+{
+ "bfheroes.exe": {
+  "path": "bin/bfheroes.exe",
+  "typeinfo_objects": 4567,
+  "unique_class_names": 0,
+  "complete_object_locators": 0,
+  "vtables": 0,
+  "vtable_slots_total": 0,
+  "vtables_empty": 0,
+  "avg_slots_per_vtable": 0.0,
+  "namespace_histogram": [],
+  "sample_classes": []
+ },
+ "RendDX9.dll": {
+  "path": "bin/RendDX9.dll",
+  "typeinfo_objects": 754,
+  "unique_class_names": 0,
+  "complete_object_locators": 0,
+  "vtables": 0,
+  "vtable_slots_total": 0,
+  "vtables_empty": 0,
+  "avg_slots_per_vtable": 0.0,
+  "namespace_histogram": [],
+  "sample_classes": []
+ },
+ "AIDLL.dll": {
+  "path": "bin/AIDLL.dll",
+  "typeinfo_objects": 6,
+  "unique_class_names": 0,
+  "complete_object_locators": 0,
+  "vtables": 0,
+  "vtable_slots_total": 0,
+  "vtables_empty": 0,
+  "avg_slots_per_vtable": 0.0,
+  "namespace_histogram": [],
+  "sample_classes": []
+ },
+ "SoundEngine.dll": {
+  "path": "bin/SoundEngine.dll",
+  "typeinfo_objects": 35,
+  "unique_class_names": 0,
+  "complete_object_locators": 0,
+  "vtables": 0,
+  "vtable_slots_total": 0,
+  "vtables_empty": 0,
+  "avg_slots_per_vtable": 0.0,
+  "namespace_histogram": [],
+  "sample_classes": []
+ },
+ "dice_py.dll": {
+  "path": "bin/dice_py.dll",
+  "typeinfo_objects": 0,
+  "unique_class_names": 0,
+  "complete_object_locators": 0,
+  "vtables": 0,
+  "vtable_slots_total": 0,
+  "vtables_empty": 0,
+  "avg_slots_per_vtable": 0.0,
+  "namespace_histogram": [],
+  "sample_classes": []
+ },
+ "SwiffPlayer.dll": {
+  "path": "bin/SwiffPlayer.dll",
+  "typeinfo_objects": 146,
+  "unique_class_names": 0,
+  "complete_object_locators": 0,
+  "vtables": 0,
+  "vtable_slots_total": 0,
+  "vtables_empty": 0,
+  "avg_slots_per_vtable": 0.0,
+  "namespace_histogram": [],
+  "sample_classes": []
+ }
+}

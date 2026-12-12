@@ -1,0 +1,44 @@
+2026-11-12 13:23:13 INFO  (LoggingInitialization) Using log config file: jar:file:/root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-12 13:23:13 INFO  (LoggingInitialization) Using log file: /root/bfh-work/rea/ghidra-probes.log  
+2026-11-12 13:23:13 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-12 13:23:13 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.1.4_PUBLIC/preferences  
+2026-11-12 13:23:13 INFO  (ClassSearcher) Searching for classes...  
+2026-11-12 13:23:14 INFO  (ClassSearcher) Class search complete (1282 ms)  
+2026-11-12 13:23:15 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-12 13:23:15 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-12 13:23:15 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-12 13:23:15 INFO  (DefaultTrustManagerFactory) Trust manager disabled, cacerts have not been set  
+2026-11-12 13:23:16 INFO  (AnalyzeHeadless) Headless startup complete (3939 ms)  
+2026-11-12 13:23:16 INFO  (ClassSearcher) Class searcher loaded 59 extension points (20 false positives)  
+2026-11-12 13:23:16 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /root/bfh-work/rea
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/SwiftDemangler/ghidra_scripts
+    /root/bfh-work/rea/tools/ghidra_12.1.4_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts  
+2026-11-12 13:23:16 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-11-12 13:23:16 INFO  (HeadlessAnalyzer) Opening existing project: /root/bfh-work/rea/ghidra/BFHStatic  
+2026-11-12 13:23:17 INFO  (HeadlessProject) Opening project: /root/bfh-work/rea/ghidra/BFHStatic  
+2026-11-12 13:23:19 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /bfheroes.exe  
+2026-11-12 13:23:20 INFO  (HeadlessAnalyzer) REPORT: Execute script: ProbeBFH.java   
+2026-11-12 13:23:36 INFO  (HeadlessAnalyzer) SCRIPT: /root/bfh-work/rea/ProbeBFH.java  
+2026-11-12 13:23:41 INFO  (GhidraScript) ProbeBFH.java> PROBE COMPLETE 36  
+2026-11-12 13:23:41 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /bfheroes.exe  

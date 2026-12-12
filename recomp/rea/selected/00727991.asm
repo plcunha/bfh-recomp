@@ -1,0 +1,3 @@
+00727991 MOV EAX,dword ptr [ECX + 0x8c]
+00727997 MOV EAX,dword ptr [EAX + 0x5c]
+0072799a RET

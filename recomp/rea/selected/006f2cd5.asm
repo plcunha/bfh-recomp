@@ -1,0 +1,2 @@
+006f2cd5 XOR AL,AL
+006f2cd7 RET

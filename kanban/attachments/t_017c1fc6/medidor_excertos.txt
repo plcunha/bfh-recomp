@@ -1,0 +1,55 @@
+=== [scnwho] presenca/ordem (TER74B, binario t926 default) ===
+  [scnwho] present=400 END scn_draws=65 slots=2 last_slot=1
+  [scnwho]   slot=0 decl=0x3000f340 n=1 mn=(0 113.93 0) mx=(128 217.04 128) contains=0/1 last=0
+  [scnwho]   slot=1 decl=0x30001b80 n=1 mn=(-780.59 -960.28 -779) mx=(774.33 795.66 779) contains=1/1 last=1
+  [scnwho] present=402 END scn_draws=2 slots=2 last_slot=1
+  [scnwho]   slot=0 decl=0x30001b80 n=1 mn=(-780.59 -960.28 -779) mx=(774.33 795.66 779) contains=1/1 last=0
+  [scnwho]   slot=1 decl=0x30001bc0 n=1 mn=(-23.267 -23.267 -5.1664e-15) mx=(23.267 23.267 5.1664e-15) contains=0/1 last=1
+
+=== [rtdump] 400 (TER74B controle | TER74C SCNDEPTH+GLRTDEPTH) ===
+[gl] frame rt26@400(32d,32768t): 1280x720 sampled=57600 distinct=163 nonuniform_px=24056/57600 (41.8%) mean=(88.4,92.7,101.6) bbox=[112,8..1152,708]
+[gl] frame rt27@400(33d,33268t): 1280x720 sampled=57600 distinct=157 nonuniform_px=20843/57600 (36.2%) mean=(77.4,81.2,88.4) bbox=[296,8..980,708]
+[gl] frame BACKBUF@400: 1280x720 sampled=57600 distinct=156 nonuniform_px=20864/57600 (36.2%) mean=(77.5,81.3,88.5) bbox=[296,8..980,708]
+[gl] frame rt26@400(32d,32768t): 1280x720 sampled=57600 distinct=165 nonuniform_px=21853/57600 (37.9%) mean=(83.2,87.2,94.3) bbox=[112,8..1152,708]
+[gl] frame rt27@400(33d,33268t): 1280x720 sampled=57600 distinct=167 nonuniform_px=20843/57600 (36.2%) mean=(79.5,83.4,90.0) bbox=[296,8..980,708]
+[gl] frame BACKBUF@400: 1280x720 sampled=57600 distinct=169 nonuniform_px=20864/57600 (36.2%) mean=(79.6,83.4,90.0) bbox=[296,8..980,708]
+
+=== [rtdump] 402 ===
+[gl] frame rt27@402(2d,502t): 1280x720 sampled=57600 distinct=126 nonuniform_px=7656/57600 (13.3%) mean=(29.7,31.2,33.4) bbox=[436,168..844,592]
+[gl] frame BACKBUF@402: 1280x720 sampled=57600 distinct=126 nonuniform_px=7662/57600 (13.3%) mean=(29.8,31.2,33.4) bbox=[436,168..840,592]
+[gl] frame rt27@402(2d,502t): 1280x720 sampled=57600 distinct=110 nonuniform_px=7656/57600 (13.3%) mean=(30.0,31.5,33.7) bbox=[436,168..844,592]
+[gl] frame BACKBUF@402: 1280x720 sampled=57600 distinct=114 nonuniform_px=7662/57600 (13.3%) mean=(30.1,31.5,33.7) bbox=[436,168..840,592]
+
+=== ordem real do present 400 (TER74B) ===
+  [drawlog] SetRenderTarget idx=0 surf=0x30007ac0 tid=27 type=2 1280x720 rt=0
+  [drawlog] Clear count=0 flags=0x7 color=0x00000000 rt=27 zid=1 1280x720
+  [drawlog] SetRenderTarget idx=0 surf=0x300057d0 tid=26 type=2 1280x720 rt=27
+  [drawlog] Clear count=0 flags=0x1 color=0x00000000 rt=26 zid=1 1280x720
+  [drawlog] #1 rt=26 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x3000f340 nel=0 fvf=0x00000000
+  [drawlog] #32 rt=26 tex=0 pt=4 nv=2049 tris=683 stride=24 vs=1 decl=0x3000f340 nel=0 fvf=0x00000000
+  [drawlog] SetRenderTarget idx=0 surf=0x30007ac0 tid=27 type=2 1280x720 rt=26
+  [drawlog] #33 rt=27 tex=0 pt=4 nv=4095 tris=1365 stride=24 vs=1 decl=0x3000f340 nel=0 fvf=0x00000000
+  [drawlog] #65 rt=27 tex=0 pt=4 nv=1500 tris=500 stride=32 vs=1 decl=0x30001b80 nel=0 fvf=0x00000000
+  [drawlog] Clear count=0 flags=0x2 color=0x00000000 rt=27 zid=1 1280x720
+  [drawlog] SetRenderTarget idx=0 surf=0x30002470 tid=0 type=1 1280x720 rt=27
+  [drawlog] #66 rt=0 tex=27 pt=5 nv=3 tris=1 stride=24 vs=1 decl=0x30002340 nel=0 fvf=0x00000000
+
+=== [gl] frame 400 por rodada ===
+-- TER74A
+[gl] frame 400 -> /tmp/matchTER74A/frame_0400.png
+[gl] frame #400: 1280x720 sampled=57600 distinct=156 nonuniform_px=20864/57600 (36.2%) mean=(77.5,81.3,88.5) bbox=[296,8..980,708]
+-- TER74B
+[gl] frame 400 -> /tmp/matchTER74B/frame_0400.png
+[gl] frame #400: 1280x720 sampled=57600 distinct=156 nonuniform_px=20864/57600 (36.2%) mean=(77.5,81.3,88.5) bbox=[296,8..980,708]
+-- TER74C
+[gl] frame 400 -> /tmp/matchTER74C/frame_0400.png
+[gl] frame #400: 1280x720 sampled=57600 distinct=169 nonuniform_px=20864/57600 (36.2%) mean=(79.6,83.4,90.0) bbox=[296,8..980,708]
+-- TER74D
+[gl] frame 400 -> /tmp/matchTER74D/frame_0400.png
+[gl] frame #400: 1280x720 sampled=57600 distinct=415 nonuniform_px=20864/57600 (36.2%) mean=(71.5,74.8,80.7) bbox=[296,8..980,708]
+-- TER74E
+[gl] frame 400 -> /tmp/matchTER74E/frame_0400.png
+[gl] frame #400: 1280x720 sampled=57600 distinct=169 nonuniform_px=20864/57600 (36.2%) mean=(79.1,82.9,89.7) bbox=[296,8..980,708]
+-- TER75A
+[gl] frame 400 -> /tmp/matchTER75A/frame_0400.png
+[gl] frame #400: 1280x720 sampled=57600 distinct=163 nonuniform_px=20864/57600 (36.2%) mean=(76.9,80.7,88.3) bbox=[296,8..980,708]

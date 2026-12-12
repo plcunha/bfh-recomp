@@ -1,0 +1,149 @@
+[
+  {
+    "name": "soldierJumpFactor",
+    "string": "0xd7a938",
+    "vtable": "0xd7a8b4",
+    "execute": "0x5299ba",
+    "registration_operand": "0x52985d"
+  },
+  {
+    "name": "soldierJumpLengthFactor",
+    "string": "0xd7a9d8",
+    "vtable": "0xd7a954",
+    "execute": "0x529c28",
+    "registration_operand": "0x529acb"
+  },
+  {
+    "name": "soldierAcceleration",
+    "string": "0xd7aa78",
+    "vtable": "0xd7a9f4",
+    "execute": "0x529e96",
+    "registration_operand": "0x529d39"
+  },
+  {
+    "name": "soldierDeceleration",
+    "string": "0xd7ab18",
+    "vtable": "0xd7aa94",
+    "execute": "0x52a104",
+    "registration_operand": "0x529fa7"
+  },
+  {
+    "name": "soldierSprintSpeed",
+    "string": "0xd7acf8",
+    "vtable": "0xd7ac74",
+    "execute": "0x52a84e",
+    "registration_operand": "0x52a6f1"
+  },
+  {
+    "name": "soldierRunSpeed",
+    "string": "0xd7ad98",
+    "vtable": "0xd7ad14",
+    "execute": "0x52aabc",
+    "registration_operand": "0x52a95f"
+  },
+  {
+    "name": "fire.criticalHitChance",
+    "string": "0xd7e8f0",
+    "vtable": "0xd7e86c",
+    "execute": "0x539cd9",
+    "registration_operand": "0x539b62"
+  },
+  {
+    "name": "fire.criticalHitDamage",
+    "string": "0xd7e990",
+    "vtable": "0xd7e90c",
+    "execute": "0x539f61",
+    "registration_operand": "0x539dea"
+  },
+  {
+    "name": "ammo.timeToStayActive",
+    "string": "0xd817c8",
+    "vtable": "0xd81744",
+    "execute": "0x545aac",
+    "registration_operand": "0x54593b"
+  },
+  {
+    "name": "ammo.usageInterval",
+    "string": "0xd81868",
+    "vtable": "0xd817e4",
+    "execute": "0x545d28",
+    "registration_operand": "0x545bb7"
+  },
+  {
+    "name": "recoil.recoilForce",
+    "string": "0xd84ec0",
+    "vtable": "0xd84e3c",
+    "execute": "0x5536d4",
+    "registration_operand": "0x553563"
+  },
+  {
+    "name": "initialMinDamage",
+    "string": "0xd86208",
+    "vtable": "0xd86184",
+    "execute": "0x55837a",
+    "registration_operand": "0x558209"
+  },
+  {
+    "name": "mediumDistance",
+    "string": "0xd86348",
+    "vtable": "0xd862c4",
+    "execute": "0x558866",
+    "registration_operand": "0x5586f5"
+  },
+  {
+    "name": "mediumMinDamage",
+    "string": "0xd863e0",
+    "vtable": "0xd8635c",
+    "execute": "0x558adc",
+    "registration_operand": "0x55896b"
+  },
+  {
+    "name": "longDistance",
+    "string": "0xd86510",
+    "vtable": "0xd8648c",
+    "execute": "0x558fc8",
+    "registration_operand": "0x558e57"
+  },
+  {
+    "name": "longMinDamage",
+    "string": "0xd865a8",
+    "vtable": "0xd86524",
+    "execute": "0x55923e",
+    "registration_operand": "0x5590cd"
+  },
+  {
+    "name": "setChaseDistance",
+    "string": "0xda3508",
+    "vtable": "0xda3484",
+    "execute": "0x5bb4d7",
+    "registration_operand": "0x5bb376"
+  },
+  {
+    "name": "setChaseOffset",
+    "string": "0xda3f08",
+    "vtable": "0xda3e84",
+    "execute": "0x5bdc3b",
+    "registration_operand": "0x5bda4b"
+  },
+  {
+    "name": "ability.addUserSpeedModItem",
+    "string": "0xdba610",
+    "vtable": "0xdba58c",
+    "execute": "0x61ad39",
+    "registration_operand": "0x61aa5c"
+  },
+  {
+    "name": "ability.addHealAreaItem",
+    "string": "0xdba800",
+    "vtable": "0xdba77c",
+    "execute": "0x61b6d2",
+    "registration_operand": "0x61b4b9"
+  },
+  {
+    "name": "coolDown.coolDownTime",
+    "string": "0xdbe368",
+    "vtable": "0xdbe2e4",
+    "execute": "0x62a3ce",
+    "registration_operand": "0x62a204"
+  }
+]

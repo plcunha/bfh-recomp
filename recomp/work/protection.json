@@ -1,0 +1,1060 @@
+{
+ "bfheroes.exe": {
+  "size": 14020096,
+  "hits": {
+   "IsDebuggerPresent": 1,
+   "OutputDebugString": 1,
+   "QueryPerformanceCounter": 1,
+   "rdtsc": 3,
+   "int3_trap": 481215,
+   "UnhandledExceptionFilter": 2,
+   "SetUnhandledExceptionFilter": 1,
+   "GetTickCount": 1,
+   "MiniDumpWriteDump": 1,
+   "md5_checksum": 2,
+   "punkbuster": 32,
+   "MemCheck_cmd": 1
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "vsize": 9558447,
+    "rawsize": 9558528,
+    "entropy": 6.02,
+    "writeable": false,
+    "executable": true
+   },
+   {
+    "name": ".rdata",
+    "vsize": 4004582,
+    "rawsize": 4004864,
+    "entropy": 4.646,
+    "writeable": false,
+    "executable": false
+   },
+   {
+    "name": ".data",
+    "vsize": 1862032,
+    "rawsize": 416256,
+    "entropy": 4.564,
+    "writeable": true,
+    "executable": false
+   },
+   {
+    "name": ".idata",
+    "vsize": 33890,
+    "rawsize": 34304,
+    "entropy": 5.203,
+    "writeable": true,
+    "executable": false
+   },
+   {
+    "name": ".rsrc",
+    "vsize": 4892,
+    "rawsize": 5120,
+    "entropy": 5.901,
+    "writeable": false,
+    "executable": false
+   }
+  ],
+  "entry": "0x8ae4ff",
+  "entry_bytes": "e82a0b0000e9d7fcffffccff250c992b01ff2508992b018bc1c700ec80e800c2",
+  "text_writeable": false,
+  "self_modify_hint": false,
+  "max_exec_entropy": 6.02,
+  "entry_disasm": [
+   "0x8ae4ff call 0x8af02e",
+   "0x8ae504 jmp 0x8ae1e0",
+   "0x8ae509 int3 ",
+   "0x8ae50a jmp dword ptr [0x12b990c]",
+   "0x8ae510 jmp dword ptr [0x12b9908]",
+   "0x8ae516 mov eax, ecx",
+   "0x8ae518 mov dword ptr [eax], 0xe880ec",
+   "0x8ae51e ret 4",
+   "0x8ae521 mov edi, edi",
+   "0x8ae523 push ebp",
+   "0x8ae524 mov ebp, esp",
+   "0x8ae526 test byte ptr [ebp + 8], 2",
+   "0x8ae52a push edi",
+   "0x8ae52b mov edi, ecx"
+  ],
+  "gs_cookie": false,
+  "seh_handler4": true,
+  "seh_handler3": false,
+  "cxx_fh3": true,
+  "rtc": false,
+  "source_paths": 452,
+  "source_path_sample": [
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Game\\Common\\GameEventManager.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Game\\EABackend\\Settings\\BackendSettings.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Game\\EABackend\\TransactionManager.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Game\\GameSettings\\GameServerSettings.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\IO\\Localization\\ExcelLexicon.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Menu\\Bf2HudBuilder.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Menu\\Hud\\ReactiveAbilities.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Scene\\Object\\QuadTreeCuller.cpp"
+  ]
+ },
+ "RendDX9.dll": {
+  "size": 4745216,
+  "hits": {
+   "IsDebuggerPresent": 1,
+   "OutputDebugString": 2,
+   "QueryPerformanceCounter": 1,
+   "rdtsc": 30,
+   "int3_trap": 146530,
+   "DebugBreak": 1,
+   "UnhandledExceptionFilter": 2,
+   "SetUnhandledExceptionFilter": 1,
+   "GetTickCount": 1
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "vsize": 2911898,
+    "rawsize": 2912256,
+    "entropy": 6.085,
+    "writeable": false,
+    "executable": true
+   },
+   {
+    "name": ".rdata",
+    "vsize": 1442581,
+    "rawsize": 1442816,
+    "entropy": 4.586,
+    "writeable": false,
+    "executable": false
+   },
+   {
+    "name": ".data",
+    "vsize": 270028,
+    "rawsize": 80384,
+    "entropy": 4.533,
+    "writeable": true,
+    "executable": false
+   },
+   {
+    "name": ".idata",
+    "vsize": 20961,
+    "rawsize": 20992,
+    "entropy": 5.11,
+    "writeable": true,
+    "executable": false
+   },
+   {
+    "name": ".rsrc",
+    "vsize": 688,
+    "rawsize": 1024,
+    "entropy": 5.196,
+    "writeable": false,
+    "executable": false
+   },
+   {
+    "name": ".reloc",
+    "vsize": 286518,
+    "rawsize": 286720,
+    "entropy": 6.407,
+    "writeable": false,
+    "executable": false
+   }
+  ],
+  "entry": "0x102169dc",
+  "entry_bytes": "8bff558bec837d0c017505e8fa040000ff75088b4d108b550ce8ccfeffff595d",
+  "text_writeable": false,
+  "self_modify_hint": false,
+  "max_exec_entropy": 6.085,
+  "entry_disasm": [
+   "0x102169dc mov edi, edi",
+   "0x102169de push ebp",
+   "0x102169df mov ebp, esp",
+   "0x102169e1 cmp dword ptr [ebp + 0xc], 1",
+   "0x102169e5 jne 0x102169ec",
+   "0x102169e7 call 0x10216ee6",
+   "0x102169ec push dword ptr [ebp + 8]",
+   "0x102169ef mov ecx, dword ptr [ebp + 0x10]",
+   "0x102169f2 mov edx, dword ptr [ebp + 0xc]",
+   "0x102169f5 call 0x102168c6",
+   "0x102169fa pop ecx",
+   "0x102169fb pop ebp",
+   "0x102169fc ret 0xc",
+   "0x102169ff int3 "
+  ],
+  "gs_cookie": false,
+  "seh_handler4": true,
+  "seh_handler3": false,
+  "cxx_fh3": true,
+  "rtc": false,
+  "source_paths": 152,
+  "source_path_sample": [
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\GeomMisc\\DebugBlockGraphD3D.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\GeomMisc\\FontRenderer\\OverlayTexture.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Geom\\DecalSystem\\DecalObject.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Geom\\DecalSystem\\DecalRenderer.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Geom\\ParticleSystem\\NSAParticleSystemRenderer.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Geom\\RoadCompiledTemplate.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Geom\\RoadEditable.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\RendDX9\\MovieRenderer.cpp"
+  ]
+ },
+ "dice_py.dll": {
+  "size": 1581056,
+  "hits": {
+   "OutputDebugString": 1,
+   "QueryPerformanceCounter": 1,
+   "rdtsc": 7,
+   "int3_trap": 4946,
+   "FS30": 1,
+   "CRC": 5
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "vsize": 813486,
+    "rawsize": 815104,
+    "entropy": 6.119,
+    "writeable": false,
+    "executable": true
+   },
+   {
+    "name": ".rdata",
+    "vsize": 43652,
+    "rawsize": 45056,
+    "entropy": 5.873,
+    "writeable": false,
+    "executable": false
+   },
+   {
+    "name": ".data",
+    "vsize": 673672,
+    "rawsize": 671744,
+    "entropy": 5.825,
+    "writeable": true,
+    "executable": false
+   },
+   {
+    "name": ".reloc",
+    "vsize": 41956,
+    "rawsize": 45056,
+    "entropy": 6.416,
+    "writeable": false,
+    "executable": false
+   }
+  ],
+  "entry": "0x100c7678",
+  "entry_bytes": "6a0c68a0bf0c10e8c401000033c0408945e433ff897dfc8b750c3bf7750c393d",
+  "text_writeable": false,
+  "self_modify_hint": false,
+  "max_exec_entropy": 6.119,
+  "entry_disasm": [
+   "0x100c7678 push 0xc",
+   "0x100c767a push 0x100cbfa0",
+   "0x100c767f call 0x100c7848",
+   "0x100c7684 xor eax, eax",
+   "0x100c7686 inc eax",
+   "0x100c7687 mov dword ptr [ebp - 0x1c], eax",
+   "0x100c768a xor edi, edi",
+   "0x100c768c mov dword ptr [ebp - 4], edi",
+   "0x100c768f mov esi, dword ptr [ebp + 0xc]",
+   "0x100c7692 cmp esi, edi",
+   "0x100c7694 jne 0x100c76a2",
+   "0x100c7696 cmp dword ptr [0x10177698], edi",
+   "0x100c769c je 0x100c774e",
+   "0x100c76a2 cmp esi, eax"
+  ],
+  "gs_cookie": false,
+  "seh_handler4": false,
+  "seh_handler3": true,
+  "cxx_fh3": false,
+  "rtc": false,
+  "source_paths": 0,
+  "source_path_sample": []
+ },
+ "AIDLL.dll": {
+  "size": 1363968,
+  "hits": {
+   "rdtsc": 3,
+   "int3_trap": 9905
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "vsize": 1102019,
+    "rawsize": 1105920,
+    "entropy": 6.482,
+    "writeable": false,
+    "executable": true
+   },
+   {
+    "name": ".rdata",
+    "vsize": 124888,
+    "rawsize": 126976,
+    "entropy": 5.045,
+    "writeable": false,
+    "executable": false
+   },
+   {
+    "name": ".data",
+    "vsize": 83532,
+    "rawsize": 24576,
+    "entropy": 3.574,
+    "writeable": true,
+    "executable": false
+   },
+   {
+    "name": ".reloc",
+    "vsize": 101004,
+    "rawsize": 102400,
+    "entropy": 5.768,
+    "writeable": false,
+    "executable": false
+   }
+  ],
+  "entry": "0x101081a6",
+  "entry_bytes": "6a0c6878401210e82a03000033c0408945e433ff897dfc8b750c3bf7750c393d",
+  "text_writeable": false,
+  "self_modify_hint": false,
+  "max_exec_entropy": 6.482,
+  "entry_disasm": [
+   "0x101081a6 push 0xc",
+   "0x101081a8 push 0x10124078",
+   "0x101081ad call 0x101084dc",
+   "0x101081b2 xor eax, eax",
+   "0x101081b4 inc eax",
+   "0x101081b5 mov dword ptr [ebp - 0x1c], eax",
+   "0x101081b8 xor edi, edi",
+   "0x101081ba mov dword ptr [ebp - 4], edi",
+   "0x101081bd mov esi, dword ptr [ebp + 0xc]",
+   "0x101081c0 cmp esi, edi",
+   "0x101081c2 jne 0x101081d0",
+   "0x101081c4 cmp dword ptr [0x10142638], edi",
+   "0x101081ca je 0x1010827c",
+   "0x101081d0 cmp esi, eax"
+  ],
+  "gs_cookie": false,
+  "seh_handler4": false,
+  "seh_handler3": true,
+  "cxx_fh3": false,
+  "rtc": false,
+  "source_paths": 8,
+  "source_path_sample": [
+   "c:\\monkey\\bfh_main.h",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\AI\\AIDLL\\AI\\AIBotActionPlan\\BAPATrigger.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\AI\\AIDLL\\AI\\AIBotActionPlan\\BAPATriggerContinously.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\AI\\AIDLL\\AI\\AIBotBehaviourPattern\\BBPFlee.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\AI\\AIDLL\\AI\\AIPathFinding\\NavMesh\\QuadTreeManager.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\AI\\AIDLL\\AI\\AIStrategicEntity\\AIStrategicObjectManager.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\AI\\AIDLL\\AI\\Main\\BotManager.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Core\\DllModule.cpp"
+  ]
+ },
+ "SoundEngine.dll": {
+  "size": 326144,
+  "hits": {
+   "IsDebuggerPresent": 1,
+   "OutputDebugString": 1,
+   "QueryPerformanceCounter": 1,
+   "int3_trap": 15183,
+   "UnhandledExceptionFilter": 2,
+   "SetUnhandledExceptionFilter": 1,
+   "GetTickCount": 1
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "vsize": 238516,
+    "rawsize": 238592,
+    "entropy": 5.779,
+    "writeable": false,
+    "executable": true
+   },
+   {
+    "name": ".rdata",
+    "vsize": 31460,
+    "rawsize": 31744,
+    "entropy": 4.034,
+    "writeable": false,
+    "executable": false
+   },
+   {
+    "name": ".data",
+    "vsize": 51164,
+    "rawsize": 37376,
+    "entropy": 4.019,
+    "writeable": true,
+    "executable": false
+   },
+   {
+    "name": ".idata",
+    "vsize": 6091,
+    "rawsize": 6144,
+    "entropy": 4.88,
+    "writeable": true,
+    "executable": false
+   },
+   {
+    "name": ".rsrc",
+    "vsize": 1544,
+    "rawsize": 2048,
+    "entropy": 4.806,
+    "writeable": false,
+    "executable": false
+   },
+   {
+    "name": ".reloc",
+    "vsize": 9076,
+    "rawsize": 9216,
+    "entropy": 6.134,
+    "writeable": false,
+    "executable": false
+   }
+  ],
+  "entry": "0x10036c56",
+  "entry_bytes": "8bff558bec837d0c017505e850040000ff75088b4d108b550ce8ccfeffff595d",
+  "text_writeable": false,
+  "self_modify_hint": false,
+  "max_exec_entropy": 5.779,
+  "entry_disasm": [
+   "0x10036c56 mov edi, edi",
+   "0x10036c58 push ebp",
+   "0x10036c59 mov ebp, esp",
+   "0x10036c5b cmp dword ptr [ebp + 0xc], 1",
+   "0x10036c5f jne 0x10036c66",
+   "0x10036c61 call 0x100370b6",
+   "0x10036c66 push dword ptr [ebp + 8]",
+   "0x10036c69 mov ecx, dword ptr [ebp + 0x10]",
+   "0x10036c6c mov edx, dword ptr [ebp + 0xc]",
+   "0x10036c6f call 0x10036b40",
+   "0x10036c74 pop ecx",
+   "0x10036c75 pop ebp",
+   "0x10036c76 ret 0xc",
+   "0x10036c79 push 0xc"
+  ],
+  "gs_cookie": false,
+  "seh_handler4": true,
+  "seh_handler3": false,
+  "cxx_fh3": true,
+  "rtc": false,
+  "source_paths": 11,
+  "source_path_sample": [
+   "c:\\monkey\\bfh_main.h",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Sound\\SoundEngine\\BfSoundEngine.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Sound\\SoundEngine\\Music.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Sound\\SoundEngine\\OpenALProvider.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Sound\\SoundEngine\\OpenALSample.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Sound\\SoundEngine\\Sound.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Sound\\SoundEngine\\SoundFile.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Sound\\SoundEngine\\WavFileFormat.cpp"
+  ]
+ },
+ "BFAudio.dll": {
+  "size": 311296,
+  "hits": {
+   "OutputDebugString": 1,
+   "QueryPerformanceCounter": 1,
+   "int3_trap": 3471,
+   "GetTickCount": 1
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "vsize": 232554,
+    "rawsize": 233472,
+    "entropy": 6.481,
+    "writeable": false,
+    "executable": true
+   },
+   {
+    "name": ".rdata",
+    "vsize": 24444,
+    "rawsize": 24576,
+    "entropy": 5.654,
+    "writeable": false,
+    "executable": false
+   },
+   {
+    "name": ".data",
+    "vsize": 40588,
+    "rawsize": 32768,
+    "entropy": 4.178,
+    "writeable": true,
+    "executable": false
+   },
+   {
+    "name": ".rsrc",
+    "vsize": 880,
+    "rawsize": 4096,
+    "entropy": 0.917,
+    "writeable": false,
+    "executable": false
+   },
+   {
+    "name": ".reloc",
+    "vsize": 9042,
+    "rawsize": 12288,
+    "entropy": 5.444,
+    "writeable": false,
+    "executable": false
+   }
+  ],
+  "entry": "0x100395d2",
+  "entry_bytes": "6a0c6808d60310e81a02000033c0408945e433ff897dfc8b750c3bf7750c393d",
+  "text_writeable": false,
+  "self_modify_hint": false,
+  "max_exec_entropy": 6.481,
+  "entry_disasm": [
+   "0x100395d2 push 0xc",
+   "0x100395d4 push 0x1003d608",
+   "0x100395d9 call 0x100397f8",
+   "0x100395de xor eax, eax",
+   "0x100395e0 inc eax",
+   "0x100395e1 mov dword ptr [ebp - 0x1c], eax",
+   "0x100395e4 xor edi, edi",
+   "0x100395e6 mov dword ptr [ebp - 4], edi",
+   "0x100395e9 mov esi, dword ptr [ebp + 0xc]",
+   "0x100395ec cmp esi, edi",
+   "0x100395ee jne 0x100395fc",
+   "0x100395f0 cmp dword ptr [0x10049e78], edi",
+   "0x100395f6 je 0x100396a8",
+   "0x100395fc cmp esi, eax"
+  ],
+  "gs_cookie": false,
+  "seh_handler4": false,
+  "seh_handler3": true,
+  "cxx_fh3": false,
+  "rtc": false,
+  "source_paths": 11,
+  "source_path_sample": [
+   "c:\\monkey\\bfh_main.h",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Sound\\SoundEngine\\BfSoundEngine.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Sound\\SoundEngine\\Music.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Sound\\SoundEngine\\OpenALProvider.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Sound\\SoundEngine\\OpenALSample.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Sound\\SoundEngine\\Sound.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Sound\\SoundEngine\\SoundFile.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Sound\\SoundEngine\\WavFileFormat.cpp"
+  ]
+ },
+ "EasyWeb.dll": {
+  "size": 11336192,
+  "hits": {
+   "IsDebuggerPresent": 1,
+   "OutputDebugString": 1,
+   "QueryPerformanceCounter": 1,
+   "rdtsc": 45,
+   "int3_trap": 68869,
+   "DebugBreak": 17,
+   "UnhandledExceptionFilter": 2,
+   "SetUnhandledExceptionFilter": 1,
+   "VirtualProtect": 1,
+   "VirtualAlloc": 2,
+   "CreateToolhelp32Snapshot": 2,
+   "GetTickCount": 1
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "vsize": 8806306,
+    "rawsize": 8806400,
+    "entropy": 6.637,
+    "writeable": false,
+    "executable": true
+   },
+   {
+    "name": ".rdata",
+    "vsize": 1855992,
+    "rawsize": 1856000,
+    "entropy": 6.193,
+    "writeable": false,
+    "executable": false
+   },
+   {
+    "name": ".data",
+    "vsize": 338504,
+    "rawsize": 128512,
+    "entropy": 4.054,
+    "writeable": true,
+    "executable": false
+   },
+   {
+    "name": ".unwante",
+    "vsize": 3096,
+    "rawsize": 3584,
+    "entropy": 4.202,
+    "writeable": false,
+    "executable": false
+   },
+   {
+    "name": ".tls",
+    "vsize": 2,
+    "rawsize": 512,
+    "entropy": 0.0,
+    "writeable": true,
+    "executable": false
+   },
+   {
+    "name": ".rsrc",
+    "vsize": 436,
+    "rawsize": 512,
+    "entropy": 5.107,
+    "writeable": false,
+    "executable": false
+   },
+   {
+    "name": ".reloc",
+    "vsize": 539256,
+    "rawsize": 539648,
+    "entropy": 6.034,
+    "writeable": false,
+    "executable": false
+   }
+  ],
+  "entry": "0x106b1cef",
+  "entry_bytes": "8bff558bec837d0c017505e82eee0000ff75088b4d108b550ce8ecfeffff595d",
+  "text_writeable": false,
+  "self_modify_hint": false,
+  "max_exec_entropy": 6.637,
+  "entry_disasm": [
+   "0x106b1cef mov edi, edi",
+   "0x106b1cf1 push ebp",
+   "0x106b1cf2 mov ebp, esp",
+   "0x106b1cf4 cmp dword ptr [ebp + 0xc], 1",
+   "0x106b1cf8 jne 0x106b1cff",
+   "0x106b1cfa call 0x106c0b2d",
+   "0x106b1cff push dword ptr [ebp + 8]",
+   "0x106b1d02 mov ecx, dword ptr [ebp + 0x10]",
+   "0x106b1d05 mov edx, dword ptr [ebp + 0xc]",
+   "0x106b1d08 call 0x106b1bf9",
+   "0x106b1d0d pop ecx",
+   "0x106b1d0e pop ebp",
+   "0x106b1d0f ret 0xc",
+   "0x106b1d12 mov edi, edi"
+  ],
+  "gs_cookie": false,
+  "seh_handler4": false,
+  "seh_handler3": false,
+  "cxx_fh3": false,
+  "rtc": false,
+  "source_paths": 0,
+  "source_path_sample": []
+ },
+ "CoreDLL.dll": {
+  "size": 3584,
+  "hits": {
+   "int3_trap": 5
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "vsize": 748,
+    "rawsize": 1024,
+    "entropy": 4.768,
+    "writeable": false,
+    "executable": true
+   },
+   {
+    "name": ".rdata",
+    "vsize": 488,
+    "rawsize": 512,
+    "entropy": 3.617,
+    "writeable": false,
+    "executable": false
+   },
+   {
+    "name": ".data",
+    "vsize": 40,
+    "rawsize": 512,
+    "entropy": 0.082,
+    "writeable": true,
+    "executable": false
+   },
+   {
+    "name": ".reloc",
+    "vsize": 128,
+    "rawsize": 512,
+    "entropy": 1.528,
+    "writeable": false,
+    "executable": false
+   }
+  ],
+  "entry": "0x100010e4",
+  "entry_bytes": "6a0c6828200010e8a401000033c0408945e433ff897dfc8b750c3bf7750c393d",
+  "text_writeable": false,
+  "self_modify_hint": false,
+  "max_exec_entropy": 4.768,
+  "entry_disasm": [
+   "0x100010e4 push 0xc",
+   "0x100010e6 push 0x10002028",
+   "0x100010eb call 0x10001294",
+   "0x100010f0 xor eax, eax",
+   "0x100010f2 inc eax",
+   "0x100010f3 mov dword ptr [ebp - 0x1c], eax",
+   "0x100010f6 xor edi, edi",
+   "0x100010f8 mov dword ptr [ebp - 4], edi",
+   "0x100010fb mov esi, dword ptr [ebp + 0xc]",
+   "0x100010fe cmp esi, edi",
+   "0x10001100 jne 0x1000110e",
+   "0x10001102 cmp dword ptr [0x10003014], edi",
+   "0x10001108 je 0x100011ba",
+   "0x1000110e cmp esi, eax"
+  ],
+  "gs_cookie": false,
+  "seh_handler4": false,
+  "seh_handler3": true,
+  "cxx_fh3": false,
+  "rtc": false,
+  "source_paths": 0,
+  "source_path_sample": []
+ },
+ "MemoryDll.dll": {
+  "size": 59904,
+  "hits": {
+   "IsDebuggerPresent": 1,
+   "QueryPerformanceCounter": 1,
+   "int3_trap": 5035,
+   "UnhandledExceptionFilter": 2,
+   "SetUnhandledExceptionFilter": 1,
+   "VirtualAlloc": 1,
+   "GetTickCount": 1
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "vsize": 35784,
+    "rawsize": 35840,
+    "entropy": 3.776,
+    "writeable": false,
+    "executable": true
+   },
+   {
+    "name": ".rdata",
+    "vsize": 11414,
+    "rawsize": 11776,
+    "entropy": 3.122,
+    "writeable": false,
+    "executable": false
+   },
+   {
+    "name": ".data",
+    "vsize": 1379792,
+    "rawsize": 1024,
+    "entropy": 1.721,
+    "writeable": true,
+    "executable": false
+   },
+   {
+    "name": ".idata",
+    "vsize": 3449,
+    "rawsize": 3584,
+    "entropy": 4.551,
+    "writeable": true,
+    "executable": false
+   },
+   {
+    "name": ".rsrc",
+    "vsize": 688,
+    "rawsize": 1024,
+    "entropy": 5.203,
+    "writeable": false,
+    "executable": false
+   },
+   {
+    "name": ".reloc",
+    "vsize": 5571,
+    "rawsize": 5632,
+    "entropy": 2.583,
+    "writeable": false,
+    "executable": false
+   }
+  ],
+  "entry": "0x1000537d",
+  "entry_bytes": "8bff558bec837d0c017505e869040000ff75088b4d108b550ce8ccfeffff595d",
+  "text_writeable": false,
+  "self_modify_hint": false,
+  "max_exec_entropy": 3.776,
+  "entry_disasm": [
+   "0x1000537d mov edi, edi",
+   "0x1000537f push ebp",
+   "0x10005380 mov ebp, esp",
+   "0x10005382 cmp dword ptr [ebp + 0xc], 1",
+   "0x10005386 jne 0x1000538d",
+   "0x10005388 call 0x100057f6",
+   "0x1000538d push dword ptr [ebp + 8]",
+   "0x10005390 mov ecx, dword ptr [ebp + 0x10]",
+   "0x10005393 mov edx, dword ptr [ebp + 0xc]",
+   "0x10005396 call 0x10005267",
+   "0x1000539b pop ecx",
+   "0x1000539c pop ebp",
+   "0x1000539d ret 0xc",
+   "0x100053a0 jmp dword ptr [0x1015e380]"
+  ],
+  "gs_cookie": false,
+  "seh_handler4": true,
+  "seh_handler3": false,
+  "cxx_fh3": true,
+  "rtc": false,
+  "source_paths": 1,
+  "source_path_sample": [
+   "c:\\monkey\\bfh_main.h"
+  ]
+ },
+ "PCRegExp.dll": {
+  "size": 90112,
+  "hits": {
+   "IsDebuggerPresent": 1,
+   "QueryPerformanceCounter": 1,
+   "int3_trap": 4452,
+   "UnhandledExceptionFilter": 2,
+   "SetUnhandledExceptionFilter": 1,
+   "GetTickCount": 1
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "vsize": 57335,
+    "rawsize": 57344,
+    "entropy": 5.453,
+    "writeable": false,
+    "executable": true
+   },
+   {
+    "name": ".rdata",
+    "vsize": 11824,
+    "rawsize": 12288,
+    "entropy": 2.805,
+    "writeable": false,
+    "executable": false
+   },
+   {
+    "name": ".data",
+    "vsize": 11056,
+    "rawsize": 10240,
+    "entropy": 4.809,
+    "writeable": true,
+    "executable": false
+   },
+   {
+    "name": ".idata",
+    "vsize": 4822,
+    "rawsize": 5120,
+    "entropy": 4.622,
+    "writeable": true,
+    "executable": false
+   },
+   {
+    "name": ".rsrc",
+    "vsize": 688,
+    "rawsize": 1024,
+    "entropy": 5.196,
+    "writeable": false,
+    "executable": false
+   },
+   {
+    "name": ".reloc",
+    "vsize": 2863,
+    "rawsize": 3072,
+    "entropy": 5.794,
+    "writeable": false,
+    "executable": false
+   }
+  ],
+  "entry": "0x1000c274",
+  "entry_bytes": "8bff558bec837d0c017505e802050000ff75088b4d108b550ce8ccfeffff595d",
+  "text_writeable": false,
+  "self_modify_hint": false,
+  "max_exec_entropy": 5.453,
+  "entry_disasm": [
+   "0x1000c274 mov edi, edi",
+   "0x1000c276 push ebp",
+   "0x1000c277 mov ebp, esp",
+   "0x1000c279 cmp dword ptr [ebp + 0xc], 1",
+   "0x1000c27d jne 0x1000c284",
+   "0x1000c27f call 0x1000c786",
+   "0x1000c284 push dword ptr [ebp + 8]",
+   "0x1000c287 mov ecx, dword ptr [ebp + 0x10]",
+   "0x1000c28a mov edx, dword ptr [ebp + 0xc]",
+   "0x1000c28d call 0x1000c15e",
+   "0x1000c292 pop ecx",
+   "0x1000c293 pop ebp",
+   "0x1000c294 ret 0xc",
+   "0x1000c297 mov edi, edi"
+  ],
+  "gs_cookie": false,
+  "seh_handler4": true,
+  "seh_handler3": false,
+  "cxx_fh3": true,
+  "rtc": false,
+  "source_paths": 1,
+  "source_path_sample": [
+   "c:\\monkey\\bfh_main.h"
+  ]
+ },
+ "SwiffPlayer.dll": {
+  "size": 1374720,
+  "hits": {
+   "IsDebuggerPresent": 1,
+   "QueryPerformanceCounter": 1,
+   "rdtsc": 6,
+   "int3_trap": 49273,
+   "UnhandledExceptionFilter": 2,
+   "SetUnhandledExceptionFilter": 1,
+   "GetTickCount": 1,
+   "punkbuster": 6
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "vsize": 945732,
+    "rawsize": 946176,
+    "entropy": 5.982,
+    "writeable": false,
+    "executable": true
+   },
+   {
+    "name": ".rdata",
+    "vsize": 322880,
+    "rawsize": 323072,
+    "entropy": 4.314,
+    "writeable": false,
+    "executable": false
+   },
+   {
+    "name": ".data",
+    "vsize": 84884,
+    "rawsize": 15872,
+    "entropy": 4.051,
+    "writeable": true,
+    "executable": false
+   },
+   {
+    "name": ".idata",
+    "vsize": 13743,
+    "rawsize": 13824,
+    "entropy": 5.079,
+    "writeable": true,
+    "executable": false
+   },
+   {
+    "name": ".rsrc",
+    "vsize": 688,
+    "rawsize": 1024,
+    "entropy": 5.196,
+    "writeable": false,
+    "executable": false
+   },
+   {
+    "name": ".reloc",
+    "vsize": 73725,
+    "rawsize": 73728,
+    "entropy": 6.383,
+    "writeable": false,
+    "executable": false
+   }
+  ],
+  "entry": "0x100aaea2",
+  "entry_bytes": "8bff558bec837d0c017505e834050000ff75088b4d108b550ce8ccfeffff595d",
+  "text_writeable": false,
+  "self_modify_hint": false,
+  "max_exec_entropy": 5.982,
+  "entry_disasm": [
+   "0x100aaea2 mov edi, edi",
+   "0x100aaea4 push ebp",
+   "0x100aaea5 mov ebp, esp",
+   "0x100aaea7 cmp dword ptr [ebp + 0xc], 1",
+   "0x100aaeab jne 0x100aaeb2",
+   "0x100aaead call 0x100ab3e6",
+   "0x100aaeb2 push dword ptr [ebp + 8]",
+   "0x100aaeb5 mov ecx, dword ptr [ebp + 0x10]",
+   "0x100aaeb8 mov edx, dword ptr [ebp + 0xc]",
+   "0x100aaebb call 0x100aad8c",
+   "0x100aaec0 pop ecx",
+   "0x100aaec1 pop ebp",
+   "0x100aaec2 ret 0xc",
+   "0x100aaec5 int3 "
+  ],
+  "gs_cookie": false,
+  "seh_handler4": true,
+  "seh_handler3": false,
+  "cxx_fh3": true,
+  "rtc": false,
+  "source_paths": 28,
+  "source_path_sample": [
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Core\\DllModule.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\External\\gameswf\\SwiffPlayer\\Lists\\DisplayModes.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\External\\gameswf\\SwiffPlayer\\Lists\\MapListAvailable.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\External\\gameswf\\SwiffPlayer\\Lists\\SearchResults.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\External\\gameswf\\SwiffPlayer\\Lists\\SoldierList.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\External\\gameswf\\SwiffPlayer\\Singleplay.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\External\\gameswf\\SwiffPlayer\\VideoSettings.cpp",
+   "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\External\\gameswf\\SwiffPlayer\\WebBrowser.cpp"
+  ]
+ },
+ "Memory.dll": {
+  "size": 40960,
+  "hits": {
+   "int3_trap": 237,
+   "VirtualAlloc": 1
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "vsize": 13114,
+    "rawsize": 16384,
+    "entropy": 5.413,
+    "writeable": false,
+    "executable": true
+   },
+   {
+    "name": ".rdata",
+    "vsize": 6333,
+    "rawsize": 8192,
+    "entropy": 4.553,
+    "writeable": false,
+    "executable": false
+   },
+   {
+    "name": ".data",
+    "vsize": 1148848,
+    "rawsize": 4096,
+    "entropy": 0.388,
+    "writeable": true,
+    "executable": false
+   },
+   {
+    "name": ".reloc",
+    "vsize": 4598,
+    "rawsize": 8192,
+    "entropy": 1.373,
+    "writeable": false,
+    "executable": false
+   }
+  ],
+  "entry": "0x10003fab",
+  "entry_bytes": "6a0c6868580010e83d02000033c0408945e433ff897dfc8b750c3bf7750c393d",
+  "text_writeable": false,
+  "self_modify_hint": false,
+  "max_exec_entropy": 5.413,
+  "entry_disasm": [
+   "0x10003fab push 0xc",
+   "0x10003fad push 0x10005868",
+   "0x10003fb2 call 0x100041f4",
+   "0x10003fb7 xor eax, eax",
+   "0x10003fb9 inc eax",
+   "0x10003fba mov dword ptr [ebp - 0x1c], eax",
+   "0x10003fbd xor edi, edi",
+   "0x10003fbf mov dword ptr [ebp - 4], edi",
+   "0x10003fc2 mov esi, dword ptr [ebp + 0xc]",
+   "0x10003fc5 cmp esi, edi",
+   "0x10003fc7 jne 0x10003fd5",
+   "0x10003fc9 cmp dword ptr [0x1011f79c], edi",
+   "0x10003fcf je 0x10004081",
+   "0x10003fd5 cmp esi, eax"
+  ],
+  "gs_cookie": false,
+  "seh_handler4": false,
+  "seh_handler3": true,
+  "cxx_fh3": false,
+  "rtc": false,
+  "source_paths": 0,
+  "source_path_sample": []
+ }
+}

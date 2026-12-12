@@ -1,0 +1,380 @@
+module=RendDX9.dll
+imageBase=10000000
+lang=x86:LE:32:default
+section=Headers start=10000000 size=1024 perm=r--
+section=.text start=10001000 size=2912256 perm=r-x
+section=.rdata start=102c8000 size=1442816 perm=r--
+section=.data start=10429000 size=270028 perm=rw-
+section=.idata start=1046b000 size=20992 perm=rw-
+section=.rsrc start=10471000 size=1024 perm=r--
+section=.reloc start=10472000 size=286720 perm=r--
+section=tdb start=ffdff000 size=4096 perm=rw-
+functions=32099
+functionBytes=1803290
+medianSize=12
+p90Size=104
+maxSize=20826
+importlib=AVIFIL32.DLL count=8
+importlib=BINKW32.DLL count=10
+importlib=D3D9.DLL count=1
+importlib=D3DX9_29.DLL count=46
+importlib=EASYWEB.DLL count=2
+importlib=GDI32.DLL count=2
+importlib=KERNEL32.DLL count=32
+importlib=MSVCR90.DLL count=75
+importlib=OLE32.DLL count=4
+importlib=OLEAUT32.DLL count=2
+importlib=PME count=7
+importlib=SHELL32.DLL count=1
+importlib=USER32.DLL count=12
+importlib=_Mutex count=2
+importlib=_String_base count=1
+importlib=allocator<char> count=2
+importlib=allocator<unsigned_short> count=4
+importlib=basic_ios<char,std::char_traits<char>_> count=3
+importlib=basic_istream<char,std::char_traits<char>_> count=13
+importlib=basic_istringstream<char,std::char_traits<char>,std::allocator<char>_> count=2
+importlib=basic_ostream<char,std::char_traits<char>_> count=10
+importlib=basic_ostringstream<char,std::char_traits<char>,std::allocator<char>_> count=3
+importlib=basic_streambuf<char,std::char_traits<char>_> count=2
+importlib=basic_string<char,std::char_traits<char>,std::allocator<char>_> count=37
+importlib=basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_> count=19
+importlib=basic_stringstream<char,std::char_traits<char>,std::allocator<char>_> count=4
+importlib=exception count=5
+importlib=ios_base count=2
+importlib=memory count=3
+importlib=std count=15
+importlib=strstreambuf count=2
+importlib=type_info count=1
+import=AVIFIL32.DLL!AVIFileCreateStreamA
+import=AVIFIL32.DLL!AVIFileExit
+import=AVIFIL32.DLL!AVIFileInit
+import=AVIFIL32.DLL!AVIFileOpenA
+import=AVIFIL32.DLL!AVIMakeCompressedStream
+import=AVIFIL32.DLL!AVISaveOptions
+import=AVIFIL32.DLL!AVIStreamSetFormat
+import=AVIFIL32.DLL!AVIStreamWrite
+import=BINKW32.DLL!_BinkClose@4
+import=BINKW32.DLL!_BinkCopyToBuffer@28
+import=BINKW32.DLL!_BinkDoFrame@4
+import=BINKW32.DLL!_BinkGetSummary@8
+import=BINKW32.DLL!_BinkNextFrame@4
+import=BINKW32.DLL!_BinkOpen@8
+import=BINKW32.DLL!_BinkOpenDirectSound@4
+import=BINKW32.DLL!_BinkPause@8
+import=BINKW32.DLL!_BinkSetSoundSystem@8
+import=BINKW32.DLL!_BinkWait@4
+import=D3D9.DLL!Direct3DCreate9
+import=D3DX9_29.DLL!D3DXAssembleShader
+import=D3DX9_29.DLL!D3DXComputeBoundingBox
+import=D3DX9_29.DLL!D3DXComputeBoundingSphere
+import=D3DX9_29.DLL!D3DXComputeNormals
+import=D3DX9_29.DLL!D3DXConvertMeshSubsetToSingleStrip
+import=D3DX9_29.DLL!D3DXCreateBox
+import=D3DX9_29.DLL!D3DXCreateBuffer
+import=D3DX9_29.DLL!D3DXCreateCylinder
+import=D3DX9_29.DLL!D3DXCreateEffect
+import=D3DX9_29.DLL!D3DXCreateEffectCompiler
+import=D3DX9_29.DLL!D3DXCreateEffectPool
+import=D3DX9_29.DLL!D3DXCreateFontA
+import=D3DX9_29.DLL!D3DXCreateLine
+import=D3DX9_29.DLL!D3DXCreateMesh
+import=D3DX9_29.DLL!D3DXCreateMeshFVF
+import=D3DX9_29.DLL!D3DXCreatePolygon
+import=D3DX9_29.DLL!D3DXCreateRenderToSurface
+import=D3DX9_29.DLL!D3DXCreateSphere
+import=D3DX9_29.DLL!D3DXCreateTexture
+import=D3DX9_29.DLL!D3DXCreateTextureFromFileInMemory
+import=D3DX9_29.DLL!D3DXCreateTorus
+import=D3DX9_29.DLL!D3DXDisassembleEffect
+import=D3DX9_29.DLL!D3DXFillTexture
+import=D3DX9_29.DLL!D3DXFilterTexture
+import=D3DX9_29.DLL!D3DXFloat32To16Array
+import=D3DX9_29.DLL!D3DXGetImageInfoFromFileInMemory
+import=D3DX9_29.DLL!D3DXGetShaderConstantTable
+import=D3DX9_29.DLL!D3DXGetShaderVersion
+import=D3DX9_29.DLL!D3DXLoadSurfaceFromMemory
+import=D3DX9_29.DLL!D3DXLoadSurfaceFromSurface
+import=D3DX9_29.DLL!D3DXMatrixInverse
+import=D3DX9_29.DLL!D3DXMatrixLookAtLH
+import=D3DX9_29.DLL!D3DXMatrixMultiply
+import=D3DX9_29.DLL!D3DXMatrixOrthoLH
+import=D3DX9_29.DLL!D3DXMatrixOrthoOffCenterLH
+import=D3DX9_29.DLL!D3DXMatrixPerspectiveFovLH
+import=D3DX9_29.DLL!D3DXMatrixRotationZ
+import=D3DX9_29.DLL!D3DXMatrixScaling
+import=D3DX9_29.DLL!D3DXMatrixTranslation
+import=D3DX9_29.DLL!D3DXMatrixTranspose
+import=D3DX9_29.DLL!D3DXSaveSurfaceToFileA
+import=D3DX9_29.DLL!D3DXSaveTextureToFileA
+import=D3DX9_29.DLL!D3DXVec3Normalize
+import=D3DX9_29.DLL!D3DXVec3TransformCoord
+import=D3DX9_29.DLL!D3DXVec3TransformCoordArray
+import=D3DX9_29.DLL!D3DXVec3TransformNormal
+import=EASYWEB.DLL!createEasyWebCore
+import=EASYWEB.DLL!setLogger
+import=GDI32.DLL!GetObjectA
+import=GDI32.DLL!SetBitmapBits
+import=KERNEL32.DLL!CloseHandle
+import=KERNEL32.DLL!CreateDirectoryA
+import=KERNEL32.DLL!CreateProcessA
+import=KERNEL32.DLL!DebugBreak
+import=KERNEL32.DLL!FormatMessageA
+import=KERNEL32.DLL!GetCurrentProcess
+import=KERNEL32.DLL!GetCurrentProcessId
+import=KERNEL32.DLL!GetCurrentThreadId
+import=KERNEL32.DLL!GetExitCodeProcess
+import=KERNEL32.DLL!GetLastError
+import=KERNEL32.DLL!GetModuleFileNameA
+import=KERNEL32.DLL!GetProcessAffinityMask
+import=KERNEL32.DLL!GetSystemInfo
+import=KERNEL32.DLL!GetSystemTimeAsFileTime
+import=KERNEL32.DLL!GetTickCount
+import=KERNEL32.DLL!GlobalMemoryStatusEx
+import=KERNEL32.DLL!InterlockedCompareExchange
+import=KERNEL32.DLL!InterlockedExchange
+import=KERNEL32.DLL!IsDebuggerPresent
+import=KERNEL32.DLL!LocalFree
+import=KERNEL32.DLL!MultiByteToWideChar
+import=KERNEL32.DLL!OutputDebugStringA
+import=KERNEL32.DLL!OutputDebugStringW
+import=KERNEL32.DLL!QueryPerformanceCounter
+import=KERNEL32.DLL!QueryPerformanceFrequency
+import=KERNEL32.DLL!SetProcessAffinityMask
+import=KERNEL32.DLL!SetUnhandledExceptionFilter
+import=KERNEL32.DLL!Sleep
+import=KERNEL32.DLL!TerminateProcess
+import=KERNEL32.DLL!UnhandledExceptionFilter
+import=KERNEL32.DLL!WaitForSingleObject
+import=KERNEL32.DLL!WideCharToMultiByte
+import=MSVCR90.DLL!_CIacos
+import=MSVCR90.DLL!_CIasin
+import=MSVCR90.DLL!_CIatan
+import=MSVCR90.DLL!_CIatan2
+import=MSVCR90.DLL!_CIcos
+import=MSVCR90.DLL!_CIexp
+import=MSVCR90.DLL!_CIfmod
+import=MSVCR90.DLL!_CIlog
+import=MSVCR90.DLL!_CIpow
+import=MSVCR90.DLL!_CIsin
+import=MSVCR90.DLL!_CIsqrt
+import=MSVCR90.DLL!_CItan
+import=MSVCR90.DLL!_CxxThrowException
+import=MSVCR90.DLL!__CppXcptFilter
+import=MSVCR90.DLL!__CxxFrameHandler3
+import=MSVCR90.DLL!__clean_type_info_names_internal
+import=MSVCR90.DLL!__dllonexit
+import=MSVCR90.DLL!_adjust_fdiv
+import=MSVCR90.DLL!_amsg_exit
+import=MSVCR90.DLL!_atoi64
+import=MSVCR90.DLL!_crt_debugger_hook
+import=MSVCR90.DLL!_isnan
+import=MSVCR90.DLL!_itoa_s
+import=MSVCR90.DLL!_lock
+import=MSVCR90.DLL!_malloc_crt
+import=MSVCR90.DLL!_onexit
+import=MSVCR90.DLL!_stricmp
+import=MSVCR90.DLL!_strlwr
+import=MSVCR90.DLL!_strnicmp
+import=MSVCR90.DLL!_time64
+import=MSVCR90.DLL!_unlock
+import=MSVCR90.DLL!_vsnprintf
+import=MSVCR90.DLL!_vsnwprintf
+import=MSVCR90.DLL!_wassert
+import=MSVCR90.DLL!_wtoi
+import=MSVCR90.DLL!_wtoi64
+import=MSVCR90.DLL!atof
+import=MSVCR90.DLL!atoi
+import=MSVCR90.DLL!ceil
+import=MSVCR90.DLL!decode_pointer
+import=MSVCR90.DLL!encode_pointer
+import=MSVCR90.DLL!encoded_null
+import=MSVCR90.DLL!except_handler4_common
+import=MSVCR90.DLL!exit
+import=MSVCR90.DLL!fclose
+import=MSVCR90.DLL!fgets
+import=MSVCR90.DLL!floor
+import=MSVCR90.DLL!fopen
+import=MSVCR90.DLL!fopen_s
+import=MSVCR90.DLL!fprintf
+import=MSVCR90.DLL!fprintf_s
+import=MSVCR90.DLL!free
+import=MSVCR90.DLL!fseek
+import=MSVCR90.DLL!initterm
+import=MSVCR90.DLL!initterm_e
+import=MSVCR90.DLL!isdigit
+import=MSVCR90.DLL!ldiv
+import=MSVCR90.DLL!memcpy
+import=MSVCR90.DLL!memmove
+import=MSVCR90.DLL!memmove_s
+import=MSVCR90.DLL!memset
+import=MSVCR90.DLL!purecall
+import=MSVCR90.DLL!rand
+import=MSVCR90.DLL!sprintf
+import=MSVCR90.DLL!srand
+import=MSVCR90.DLL!sscanf_s
+import=MSVCR90.DLL!strcpy_s
+import=MSVCR90.DLL!strncmp
+import=MSVCR90.DLL!strncpy_s
+import=MSVCR90.DLL!strstr
+import=MSVCR90.DLL!terminate
+import=MSVCR90.DLL!tolower
+import=MSVCR90.DLL!vsprintf_s
+import=MSVCR90.DLL!vswprintf_s
+import=MSVCR90.DLL!wcstombs_s
+import=OLE32.DLL!CoCreateInstance
+import=OLE32.DLL!CoInitialize
+import=OLE32.DLL!CoUninitialize
+import=OLE32.DLL!StringFromGUID2
+import=OLEAUT32.DLL!Ordinal_8
+import=OLEAUT32.DLL!Ordinal_9
+import=PME!PME
+import=PME!PME
+import=PME!getMarkers
+import=PME!match
+import=PME!operator[]
+import=PME!reset
+import=PME!~PME
+import=SHELL32.DLL!ShellExecuteA
+import=USER32.DLL!DefWindowProcA
+import=USER32.DLL!EnumDisplaySettingsA
+import=USER32.DLL!GetAsyncKeyState
+import=USER32.DLL!GetClientRect
+import=USER32.DLL!GetForegroundWindow
+import=USER32.DLL!GetSystemMetrics
+import=USER32.DLL!GetWindowInfo
+import=USER32.DLL!GetWindowRect
+import=USER32.DLL!InflateRect
+import=USER32.DLL!MessageBoxA
+import=USER32.DLL!MessageBoxW
+import=USER32.DLL!SetWindowPos
+import=_Mutex!_Lock
+import=_Mutex!_Unlock
+import=_String_base!_Xran
+import=allocator<char>!allocate
+import=allocator<char>!deallocate
+import=allocator<unsigned_short>!allocate
+import=allocator<unsigned_short>!construct
+import=allocator<unsigned_short>!deallocate
+import=allocator<unsigned_short>!destroy
+import=basic_ios<char,std::char_traits<char>_>!`vftable'
+import=basic_ios<char,std::char_traits<char>_>!setstate
+import=basic_ios<char,std::char_traits<char>_>!~basic_ios<char,std::char_traits<char>_>
+import=basic_istream<char,std::char_traits<char>_>!`vftable'
+import=basic_istream<char,std::char_traits<char>_>!basic_istream<char,std::char_traits<char>_>
+import=basic_istream<char,std::char_traits<char>_>!get
+import=basic_istream<char,std::char_traits<char>_>!getline
+import=basic_istream<char,std::char_traits<char>_>!operator>>
+import=basic_istream<char,std::char_traits<char>_>!operator>>
+import=basic_istream<char,std::char_traits<char>_>!operator>>
+import=basic_istream<char,std::char_traits<char>_>!operator>>
+import=basic_istream<char,std::char_traits<char>_>!operator>>
+import=basic_istream<char,std::char_traits<char>_>!operator>>
+import=basic_istream<char,std::char_traits<char>_>!putback
+import=basic_istream<char,std::char_traits<char>_>!tellg
+import=basic_istream<char,std::char_traits<char>_>!~basic_istream<char,std::char_traits<char>_>
+import=basic_istringstream<char,std::char_traits<char>,std::allocator<char>_>!`vbase_destructor'
+import=basic_istringstream<char,std::char_traits<char>,std::allocator<char>_>!basic_istringstream<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_ostream<char,std::char_traits<char>_>!_Osfx
+import=basic_ostream<char,std::char_traits<char>_>!flush
+import=basic_ostream<char,std::char_traits<char>_>!operator<<
+import=basic_ostream<char,std::char_traits<char>_>!operator<<
+import=basic_ostream<char,std::char_traits<char>_>!operator<<
+import=basic_ostream<char,std::char_traits<char>_>!operator<<
+import=basic_ostream<char,std::char_traits<char>_>!operator<<
+import=basic_ostream<char,std::char_traits<char>_>!operator<<
+import=basic_ostream<char,std::char_traits<char>_>!operator<<
+import=basic_ostream<char,std::char_traits<char>_>!operator<<
+import=basic_ostringstream<char,std::char_traits<char>,std::allocator<char>_>!`vbase_destructor'
+import=basic_ostringstream<char,std::char_traits<char>,std::allocator<char>_>!basic_ostringstream<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_ostringstream<char,std::char_traits<char>,std::allocator<char>_>!str
+import=basic_streambuf<char,std::char_traits<char>_>!sputc
+import=basic_streambuf<char,std::char_traits<char>_>!sputn
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!_Tidy
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!append
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!append
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!append
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!assign
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!basic_string<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!basic_string<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!basic_string<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!begin
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!begin
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!clear
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!compare
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!compare
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!end
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!end
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!erase
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!find
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!find
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!insert
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!insert
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!npos
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!operator+=
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!operator+=
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!operator+=
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!operator=
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!operator=
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!operator=
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!push_back
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!replace
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!replace
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!replace
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!reserve
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!resize
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!rfind
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!substr
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!swap
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!~basic_string<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>!_Tidy
+import=basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>!append
+import=basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>!basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>
+import=basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>!basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>
+import=basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>!basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>
+import=basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>!begin
+import=basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>!clear
+import=basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>!end
+import=basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>!find
+import=basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>!find
+import=basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>!find_last_of
+import=basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>!npos
+import=basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>!operator+=
+import=basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>!operator=
+import=basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>!operator=
+import=basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>!reserve
+import=basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>!substr
+import=basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>!swap
+import=basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>!~basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>
+import=basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>!`vbase_destructor'
+import=basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>!basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>!str
+import=basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>!str
+import=exception!exception
+import=exception!exception
+import=exception!exception
+import=exception!what
+import=exception!~exception
+import=ios_base!_Ios_base_dtor
+import=ios_base!`vftable'
+import=memory!addMemoryName
+import=memory!bf_free
+import=memory!bf_malloc
+import=std!endl
+import=std!operator!=<char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator!=<char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator+<char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator+<char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator+<char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator+<char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator+<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>
+import=std!operator<<<char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator<<char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator==<char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator==<char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator>><char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator>><char,std::char_traits<char>_>
+import=std!uncaught_exception
+import=strstreambuf!strstreambuf
+import=strstreambuf!~strstreambuf
+import=type_info!_type_info_dtor_internal_method

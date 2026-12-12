@@ -1,0 +1,2 @@
+0070887d OR EAX,0xffffffff
+00708880 RET

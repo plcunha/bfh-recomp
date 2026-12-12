@@ -1,0 +1,23 @@
+module=CoreDLL.dll
+imageBase=10000000
+lang=x86:LE:32:default
+section=Headers start=10000000 size=1024 perm=r--
+section=.text start=10001000 size=1024 perm=r-x
+section=.rdata start=10002000 size=512 perm=r--
+section=.data start=10003000 size=512 perm=rw-
+section=.reloc start=10004000 size=512 perm=r--
+section=tdb start=ffdff000 size=4096 perm=rw-
+functions=13
+functionBytes=626
+medianSize=17
+p90Size=190
+maxSize=208
+importlib=MSVCR71.DLL count=8
+import=MSVCR71.DLL!__CppXcptFilter
+import=MSVCR71.DLL!__dllonexit
+import=MSVCR71.DLL!_adjust_fdiv
+import=MSVCR71.DLL!_onexit
+import=MSVCR71.DLL!except_handler3
+import=MSVCR71.DLL!free
+import=MSVCR71.DLL!initterm
+import=MSVCR71.DLL!malloc

@@ -1,0 +1,15 @@
+# netcode strings -> state machine
+0x00d29a1c Connected to server
+0x00d29a8c Connection failed
+0x00d24dc8 GSJoinAddress
+0x00d2701c joinServer
+0x00d2ba18 disconnectGame
+0x00d41f0c Unknown Channel Message Type.
+0x00d41f84 io::networkManager
+0x00d411e0 ChallengeEvent
+0x00d411f0 ChallengeResponseEvent
+0x00d41208 ConnectionTypeEvent
+0x00d4121c DataBlockEvent
+0x00d41754 ECNetworkNEDataBlockReady
+0x00d41ad8 bfh game.cpp path
+0x00d41aa0 Adding networkable for ScoreManager

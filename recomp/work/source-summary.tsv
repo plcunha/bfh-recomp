@@ -1,0 +1,35 @@
+# bfheroes.exe: 4340 path strings, 82 referenced, 63 functions attributed, 33 files
+# functions	file
+10	BF2/Game/Objects/Game/Soldier.cpp
+8	BF2/Scene/Object/ObjectManager.cpp
+6	BF2/Scene/Object/Object.cpp
+5	BF2/Game/Python/PythonHost.cpp
+5	BF2/Game/Customization/CustomizationValidator.cpp
+4	BF2/Game/EABackend/ServerInterface.cpp
+4	BF2/Game/GameServer/PlayerValidator.cpp
+4	BF2/Game/Objects/Game/PlayerControlObject.cpp
+3	BF2/Game/EABackend/EABackend.cpp
+3	BF2/Game/GameLogic/Player.cpp
+3	BF2/Animation/BoneAnimation/RagDoll.cpp
+3	BF2/Menu/Hud/ReactiveAbilities.cpp
+2	BF2/Game/Objects/Game/kit.cpp
+1	BF2/Game/MapList.cpp
+1	BF2/Game/GameLogic/GameLogic.cpp
+1	BF2/Game/EABackend/Magma/Magma.cpp
+1	BF2/Game/EABackend/DataCollector/DataCollector.cpp
+1	BF2/Game/Common/ServerConnection.cpp
+1	BF2/Game/Common/GhostManager.cpp
+1	BF2/Game/GameServer/AutoRecorder.cpp
+1	BF2/Game/Objects/Game/ObjectSpawner.cpp
+1	BF2/Game/Objects/Networkables/PlayerControlObjectNetworkable.cpp
+1	BF2/Game/Objects/Weapons/FireComponents/FireComp.cpp
+1	BF2/Game/Objects/Weapons/AmmoComponents/AmmoComp.cpp
+1	BF2/Game/GameLogic/MaterialSystem/MaterialManager.cpp
+1	BF2/Game/Tutorial/TutorialManager.cpp
+1	BF2/Game/EABackend/Soldier.cpp
+1	BF2/Physics/SoldierResponse.cpp
+1	BF2/Physics/RotationalPointPhysicsNode.cpp
+1	BF2/Sound/BfSound/SoundObjectTemplate.cpp
+1	BF2/IO/Network/NetworkManager.cpp
+1	BF2/Scene/Object/QuadTreeCuller.cpp
+1	BF2/Game/SwiffHost/SwiffHost.cpp

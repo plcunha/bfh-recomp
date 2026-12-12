@@ -1,0 +1,7 @@
+# RendDX9.dll: 1900 path strings, 6 referenced, 8 functions attributed, 5 files
+# functions	file
+7	BF2/Geom/SwiffRender/TextureCacheManager.cpp
+1	BF2/Geom/RoadCompiled.cpp
+1	BF2/RendDX9/TextureRenderer.cpp
+1	BF2/WebBrowser/EasyBrowser.cpp
+1	BF2/Geom/LightmapGeneration/LightmapGeneration.cpp

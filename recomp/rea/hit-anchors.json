@@ -1,0 +1,715 @@
+[
+  {
+    "va": "0xd26244",
+    "off": 9588804,
+    "text": "server-sleep-overhead-time",
+    "refs": [
+      "0xcd3c89"
+    ]
+  },
+  {
+    "va": "0xd3e3d8",
+    "off": 9687512,
+    "text": "setShowOverHeadCamWhenDeadAtTime",
+    "refs": [
+      "0x45b916"
+    ]
+  },
+  {
+    "va": "0xd3e488",
+    "off": 9687688,
+    "text": "getShowOverHeadCamWhenDeadAtTime",
+    "refs": [
+      "0x45bad4"
+    ]
+  },
+  {
+    "va": "0xd3e538",
+    "off": 9687864,
+    "text": "setOverheadCamAtDeath",
+    "refs": [
+      "0x45bc82"
+    ]
+  },
+  {
+    "va": "0xd3e5d8",
+    "off": 9688024,
+    "text": "getOverHeadCamPosAtDeathForTeam",
+    "refs": [
+      "0x45bf7f"
+    ]
+  },
+  {
+    "va": "0xd3e680",
+    "off": 9688192,
+    "text": "getOverHeadCamDirAtDeathForTeam",
+    "refs": [
+      "0x45c338"
+    ]
+  },
+  {
+    "va": "0xd3e728",
+    "off": 9688360,
+    "text": "setOverheadCamAtEndOfRoundWinTeam",
+    "refs": [
+      "0x45c57d"
+    ]
+  },
+  {
+    "va": "0xd3e7d8",
+    "off": 9688536,
+    "text": "setOverheadCamAtEndOfRoundLoseTeam",
+    "refs": [
+      "0x45c87a"
+    ]
+  },
+  {
+    "va": "0xd3e888",
+    "off": 9688712,
+    "text": "getOverHeadCamPosAtEndOfRoundWinTeam",
+    "refs": [
+      "0x45cb77"
+    ]
+  },
+  {
+    "va": "0xd3e938",
+    "off": 9688888,
+    "text": "getOverHeadCamPosAtEndOfRoundLoseTeam",
+    "refs": [
+      "0x45cdbc"
+    ]
+  },
+  {
+    "va": "0xd3e9e8",
+    "off": 9689064,
+    "text": "getOverHeadCamDirAtEndOfRoundWinTeam",
+    "refs": [
+      "0x45d001"
+    ]
+  },
+  {
+    "va": "0xd3ea98",
+    "off": 9689240,
+    "text": "getOverHeadCamDirAtEndOfRoundLoseTeam",
+    "refs": [
+      "0x45d246"
+    ]
+  },
+  {
+    "va": "0xd49134",
+    "off": 9731892,
+    "text": "IGEOverheadSmash",
+    "refs": [
+      "0x47fb9c"
+    ]
+  },
+  {
+    "va": "0xd491bc",
+    "off": 9732028,
+    "text": "IGEHeadShot",
+    "refs": [
+      "0x47fbdb"
+    ]
+  },
+  {
+    "va": "0xd49334",
+    "off": 9732404,
+    "text": "IGEOverheadSmash",
+    "refs": [
+      "0x47ff28"
+    ]
+  },
+  {
+    "va": "0xd493bc",
+    "off": 9732540,
+    "text": "IGEHeadShot",
+    "refs": [
+      "0x480156"
+    ]
+  },
+  {
+    "va": "0xd4bcf8",
+    "off": 9743096,
+    "text": "HeadShot",
+    "refs": []
+  },
+  {
+    "va": "0xd4fc54",
+    "off": 9759316,
+    "text": "WinHeadlineString",
+    "refs": [
+      "0x4a0452"
+    ]
+  },
+  {
+    "va": "0xd73544",
+    "off": 9904964,
+    "text": "MultiPlayerOverheadCamera",
+    "refs": [
+      "0x5071a6"
+    ]
+  },
+  {
+    "va": "0xd73560",
+    "off": 9904992,
+    "text": "Not allowed to use overHeadCamera from objectCache",
+    "refs": [
+      "0x507280"
+    ]
+  },
+  {
+    "va": "0xd77948",
+    "off": 9922376,
+    "text": "GameLogic::setOverheadCamAtDeath: team index out of bounds (must be 1 or 2). Was: ",
+    "refs": []
+  },
+  {
+    "va": "0xd77a20",
+    "off": 9922592,
+    "text": "GameLogic::getOverHeadCamPosAtDeathForTeam: team index out of bounds (must be 1 or 2). Was: ",
+    "refs": []
+  },
+  {
+    "va": "0xd77b00",
+    "off": 9922816,
+    "text": "GameLogic::getOverHeadCamDirAtDeathForTeam: team index out of bounds (must be 1 or 2). Was: ",
+    "refs": []
+  },
+  {
+    "va": "0xd77be0",
+    "off": 9923040,
+    "text": "GameLogic::setOverheadCamAtEndOfRoundWinTeam: team index out of bounds (must be 1 or 2). Was: ",
+    "refs": []
+  },
+  {
+    "va": "0xd77cc0",
+    "off": 9923264,
+    "text": "GameLogic::setOverheadCamAtEndOfRoundLoseTeam: team index out of bounds (must be 1 or 2). Was: ",
+    "refs": []
+  },
+  {
+    "va": "0xd77da0",
+    "off": 9923488,
+    "text": "GameLogic::getOverHeadCamPosAtEndOfRoundWinTeam: team index out of bounds (must be 1 or 2). Was: ",
+    "refs": []
+  },
+  {
+    "va": "0xd77e88",
+    "off": 9923720,
+    "text": "GameLogic::getOverHeadCamPosAtEndOfRoundLoseTeam: team index out of bounds (must be 1 or 2). Was: ",
+    "refs": []
+  },
+  {
+    "va": "0xd77f70",
+    "off": 9923952,
+    "text": "GameLogic::getOverHeadCamDirAtEndOfRoundWinTeam: team index out of bounds (must be 1 or 2). Was: ",
+    "refs": []
+  },
+  {
+    "va": "0xd78058",
+    "off": 9924184,
+    "text": "GameLogic::getOverHeadCamDirAtEndOfRoundWinTeam: team index out of bounds (must be 1 or 2). Was: ",
+    "refs": []
+  },
+  {
+    "va": "0xd797b0",
+    "off": 9930160,
+    "text": "CIT_HeadHair",
+    "refs": [
+      "0x524455",
+      "0x52467d"
+    ]
+  },
+  {
+    "va": "0xd797c0",
+    "off": 9930176,
+    "text": "CIT_Head",
+    "refs": [
+      "0x52444e",
+      "0x52463f"
+    ]
+  },
+  {
+    "va": "0xd7e8f0",
+    "off": 9950960,
+    "text": "fire.criticalHitChance",
+    "refs": [
+      "0x539b62"
+    ]
+  },
+  {
+    "va": "0xd7e990",
+    "off": 9951120,
+    "text": "fire.criticalHitDamage",
+    "refs": [
+      "0x539dea"
+    ]
+  },
+  {
+    "va": "0xd85bc0",
+    "off": 9980352,
+    "text": "target.wireGuidedLookAheadDistance",
+    "refs": [
+      "0x556954"
+    ]
+  },
+  {
+    "va": "0xd89a30",
+    "off": 9996336,
+    "text": "detonation.criticalHitSplashDamage",
+    "refs": [
+      "0x566188"
+    ]
+  },
+  {
+    "va": "0xd8f398",
+    "off": 10019224,
+    "text": "criticalDamageScaleModifier",
+    "refs": [
+      "0x57dbbc"
+    ]
+  },
+  {
+    "va": "0xd95288",
+    "off": 10043528,
+    "text": "CEOverheadView should not be executed on client",
+    "refs": []
+  },
+  {
+    "va": "0xd98cac",
+    "off": 10058412,
+    "text": " object is not overhead cam",
+    "refs": []
+  },
+  {
+    "va": "0xd9ca7c",
+    "off": 10074236,
+    "text": "header.dm_build_no == 222034",
+    "refs": []
+  },
+  {
+    "va": "0xd9d5ac",
+    "off": 10077100,
+    "text": "dice.bf2.Networkable.OverheadCamera",
+    "refs": [
+      "0x5a1b73"
+    ]
+  },
+  {
+    "va": "0xd9e544",
+    "off": 10081092,
+    "text": "OverheadCamera",
+    "refs": [
+      "0x5a66d5"
+    ]
+  },
+  {
+    "va": "0xda86f8",
+    "off": 10122488,
+    "text": "dice.hfe.world.ObjectTemplate.OverheadCamera",
+    "refs": [
+      "0x5d0272"
+    ]
+  },
+  {
+    "va": "0xdb6478",
+    "off": 10179192,
+    "text": "HeadShot",
+    "refs": [
+      "0x60b2a4",
+      "0x60bb39"
+    ]
+  },
+  {
+    "va": "0xdb7e40",
+    "off": 10185792,
+    "text": "armor.criticalDamage",
+    "refs": [
+      "0x6114ed"
+    ]
+  },
+  {
+    "va": "0xddd834",
+    "off": 10339892,
+    "text": "Loading critical persistent data for player: %s",
+    "refs": []
+  },
+  {
+    "va": "0xddd864",
+    "off": 10339940,
+    "text": "Submitting critical persistent data for player: %s",
+    "refs": [
+      "0x681fa6"
+    ]
+  },
+  {
+    "va": "0xddd968",
+    "off": 10340200,
+    "text": "submitCriticalData: the stat %s is not registered as a critical stat settable from python. Skipping it.",
+    "refs": []
+  },
+  {
+    "va": "0xdddb68",
+    "off": 10340712,
+    "text": "Submitting warmup-filtered critical persistent data for player: %s",
+    "refs": [
+      "0x681b53"
+    ]
+  },
+  {
+    "va": "0xdddd38",
+    "off": 10341176,
+    "text": "Loading non-critical persistent data for player: %s",
+    "refs": []
+  },
+  {
+    "va": "0xdddde0",
+    "off": 10341344,
+    "text": "Submitting non-critical persistent data for player: %s",
+    "refs": [
+      "0x68127b"
+    ]
+  },
+  {
+    "va": "0xddde80",
+    "off": 10341504,
+    "text": "End of round reached: submitting critical persistent data for each connected player",
+    "refs": []
+  },
+  {
+    "va": "0xddf84c",
+    "off": 10348108,
+    "text": "Failed to add header %s (%s) to HTTP request %s",
+    "refs": [
+      "0x684fbb"
+    ]
+  },
+  {
+    "va": "0xde5a68",
+    "off": 10373224,
+    "text": "invalid remote settings: asof header",
+    "refs": []
+  },
+  {
+    "va": "0xde5b0c",
+    "off": 10373388,
+    "text": "invalid remote settings: tid header",
+    "refs": []
+  },
+  {
+    "va": "0xde5bb4",
+    "off": 10373556,
+    "text": "invalid remote settings: serverip header",
+    "refs": []
+  },
+  {
+    "va": "0xde5c68",
+    "off": 10373736,
+    "text": "invalid remote settings: cb header",
+    "refs": []
+  },
+  {
+    "va": "0xde5d08",
+    "off": 10373896,
+    "text": "invalid remote settings: cb header",
+    "refs": []
+  },
+  {
+    "va": "0xde6090",
+    "off": 10374800,
+    "text": "invalid remote settings: config header",
+    "refs": []
+  },
+  {
+    "va": "0xdeb45c",
+    "off": 10396252,
+    "text": "Failed to read GhostManagerHeader",
+    "refs": []
+  },
+  {
+    "va": "0xdeb4e4",
+    "off": 10396388,
+    "text": "Failed to read GhostManagerHeader",
+    "refs": []
+  },
+  {
+    "va": "0xdf062c",
+    "off": 10417196,
+    "text": " PA Header written ",
+    "refs": []
+  },
+  {
+    "va": "0xdf22a8",
+    "off": 10424488,
+    "text": "pOverheadCam",
+    "refs": []
+  },
+  {
+    "va": "0xdf3260",
+    "off": 10428512,
+    "text": "overheadCam",
+    "refs": [
+      "0x6b8907"
+    ]
+  },
+  {
+    "va": "0xe05eb0",
+    "off": 10505392,
+    "text": "ObjectTemplate.criticalDamageScaleModifier ",
+    "refs": [
+      "0x6fedf5"
+    ]
+  },
+  {
+    "va": "0xe0f3d0",
+    "off": 10543568,
+    "text": "ObjectTemplate.target.wireGuidedLookAheadDistance ",
+    "refs": [
+      "0x717859"
+    ]
+  },
+  {
+    "va": "0xe12174",
+    "off": 10555252,
+    "text": "ObjectTemplate.detonation.criticalHitSplashDamage ",
+    "refs": [
+      "0x71f069"
+    ]
+  },
+  {
+    "va": "0xe146f4",
+    "off": 10564852,
+    "text": "dieFrontHead",
+    "refs": [
+      "0x72640a"
+    ]
+  },
+  {
+    "va": "0xe14704",
+    "off": 10564868,
+    "text": "dieBackHead",
+    "refs": [
+      "0x726413"
+    ]
+  },
+  {
+    "va": "0xe14874",
+    "off": 10565236,
+    "text": "hitFrontHead",
+    "refs": [
+      "0x72355d"
+    ]
+  },
+  {
+    "va": "0xe14884",
+    "off": 10565252,
+    "text": "hitBackHead",
+    "refs": [
+      "0x723566"
+    ]
+  },
+  {
+    "va": "0xe152b4",
+    "off": 10567860,
+    "text": "ObjectTemplate.fire.criticalHitChance ",
+    "refs": [
+      "0x728f56"
+    ]
+  },
+  {
+    "va": "0xe152dc",
+    "off": 10567900,
+    "text": "ObjectTemplate.fire.criticalHitDamage ",
+    "refs": [
+      "0x728f96"
+    ]
+  },
+  {
+    "va": "0xe17b2f",
+    "off": 10578223,
+    "text": "@overheadCamera-acceleration",
+    "refs": []
+  },
+  {
+    "va": "0xe17b60",
+    "off": 10578272,
+    "text": "Failed to create OverheadCamera networkable",
+    "refs": []
+  },
+  {
+    "va": "0xe17b90",
+    "off": 10578320,
+    "text": "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Game\\Objects\\Base\\OverheadCamera.cpp",
+    "refs": []
+  },
+  {
+    "va": "0xe17c28",
+    "off": 10578472,
+    "text": "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Game\\Objects\\Base\\OverheadCamera.cpp",
+    "refs": []
+  },
+  {
+    "va": "0xe1b177",
+    "off": 10592119,
+    "text": "@OverheadCameraNetworkable",
+    "refs": []
+  },
+  {
+    "va": "0xe1b194",
+    "off": 10592148,
+    "text": "overheadCamera-maxPositionDelta",
+    "refs": [
+      "0xcf1aae"
+    ]
+  },
+  {
+    "va": "0xe1b1e8",
+    "off": 10592232,
+    "text": "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Game\\Objects\\Networkables\\OverheadCameraNetworkable.cpp",
+    "refs": []
+  },
+  {
+    "va": "0xe1b280",
+    "off": 10592384,
+    "text": "c:\\monkey\\bfh_main.heroes.game\\Projects\\bfh\\BFH_MainBranch\\Code\\BF2\\Game\\Objects\\Networkables\\OverheadCameraNetworkable.cpp",
+    "refs": []
+  },
+  {
+    "va": "0xe2a4c0",
+    "off": 10654400,
+    "text": "ObjectTemplate.armor.criticalDamage ",
+    "refs": [
+      "0x76a459"
+    ]
+  },
+  {
+    "va": "0xe411c0",
+    "off": 10747840,
+    "text": "conn %d: wrote gameeventheader %d %d, sendWindow %d",
+    "refs": []
+  },
+  {
+    "va": "0xe41388",
+    "off": 10748296,
+    "text": "conn %d: read gameeventheader %d %d %d",
+    "refs": []
+  },
+  {
+    "va": "0xe41418",
+    "off": 10748440,
+    "text": "Failed to read GameEventManagerHeader",
+    "refs": []
+  },
+  {
+    "va": "0xe73fac",
+    "off": 10956204,
+    "text": "DicePacketHeaders",
+    "refs": [
+      "0x84b87f"
+    ]
+  },
+  {
+    "va": "0xe73fc0",
+    "off": 10956224,
+    "text": "IpAndUDPPacketHeaders",
+    "refs": [
+      "0x84b896"
+    ]
+  },
+  {
+    "va": "0xe80328",
+    "off": 11006248,
+    "text": "headIndex != -1",
+    "refs": []
+  },
+  {
+    "va": "0xe90440",
+    "off": 11072064,
+    "text": "header",
+    "refs": [
+      "0x8d2b5e",
+      "0x8d3146",
+      "0x8d350a"
+    ]
+  },
+  {
+    "va": "0xe904a4",
+    "off": 11072164,
+    "text": ", header=",
+    "refs": [
+      "0x8d351c"
+    ]
+  },
+  {
+    "va": "0xea85ec",
+    "off": 11170796,
+    "text": "COMMSL_COMRADIO_artilleryheadsup",
+    "refs": [
+      "0x956c75"
+    ]
+  },
+  {
+    "va": "0xecbb68",
+    "off": 11315560,
+    "text": "header",
+    "refs": [
+      "0x9f1785"
+    ]
+  },
+  {
+    "va": "0xecbb80",
+    "off": 11315584,
+    "text": "header",
+    "refs": [
+      "0x9f18d9"
+    ]
+  },
+  {
+    "va": "0x110ade0",
+    "off": 13670368,
+    "text": ".?AVOverheadCameraNetworkable@hfe@dice@@",
+    "refs": []
+  },
+  {
+    "va": "0x11243dc",
+    "off": 13774300,
+    "text": ".?AVOverheadCameraTemplate@world@hfe@dice@@",
+    "refs": []
+  },
+  {
+    "va": "0x1124410",
+    "off": 13774352,
+    "text": ".?AVOverheadCamera@world@hfe@dice@@",
+    "refs": []
+  },
+  {
+    "va": "0x11382b0",
+    "off": 13855920,
+    "text": "incorrect header check",
+    "refs": [
+      "0x93f545"
+    ]
+  },
+  {
+    "va": "0x1138314",
+    "off": 13856020,
+    "text": "unknown header flags set",
+    "refs": [
+      "0x93f597"
+    ]
+  },
+  {
+    "va": "0x1138330",
+    "off": 13856048,
+    "text": "header crc mismatch",
+    "refs": [
+      "0x93f82f"
+    ]
+  },
+  {
+    "va": "0x12ba182",
+    "off": 13989250,
+    "text": "WinHttpAddRequestHeaders",
+    "refs": []
+  }
+]

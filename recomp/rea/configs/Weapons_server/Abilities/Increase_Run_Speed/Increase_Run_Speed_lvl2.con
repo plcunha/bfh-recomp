@@ -1,0 +1,4 @@
+ObjectTemplate.create GenericFireArm Increase_Run_Speed_lvl2
+ObjectTemplate.saveInSeparateFile 1
+
+include Increase_Run_Speed_lvl2.tweak

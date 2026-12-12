@@ -1,0 +1,32 @@
+005bb4d7 PUSH EBP
+005bb4d8 MOV EBP,ESP
+005bb4da PUSH ECX
+005bb4db MOV EAX,dword ptr [ECX + 0x20]
+005bb4de CMP EAX,0x1
+005bb4e1 JNZ 0x005bb4ec
+005bb4e3 MOV EAX,dword ptr [ECX + 0x24]
+005bb4e6 FLD float ptr [EAX]
+005bb4e8 PUSH 0x0
+005bb4ea JMP 0x005bb4fc
+005bb4ec CMP EAX,0x2
+005bb4ef JNZ 0x005bb51f
+005bb4f1 MOV EAX,dword ptr [ECX + 0x24]
+005bb4f4 FLD float ptr [EAX]
+005bb4f6 MOV EAX,dword ptr [ECX + 0x28]
+005bb4f9 MOV EAX,dword ptr [EAX]
+005bb4fb PUSH EAX
+005bb4fc FSTP float ptr [EBP + -0x4]
+005bb4ff PUSH ECX
+005bb500 FLD float ptr [EBP + -0x4]
+005bb503 MOV byte ptr [ECX + 0xa0],0x0
+005bb50a MOV ECX,dword ptr [0x00e995fc]
+  DATA 00e995fc u32=38002 f32=5.3252E-41 f64=8.06422060628287E-310
+005bb510 FSTP float ptr [ESP]
+005bb513 CALL 0x0092ae43
+  CALL 0092ae43
+005bb518 MOV ECX,EAX
+005bb51a CALL 0x00747ee8
+  CALL 00747ee8
+005bb51f XOR EAX,EAX
+005bb521 LEAVE
+005bb522 RET

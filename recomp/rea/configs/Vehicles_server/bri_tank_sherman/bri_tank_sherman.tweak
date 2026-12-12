@@ -1,0 +1,880 @@
+rem *** Generated with Bf2Editor.exe [created: 2007/12/11 14:35]
+GeometryTemplate.setSubGeometryLodDistance 1 0 20
+GeometryTemplate.setSubGeometryLodDistance 1 1 50
+GeometryTemplate.setSubGeometryLodDistance 1 2 70
+GeometryTemplate.setSubGeometryLodDistance 1 3 85
+GeometryTemplate.setSubGeometryLodDistance 1 3 100
+GeometryTemplate.compressVertexData 1
+GeometryTemplate.maxTextureRepeat 16
+ObjectTemplate.activeSafe PlayerControlObject bri_tank_sherman
+ObjectTemplate.creator DICE-DMOD2:dmod
+ObjectTemplate.modifiedByUser "mandrews"
+ObjectTemplate.setNetworkableInfo GroundPhysicsNodeInfo
+ObjectTemplate.saveInSeparateFile 1
+ObjectTemplate.castsDynamicShadow 1
+ObjectTemplate.cullRadiusScale 2.5
+ObjectTemplate.defaultCameraMode CVMChase
+rem ---BeginComp:Armor ---
+ObjectTemplate.createComponent Armor
+ObjectTemplate.armor.maxHitPoints 180
+ObjectTemplate.armor.hitPoints 180
+ObjectTemplate.armor.defaultMaterial 4300
+ObjectTemplate.armor.hpLostWhileUpSideDown 10
+ObjectTemplate.armor.hpLostWhileInDeepWater 20
+ObjectTemplate.armor.hpLostWhileCriticalDamage 0
+ObjectTemplate.armor.waterDamageDelay 0
+ObjectTemplate.armor.deepWaterDamageDelay 0
+ObjectTemplate.armor.waterLevel 0.1
+ObjectTemplate.armor.deepWaterLevel 0.3
+ObjectTemplate.armor.explosionForce 15
+ObjectTemplate.armor.explosionForceMod 8
+ObjectTemplate.armor.explosionForceMax 5000
+ObjectTemplate.armor.explosionDamage 25
+ObjectTemplate.armor.explosionRadius 3
+ObjectTemplate.armor.explosionMaterial 99
+ObjectTemplate.armor.wreckExplosionForce 12
+ObjectTemplate.armor.wreckExplosionForceMod 6
+ObjectTemplate.armor.wreckExplosionForceMax 200
+ObjectTemplate.armor.wreckExplosionDamage 50
+ObjectTemplate.armor.wreckExplosionRadius 5
+ObjectTemplate.armor.wreckExplosionMaterial 30
+ObjectTemplate.armor.wreckHitPoints 1000
+ObjectTemplate.armor.timeToStayAsWreck 15
+ObjectTemplate.armor.criticalDamage 20
+ObjectTemplate.armor.canBeRepaired 1
+ObjectTemplate.armor.hideChildrenOnSpectacularDeath 1
+ObjectTemplate.armor.addArmorEffect 30 e_dstate_land_HeavySmoke -0.00001/-0.35333/-1.66844 0/0/0
+ObjectTemplate.armor.addArmorEffect 0 p_wreck_bri_sherman 0/0/0 0/0/0
+ObjectTemplate.armor.addArmorEffect 0 e_sfx_exp_close 0/0/0 0/0/0
+ObjectTemplate.armor.addArmorEffect 0 e_sfx_exp_distant 0/0/0 0/0/0
+ObjectTemplate.armor.addArmorEffect -1 e_dstate_static_fire 0.17990/1.5/-0.22094 0/0/0
+ObjectTemplate.armor.addArmorEffect -1 e_dstate_static_fire 0.42211/0.36668/-1.53380 0/0/0
+ObjectTemplate.armor.addArmorEffect -100 e_sfx_exp_close 0/0/0 0/0/0
+ObjectTemplate.armor.addArmorEffect -100 e_exp_medium 0/0/0 0/0/0
+rem ---EndComp ---
+rem ---BeginComp:Score ---
+ObjectTemplate.createComponent Score
+ObjectTemplate.score.xpDamageMod 1.0
+rem ---EndComp ---
+rem ---BeginComp:Radio ---
+ObjectTemplate.createComponent Radio
+ObjectTemplate.Radio.spottedMessage tank_spotted
+ObjectTemplate.Radio.delay 2
+rem ---EndComp ---
+rem ---BeginComp:VehicleHud ---
+ObjectTemplate.createComponent VehicleHud
+ObjectTemplate.vehicleHud.hudName "WEST_KILLMESSAGE_VEHICLE_Sherman"
+rem ObjectTemplate.vehicleHud.typeIcon Ingame\Vehicles\Icons\Hud\MenuIcons\menuIcon_tank.tga
+ObjectTemplate.vehicleHud.miniMapIcon Ingame\Vehicles\Icons\Minimap\mini_Tank.tga
+ObjectTemplate.vehicleHud.hasTurretIcon 1
+ObjectTemplate.vehicleHud.miniMapInfo Icon
+ObjectTemplate.vehicleHud.vehicleIconPos 32/28
+ObjectTemplate.vehicleHud.vehicleType 0
+ObjectTemplate.vehicleHud.useSelectionIcons 0
+ObjectTemplate.vehicleHud.canBeSpotted 1
+ObjectTemplate.vehicleHud.vehicleIcon Ingame\Vehicles\Icons\Hud\VehicleIcons\vehicleIcon_tank.tga
+rem ---EndComp ---
+rem ---BeginComp:StatusEffect ---
+ObjectTemplate.createComponent StatusEffect
+ObjectTemplate.statusGLEffect.effectName LevelUp	 E_Ability_LevelUp
+ObjectTemplate.statusGLEffect.effectName EffectCommon_01 E_Ability_Bandage_Shooter
+ObjectTemplate.statusGLEffect.effectName EffectCommon_02 E_Ability_BurningBullets_Victim
+ObjectTemplate.statusGLEffect.effectName EffectCommon_03 E_Ability_MarkTarget_Vehicle_Victim
+ObjectTemplate.statusGLEffect.effectName EffectCommon_04 E_Ability_Repair_Shooter
+rem ---EndComp ---
+ObjectTemplate.geometry bri_tank_sherman
+ObjectTemplate.setCollisionMesh bri_tank_sherman
+ObjectTemplate.mapMaterial 0 M_steel 4300
+ObjectTemplate.mapMaterial 1 TrackCollision 13
+ObjectTemplate.mapMaterial 2 wreckCollision 60
+ObjectTemplate.mapMaterial 3 wheelCol 4350
+ObjectTemplate.drag 0.5
+ObjectTemplate.mass 33000
+ObjectTemplate.gravityModifier 1.5
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+rem -------------------------------------
+ObjectTemplate.addTemplate S_bri_tank_sherman_Ambient
+ObjectTemplate.addTemplate S_bri_tank_sherman_AmbientDamaged
+ObjectTemplate.addTemplate BRI_Tank_Sherman_EntryPoint
+ObjectTemplate.setPosition 0/1/0
+ObjectTemplate.addTemplate e_amphib_wake
+ObjectTemplate.setPosition 0/-1/0
+ObjectTemplate.addTemplate e_sinking_vehicle
+ObjectTemplate.setPosition 0/0/0
+rem -------------------------------------
+ObjectTemplate.soldierExitPosition -3.5/0.1/0
+ObjectTemplate.altSoldierExitPosition 0/0.1/-4.5
+ObjectTemplate.transferCameraRotation 0/0/1
+ObjectTemplate.exitSpeedMod 0.5
+ObjectTemplate.soundFilter vehicle
+ObjectTemplate.shakeFactor 4
+ObjectTemplate.controlsCategory VCLand
+ObjectTemplate.setVehicleType VTLightTank
+ObjectTemplate.listenerObstruction 0.6
+ObjectTemplate.groundContactVolume 1
+ObjectTemplate.damagedAmbientSoundLimit 0.15
+ObjectTemplate.hasRestrictedExit 1
+ObjectTemplate.maintainCameraOnExit 1
+ObjectTemplate.vehicleCollisionModifier 100 25 60
+
+ObjectTemplate.activeSafe Sound S_bri_tank_sherman_Ambient
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename ""
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 0
+ObjectTemplate.stopType 0
+ObjectTemplate.volume 0.4
+ObjectTemplate.pitch 1
+ObjectTemplate.pan 0.5
+ObjectTemplate.reverbLevel 1
+
+ObjectTemplate.activeSafe Sound S_bri_tank_sherman_AmbientDamaged
+
+ObjectTemplate.activeSafe RotationalBundle BRI_Tank_Sherman_Turret
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+rem -------------------------------------
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_Turret_RotationRpm
+rem -------------------------------------
+ObjectTemplate.setMinRotation 0/-45/0
+ObjectTemplate.setMaxRotation 0/45/0
+ObjectTemplate.setMaxSpeed 50/0/0
+ObjectTemplate.setAcceleration 200/0/0
+ObjectTemplate.setInputToYaw PIMouseLookX
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_Turret_RotationRpm
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename "sound\west\vehicles\english\tank\west_sfx_vehicle_gb_tnk_bri_panzeriv_demo_turret.wav"
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 1
+ObjectTemplate.stopType 0
+ObjectTemplate.volume 0.7
+ObjectTemplate.pitch 1
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.pitchEnvelope 0/1/0.1/3/0/2/0.013/0.983/0.1/0.99/1.027/0.1/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/3/0.112/0.013/0/0.188/0.178/0/0.995/0.5/0/
+ObjectTemplate.minDistance 2.5
+ObjectTemplate.halfVolumeDistance 5
+
+ObjectTemplate.activeSafe RotationalBundle BRI_Tank_Sherman_Barrel_Base
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+rem -------------------------------------
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_Barrel_Base_RotationRpm
+ObjectTemplate.addTemplate BRI_Tank_Sherman_DriverCamera
+ObjectTemplate.setRotation 0/6/0
+rem -------------------------------------
+ObjectTemplate.setMinRotation 0/-15/0
+ObjectTemplate.setMaxRotation 0/12/0
+ObjectTemplate.setMaxSpeed 0/20/0
+ObjectTemplate.setAcceleration 0/200/0
+ObjectTemplate.setInputToPitch PIMouseLookY
+ObjectTemplate.ignoreParentRotation 1/1/1
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_Barrel_Base_RotationRpm
+
+ObjectTemplate.activeSafe GenericFireArm BRI_Tank_Sherman_Barrel
+rem ---BeginComp:WeaponHud ---
+ObjectTemplate.createComponent WeaponHud
+ObjectTemplate.weaponHud.weaponIcon Ingame\Weapons\Icons\Hud\bomb.tga
+ObjectTemplate.weaponHud.selectIcon Ingame\Rounds\75mmHE.dds
+ObjectTemplate.weaponHud.hudName "75MM GUN HE"
+ObjectTemplate.weaponHud.guiIndex 11
+ObjectTemplate.weaponHud.addShowOnCamMode 3
+ObjectTemplate.weaponHud.displaySelectOnActivation 1
+rem ---EndComp ---
+rem ---BeginComp:SingleFireComp ---
+ObjectTemplate.createComponent SingleFireComp
+ObjectTemplate.fire.roundsPerMinute 300
+ObjectTemplate.fire.addFireRate 0
+ObjectTemplate.fire.criticalHitChance 0.2
+ObjectTemplate.fire.criticalHitDamage 30
+rem ---EndComp ---
+rem ---BeginComp:DefaultAmmoComp ---
+ObjectTemplate.createComponent DefaultAmmoComp
+ObjectTemplate.ammo.nrOfMags -1
+ObjectTemplate.ammo.magSize 1
+ObjectTemplate.ammo.reloadTime 2.5
+ObjectTemplate.ammo.autoReload 1
+ObjectTemplate.ammo.reloadWithoutPlayer 1
+rem ---EndComp ---
+rem ---BeginComp:WeaponBasedRecoilComp ---
+ObjectTemplate.createComponent WeaponBasedRecoilComp
+ObjectTemplate.recoil.recoilSize 15
+ObjectTemplate.recoil.recoilSpeed 10
+ObjectTemplate.recoil.recoilSpeedGB 5
+ObjectTemplate.recoil.recoilForce 120
+ObjectTemplate.recoil.cameraRecoilSpeed 8
+ObjectTemplate.recoil.cameraRecoilSize 6
+rem ---EndComp ---
+rem ---BeginComp:SimpleDeviationComp ---
+ObjectTemplate.createComponent SimpleDeviationComp
+ObjectTemplate.deviation.minDev 0
+rem ---EndComp ---
+rem ---BeginComp:DefaultSoundComp ---
+ObjectTemplate.createComponent DefaultSoundComp
+rem ---EndComp ---
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+rem -------------------------------------
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_Barrel_Fire1P
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_Barrel_Fire1P_Outdoor
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_Barrel_Fire3P
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_Barrel_BoltClick
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_Barrel_TriggerClick
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_Barrel_SwitchFireRate
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_Barrel_Reload1P
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_Barrel_Reload3P
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_Barrel_Deploy1P
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_Barrel_Deploy3P
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_Barrel_Zoom
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_Barrel_CriticalShotFire
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_Barrel_CriticalShotHit
+ObjectTemplate.addTemplate e_muzz_tank
+ObjectTemplate.setPosition 0.0/0.0/0.45
+ObjectTemplate.addTemplate geb_tank
+rem -------------------------------------
+ObjectTemplate.projectileTemplate BRI_Tank_Sherman_Barrel_Projectile
+ObjectTemplate.keepProjectiles 5
+ObjectTemplate.velocity 100
+ObjectTemplate.itemIndex 1
+ObjectTemplate.weaponsItemType WITTankShell
+ObjectTemplate.allowEmoteAnimation 1
+ObjectTemplate.inheritParentSpeedSoldier 0
+ObjectTemplate.inheritParentSpeedVehicle 0
+
+ObjectTemplate.create GenericProjectile BRI_Tank_Sherman_Barrel_Projectile
+ObjectTemplate.createNotInGrid 1
+ObjectTemplate.createdInEditor 1
+rem ---BeginComp:DefaultCollisionComp ---
+ObjectTemplate.createComponent DefaultCollisionComp
+rem ---EndComp ---
+rem ---BeginComp:DefaultDetonationComp ---
+ObjectTemplate.createComponent DefaultDetonationComp
+ObjectTemplate.detonation.explosionMaterial 31
+ObjectTemplate.detonation.explosionRadius 10
+ObjectTemplate.detonation.explosionForce 18
+ObjectTemplate.detonation.explosionDamage 30
+ObjectTemplate.detonation.endEffectTemplate e_exp_medium
+ObjectTemplate.detonation.useMMOnEndEffect 1
+ObjectTemplate.detonation.detectionRadius 0
+ObjectTemplate.detonation.maxDepthForExplosion 2
+ObjectTemplate.detonation.canPickup 1
+ObjectTemplate.detonation.criticalHitSplashDamage 15
+rem ---EndComp ---
+rem ---BeginComp:DefaultProjSoundComp ---
+ObjectTemplate.createComponent DefaultProjSoundComp
+rem ---EndComp ---
+rem ---BeginComp:DefaultRicochetComp ---
+ObjectTemplate.createComponent DefaultRicochetComp
+rem ---EndComp ---
+rem ---BeginComp:DefaultPenetrateComp ---
+ObjectTemplate.createComponent DefaultPenetrateComp
+ObjectTemplate.penetrate.allowSolidPenetration 0
+ObjectTemplate.penetrate.allowLiquidPenetration 0
+rem ---EndComp ---
+ObjectTemplate.gravityModifier 1.7
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Point
+ObjectTemplate.collisionGroups 8
+ObjectTemplate.material 32
+rem -------------------------------------
+ObjectTemplate.addTemplate S_MediumSizeProjectile_Looping
+rem -------------------------------------
+ObjectTemplate.timeToLive CRD_NONE/8/0/0
+ObjectTemplate.material 32
+ObjectTemplate.hasOnTimeEffect 1
+ObjectTemplate.tracerScaler 8
+ObjectTemplate.maxTracerScaler 0.1
+ObjectTemplate.minTracerScaler 5
+ObjectTemplate.tracerSizeModifier 1.8
+ObjectTemplate.tracerTemplate p_tracer_tank
+ObjectTemplate.initialMinDamage 45
+ObjectTemplate.initialMaxDamage 50
+ObjectTemplate.mediumMinDamage 45
+ObjectTemplate.mediumMaxDamage 50
+ObjectTemplate.longMinDamage 45
+ObjectTemplate.longMaxDamage 60
+ObjectTemplate.mediumDistance 50
+ObjectTemplate.longDistance 100
+ObjectTemplate.hitImpactModifier 8
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_Barrel_Fire1P
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename "sound\west\vehicles\english\tank\west_sfx_vehicle_gb_tnk_bri_panzeriv_demo_fire.wav"
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 0
+ObjectTemplate.stopType 1
+ObjectTemplate.volume 1
+ObjectTemplate.pitch 1
+ObjectTemplate.pan 0.5
+ObjectTemplate.reverbLevel 1
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_Barrel_Fire1P_Outdoor
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_Barrel_Fire3P
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename "sound\west\vehicles\english\tank\west_sfx_vehicle_gb_tnk_bri_panzeriv_demo_fire.wav"
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 1
+ObjectTemplate.stopType 1
+ObjectTemplate.volume 1
+ObjectTemplate.pitch 1
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.minDistance 10
+ObjectTemplate.halfVolumeDistance 20
+ObjectTemplate.soundRadius 5
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_Barrel_BoltClick
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_Barrel_TriggerClick
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_Barrel_SwitchFireRate
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_Barrel_Reload1P
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename ""
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 0
+ObjectTemplate.stopType 0
+ObjectTemplate.volume 1
+ObjectTemplate.pitch 1
+ObjectTemplate.pan 0.5
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.pitchEnvelope 0/1/0.9/1.1/1/1/0/0.97/1.03/
+ObjectTemplate.volumeEnvelope 0/1/0/1/1/1/0/0.9/1/
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_Barrel_Reload3P
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_Barrel_Deploy1P
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename ""
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 0
+ObjectTemplate.stopType 0
+ObjectTemplate.volume 1
+ObjectTemplate.pitch 1
+ObjectTemplate.pan 0.5
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.pitchEnvelope 0/1/0.9/1.1/1/1/0/0.97/1.03/
+ObjectTemplate.volumeEnvelope 0/1/0/1/1/1/0/0.9/1/
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_Barrel_Deploy3P
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_Barrel_Zoom
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_Barrel_CriticalShotFire
+ObjectTemplate.modifiedByUser nfe
+ObjectTemplate.soundFilename "Sound\West\Weaponry\Common\Critical\West_SFX_Common_Critical_Shot_Fire_3P.wav"
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 1
+ObjectTemplate.stopType 1
+ObjectTemplate.volume 0.7
+ObjectTemplate.pitch 1
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.minDistance 3
+ObjectTemplate.halfVolumeDistance 8
+ObjectTemplate.soundRadius 0.5
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_Barrel_CriticalShotHit
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename "Sound\West\Weaponry\Common\Critical\West_SFX_Common_Critical_Shot_Hit_3P.wav"
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 0
+ObjectTemplate.stopType 1
+ObjectTemplate.volume 1
+ObjectTemplate.pitch 1
+ObjectTemplate.pan 0.5
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.volumeEnvelope 0/1/0/1/1/1/0/0.9/1/
+ObjectTemplate.minDistance 1.5
+
+ObjectTemplate.create Camera BRI_Tank_Sherman_DriverCamera
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.hasMobilePhysics 0
+rem -------------------------------------
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_DriverCamera_RotationRpm
+rem -------------------------------------
+ObjectTemplate.setMinRotation -6/-6/-6
+ObjectTemplate.setMaxRotation 6/6/6
+ObjectTemplate.setMaxSpeed 1/1/1
+ObjectTemplate.setAcceleration -250/-250/-250
+ObjectTemplate.setLesserYawAtSpeed 50
+ObjectTemplate.regulateVECTOR -0.1/0.1/0
+ObjectTemplate.restoreRotationOnExit 1
+ObjectTemplate.cameraShakeStartSpeed 25
+ObjectTemplate.cameraShakeMaxSpeed 35
+ObjectTemplate.bounceLength 0.1
+ObjectTemplate.bounceStrength 15
+ObjectTemplate.bounceDamping 15
+ObjectTemplate.followStiffness 6
+ObjectTemplate.CVMInside 1
+ObjectTemplate.CVMFlyBy 0
+ObjectTemplate.CVMChase 1
+ObjectTemplate.CVMFrontChase 0
+ObjectTemplate.CVMNose 0
+ObjectTemplate.CVMTrace 0
+ObjectTemplate.CVMExternTrace 0
+ObjectTemplate.setChaseDistance 10
+ObjectTemplate.cameraEaseOutTime 2
+ObjectTemplate.setIntermediateDistance 4
+ObjectTemplate.setMoveToIntermediateSpeed 1.5
+ObjectTemplate.setChaseAngle 0/-0.04/0
+ObjectTemplate.setMinChaseAngle 0.0/0.0/0.0
+ObjectTemplate.setChaseOffset 0/1.5/1
+ObjectTemplate.setVanityCamDistance 3 4
+ObjectTemplate.setVanityCamHeight 2 4
+ObjectTemplate.setVanityCamLookHeight 0.5 4
+ObjectTemplate.worldFOV 0.9
+ObjectTemplate.insideFOV 1.1
+ObjectTemplate.allowInsideDynamicLights 1
+ObjectTemplate.allowInsideStaticSun 1
+ObjectTemplate.insideStaticSunDirection -0.25/-0.5/2
+ObjectTemplate.insideStaticSunColor 0/0/0
+ObjectTemplate.insideStaticSunDamageColor 1/0/0
+ObjectTemplate.insideDamageFrequency 7
+ObjectTemplate.insideDamageThreshold 0.15
+ObjectTemplate.insideStaticSunAmbientColor 0/0/0
+ObjectTemplate.takeOverInput 0
+ObjectTemplate.cameraExpShakeTime 0.4
+ObjectTemplate.cameraExpShakeAmp 9
+ObjectTemplate.cameraExpShakeFreq 3.5
+ObjectTemplate.cameraExpShakeDistMod 1.2
+ObjectTemplate.cameraExpShakeDelay 0.8
+ObjectTemplate.cockpitSubGeom 0
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_DriverCamera_RotationRpm
+
+ObjectTemplate.activeSafe PlayerControlObject BRI_Tank_Sherman_2ndPos
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.defaultCameraMode CVMChase
+rem ---BeginComp:VehicleHud ---
+ObjectTemplate.createComponent VehicleHud
+ObjectTemplate.vehicleHud.hudName "KILLMESSAGE_VEHICLE_panzeriv"
+ObjectTemplate.vehicleHud.miniMapInfo Icon
+ObjectTemplate.vehicleHud.useChildHud 1
+ObjectTemplate.vehicleHud.vehicleIconPos 50/15
+ObjectTemplate.vehicleHud.useSelectionIcons 1
+ObjectTemplate.vehicleHud.canBeSpotted 1
+rem ---EndComp ---
+ObjectTemplate.hasMobilePhysics 1
+rem -------------------------------------
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_2ndPos_Ambient
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_2ndPos_AmbientDamaged
+rem -------------------------------------
+ObjectTemplate.soldierExitPosition -3.5/0.1/0
+ObjectTemplate.altSoldierExitPosition 0/0.1/-4.5
+ObjectTemplate.seatInformation BRI_Tank_Sherman_2ndPos 0/0.5/0 -10/0/0
+ObjectTemplate.seatLookLimitRight 361
+ObjectTemplate.seatLookLimitLeft -361
+ObjectTemplate.seatRotateBodyStartRight 0
+ObjectTemplate.seatRotateBodyStartLeft 0
+ObjectTemplate.seatLookLimitUp -45 
+ObjectTemplate.seatLookLimitDown 35
+ObjectTemplate.seatLookLimitUp -5 1
+ObjectTemplate.seatLookLimitDown 5 1
+ObjectTemplate.hasRestrictedExit 1
+rem ObjectTemplate.seatAnimationSystem Objects/Vehicles/Common/Animations/3p/3p_tanktop_b_animSys.inc
+ObjectTemplate.allowDucking 1
+
+ObjectTemplate.activeSafe RotationalBundle BRI_TANK_Cupola
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.floaterMod 0
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.setMaxSpeed 90/0/0
+ObjectTemplate.setAcceleration 5000/0/0
+ObjectTemplate.setInputToYaw PICameraMode1
+ObjectTemplate.automaticYawStabilization 1
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_2ndPos_Ambient
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_2ndPos_AmbientDamaged
+
+ObjectTemplate.activeSafe Engine BRI_Tank_Sherman_Engine
+ObjectTemplate.setNetworkableInfo BasicInfo
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+rem -------------------------------------
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_Engine_RotationRpm
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_Engine_Idle
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_Engine_Rpm1
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_Engine_Rpm2
+ObjectTemplate.addTemplate S_BRI_Tank_Sherman_Engine_Load
+ObjectTemplate.addTemplate e_exhaust
+ObjectTemplate.setPosition 0/-0.1/-1.9
+ObjectTemplate.setRotation 0.0/-30/0.0
+rem -------------------------------------
+ObjectTemplate.setMinRotation -1/0/-2
+ObjectTemplate.setMaxRotation 1/0/2
+ObjectTemplate.setMaxSpeed 4/0/100
+ObjectTemplate.setAcceleration 10/0/10
+ObjectTemplate.setDeAcceleration 10/0/10
+ObjectTemplate.setInputToYaw PIYaw
+ObjectTemplate.setInputToRoll PIThrottle
+ObjectTemplate.setAutomaticReset 1
+ObjectTemplate.snapToZeroOnNoInput 1
+ObjectTemplate.setEngineType c_ETTank
+ObjectTemplate.setTorque 17
+ObjectTemplate.setDifferential 13
+ObjectTemplate.setGearUp 0.95
+ObjectTemplate.setGearDown 0.45
+ObjectTemplate.setGearChangeTime 0.1
+ObjectTemplate.trackTurnAcceleration 30
+ObjectTemplate.trackTurnSpeed 0.85
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_Engine_RotationRpm
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename "sound\west\vehicles\english\tank\west_sfx_vehicle_gb_tnk_bri_panzeriv_demo_tracks.wav"
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 1
+ObjectTemplate.stopType 1
+ObjectTemplate.volume 0.0.65
+ObjectTemplate.pitch 1
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.pitchEnvelope 0/1/0/3/0/3/0.003861/0.718147/0/0.714286/2.35135/0/0.992278/3/0/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/2/0.02/0/0/1/1/0/
+ObjectTemplate.minDistance 6
+ObjectTemplate.halfVolumeDistance 10
+ObjectTemplate.soundRadius 2
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_Engine_Idle
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename "sound\west\vehicles\english\tank\west_sfx_vehicle_gb_tnk_bri_panzeriv_demo_start_idle_stop.wav"
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 1
+ObjectTemplate.stopType 2
+ObjectTemplate.volume 0.54
+ObjectTemplate.pitch 1
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.pitchEnvelope 0/1/0/3/0/2/0.003/1.02/0/0.997/1.873/0/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/2/0.008/0.751/0/0.997/0.668/0/
+ObjectTemplate.minDistance 10
+ObjectTemplate.halfVolumeDistance 20
+ObjectTemplate.soundRadius 5
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_Engine_Rpm1
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename "sound\west\vehicles\english\tank\west_sfx_vehicle_gb_tnk_bri_panzeriv_demo_rpm1.wav"
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 1
+ObjectTemplate.stopType 0
+ObjectTemplate.volume 0.62
+ObjectTemplate.pitch 1
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.pitchEnvelope 0/1/0/3/0/2/0.003/0.609/0/0.992/1.371/0/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/2/0.003/0.175/0/0.995/0.614/0/
+ObjectTemplate.minDistance 10
+ObjectTemplate.halfVolumeDistance 25
+ObjectTemplate.soundRadius 5
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_Engine_Rpm2
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename "sound\west\vehicles\english\tank\west_sfx_vehicle_gb_tnk_bri_panzeriv_demo_rpm2.wav"
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 1
+ObjectTemplate.stopType 0
+ObjectTemplate.volume 0.54
+ObjectTemplate.pitch 1
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.pitchEnvelope 0/1/0/3/0/2/0.003/0.274/0/0.997/1.546/0/
+ObjectTemplate.volumeEnvelope 0/1/0/1/0/3/0.003/0/0/0.254/0/0/0.997/0.673/0/
+ObjectTemplate.minDistance 10
+ObjectTemplate.halfVolumeDistance 25
+ObjectTemplate.soundRadius 5
+
+ObjectTemplate.activeSafe Sound S_BRI_Tank_Sherman_Engine_Load
+
+ObjectTemplate.activeSafe Spring BRI_Tank_Sherman_R_Wheel_Front
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 128
+rem -------------------------------------
+rem -------------------------------------
+ObjectTemplate.setStrength 0
+ObjectTemplate.setDamping 0
+ObjectTemplate.rotateUV 1
+
+ObjectTemplate.activeSafe Spring BRI_Tank_Sherman_R_PhyWheel_01
+ObjectTemplate.setNetworkableInfo SpringInfo
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 8
+rem -------------------------------------
+rem -------------------------------------
+ObjectTemplate.setStrength 15
+ObjectTemplate.setDamping 2
+
+ObjectTemplate.activeSafe Spring BRI_Tank_Sherman_R_Wheel_01
+rem ObjectTemplate.setNetworkableInfo SpringInfo
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 128
+ObjectTemplate.animatedUVTranslation 1
+ObjectTemplate.animatedUVTranslationSpeed 0/0
+ObjectTemplate.animatedUVTranslationMax 1/0
+ObjectTemplate.animatedUVTranslationSize 10/0
+ObjectTemplate.animatedUVTranslationReverse 1
+ObjectTemplate.animatedUVTranslationIndex 4
+ObjectTemplate.animatedUVRotation 1
+ObjectTemplate.animatedUVRotationRadius 0.4
+ObjectTemplate.animatedUVRotationScale 1/1
+ObjectTemplate.animatedUVRotationIndex 3
+ObjectTemplate.animatedUVRotationReverse 1
+rem -------------------------------------
+rem -------------------------------------
+ObjectTemplate.setStrength 1
+ObjectTemplate.setDamping 1
+ObjectTemplate.rotateUV 1
+
+ObjectTemplate.activeSafe Spring BRI_Tank_Sherman_R_Wheel_02
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 128
+rem -------------------------------------
+rem -------------------------------------
+ObjectTemplate.setStrength 1
+ObjectTemplate.setDamping 1
+ObjectTemplate.rotateUV 1
+
+ObjectTemplate.activeSafe Spring BRI_Tank_Sherman_R_Wheel_03
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 128
+rem -------------------------------------
+rem -------------------------------------
+ObjectTemplate.setStrength 10
+ObjectTemplate.setDamping 2
+ObjectTemplate.rotateUV 1
+
+ObjectTemplate.activeSafe Spring BRI_Tank_Sherman_R_Wheel_04
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 128
+rem -------------------------------------
+rem -------------------------------------
+ObjectTemplate.setStrength 1
+ObjectTemplate.setDamping 1
+ObjectTemplate.rotateUV 1
+
+ObjectTemplate.activeSafe Spring BRI_Tank_Sherman_R_Wheel_05
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 128
+rem -------------------------------------
+rem -------------------------------------
+ObjectTemplate.setStrength 1
+ObjectTemplate.setDamping 1
+ObjectTemplate.rotateUV 1
+
+ObjectTemplate.activeSafe Spring BRI_Tank_Sherman_R_PhyWheel_06
+ObjectTemplate.setNetworkableInfo SpringInfo
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 8
+rem -------------------------------------
+rem -------------------------------------
+ObjectTemplate.setStrength 15
+ObjectTemplate.setDamping 2
+
+ObjectTemplate.activeSafe Spring BRI_Tank_Sherman_R_Wheel_06
+rem ObjectTemplate.setNetworkableInfo SpringInfo
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 128
+ObjectTemplate.animatedUVTranslation 1
+ObjectTemplate.animatedUVTranslationSpeed 0/0
+ObjectTemplate.animatedUVTranslationMax 0/1
+ObjectTemplate.animatedUVTranslationSize 0/9.3
+ObjectTemplate.animatedUVTranslationReverse 0
+ObjectTemplate.animatedUVTranslationIndex 6
+rem -------------------------------------
+ObjectTemplate.addTemplate web_tracked
+rem -------------------------------------
+ObjectTemplate.setStrength 1
+ObjectTemplate.setDamping 1
+ObjectTemplate.rotateUV 1
+
+ObjectTemplate.activeSafe Spring BRI_Tank_Sherman_R_Wheel_Back
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 128
+rem -------------------------------------
+rem -------------------------------------
+ObjectTemplate.setStrength 0
+ObjectTemplate.setDamping 0
+ObjectTemplate.rotateUV 1
+
+ObjectTemplate.activeSafe Spring BRI_Tank_Sherman_L_Wheel_Front
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 128
+rem -------------------------------------
+rem -------------------------------------
+ObjectTemplate.setStrength 0
+ObjectTemplate.setDamping 0
+ObjectTemplate.rotateUV 1
+
+ObjectTemplate.activeSafe Spring BRI_Tank_Sherman_L_PhyWheel_01
+ObjectTemplate.setNetworkableInfo SpringInfo
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 8
+rem -------------------------------------
+rem -------------------------------------
+ObjectTemplate.setStrength 15
+ObjectTemplate.setDamping 2
+
+ObjectTemplate.activeSafe Spring BRI_Tank_Sherman_L_Wheel_01
+rem ObjectTemplate.setNetworkableInfo SpringInfo
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 128
+ObjectTemplate.animatedUVTranslation 1
+ObjectTemplate.animatedUVTranslationSpeed 0/0
+ObjectTemplate.animatedUVTranslationMax 1/0
+ObjectTemplate.animatedUVTranslationSize 10/0
+ObjectTemplate.animatedUVTranslationReverse 1
+ObjectTemplate.animatedUVTranslationIndex 2
+ObjectTemplate.animatedUVRotation 1
+ObjectTemplate.animatedUVRotationRadius 0.4
+ObjectTemplate.animatedUVRotationScale 1/1
+ObjectTemplate.animatedUVRotationIndex 1
+ObjectTemplate.animatedUVRotationReverse 1
+rem -------------------------------------
+rem -------------------------------------
+ObjectTemplate.setStrength 1
+ObjectTemplate.setDamping 1
+ObjectTemplate.rotateUV 1
+
+ObjectTemplate.activeSafe Spring BRI_Tank_Sherman_L_Wheel_02
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 128
+rem -------------------------------------
+rem -------------------------------------
+ObjectTemplate.setStrength 1
+ObjectTemplate.setDamping 1
+ObjectTemplate.rotateUV 1
+
+ObjectTemplate.activeSafe Spring BRI_Tank_Sherman_L_Wheel_03
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 128
+rem -------------------------------------
+rem -------------------------------------
+ObjectTemplate.setStrength 10
+ObjectTemplate.setDamping 2
+ObjectTemplate.rotateUV 1
+
+ObjectTemplate.activeSafe Spring BRI_Tank_Sherman_L_Wheel_04
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 128
+rem -------------------------------------
+rem -------------------------------------
+ObjectTemplate.setStrength 1
+ObjectTemplate.setDamping 1
+ObjectTemplate.rotateUV 1
+
+ObjectTemplate.activeSafe Spring BRI_Tank_Sherman_L_Wheel_05
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 128
+rem -------------------------------------
+rem -------------------------------------
+ObjectTemplate.setStrength 1
+ObjectTemplate.setDamping 1
+ObjectTemplate.rotateUV 1
+
+ObjectTemplate.activeSafe Spring BRI_Tank_Sherman_L_PhyWheel_06
+ObjectTemplate.setNetworkableInfo SpringInfo
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 8
+rem -------------------------------------
+rem -------------------------------------
+ObjectTemplate.setStrength 15
+ObjectTemplate.setDamping 2
+
+ObjectTemplate.activeSafe Spring BRI_Tank_Sherman_L_Wheel_06
+rem ObjectTemplate.setNetworkableInfo SpringInfo
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 128
+ObjectTemplate.animatedUVTranslation 1
+ObjectTemplate.animatedUVTranslationSpeed 0/0
+ObjectTemplate.animatedUVTranslationMax 0/1
+ObjectTemplate.animatedUVTranslationSize 0/9.3
+ObjectTemplate.animatedUVTranslationReverse 0
+ObjectTemplate.animatedUVTranslationIndex 5
+rem -------------------------------------
+ObjectTemplate.addTemplate web_tracked
+rem -------------------------------------
+ObjectTemplate.setStrength 1
+ObjectTemplate.setDamping 1
+ObjectTemplate.rotateUV 1
+
+ObjectTemplate.activeSafe Spring BRI_Tank_Sherman_L_Wheel_Back
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+ObjectTemplate.grip 128
+rem -------------------------------------
+rem -------------------------------------
+ObjectTemplate.setStrength 0
+ObjectTemplate.setDamping 0
+ObjectTemplate.rotateUV 1
+
+
+ObjectTemplate.activeSafe SimpleObject BRI_Tank_Sherman_Track_Right
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.material 61
+
+ObjectTemplate.activeSafe SimpleObject BRI_Tank_Sherman_Track_Left
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.material 61
+
+ObjectTemplate.create EntryPoint BRI_Tank_Sherman_EntryPoint
+ObjectTemplate.createdInEditor 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setEntryRadius 4

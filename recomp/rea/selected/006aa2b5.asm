@@ -1,0 +1,24 @@
+006aa2b5 PUSH EBP
+006aa2b6 MOV EBP,ESP
+006aa2b8 PUSH ESI
+006aa2b9 PUSH dword ptr [EBP + 0x8]
+006aa2bc MOV ESI,ECX
+006aa2be CALL 0x006a64b1
+  CALL 006a64b1
+006aa2c3 FSTP float ptr [EBP + 0x8]
+006aa2c6 CMP dword ptr [ESI + 0x2a8],0x1
+006aa2cd JNZ 0x006aa2eb
+006aa2cf LEA ECX,[ESI + 0x194]
+006aa2d5 MOV EAX,dword ptr [ECX]
+006aa2d7 CALL dword ptr [EAX + 0x10]
+006aa2da TEST EAX,EAX
+006aa2dc JZ 0x006aa2eb
+006aa2de MOV ECX,ESI
+006aa2e0 CALL 0x006a8934
+  CALL 006a8934
+006aa2e5 FMUL float ptr [EBP + 0x8]
+006aa2e8 FSTP float ptr [EBP + 0x8]
+006aa2eb FLD float ptr [EBP + 0x8]
+006aa2ee POP ESI
+006aa2ef POP EBP
+006aa2f0 RET 0x4

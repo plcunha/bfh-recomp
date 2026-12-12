@@ -1,0 +1,29 @@
+# build artifacts / dependencies — never version
+venv/
+__pycache__/
+*.pyc
+*.o
+*.so
+
+# lift output (reproducible from the original binary with lift/lift.py)
+recomp/lift/gen-*/
+recomp/lift/obj/
+
+# host build output
+recomp/host/bfh-host
+recomp/host/bfh-host-rdx9
+recomp/host/*.wasm
+recomp/host/obj*/
+recomp/host/out/
+
+# game assets and vendor trees (not our code)
+recomp/work/peek/
+recomp/bin/
+recomp/ref/
+recomp/ghidra/
+recomp/rea/tools/
+recomp/rea/ghidra/
+
+# kanban runtime locks
+kanban/*.lock
+kanban/**/*.lock

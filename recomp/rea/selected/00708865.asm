@@ -1,0 +1,3 @@
+00708865 MOV AL,byte ptr [ESP + 0x4]
+00708869 MOV byte ptr [ECX + 0x65],AL
+0070886c RET 0x4

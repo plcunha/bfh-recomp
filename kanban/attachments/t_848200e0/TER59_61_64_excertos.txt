@@ -1,0 +1,40 @@
+### TER61 gate (por que a cena nao pegava os draws de 401+)
+  [anatgate] #0 pt=4 scn_on=1 printf=(unset) prog_nel=0 rt=27 lines=0 nv=1500 stride=32 decl_ok=1 commit=1 decl=0x30001b80 p_type=2 nel=0 nbb=2
+  [anatgate] #1 pt=4 scn_on=1 printf=(unset) prog_nel=0 rt=27 lines=0 nv=6 stride=32 decl_ok=1 commit=1 decl=0x30001bc0 p_type=2 nel=0 nbb=1
+  [anatgate] #2 pt=5 scn_on=1 printf=(unset) prog_nel=0 rt=0 lines=0 nv=3 stride=24 decl_ok=0 commit=1 decl=0x30002340 p_type=3 nel=0 nbb=2
+  [anatgate] #3 pt=4 scn_on=1 printf=(unset) prog_nel=0 rt=0 lines=0 nv=6 stride=32 decl_ok=1 commit=1 decl=0x30001bc0 p_type=2 nel=0 nbb=2
+
+### TER61 scnbb (bbox degenerada)
+  [scnbb] present=402 draw#0 decl=0x30001b80 n=1 mn=(0 0 0) mx=(0 0 0) scn=0
+  [scnbb] present=402 draw#1 decl=0x30001bc0 n=1 mn=(0 0 0) mx=(0 0 0) scn=0
+
+### TER59 anat (antes de qualquer fix)
+  [anat] p=401 #1 rt=27 tex=0 pt=4 nv=1500 stride=32 vs=1 ps=1 decl=0x30001b80 nel=0 prog=stub(inert) fvf=0x00000000 | scn=0 comp=0 ui=16 xf=V0/P0/W0 vsc=0 vscm=0 site=0x7001e3e9
+  [anat]   decl 0x30001b80 e0 st=0 off=0   type=2         method=0 usage=POSITION     idx=0 -> v-1
+  [anat]   decl 0x30001b80 e1 st=0 off=12  type=1         method=0 usage=NORMAL       idx=0 -> v-1
+  [anat]   decl 0x30001b80 e2 st=0 off=24  type=1         method=0 usage=TEXCOORD     idx=0 -> v-1
+  [anat]   decl 0x30001b80 e3 st=1 off=0   type=1         method=0 usage=TEXCOORD     idx=1 -> v-1
+  [anat]   posrange over 1500 verts: x[-780.586..774.333] y[-960.281..795.657] z[-778.996..778.996] (p_off=0 p_type=FLOAT3 finite=1 uncommitted=0)
+  [anat]   raw v0: c43d0415(-756.064) 377f0000(1.51992e-05) c3421c7a(-194.111) 3f732afd(0.949875) 3e6766a7(0.225978) 3e5d38ea(0.216037) 3fbfbda2(1.49797) 3f7fc110(0.99904)
+
+### TER64 (binario final) frames
+[gl] frame #400: 1280x720 sampled=57600 distinct=4096 nonuniform_px=36766/57600 (63.8%) mean=(118.0,114.3,110.4) bbox=[4,0..1276,716]
+[gl] frame #402: 1280x720 sampled=57600 distinct=129 nonuniform_px=6029/57600 (10.5%) mean=(23.4,24.6,26.3) bbox=[460,192..820,568]
+
+### TER62 vs TER63 (A/B camera)
+[gl] frame #402: 1280x720 sampled=57600 distinct=183 nonuniform_px=9285/57600 (16.1%) mean=(33.3,35.0,38.4) bbox=[460,48..820,668]
+[gl] frame #402: 1280x720 sampled=57600 distinct=129 nonuniform_px=6029/57600 (10.5%) mean=(23.4,24.6,26.3) bbox=[460,192..820,568]
+
+### scoreboard (present 401+)
+   9441 [vsprintf_s] "Ingame/Flags/Icons/Hud/Score/National/scoreBoard_Flag00.tga"
+   9441 [vsprintf_s] "Ingame/Flags/Icons/Hud/Score//scoreBoard_Flag00.tga"
+    533 [vsprintf_s] "0"
+    266 [vsprintf_s] "1"
+    240 [vsprintf_s] "Ingame/Scoreboard/Optionbar/option_active0.tga"
+    225 [vsprintf_s] "9"
+    133 [vsprintf_s] "4"
+    130 [vsprintf_s] ""
+     98 [vsprintf_s] "8"
+     68 [vsprintf_s] "7"
+     49 [vsprintf_s] "Item0"
+     25 [vsprintf_s] "_222034_3"

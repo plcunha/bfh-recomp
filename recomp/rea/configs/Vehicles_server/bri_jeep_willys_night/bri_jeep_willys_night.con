@@ -1,0 +1,96 @@
+GeometryTemplate.create BundledMesh bri_jeep_willys
+CollisionManager.createTemplate bri_jeep_Willys_night
+
+ObjectTemplate.create PlayerControlObject bri_jeep_willys_night
+ObjectTemplate.saveInSeparateFile 1
+ObjectTemplate.creator DICE-DMOD2:dmod
+ObjectTemplate.collisionMesh bri_jeep_willys
+ObjectTemplate.mapMaterial 0 Metal 4500
+ObjectTemplate.mapMaterial 1 glassHeadLights 4500
+ObjectTemplate.mapMaterial 2 thinMetal 4500
+ObjectTemplate.mapMaterial 3 rubber 4550
+ObjectTemplate.mapMaterial 4 ClothSeat 4500
+ObjectTemplate.mapMaterial 5 wreck 60
+ObjectTemplate.mapMaterial 6 HardPlastic 4500
+ObjectTemplate.mapMaterial 7 springMaterial 4500
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometry bri_jeep_Willys
+ObjectTemplate.addTemplate Willys_night_SteeringWheel
+ObjectTemplate.setPosition -0.3751/0.7685/-0.0024
+ObjectTemplate.setRotation 0/-40.5690/0
+ObjectTemplate.addTemplate Willys_night_Engine
+ObjectTemplate.setPosition 0/0.1266/0
+
+ObjectTemplate.create RotationalBundle Willys_night_SteeringWheel
+ObjectTemplate.collisionPart 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 1
+
+ObjectTemplate.create Engine Willys_night_Engine
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 2
+ObjectTemplate.addTemplate Willys_night_Nav_Front_Right
+ObjectTemplate.setPosition 0.5687/-0.2828/0.9051
+ObjectTemplate.addTemplate Willys_night_Nav_Front_Left
+ObjectTemplate.setPosition -0.5114/-0.2824/0.9170
+ObjectTemplate.addTemplate Willys_night_Nav_Back_Left
+ObjectTemplate.setPosition -0.5397/-0.2824/-0.8998
+ObjectTemplate.addTemplate Willys_night_Nav_Back_Right
+ObjectTemplate.setPosition 0.5435/-0.2824/-0.8998
+
+ObjectTemplate.create RotationalBundle Willys_night_Nav_Front_Right
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 3
+ObjectTemplate.addTemplate Willys_night_Wheel_Front_Right
+
+ObjectTemplate.create Spring Willys_night_Wheel_Front_Right
+ObjectTemplate.collisionPart 4
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 4
+
+ObjectTemplate.create RotationalBundle Willys_night_Nav_Front_Left
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 5
+ObjectTemplate.addTemplate Willys_night_Wheel_Front_Left
+ObjectTemplate.setPosition -0.0573/0/-0.0119
+
+ObjectTemplate.create Spring Willys_night_Wheel_Front_Left
+ObjectTemplate.collisionPart 6
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 6
+
+ObjectTemplate.create RotationalBundle Willys_night_Nav_Back_Left
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 7
+ObjectTemplate.addTemplate Willys_night_Wheel_Back_Left
+ObjectTemplate.setPosition -0.0548/0/0
+
+ObjectTemplate.create Spring Willys_night_Wheel_Back_Left
+ObjectTemplate.collisionPart 8
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 8
+
+ObjectTemplate.create RotationalBundle Willys_night_Nav_Back_Right
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 9
+ObjectTemplate.addTemplate Willys_night_Wheel_Back_Right
+ObjectTemplate.setPosition 0.0560/0/0
+
+ObjectTemplate.create Spring Willys_night_Wheel_Back_Right
+ObjectTemplate.collisionPart 10
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 10
+
+include bri_jeep_willys_night.tweak

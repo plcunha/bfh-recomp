@@ -1,0 +1,9 @@
+GeometryTemplate.create BundledMesh hoth_rocket_effects_royals
+GeometryTemplate.useRimEffect 0
+
+ObjectTemplate.create SimpleObject flag_hoth_blue_lights
+ObjectTemplate.saveInSeparateFile 1
+ObjectTemplate.creator BHU-3:bhu
+ObjectTemplate.geometry hoth_rocket_effects_nationals
+
+include flag_hoth_blue_lights.tweak

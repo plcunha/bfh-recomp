@@ -1,0 +1,24 @@
+SettingsManager.boolSet		GSVariableGhostUpdate 			0
+SettingsManager.intSet		GSDefaultJitterCompensation 		133
+SettingsManager.floatSet	GSOptimizeYThreshold 			0.9
+
+SettingsManager.floatSet	BWOPCORate 				0.0
+SettingsManager.floatSet	BWOPlayerSyncRate 			0.0
+
+SettingsManager.boolSet		BWOUseOptimizedSoldierNetworkable 	1
+SettingsManager.boolSet		BWOUseOptimizedSONetworkable 		0
+
+SettingsManager.floatSet	BWOFullRateFOV				0.6
+SettingsManager.U32Set		BWOMousemovementThreshold		50
+
+	
+SettingsManager.floatSet		BWOMinRateSoldier		1.0
+SettingsManager.floatSet		BWOMediumRateSoldier		3.0
+SettingsManager.floatSet		BWOMinRateLandVehicle		1.0
+SettingsManager.floatSet		BWOMediumRateLandVehicle	5.0
+SettingsManager.floatSet		BWOMinRateAirPlane		2.0
+SettingsManager.floatSet		BWOMediumRateAirPlane		8.0
+
+SettingsManager.floatSet		BWOMinRateDistanceSoldier		15.0
+SettingsManager.floatSet		BWOMinRateDistanceLandVehicle		40.0
+SettingsManager.floatSet		BWOMinRateDistanceAirplane		100.0

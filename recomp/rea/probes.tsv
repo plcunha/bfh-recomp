@@ -1,0 +1,714 @@
+0xd26288	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd262f0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd26358	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd263c0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd26440	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd264b0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd26538	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd26594	GSInterpolationTime
+0xd265a8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd2664c	GSExtrapolationTime
+0xd266e8	GSMinimumInterpolationTime
+0xd26704	GSMaximumInterpolationTime
+0xd26ad8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd26bb0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd26ca0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd26d38	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd26e30	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd278b0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd27fd8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd281c0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd28240	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd28388	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd28468	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd284d0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd28580	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd28610	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd286c0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd28778	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd28810	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd28888	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd28958	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd28a08	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd28ae0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd28b78	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd28c38	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd28d10	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd28da8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd28e68	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd28f10	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd28fc0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd29080	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd29148	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd29208	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd292a8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd29470	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd29540	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd295a8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd29628	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd296b8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd29748	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd297f8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd29888	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd299c0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd29a30	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd29aa0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd29b38	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd29bc8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd29c90	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd29d00	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd29d78	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd29df0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd29ec8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd29fa8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd2a040	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd2a0c0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd2a350	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd2a3d8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd2a480	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd2a510	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd2a6e8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd2a780	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd2a8e8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd2a988	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd2aa18	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd2ac70	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd2ad10	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd2ada8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd2ae38	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2Engine.cpp
+0xd37d98	radioBlockedDurationTime
+0xd40cc4	sv.radioBlockedDurationTime 
+0xd40f78	sv.radioBlockedDurationTime 
+0xd44488	Demo: RemoveLoadingScreen received, starting timedemo stats in 
+0xd491bc	IGEHeadShot
+0xd493bc	IGEHeadShot
+0xd4a708	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2FrameInterpolator.cpp
+0xd4a7b8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2FrameInterpolator.cpp
+0xd4a838	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2FrameInterpolator.cpp
+0xd4a8f8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2FrameInterpolator.cpp
+0xd4a978	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2FrameInterpolator.cpp
+0xd4a9f0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2FrameInterpolator.cpp
+0xd4aa60	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2FrameInterpolator.cpp
+0xd4aad8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2FrameInterpolator.cpp
+0xd4ab80	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Main\BF2FrameInterpolator.cpp
+0xd4bcf8	HeadShot
+0xd4e024	sv.radioblockeddurationtime
+0xd532ec	ECBackendBEItemPurchased
+0xd5e2ec	GameServerSettings.setSpawnTime 
+0xd5e358	GameServerSettings.setTimeLimit 
+0xd5e488	GameServerSettings.setVoteTime 
+0xd6316c	ServerGameSettings: m_updateStatsTimeOut = %i
+0xd63ca0	PlayNowSettings: Setting m_poolPlayerTimeout = %i
+0xd63e80	PlayNowSettings: Setting m_searchTimeout = %i
+0xd63f20	PlayNowSettings: Setting m_joinTimeout = %i
+0xd65640	JoinEmptyServerSettings: Setting m_poolPlayerTimeout = %i
+0xd65850	JoinEmptyServerSettings: Setting m_searchTimeout = %i
+0xd65900	JoinEmptyServerSettings: Setting m_joinTimeout = %i
+0xd664ac	JoinServerSettings: Setting m_poolPlayerTimeout = %i
+0xd6658c	JoinServerSettings: Setting m_searchTimeout = %i
+0xd6678c	JoinServerSettings: Setting m_joinTimeout = %i
+0xd67164	JoinFriendSettings: Setting m_searchTimeout = %i
+0xd6720c	JoinFriendSettings: Setting m_joinTimeout = %i
+0xd674f8	JoinBookmarkSettings: Setting m_searchTimeout = %i
+0xd675a8	JoinBookmarkSettings: Setting m_joinTimeout = %i
+0xd796e4	CVMFrontChase
+0xd796f4	CVMChase
+0xd79fd8	manDownCameraOffsetInDof
+0xd7a080	manDownCameraOffsetInUp
+0xd7a610	portraitCameraOffset
+0xd7a898	soldierSpeedFactor
+0xd7a938	soldierJumpFactor
+0xd7a9d8	soldierJumpLengthFactor
+0xd7aa78	soldierAcceleration
+0xd7acf8	soldierSprintSpeed
+0xd7b1f0	soldierSprintRecoverTime
+0xd7b298	soldierSprintDissipationTime
+0xd7b340	soldierSprintLimit
+0xd7c190	antenna.damping
+0xd7c228	antenna.accelerationFactor
+0xd839d8	sway.stabilityDuration
+0xd83b18	sway.stabilityDurationRecoverTime
+0xd86208	initialMinDamage
+0xd863e0	mediumMinDamage
+0xd865a8	longMinDamage
+0xd86f30	acceleration
+0xd86fc8	deAcceleration
+0xd87060	maxSpeed
+0xd896b8	detonation.gravityConstantSoldier
+0xd89768	detonation.gravityConstantVehicle
+0xd89818	detonation.gravityRadius
+0xd92a6c	dice.hfe.world.TemplateComponent.TargetDeviationComp
+0xd92aa4	dice.hfe.world.TemplateComponent.SimpleDeviationComp
+0xd92adc	dice.hfe.world.TemplateComponent.SoldierDeviationComp
+0xd92b14	dice.hfe.world.TemplateComponent.WeaponBasedRecoilComp
+0xd92b4c	dice.hfe.world.TemplateComponent.SoldierBasedRecoilComp
+0xd9338c	, duration: 
+0xd94658	AddNetworkable for player 
+0xd9d4d0	dice..bf2.Networkable.PlayerControlObject
+0xd9d4fc	dice.bf2.Networkable.Soldier
+0xd9dc28	minDamageLoss
+0xd9e228	damageMod
+0xda0240	gravityModifier
+0xda2160	useDeAcceleration
+0xda2d38	capMaxSpeed
+0xda3508	setChaseDistance
+0xda35a8	getChaseDistance
+0xda38d8	setMinChaseDistance
+0xda3978	getMinChaseDistance
+0xda3a18	setZoomChaseDistance
+0xda3ab8	getZoomChaseDistance
+0xda3b58	setChaseAngle
+0xda3bf0	getChaseAngle
+0xda3c88	setMinChaseAngle
+0xda3d28	getMinChaseAngle
+0xda3dc8	setZoomChaseAngle
+0xda3e68	getZoomChaseAngle
+0xda3f08	setChaseOffset
+0xda3fa0	getChaseOffset
+0xda4038	setMinChaseOffset
+0xda40d8	getMinChaseOffset
+0xda4178	setZoomChaseOffset
+0xda4218	getZoomChaseOffset
+0xda4718	chaseParentIndex
+0xda4d68	cameraSwaySpringDamping
+0xda5088	cameraShakeMaxSpeed
+0xda5618	bounceDamping
+0xdaf2b0	gravity
+0xdaf340	gravityGraph
+0xdb0e08	emitSpeedScaleFromAcceleration
+0xdb1a08	c_ETNewCar2
+0xdb1a14	c_ETNewCar
+0xdb2680	horizontalDampAngle
+0xdb2720	horizontalDampAngleFactor
+0xdb2868	dampHorizontalVel
+0xdb2908	dampHorizontalVelFactor
+0xdb2cc0	trackTurnAcceleration
+0xdb2f48	newCar2.minRpm
+0xdb2fe0	newCar2.maxRpm
+0xdb3078	newCar2.useClutchedTorque
+0xdb3120	newCar2.wheelInertia
+0xdb31c0	newCar2.engineFeedbackMod
+0xdb3268	newCar2.brakeTorque
+0xdb3308	newCar2.engineBrakeTorque
+0xdb33b0	newCar2.frictionTorque
+0xdb3450	newCar2.frictionMod
+0xdb34f0	newCar2.slopeTorqueMod
+0xdb3590	newCar2.wheelLongFrictionMod
+0xdb3638	newCar2.wheelLongDriveFrictionMod
+0xdb36e8	newCar2.wheelLongPeakAt
+0xdb3788	newCar2.wheelLongMinDynamicFriction
+0xdb3838	newCar2.wheelLongScale
+0xdb38d8	newCar2.wheelLatFrictionMod
+0xdb3980	newCar2.wheelLatDriveFrictionMod
+0xdb3a30	newCar2.wheelLatPeakAt
+0xdb3ad0	newCar2.wheelLatMinDynamicFriction
+0xdb3b80	newCar2.wheelLatScale
+0xdb3df0	damping
+0xdb6478	HeadShot
+0xdb9370	ability.hideDurationProgressBar
+0xdb9b68	ability.setMaterialDamageMod
+0xdba800	ability.addHealAreaItem
+0xdbb300	ability.flashDuration
+0xdbce38	score.xpDamageMod
+0xdbdec8	dice.hfe.world.TemplateComponent.DamageModifier
+0xdbdef8	dice.hfe.world.TemplateComponent.Duration
+0xdbe0d8	abilityComp.name
+0xdbe178	damageModifier.damageModifier
+0xdbe220	damageModifier.damageType
+0xdbe2c8	duration.duration
+0xdbe368	coolDown.coolDownTime
+0xdbe8a0	hudElements.newlyActivatedIconShowDuration
+0xdcbba4	getXPDamageMod
+0xddec80	SetItemIngameDurationCallback Magma request failed with error: %d
+0xddee00	SetItemIngameDurationCallback Magma request denied with error: %d - %s
+0xde0400	ofb/purchase/%I64d/%s
+0xde0a2c	duration
+0xde0a38	durationType
+0xdfc090	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Projectiles\GenericProjectile.cpp
+0xdfc158	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Projectiles\GenericProjectile.cpp
+0xdfc1f0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Projectiles\GenericProjectile.cpp
+0xdfc290	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Projectiles\GenericProjectile.cpp
+0xdfc320	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Projectiles\GenericProjectile.cpp
+0xdfc3b8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Projectiles\GenericProjectile.cpp
+0xdfc480	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Projectiles\GenericProjectile.cpp
+0xdfc5a0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Projectiles\GenericProjectile.cpp
+0xdfc640	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Projectiles\GenericProjectile.cpp
+0xdfc728	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Projectiles\GenericProjectile.cpp
+0xdfc810	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Projectiles\GenericProjectile.cpp
+0xdfc898	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Projectiles\GenericProjectile.cpp
+0xdfc950	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Projectiles\GenericProjectile.cpp
+0xdfcc20	ObjectTemplate.initialMinDamage 
+0xdfcc88	ObjectTemplate.mediumMinDamage 
+0xdfcce8	ObjectTemplate.longMinDamage 
+0xdfcd60	ObjectTemplate.acceleration 
+0xdfcd80	ObjectTemplate.maxSpeed 
+0xdfcd9c	ObjectTemplate.deAcceleration 
+0xdfcfd0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Projectiles\GenericProjectile.cpp
+0xe03020	ObjectTemplate.antenna.damping 
+0xe03040	ObjectTemplate.antenna.accelerationFactor 
+0xe0d778	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Weapons\DeviationComponents\SoldierDeviationComp.cpp
+0xe0e334	ObjectTemplate.sway.stabilityDuration 
+0xe0e35c	ObjectTemplate.sway.stabilityDurationRecoverTime 
+0xe1209c	ObjectTemplate.detonation.gravityConstantSoldier 
+0xe120d0	ObjectTemplate.detonation.gravityConstantVehicle 
+0xe12104	ObjectTemplate.detonation.gravityRadius 
+0xe16110	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Weapons\DeviationComponents\DeviationComp.cpp
+0xe16bd8	ObjectTemplate.gravityModifier 
+0xe17b2f	@overheadCamera-acceleration
+0xe17b30	overheadCamera-acceleration
+0xe18c60	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe18d18	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe18dc0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe18e40	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe18ec0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe18f80	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe19058	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe190d8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe19158	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe191d8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe19298	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe19370	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe193f0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe19488	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe19510	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe195d0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe196a4	GSMinimumInterpolationTime
+0xe196c0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe19748	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe197d8	GSMinimumInterpolationTime
+0xe197f4	GSMaximumInterpolationTime
+0xe19810	GSMaximumInterpolationTime
+0xe19870	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe19908	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe199c0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe19a48	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe19ad8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe19b68	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe19c28	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe19d00	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe19d80	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe19e08	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe19e98	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe19f30	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe19fc0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe1a080	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe1a158	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\SoldierNetworkable.cpp
+0xe1ab3c	GSMinimumInterpolationTime
+0xe1ab58	GSMinimumInterpolationTime
+0xe1ab74	GSMaximumInterpolationTime
+0xe1ab90	GSMaximumInterpolationTime
+0xe1ae1c	GSMinimumInterpolationTime
+0xe1ae38	GSMinimumInterpolationTime
+0xe1ae54	GSMaximumInterpolationTime
+0xe1ae70	GSMaximumInterpolationTime
+0xe1bae8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\PlayerControlObjectNetworkable.cpp
+0xe1bb80	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\PlayerControlObjectNetworkable.cpp
+0xe1bc18	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Networkables\PlayerControlObjectNetworkable.cpp
+0xe1ccb8	filter.damageMod = 
+0xe1d070	Material.minDamageLoss 
+0xe1d198	MaterialManager.damageMod 
+0xe1e030	ObjectTemplate.CVMChase 0
+0xe1e04c	ObjectTemplate.CVMFrontChase 0
+0xe1e17c	ObjectTemplate.cameraShakeMaxSpeed 
+0xe1e204	ObjectTemplate.bounceDamping 
+0xe1e260	ObjectTemplate.chaseDistance 
+0xe1e284	ObjectTemplate.minChaseDistance 
+0xe1e2ac	ObjectTemplate.zoomChaseDistance 
+0xe1e32c	ObjectTemplate.chaseAngle 
+0xe1e34c	ObjectTemplate.minChaseAngle 
+0xe1e370	ObjectTemplate.zoomChaseAngle 
+0xe1e394	ObjectTemplate.chaseOffset 
+0xe1e3b4	ObjectTemplate.minChaseOffset 
+0xe1e3d8	ObjectTemplate.zoomChaseOffset 
+0xe1e4a0	ObjectTemplate.chaseParentIndex 
+0xe1f10c	ObjectTemplate.setMaxSpeed 
+0xe1f14c	ObjectTemplate.setAcceleration 
+0xe1f16c	ObjectTemplate.setDeAcceleration 
+0xe1f264	ObjectTemplate.setUseDeAcceleration 
+0xe1f448	ObjectTemplate.capMaxSpeed 
+0xe23fbc	ObjectTemplate.gravityModifier 
+0xe24050	ObjectTemplate.gravityModifierOverTime 
+0xe2697c	ObjectTemplate.gravity 
+0xe26994	ObjectTemplate.gravityGraph 
+0xe26f6c	c_ETNewCar
+0xe26f78	c_ETNewCar2
+0xe271cc	ObjectTemplate.horizontalDampAngle 
+0xe271f0	ObjectTemplate.horizontalDampAngleFactor 
+0xe2741c	ObjectTemplate.dampHorizontalVel 
+0xe27440	ObjectTemplate.dampHorizontalVelFactor 
+0xe27560	ObjectTemplate.trackTurnAcceleration 
+0xe275a8	ObjectTemplate.newCar2.
+0xe27e8c	ObjectTemplate.setDamping 
+0xe2b6c0	ObjectTemplate.Ability.setMaterialDamageMod 
+0xe2b790	ObjectTemplate.Ability.hideDurationProgressBar
+0xe2b800	ObjectTemplate.Ability.addHealAreaItem 
+0xe2bc1c	ObjectTemplate.Ability.flashDuration 
+0xe2bdf8	ObjectTemplate.Ability.rocketPack[Duration] 
+0xe2d1e7	@ObjectTemplate.Score.xpDamageMod 
+0xe2d1e8	ObjectTemplate.Score.xpDamageMod 
+0xe2e650	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Abilities\AbilityComponents\DamageModifierComp.cpp
+0xe2e8b0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Abilities\AbilityComponents\DurationComp.cpp
+0xe2ebd0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Abilities\AbilityComponents\UseCountComp.cpp
+0xe2ec80	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Abilities\AbilityComponents\UseCountComp.cpp
+0xe2ed30	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Abilities\AbilityComponents\UseCountComp.cpp
+0xe2ef20	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Abilities\AbilityComponents\StatModifierComp.cpp
+0xe2f2c0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Abilities\AbilityComponents\HudElementsComp.cpp
+0xe2f3a0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Abilities\AbilityComponents\HudElementsComp.cpp
+0xe2f5b0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Abilities\AbilityComponents\SoundComp.cpp
+0xe2f648	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Abilities\AbilityComponents\SoundComp.cpp
+0xe3e378	. Was last purchased on 
+0xe3e4c0	addItem: TimeLimitedDuration stacking: negative extension time 
+0xe3eb78	AssetManager::canPurchase - check item level: soldier pointer not available
+0xe3eef8	Multiple items per purchase transaction not supported yet
+0xe3f408	. Player didn't purchase all previous abilities
+0xe41ee8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Common\SprintState.cpp
+0xe41f80	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Common\SprintState.cpp
+0xe42038	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Common\SprintState.cpp
+0xe420c8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Abilities\GenericAbility.cpp
+0xe42178	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Abilities\GenericAbility.cpp
+0xe42200	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Abilities\GenericAbility.cpp
+0xe42280	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Abilities\GenericAbility.cpp
+0xe42300	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Abilities\GenericAbility.cpp
+0xe42370	UnnamedAbilityComp%d
+0xe42390	m_abilityCompsMap.find( compKey ) == m_abilityCompsMap.end()
+0xe423d0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Abilities\GenericAbility.cpp
+0xe42498	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Abilities\GenericAbility.cpp
+0xe44b2c	Acceleration
+0xe453e8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Vehicle\Engine.cpp
+0xe45450	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Vehicle\Engine.cpp
+0xe45750	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Vehicle\CarEngine.cpp
+0xe457f8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Vehicle\CarEngine.cpp
+0xe45ff8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Vehicle\Wing.cpp
+0xe46060	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Game\Objects\Vehicle\Wing.cpp
+0xe49ea0	Invalid MagmaPurchaseResult
+0xe54bbc	soldierPhysicsNode
+0xe55074	soldierPhysicsNode
+0xe55e88	Physics method setPositionalAcceleration() is not allowed on a child physics node, name = 
+0xe55f60	Physics method addPositionalAcceleration() is not allowed on a child physics node, name = 
+0xe56a2c	 acceleration = 
+0xe56a40	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Physics\SoldierPhysicsNode.cpp
+0xe56ab4	Acceleration too big for object 
+0xe56ad8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Physics\SoldierPhysicsNode.cpp
+0xe56bc8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Physics\SoldierPhysicsNode.cpp
+0xe654c4	GSInterpolationTime
+0xe654d8	GSExtrapolationTime
+0xe6c898	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\IO\Input\PlayerInput.cpp
+0xe6d0b8	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\IO\Input\PlayerInput.cpp
+0xe6d8d0	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\IO\Input\PlayerInput.cpp
+0xe73454	/Logs/runtime_client_
+0xe7346c	/Logs/runtime_server_
+0xe76e94	NumTicksPerFrame: 
+0xe7f388	ragdoll_gravityOverTime
+0xe820e0	cameraSpring.zoomDamping
+0xe846b8	triggerOnAcceleration
+0xe85804	animationSystem.cameraSpring.zoomDamping 
+0xe872e0	animationTrigger.triggerOnAcceleration 
+0xe90188	gameDuration
+0xe953c0	strings.realtime
+0xe99994	soldierPhysicsNode
+0xeaba80	setChatBlockedDurationTime
+0xeb49d0	setStatusTextDuration
+0xec487c	notifyPurchase
+0xecc8a8	NewLeaseDuration
+0x10facc0	.?AVAbilityCompModule@world@hfe@dice@@
+0x111c7a0	.?AVSetItemIngameDurationCallback@backend@hfe@dice@@
+0x111cc20	.?AVMagmaPurchaseResult@backend@hfe@dice@@
+0x1122328	.?AVSoldierBasedRecoilComp@world@hfe@dice@@
+0x11223b4	.?AVSoldierBasedRecoilCompTemplate@world@hfe@dice@@
+0x1122448	.?AVWeaponBasedRecoilComp@world@hfe@dice@@
+0x112247c	.?AVWeaponBasedRecoilCompTemplate@world@hfe@dice@@
+0x1122510	.?AVDeviationCompTemplate@world@hfe@dice@@
+0x1122544	.?AVSoldierDeviationComp@world@hfe@dice@@
+0x1122578	.?AVDeviationComp@world@hfe@dice@@
+0x11225a4	.?AUIWeaponDeviationComp@world@hfe@dice@@
+0x11225d8	.?AVSoldierDeviationCompTemplate@world@hfe@dice@@
+0x1122670	.?AVSimpleDeviationComp@world@hfe@dice@@
+0x11226a4	.?AVSimpleDeviationCompTemplate@world@hfe@dice@@
+0x1122738	.?AVTargetDeviationCompTemplate@world@hfe@dice@@
+0x1122774	.?AVTargetDeviationComp@world@hfe@dice@@
+0x1126f08	.?AUIDamageModifierCompTemplate@world@hfe@dice@@
+0x1126f44	.?AUIAbilityComponentTemplate@world@hfe@dice@@
+0x1126f7c	.?AUIDamageModifierComp@world@hfe@dice@@
+0x1126fb0	.?AVAbilityComponentTemplate@world@hfe@dice@@
+0x1126fe8	.?AVDamageModifierComp@world@hfe@dice@@
+0x1127018	.?AVAbilityComponent@world@hfe@dice@@
+0x1127048	.?AUIAbilityComponent@world@hfe@dice@@
+0x1127078	.?AVDamageModifierCompTemplate@world@hfe@dice@@
+0x1127108	.?AUIDurationCompTemplate@world@hfe@dice@@
+0x112713c	.?AUIDurationComp@world@hfe@dice@@
+0x1127168	.?AVDurationComp@world@hfe@dice@@
+0x1127194	.?AVDurationCompTemplate@world@hfe@dice@@
+0x1127220	.?AUICoolDownComp@world@hfe@dice@@
+0x112724c	.?AUICoolDownCompTemplate@world@hfe@dice@@
+0x1127280	.?AVCoolDownComp@world@hfe@dice@@
+0x11272ac	.?AVCoolDownCompTemplate@world@hfe@dice@@
+0x112ab8c	.?AVCarEngine@world@hfe@dice@@
+0x112e4cc	.?AVSoldierPhysicsNode@world@hfe@dice@@
+0xd26660	GSDefaultLatencyCompensation
+0xd26680	GSDefaultJitterCompensation
+0xd2669c	GSStartAvgActionBufferDelay
+0xd266d8	GSUpdateRate
+0xd2673c	GSUseClientSidePrediction
+0xd6c46c	GSUseClientSidePrediction
+0xd7ab18	soldierDeceleration
+0xd7ad98	soldierRunSpeed
+0xd862a8	initialMaxDamage
+0xd86478	mediumMaxDamage
+0xd86640	longMaxDamage
+0xd9fcd8	physicsFrequency
+0xde7c18	GSDefaultJitterCompensation
+0xde7f18	GSUpdateRate
+0xe65e20	setPredictionMode
+0xdb8e50	ability.hasHealingAbility
+0xdb8ef8	ability.hasRepairingAbility
+0xdb8fa0	ability.hasAmmoAbility
+0xdb9040	ability.showPlayers
+0xdb90e0	ability.showVehicles
+0xdb9180	ability.radialRadar
+0xdb9220	ability.radarRadius
+0xdb92c0	ability.coolDownPersistentThroughDeath
+0xdb9418	ability.hasZoomUpgradeAbility
+0xdb94c0	ability.hasScopeStabilizerAbility
+0xdb9570	ability.increasedRepairAbility
+0xdb9618	ability.sprintRechargeModifier
+0xdb96c0	ability.beaconSpawnTimeMod
+0xdb9768	ability.sprintUseModifier
+0xdb9810	ability.networkableHudRevealTime
+0xdb98c0	ability.networkableHudShowKit
+0xdb9968	ability.networkableHudShowVehicle
+0xdb9a18	ability.networkableHudShowCloaked
+0xdb9ac8	ability.detectionLevel
+0xdb9c10	ability.setDepletionWhenPassive
+0xdb9cb8	ability.setRestoreAfterUsage
+0xdb9d60	ability.setOverheatMod
+0xdb9e00	ability.addExtraAmmoItem
+0xdb9ea8	ability.addExtraAmmoItemToKit
+0xdb9f50	ability.addIncreasedDamageItem
+0xdb9ff8	ability.addIncreasedFireRateMultiplierItem
+0xdba0b0	ability.addIncreasedReloadRateItem
+0xdba160	ability.addWeaponTemplate
+0xdba208	ability.addAintGotTimeToBleedItem
+0xdba2b8	ability.addReloadWeaponFromTemplateItem
+0xdba368	ability.addDamageOverTimeItem
+0xdba410	ability.addDamageVehicleOverTimeItem
+0xdba4c0	ability.addHealOverTimeItem
+0xdba568	ability.addRepairOverTimeItem
+0xdba610	ability.addUserSpeedModItem
+0xdba6b8	ability.addShield
+0xdba758	ability.addEatsGrenadesItem
+0xdba8a0	ability.addInstantHealItem
+0xdba948	ability.addUserJumpModItem
+0xdba9f0	ability.addRocketPackItem
+0xdbaa98	ability.addMarkTargetAreaItem
+0xdbab40	ability.addDeviationModifierItem
+0xdbabf0	ability.userEffect
+0xdbac90	ability.victimEffect
+0xdbad30	ability.addEscapeItem
+0xdbadd0	ability.addHealthStealOnDamage
+0xdbae78	ability.addVictimSpeedModifier
+0xdbaf20	ability.addOverrideCritChanceAndDamage
+0xdbafd0	ability.seeThroughWalls
+0xdbb070	ability.victimFlashColor
+0xdbb118	ability.userFlashColor
+0xdbb1b8	ability.weaponFlashColor
+0xdbb260	ability.flashInterval
+0xdbb3a0	ability.restoreRateModStealth
+0xdbb448	ability.restoreOnEnter
+0xdbb4e8	ability.restoreOnDamageInflicted
+0xdbb598	ability.restoreOnDamageTaken
+0xdbb640	ability.activeWeaponFromTemplate
+0xdbb6f0	ability.speedMod
+0xd2642c	!m_tickCalculator
+0xd2f938	setTicketRatio
+0xd36658	ticketRatio
+0xd366f0	setTicketRatioSave
+0xd3d188	setDefaultNumberOfTickets
+0xd3d230	getDefaultNumberOfTickets
+0xd3d370	setDefaultNumberOfTicketsEx
+0xd3d418	getDefaultNumberOfTicketsEx
+0xd3d6b8	setTicketUpdateInterval
+0xd3d758	getTicketUpdateInterval
+0xd3e138	setForceTakeableFlagAtTickets
+0xd3e1e0	getForceTakeableFlagAtTickets
+0xd3e288	setLowTicketWarningAtTickets
+0xd3e330	getLowTicketWarningAtTickets
+0xd3ec98	setNumberOfTickets
+0xd3ed38	getNumberOfTickets
+0xd3ee78	setTicketLossAtEndPerMin
+0xd3ef20	getTicketLossAtEndPerMin
+0xd3efc8	setTicketLossPerMin
+0xd3f068	getTicketLossPerMin
+0xd3fa90	damage
+0xd40bd4	sv.ticketRatio 
+0xd40e88	sv.ticketRatio 
+0xd41410	StickyProjectileEvent
+0xd4be54	TicketLimitReached
+0xd4dfc8	sv.setticketratiosave
+0xd4e12c	sv.ticketratio
+0xd4e340	gamelogic.getnumberoftickets
+0xd4ee54	EnemyTicketsShow
+0xd4ee68	FriendlyTicketsShow
+0xd4f764	EnemyTicketsString
+0xd4f778	FriendlyTicketsString
+0xd4f790	FriendlyTickets
+0xd4f7a0	EnemyTickets
+0xd4f7b0	MiddleTicketsShow
+0xd4f7c4	FriendlyTicketSXPos
+0xd4f7d8	EnemyTicketSXPos
+0xd4ff2c	FriendlyTicketRed
+0xd4ff40	FriendlyTicketGreen
+0xd4ff54	FriendlyTicketBlue
+0xd4ff68	FriendlyTicketAlpha
+0xd4ff7c	EnemyTicketRed
+0xd4ff8c	EnemyTicketGreen
+0xd4ffa0	EnemyTicketBlue
+0xd4ffb0	EnemyTicketAlpha
+0xd50044	FriendlyTicketBleed
+0xd50058	EnemyTicketBleed
+0xd507c0	FriendlyTicketColorRed
+0xd507d8	FriendlyTicketColorGreen
+0xd507f4	FriendlyTicketColorBlue
+0xd5080c	EnemyTicketColorRed
+0xd50820	EnemyTicketColorGreen
+0xd50838	EnemyTicketColorBlue
+0xd50cf0	lowOnTickets
+0xd50d00	lowOnTickets
+0xd50d10	lowOnTickets
+0xd50d4c	lowOnTickets
+0xd50d5c	lowOnTickets
+0xd50d6c	Unsupported ticketState: 
+0xd50df8	AUTO_RULES_ticketlevel_titans_%i_friendly
+0xd50e24	AUTO_RULES_ticketlevel_%i
+0xd50e44	AUTO_RULES_ticketlevel_titans_%i_enemy
+0xd510c4	AUTO_RULES_ticketbleedstart
+0xd510e0	AUTO_RULES_ticketbleedend
+0xd5e310	GameServerSettings.setTicketRatio 
+0xd70b40	player->getManDownAtTick()
+0xd71174	No Tickets.
+0xd745f8	ECGameLogicGLLowOnTickets
+0xd77164	addRemoteControlledObject; tick; 
+0xd77220	removeRemoteControlledObject; tick; 
+0xd817c8	ammo.timeToStayActive
+0xd81868	ammo.usageInterval
+0xd87e28	collision.maxStickAngle
+0xd87ec8	collision.stickToTerrain
+0xd87f70	collision.stickToStaticObjects
+0xd88018	collision.stickToVehicles
+0xd918a0	ticketMultiplyer
+0xd926e8	dice.hfe.world.TemplateComponent.StickyCollisionComp
+0xd93af4	 changeAtTick:
+0xd93b04	 currentTick:
+0xd97294	 tick = 
+0xd9734c	 tick = 
+0xd974c4	 tick = 
+0xd9769c	 tick = 
+0xd97960	Sticky projectile without networkable.
+0xd99fcc	Reload complete set at tick: 
+0xdc9744	TitanManager::setTick(): tick = 
+0xdc98f8	, getMostRecentValidStateTick() failed for team 1
+0xdc992c	setTick(): When trying to integrate to tick 
+0xdc99c8	, getMostRecentValidStateTick() failed for team 2
+0xdc99fc	setTick(): When trying to integrate to tick 
+0xdc9aa0	 selection from ticks 
+0xdc9ab8	setTick(): Matching tick = 
+0xdc9b40	, team 2 tick = 
+0xdc9b54	) failed for team 1 (team 1 tick = 
+0xdc9b78	, setMostRecentValidStateTick(
+0xdc9b98	setTick(): When trying to integrate to tick 
+0xdc9c38	, team 2 tick = 
+0xdc9c4c	) failed for team 2 (team 1 tick = 
+0xdc9c70	, setMostRecentValidStateTick(
+0xdc9c90	setTick(): When trying to integrate to tick 
+0xdc9cc4	setTick(
+0xdc9d38	): start integrating from tick 
+0xdc9de8	): start intergrating from tick = 
+0xdc9e0c	setTick(
+0xdc9e80	 removing old state for tick 
+0xdc9ea0	@@@At tick 
+0xdca1c0	@@@TitanManager::reset() gamelogic exist so reset() was made at tick 
+0xdca270	@@@TitanManager::reset() gamelogic DONT exist so reset() was IMPOSSIBLE at tick 
+0xdca3e0	 prev tick = 
+0xdca400	 order tick = 
+0xdca41c	Titan event received at tick = 
+0xdca4d8	handleEvent(): at tick 
+0xdca618	handleEvent(): at tick 
+0xdcb62c	tickets
+0xdcb634	ticketLimit
+0xdcb640	ticketState
+0xdcb64c	ticketChangePerSecond
+0xdcb704	tickets
+0xdcb70c	ticketUpdateInterval
+0xdcb724	startTickets
+0xdcb734	ticketLimit
+0xdcb740	ticketState
+0xdcb74c	ticketChangePerSecond
+0xdcb764	defaultTicketLossPerMin
+0xdcb77c	defaultTicketLossAtEndPerMin
+0xdcb7bc	ticketMultiplyer
+0xdcb938	ticketRatio
+0xdcbe28	enemyTicketLossWhenCaptured
+0xde63d8	newsticker
+0xde63f0	http://eapusher.dice.se/BF2142ticker/
+0xde8938	 prevTick = 
+0xde8958	 orderTick = 
+0xde8974	 at tick 
+0xdea41c	 updateGhostManager tick:
+0xdeb32c	Corrected TicksCount differs %u %u delta %d serverTick: %u 
+0xdef758	dep: no hook command set to process auto-recorded files; they will stick around
+0xdf6dc8	findTitanPieces; tick; 
+0xdf6ed2	Tick = %s
+0xdf6ef0	Tick = %s
+0xdf73d0	 at tick = 
+0xdf7468	Current order: tick = 
+0xdf7568	Tick = 
+0xdf77d0	Tick = 
+0xdf785c	, tick = 
+0xdf78f4	, tick = 
+0xdf79a4	addState(): Overriding State of tick = 
+0xdf7a50	addState(): Last saved state has tick = 
+0xdf7b0c	addState(): Erasing state of tick = 
+0xdf7be0	addState(): Skipping State of tick = 
+0xdf7c8c	addState(): Adding state of tick = 
+0xdf7e60	getMostRecentValidStateTick(): found tick 
+0xdf7f08	setMostRecentValidStateTick(
+0xdf7f90	@@@ServerClient: Server sent same state twice, tick = 
+0xdf8040	 at tick = 
+0xdf8104	@@@ServerClient: Choosing tick 
+0xdf8190	 at tick = 
+0xdf8278	@@@ServerClient: Matching states, tick = 
+0xdfac5c	ObjectTemplate.enemyTicketLossWhenCaptured 
+0xdfafd0	ObjectTemplate.ticketMultiplyer 
+0xdfe8a7	?wp-delay-ticks
+0xe11580	stick-default-distance
+0xe11598	Sticking object that's not in culler!
+0xe116a8	ObjectTemplate.collision.maxStickAngle 
+0xe116d0	ObjectTemplate.collision.stickToStaticObjects 
+0xe11700	ObjectTemplate.collision.stickToVehicles 
+0xe1172c	ObjectTemplate.collision.stickToTerrain 
+0xe147e8	m_ragDollLandedAtTick != 0
+0xe18644	duplicate ticks in camera stream
+0xe40d2c	event-delay-ticks
+0xe5363c	 when trying to stick it to terrain/static object on collision
+0xe5370c	 when trying to stick it to terrain/static object on collision
+0xe5f5a8	Damage
+0xe74bc8	Failed to enumerate joystick device
+0xe779f0	<Column name="Time per Tick (ms)" attribute="timePerTick" align="Right"/>
+0xe77a40	<Column name="Calls per Tick" attribute="callsPerTick" align="Right"/>
+0xe834f0	stickAround
+0xe85d78	animationBundle.stickAround 
+0xe8bf20	TICKET
+0xe8ccfc	NuGetAccountByPS3Ticket
+0xe8d3f8	ticket
+0xe92ecc	GM: Player %i dropped, ticket mismatch!.
+0xea5e84	ECHudHETicketBleed
+0xea5e98	ECHudHETicketStateChanged
+0xeabc60	setDisplayTickets
+0xeabc74	FriendlyTicketsShow
+0xeabc88	EnemyTicketsShow
+0x10f8c28	.?AVStickyProjectileEvent@hfe@dice@@
+0x10f9670	.?AV?$GameEventMakerMaker@VStickyProjectileEvent@hfe@dice@@@hfe@dice@@
+0x1123730	.?AVStickyCollisionComp@world@hfe@dice@@
+0x1123764	.?AVStickyCollisionCompTemplate@world@hfe@dice@@
+0x12be3d4	GetTickCount
+0x1131c40	CLOCK_PERIOD_candidate
+0xd784c8	HISTORY_PERIOD_candidate

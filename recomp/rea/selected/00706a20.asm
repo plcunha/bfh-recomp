@@ -1,0 +1,5 @@
+00706a20 MOV byte ptr [ECX + 0x164],0x0
+00706a27 JMP 0x007279c2
+007279c2 AND dword ptr [ECX + 0x154],0x0
+007279c9 MOV byte ptr [ECX + 0x65],0x0
+007279cd RET

@@ -1,0 +1,95 @@
+module=MemoryDll.dll
+imageBase=10000000
+lang=x86:LE:32:default
+section=Headers start=10000000 size=1024 perm=r--
+section=.text start=10001000 size=35840 perm=r-x
+section=.rdata start=1000a000 size=11776 perm=r--
+section=.data start=1000d000 size=1379792 perm=rw-
+section=.idata start=1015e000 size=3584 perm=rw-
+section=.rsrc start=1015f000 size=1024 perm=r--
+section=.reloc start=10160000 size=5632 perm=r--
+section=tdb start=ffdff000 size=4096 perm=rw-
+functions=290
+functionBytes=10030
+medianSize=6
+p90Size=75
+maxSize=762
+importlib=KERNEL32.DLL count=25
+importlib=MSVCR90.DLL count=33
+importlib=USER32.DLL count=1
+importlib=basic_string<char,std::char_traits<char>,std::allocator<char>_> count=6
+importlib=exception count=5
+importlib=std count=1
+importlib=type_info count=1
+import=KERNEL32.DLL!CloseHandle
+import=KERNEL32.DLL!CreateEventA
+import=KERNEL32.DLL!CreateThread
+import=KERNEL32.DLL!DeleteCriticalSection
+import=KERNEL32.DLL!EnterCriticalSection
+import=KERNEL32.DLL!GetCurrentProcess
+import=KERNEL32.DLL!GetCurrentProcessId
+import=KERNEL32.DLL!GetCurrentThreadId
+import=KERNEL32.DLL!GetExitCodeThread
+import=KERNEL32.DLL!GetSystemTimeAsFileTime
+import=KERNEL32.DLL!GetTickCount
+import=KERNEL32.DLL!InitializeCriticalSection
+import=KERNEL32.DLL!InterlockedCompareExchange
+import=KERNEL32.DLL!InterlockedExchange
+import=KERNEL32.DLL!IsDebuggerPresent
+import=KERNEL32.DLL!LeaveCriticalSection
+import=KERNEL32.DLL!QueryPerformanceCounter
+import=KERNEL32.DLL!SetEvent
+import=KERNEL32.DLL!SetThreadPriority
+import=KERNEL32.DLL!SetUnhandledExceptionFilter
+import=KERNEL32.DLL!Sleep
+import=KERNEL32.DLL!TerminateProcess
+import=KERNEL32.DLL!TerminateThread
+import=KERNEL32.DLL!UnhandledExceptionFilter
+import=KERNEL32.DLL!WaitForSingleObject
+import=MSVCR90.DLL!_CxxThrowException
+import=MSVCR90.DLL!__CppXcptFilter
+import=MSVCR90.DLL!__CxxFrameHandler3
+import=MSVCR90.DLL!__clean_type_info_names_internal
+import=MSVCR90.DLL!__dllonexit
+import=MSVCR90.DLL!_adjust_fdiv
+import=MSVCR90.DLL!_amsg_exit
+import=MSVCR90.DLL!_crt_debugger_hook
+import=MSVCR90.DLL!_lock
+import=MSVCR90.DLL!_malloc_crt
+import=MSVCR90.DLL!_onexit
+import=MSVCR90.DLL!_stricmp
+import=MSVCR90.DLL!_unlock
+import=MSVCR90.DLL!decode_pointer
+import=MSVCR90.DLL!encode_pointer
+import=MSVCR90.DLL!encoded_null
+import=MSVCR90.DLL!except_handler4_common
+import=MSVCR90.DLL!fclose
+import=MSVCR90.DLL!fopen
+import=MSVCR90.DLL!fprintf
+import=MSVCR90.DLL!free
+import=MSVCR90.DLL!initterm
+import=MSVCR90.DLL!initterm_e
+import=MSVCR90.DLL!malloc
+import=MSVCR90.DLL!memcpy
+import=MSVCR90.DLL!memset
+import=MSVCR90.DLL!operator_delete
+import=MSVCR90.DLL!operator_new
+import=MSVCR90.DLL!purecall
+import=MSVCR90.DLL!qsort
+import=MSVCR90.DLL!sprintf
+import=MSVCR90.DLL!strncpy
+import=MSVCR90.DLL!terminate
+import=USER32.DLL!MessageBoxA
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!basic_string<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!basic_string<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!npos
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!rfind
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!substr
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!~basic_string<char,std::char_traits<char>,std::allocator<char>_>
+import=exception!exception
+import=exception!exception
+import=exception!exception
+import=exception!what
+import=exception!~exception
+import=std!operator<<char,std::char_traits<char>,std::allocator<char>_>
+import=type_info!_type_info_dtor_internal_method

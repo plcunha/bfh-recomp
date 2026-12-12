@@ -1,0 +1,12 @@
+# entry	source_file	referencing_addr
+100177e2	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Geom\RoadCompiled.cpp	100177ec
+1003a801	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Geom\SwiffRender\TextureCacheManager.cpp	1003a864
+1003a801	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Geom\SwiffRender\TextureCacheManager.cpp	1003a8bc
+1003bc7d	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Geom\SwiffRender\TextureCacheManager.cpp	1003bcf4
+10043365	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Geom\SwiffRender\TextureCacheManager.cpp	100433c8
+10043365	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Geom\SwiffRender\TextureCacheManager.cpp	10043420
+1006ada3	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Geom\SwiffRender\TextureCacheManager.cpp	1006af34
+1006ada3	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Geom\SwiffRender\TextureCacheManager.cpp	1006af9c
+1007be80	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\RendDX9\TextureRenderer.cpp	1007c100
+100bac71	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\WebBrowser\EasyBrowser.cpp	100bacec
+101b0d57	c:\monkey\bfh_main.heroes.game\Projects\bfh\BFH_MainBranch\Code\BF2\Geom\LightmapGeneration\LightmapGeneration.cpp	101b0edc

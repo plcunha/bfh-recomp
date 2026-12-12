@@ -1,0 +1,25 @@
+[mem] start: 34 MB
+[mem] after Lifter(): 192 MB
+1799 functions extended past their Ghidra ranges
+[mem] after extend_functions: 209 MB
+0 functions discovered from seeds
+[mem] after discover(init_table): 209 MB
+3037 relocation targets look like uncovered code
+3037 functions discovered from seeds
+[mem] after discover(reloc_code_seeds): 209 MB
+58 functions discovered from seeds
+10003 unreached code fragments joined to the function before them (605285 bytes)
+[mem] after absorb_gaps (33644 fns): 217 MB
+20680 mid-function call targets, 95 uncovered call targets
+[mem] iter: after call-target pass (33644 fns): 348 MB
+94 functions discovered from seeds
+20773 mid-function call targets, 1 uncovered call targets
+[mem] iter: after call-target pass (33738 fns): 353 MB
+0 functions discovered from seeds
+20773 mid-function call targets, 1 uncovered call targets
+[mem] iter: after call-target pass (33738 fns): 355 MB
+0 functions discovered from seeds
+hand-written functions not used, this client differs: {}
+33738 functions, 222677 labels, 78 files
+unimplemented: {'retf': 4, 'cmpsd': 3, 'iretd': 3, 'outsd': 3, 'scasd': 3, 'int': 3, 'xlatb': 3, 'pushal': 2, 'popal': 2, 'out': 2, 'insb': 1, 'bnd': 1}
+coverage: 2367711/2911898 code bytes lifted (81.3%), 155 non-padding gaps totalling 438945 bytes (see lift/gen-RendDX9-C-2M/gaps.txt)

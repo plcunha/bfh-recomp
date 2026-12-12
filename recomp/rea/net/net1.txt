@@ -1,0 +1,21 @@
+# transport + peer family
+0x00e6e060 transport vtable
+0x00e6e8d0 peer factory vtable (R65: no creator)
+0x00831671 send
+0x00831734 recv
+0x008312ac connect
+0x008314ab read host:port string
+0x0083155b ?
+0x0083147f ctor puts 0xe36c40
+0x0083149a ctor puts 0xe36c40
+0x008311e3 vt+0x04
+0x008488eb send via peer
+0x00848716 link transport to peer
+0x00829860 find peer by key
+0x008276f1 iterate peers
+0x008272d2 NetServer::sendTo
+0x0082790f peer list op
+0x008278b8 peer list op
+0x00832052 registry insert
+0x00831948 resolver
+0x004f0345 gameserver vt+0xc

@@ -1,0 +1,806 @@
+[
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!british_male_soldier/AnimationSystem1p.inc",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/british_male_soldier/AnimationSystem1p.inc",
+    "bytes": 1911,
+    "sha256": "cc1f58cbd3415c98c9f2293d4091b417207f7368df56993166fd8421c467adaa"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!british_male_soldier/AnimationSystem3p.inc",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/british_male_soldier/AnimationSystem3p.inc",
+    "bytes": 45711,
+    "sha256": "31e6c137d58e3d3010bf54704faa0baae538fc01ed87ad94edb2c593152cf54e"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!british_male_soldier/AnimationSystemFrontend.inc",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/british_male_soldier/AnimationSystemFrontend.inc",
+    "bytes": 15428,
+    "sha256": "b7882a852c06e02baf6d9ac3e5690e439241ebf0ccd9ee5957bfb5582566edfe"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!british_male_soldier/AnimationSystemIcons.inc",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/british_male_soldier/AnimationSystemIcons.inc",
+    "bytes": 1169,
+    "sha256": "1cdb23fdc41525bb928294452d94f44871b176093a65c4e9c8de333f6d7391e0"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!british_male_soldier/british_male_commando.con",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/british_male_soldier/british_male_commando.con",
+    "bytes": 277,
+    "sha256": "64448842c15cb73a9089ab28ddc3de49e0c4f4ae3c22a2cffc2bd4573e7aec3d"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!british_male_soldier/british_male_commando.tweak",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/british_male_soldier/british_male_commando.tweak",
+    "bytes": 20518,
+    "sha256": "b97c041227f5c3546debda7d5fed8537d9bd7518f0e2cf93bd9fc26de54ef403"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!british_male_soldier/british_male_gunner.con",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/british_male_soldier/british_male_gunner.con",
+    "bytes": 273,
+    "sha256": "f0d630b4f753b4c81f502d0c34d56c748a57c6bfe40b0338a1d3b92a84406aed"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!british_male_soldier/british_male_gunner.tweak",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/british_male_soldier/british_male_gunner.tweak",
+    "bytes": 20394,
+    "sha256": "a8a252169d40d2e52b757517c825550377ae593623234e23b7104c389804adc3"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!british_male_soldier/british_male_soldier.con",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/british_male_soldier/british_male_soldier.con",
+    "bytes": 275,
+    "sha256": "94e581e1a6f6a98da2def7636c9526474dc409cf2e1f3549c11c132a17be3666"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!british_male_soldier/british_male_soldier.tweak",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/british_male_soldier/british_male_soldier.tweak",
+    "bytes": 20520,
+    "sha256": "8506ed93156febe19534af1405104dda3b5f1327d1f6ecdf45eeb421243521d4"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!Common/Common.con",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/Common/Common.con",
+    "bytes": 1183,
+    "sha256": "c13ee6fafee033d642d60b7f9da64fcb044e7c6c43ae44da9a8041303e3d9d7e"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!Common/SoldierCamera.tweak",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/Common/SoldierCamera.tweak",
+    "bytes": 5210,
+    "sha256": "412fbb8b248aea51ccaacbc29052ea817e4a495706b1be796ef3b7673ac41b15"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!german_male_soldier/AnimationSystem1p.inc",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/german_male_soldier/AnimationSystem1p.inc",
+    "bytes": 1911,
+    "sha256": "cc1f58cbd3415c98c9f2293d4091b417207f7368df56993166fd8421c467adaa"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!german_male_soldier/AnimationSystem3p.inc",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/german_male_soldier/AnimationSystem3p.inc",
+    "bytes": 45229,
+    "sha256": "12dce4738187eb09e08d132cc017feee1220017b85f37427fdf27f9bcf47e8d1"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!german_male_soldier/AnimationSystemFrontend.inc",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/german_male_soldier/AnimationSystemFrontend.inc",
+    "bytes": 15414,
+    "sha256": "2a4cd328604668254a8a614a53b8135365d1754100a82a5b182e425cd15429b9"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!german_male_soldier/AnimationSystemIcons.inc",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/german_male_soldier/AnimationSystemIcons.inc",
+    "bytes": 1119,
+    "sha256": "5ca849b4b4df9b8cf6ff7b555fe63c097b3493ae10535b5c905e6da29744df10"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!german_male_soldier/german_male_commando.con",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/german_male_soldier/german_male_commando.con",
+    "bytes": 273,
+    "sha256": "808c58b615ad5c0cc258cca7d68c67af67f7fa2a8b65162e03d38f8ec347f323"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!german_male_soldier/german_male_commando.tweak",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/german_male_soldier/german_male_commando.tweak",
+    "bytes": 20297,
+    "sha256": "78587abd464ee482bdd06d6e5885373bc5e58b60618b736d4d072d9624253fde"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!german_male_soldier/german_male_gunner.con",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/german_male_soldier/german_male_gunner.con",
+    "bytes": 269,
+    "sha256": "9863dc2fe65eccc6b0480874bac8bcf43a02073a9db067b1530d98ae4e2b9a16"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!german_male_soldier/german_male_gunner.tweak",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/german_male_soldier/german_male_gunner.tweak",
+    "bytes": 20183,
+    "sha256": "03d2d48f09d2799b30e63600bb12a4c6824cac381705aac705d8220f0e077906"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!german_male_soldier/german_male_soldier.con",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/german_male_soldier/german_male_soldier.con",
+    "bytes": 271,
+    "sha256": "584ca313e917bb83a3f6a5b19248fec6c060fa484a32f41372e08f3ead6c3b03"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Soldiers_server.zip!german_male_soldier/german_male_soldier.tweak",
+    "path": "/root/bfh-work/rea/configs/Soldiers_server/german_male_soldier/german_male_soldier.tweak",
+    "bytes": 20193,
+    "sha256": "80c8fd453eeb481cfa8700854d614e0dbc134e7fb32c3258b2604cdef517ac43"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Buff_Health/Buff_Health.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Buff_Health/Buff_Health.con",
+    "bytes": 114,
+    "sha256": "aada977b0c59dfbf369eedd63ccf7923e5e8c6a04fb62de75048c3b40cd3d914"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Buff_Health/Buff_Health.tweak",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Buff_Health/Buff_Health.tweak",
+    "bytes": 3085,
+    "sha256": "8fd2323943d7ae954169a597888d04832fcf2ab9299cb2136f4ae7e7dd2f0b6f"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Buff_Health/Buff_Health_lvl2.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Buff_Health/Buff_Health_lvl2.con",
+    "bytes": 124,
+    "sha256": "9267455e73c1f7aa06227eb4114f6902cd7f5d2b8e267c76daf5442f8fd7af31"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Buff_Health/Buff_Health_lvl2.tweak",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Buff_Health/Buff_Health_lvl2.tweak",
+    "bytes": 3105,
+    "sha256": "c7700eee1aba1536ef2d358dd849d5c2f633937f7ca7699cda5bfc4174307f4b"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Buff_Health/Buff_Health_lvl3.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Buff_Health/Buff_Health_lvl3.con",
+    "bytes": 124,
+    "sha256": "9f666ffef7edbfdaaf42a1ac7f5b4d403cef7753020066338fc4451847de9973"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Buff_Health/Buff_Health_lvl3.tweak",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Buff_Health/Buff_Health_lvl3.tweak",
+    "bytes": 3105,
+    "sha256": "6ebc7d31c3853d24ab2ad28aff3b6c9fce45436c5f085c6a59ad2f7868abd09b"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Buff_Health/Buff_Health_lvl4.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Buff_Health/Buff_Health_lvl4.con",
+    "bytes": 124,
+    "sha256": "f031d30f34e5e43954e8187ed56cd80f4b279f6674bb2bbf7ded07f819bb2d5f"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Buff_Health/Buff_Health_lvl4.tweak",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Buff_Health/Buff_Health_lvl4.tweak",
+    "bytes": 3107,
+    "sha256": "e26419dacbe8b6c65e1389b74c83cea9a16ae996e36cdee5a1544a19a944a5a0"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Buff_Health/Buff_Health_lvl5.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Buff_Health/Buff_Health_lvl5.con",
+    "bytes": 124,
+    "sha256": "4b6490282811600dceb3f93b37f02bee270fc3a57fd6b3badbaddd7d00e25b72"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Buff_Health/Buff_Health_lvl5.tweak",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Buff_Health/Buff_Health_lvl5.tweak",
+    "bytes": 3104,
+    "sha256": "34648382dc97287c4a228800203c256b4198ede15f87f6c273a0a81bb345ec20"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/HealArea/HealArea.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/HealArea/HealArea.con",
+    "bytes": 110,
+    "sha256": "553b5e7655b6ec0480606fc10890a04a76b526237fd682491603bd2b248d46b6"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/HealArea/HealArea.tweak",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/HealArea/HealArea.tweak",
+    "bytes": 3054,
+    "sha256": "5a9eeb0af8ed17e1d4eb60ff22df020907bb6651178e1821a1b68d332d489a62"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/HealArea/HealArea_lvl2.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/HealArea/HealArea_lvl2.con",
+    "bytes": 120,
+    "sha256": "61767a51c07b74cacac1ffede461478ec625ae269594675eb7a7bfa5cf3a9bbe"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/HealArea/HealArea_lvl2.tweak",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/HealArea/HealArea_lvl2.tweak",
+    "bytes": 3082,
+    "sha256": "1b56d2852c7e6ff66be09157f87559fd99994738434aa0e84b43a90f3eb697d6"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/HealArea/HealArea_lvl3.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/HealArea/HealArea_lvl3.con",
+    "bytes": 120,
+    "sha256": "550e0c8bab9bcf55821a0b1805590af43f71024938423fdc790059c169630530"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/HealArea/HealArea_lvl3.tweak",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/HealArea/HealArea_lvl3.tweak",
+    "bytes": 3082,
+    "sha256": "71b0e9c25b5e9c2515e7b256e9713b32e8e54757aecc33f1e84fafb905eb3fa8"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/HealArea/HealArea_lvl4.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/HealArea/HealArea_lvl4.con",
+    "bytes": 120,
+    "sha256": "25a2c8c81172be050f2495b10e3216f167aa45ca0b38cb404749e1ccaf336448"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/HealArea/HealArea_lvl4.tweak",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/HealArea/HealArea_lvl4.tweak",
+    "bytes": 3083,
+    "sha256": "200b8bc0bcc9826d082e5b7b501e0fbf79cfe476ce93da0502330cf4526e698b"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/HealArea/HealArea_lvl5.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/HealArea/HealArea_lvl5.con",
+    "bytes": 120,
+    "sha256": "23aef27b42750e74472718c2b97acd6d699c774c14c532e9425b5a93e23c525d"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/HealArea/HealArea_lvl5.tweak",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/HealArea/HealArea_lvl5.tweak",
+    "bytes": 3083,
+    "sha256": "34cf4e066989521ffb8431af903ead64a12a8288fcccb43389122e3a025c82ae"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Increase_Run_Speed/Increase_Run_Speed.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Increase_Run_Speed/Increase_Run_Speed.con",
+    "bytes": 130,
+    "sha256": "8130b1a45c5e99f6515f7e8e4f4267e4126d52c9fe7b09905f993ffa0a8ccf0a"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Increase_Run_Speed/Increase_Run_Speed.tweak",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Increase_Run_Speed/Increase_Run_Speed.tweak",
+    "bytes": 3158,
+    "sha256": "fa80101f986df175f74d12fb04bd3b4488eeaa3f90063791820da01c08138990"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Increase_Run_Speed/Increase_Run_Speed_lvl2.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Increase_Run_Speed/Increase_Run_Speed_lvl2.con",
+    "bytes": 140,
+    "sha256": "360b609984e49faf260ab73f7221931f32d637eefc8f094791ea7457cf3d52de"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Increase_Run_Speed/Increase_Run_Speed_lvl2.tweak",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Increase_Run_Speed/Increase_Run_Speed_lvl2.tweak",
+    "bytes": 3173,
+    "sha256": "23f9d1cf5d9165ccebaaea8531d39725c6359dbfd0733bee222f4d751344193c"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Increase_Run_Speed/Increase_Run_Speed_lvl3.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Increase_Run_Speed/Increase_Run_Speed_lvl3.con",
+    "bytes": 140,
+    "sha256": "d5575f439b2cda8e9f25da13733083b645e93ef44fa7ba8cfbc9e3a721bd752e"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Increase_Run_Speed/Increase_Run_Speed_lvl3.tweak",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Increase_Run_Speed/Increase_Run_Speed_lvl3.tweak",
+    "bytes": 3173,
+    "sha256": "0e44beece5d025b08fc174de75f2cbd4b7d81589670000c5f533e5bd81b11764"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Increase_Run_Speed/Increase_Run_Speed_lvl4.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Increase_Run_Speed/Increase_Run_Speed_lvl4.con",
+    "bytes": 140,
+    "sha256": "4e57131c5defbc294b1fbe7e6d1d1a38b58f2a5ec7af7897c3fc8eef403fd682"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Increase_Run_Speed/Increase_Run_Speed_lvl4.tweak",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Increase_Run_Speed/Increase_Run_Speed_lvl4.tweak",
+    "bytes": 3173,
+    "sha256": "03603c3d87157533c4f5f36c9575ef18d6b2d68faf5ad2918438cbd300ec6128"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Increase_Run_Speed/Increase_Run_Speed_lvl5.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Increase_Run_Speed/Increase_Run_Speed_lvl5.con",
+    "bytes": 140,
+    "sha256": "553baa934ff7b5e78a8ba107071ef6bb01040a7d58465b64dbbe1217d5265209"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Increase_Run_Speed/Increase_Run_Speed_lvl5.tweak",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Increase_Run_Speed/Increase_Run_Speed_lvl5.tweak",
+    "bytes": 3177,
+    "sha256": "e951c99d9b3685cdb754901d139fd0db3afbd0fcd8b1eb6acd8fccd8628c124c"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Stealth_BRI/Stealth_BRI.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Stealth_BRI/Stealth_BRI.con",
+    "bytes": 116,
+    "sha256": "1fbeb7411d7d0b8c254a05a9127a9e41fbeee959b50d8c7c9190c30081f28391"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Stealth_BRI/Stealth_BRI.tweak",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Stealth_BRI/Stealth_BRI.tweak",
+    "bytes": 3088,
+    "sha256": "f5129d7602b4375d7bd16cc895664368862ce63187bc1ed58dd10b70a7dd234e"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Stealth_BRI/Stealth_BRI_lvl2.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Stealth_BRI/Stealth_BRI_lvl2.con",
+    "bytes": 126,
+    "sha256": "b1657c2b443a9a9e0f18831b23471f1dc3e497a0d5e40428560c23f230d332a3"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Stealth_BRI/Stealth_BRI_lvl2.tweak",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Stealth_BRI/Stealth_BRI_lvl2.tweak",
+    "bytes": 3103,
+    "sha256": "2fa0193dfa092a11fcae0d2211c24931debd15c5258edfec0a36efc34979a181"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Stealth_BRI/Stealth_BRI_lvl3.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Stealth_BRI/Stealth_BRI_lvl3.con",
+    "bytes": 126,
+    "sha256": "6a4e911884128a7584d13a3b07d2de1c44087443623b16c10aaab144cb848d1a"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Stealth_BRI/Stealth_BRI_lvl3.tweak",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Stealth_BRI/Stealth_BRI_lvl3.tweak",
+    "bytes": 3103,
+    "sha256": "1491a3863dd6512844791a069c32c4da08135c6c52c59d9a4e9921da48c05c85"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Stealth_BRI/Stealth_BRI_lvl4.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Stealth_BRI/Stealth_BRI_lvl4.con",
+    "bytes": 126,
+    "sha256": "62b592e31ca4836ea707dd9073d4be1629837f8d5dfed3c6757dfcf0e8ecb552"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Stealth_BRI/Stealth_BRI_lvl4.tweak",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Stealth_BRI/Stealth_BRI_lvl4.tweak",
+    "bytes": 3102,
+    "sha256": "b1b478ea6f7fff01334ccdec24e37e8a4c9e9932039b26b94533e799bdbfb6c0"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Stealth_BRI/Stealth_BRI_lvl5.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Stealth_BRI/Stealth_BRI_lvl5.con",
+    "bytes": 126,
+    "sha256": "d6dc3574feec9b62ad29d2c27790709b7aa88d15c5b3aef0651f4de4ed2f5c71"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Abilities/Stealth_BRI/Stealth_BRI_lvl5.tweak",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Abilities/Stealth_BRI/Stealth_BRI_lvl5.tweak",
+    "bytes": 3102,
+    "sha256": "242fc43d664053d477e910bd1e90d28f91d8b061b98f08dfedfb8691b75e22a8"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!common/RemoteControlledObjects/ArtilleryControlObjectMEC.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/common/RemoteControlledObjects/ArtilleryControlObjectMEC.con",
+    "bytes": 185,
+    "sha256": "da8e91fcb8a9febbadc4bb09fa3a007abe1351827117a15a246a73d134291f3d"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!common/RemoteControlledObjects/ArtilleryControlObjectUS.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/common/RemoteControlledObjects/ArtilleryControlObjectUS.con",
+    "bytes": 184,
+    "sha256": "e0d9de93e55bb22aaaad0884edbecef950581821d470013502def0226cb782f7"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!common/RemoteControlledObjects/ConsoleControlObject.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/common/RemoteControlledObjects/ConsoleControlObject.con",
+    "bytes": 135,
+    "sha256": "2c1f9ebc7f072eca3d6c641f5003d3256080420f47b1c008c024877f1dcc4d2c"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!common/RemoteControlledObjects/CoreControlObject.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/common/RemoteControlledObjects/CoreControlObject.con",
+    "bytes": 129,
+    "sha256": "f7b47bf35c8251fa8fae5fce7441d7cbe455163088a8687ad2bc83813dcac567"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!common/RemoteControlledObjects/GroundCannonControlObject.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/common/RemoteControlledObjects/GroundCannonControlObject.con",
+    "bytes": 182,
+    "sha256": "011b50defb446c3fe72b2f5d12161e7a61367e8c1347ef07d5df07a8986c128f"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!common/RemoteControlledObjects/HorizontalTurnObject.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/common/RemoteControlledObjects/HorizontalTurnObject.con",
+    "bytes": 181,
+    "sha256": "40e711c84cc746ab6cf2de9739d2f2d40519de69b74b38053da2fb4c4131a40b"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!common/RemoteControlledObjects/OrbitalStrikeControlObjectMEC.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/common/RemoteControlledObjects/OrbitalStrikeControlObjectMEC.con",
+    "bytes": 193,
+    "sha256": "18ff42e0941db2e894eb19ac691711656fe5975f1ab38a25f493def253b97c23"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!common/RemoteControlledObjects/OrbitalStrikeControlObjectUS.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/common/RemoteControlledObjects/OrbitalStrikeControlObjectUS.con",
+    "bytes": 192,
+    "sha256": "574e50ac4a7768d142ba2b259515b73ca5999fe002e5653583702c2c5cdfc604"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!common/RemoteControlledObjects/SatelliteControlObject.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/common/RemoteControlledObjects/SatelliteControlObject.con",
+    "bytes": 182,
+    "sha256": "9672b07cc814cf5b744a2017569512f07f43f3d1a7e67809a228cef0f5808979"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!common/RemoteControlledObjects/TitanControlObjectEU.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/common/RemoteControlledObjects/TitanControlObjectEU.con",
+    "bytes": 176,
+    "sha256": "653970b39c477a1b2320364fbfea116f2cbf614b11daab222565fcdabc7e1801"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!common/RemoteControlledObjects/TitanControlObjectPAC.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/common/RemoteControlledObjects/TitanControlObjectPAC.con",
+    "bytes": 177,
+    "sha256": "130471e485872e0bc9bcc2c26e1c297cc4c842a1dec8fec368da7710022a7e1c"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!common/RemoteControlledObjects/UAVControlObject.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/common/RemoteControlledObjects/UAVControlObject.con",
+    "bytes": 373,
+    "sha256": "447d036c2b3643c1f569c53b052712f0548c9f0526294e605673691d204f7174"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!common/RemoteControlledObjects/VerticalTurnObject.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/common/RemoteControlledObjects/VerticalTurnObject.con",
+    "bytes": 177,
+    "sha256": "8f18bb7ff7ea0d0f28ccfd987ea26199580cb7ec8f75a4c238fe6e5b11841d22"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Handheld/bri_smg_Default/bri_smg_Default.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Handheld/bri_smg_Default/bri_smg_Default.con",
+    "bytes": 9149,
+    "sha256": "052031f841cac630c780cab2731ac93f929a2ec5bc9925f1a099a48ed6bc0907"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Handheld/bri_smg_default_plus/bri_smg_default_plus.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Handheld/bri_smg_default_plus/bri_smg_default_plus.con",
+    "bytes": 9232,
+    "sha256": "af655a862fea39244e59f90c71e3ff4e9c646f28dbd14d93286e421f1c1b1cbd"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Handheld/bri_Srifle_default/bri_Srifle_default.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Handheld/bri_Srifle_default/bri_Srifle_default.con",
+    "bytes": 10701,
+    "sha256": "cdb9efd433c9aca04f6daf4361cb478c0954433057f49e34903fc49994e82086"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Handheld/bri_srifle_default_plus/bri_srifle_default_plus.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Handheld/bri_srifle_default_plus/bri_srifle_default_plus.con",
+    "bytes": 10781,
+    "sha256": "518fa11aea79a4e8d990032b755a654ed732d49be207174efd2f87c78432b1a8"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Handheld/ger_bri_smg_default/ger_bri_smg_default.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Handheld/ger_bri_smg_default/ger_bri_smg_default.con",
+    "bytes": 9221,
+    "sha256": "e30dbd450cd71115ed1c741daa484de9bfb60c50ee9003419272081a55aa6663"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Handheld/ger_bri_smg_default_plus/ger_bri_smg_default_plus.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Handheld/ger_bri_smg_default_plus/ger_bri_smg_default_plus.con",
+    "bytes": 9298,
+    "sha256": "0b8dc699a8eb69dda9384e6c071f7b2a037279d9082d1d669df22087aa8267ee"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Handheld/ger_bri_srifle_default/ger_bri_srifle_default.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Handheld/ger_bri_srifle_default/ger_bri_srifle_default.con",
+    "bytes": 10767,
+    "sha256": "f5a526fc28698cd21f344b6ef4a0b0afab976939fff487fd7e27f0b0c243697e"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Weapons_server.zip!Handheld/ger_bri_srifle_default_plus/ger_bri_srifle_default_plus.con",
+    "path": "/root/bfh-work/rea/configs/Weapons_server/Handheld/ger_bri_srifle_default_plus/ger_bri_srifle_default_plus.con",
+    "bytes": 10843,
+    "sha256": "a9bd98c071d1e8d07d2ceb37ae4a8f4f5787cc7f8a080dd5fce2d2990e9a755e"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Vehicles_server.zip!bri_jeep_willys/bri_jeep_willys.con",
+    "path": "/root/bfh-work/rea/configs/Vehicles_server/bri_jeep_willys/bri_jeep_willys.con",
+    "bytes": 3533,
+    "sha256": "9af2b5d800123a2f834a972ca878148fa2a99c633d0f72c29af53ba9664661f9"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Vehicles_server.zip!bri_jeep_willys/bri_jeep_willys.tweak",
+    "path": "/root/bfh-work/rea/configs/Vehicles_server/bri_jeep_willys/bri_jeep_willys.tweak",
+    "bytes": 22865,
+    "sha256": "860a2295ea2b4f9e9f14dd851d45f28b66521bb619d6ce5c9fc0e5f58346f881"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Vehicles_server.zip!bri_jeep_willys_night/bri_jeep_willys_headlights.con",
+    "path": "/root/bfh-work/rea/configs/Vehicles_server/bri_jeep_willys_night/bri_jeep_willys_headlights.con",
+    "bytes": 308,
+    "sha256": "0185775ffd42d84ee21a4c42e51e7ca5f802722be7cc8da81ee69e8be73f8a5f"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Vehicles_server.zip!bri_jeep_willys_night/bri_jeep_willys_headlights.tweak",
+    "path": "/root/bfh-work/rea/configs/Vehicles_server/bri_jeep_willys_night/bri_jeep_willys_headlights.tweak",
+    "bytes": 577,
+    "sha256": "6251f221f120c2f9c2c974c2877c8ba4da90b17a6b73088f28b0bc4fe19b0f67"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Vehicles_server.zip!bri_jeep_willys_night/bri_jeep_willys_night.con",
+    "path": "/root/bfh-work/rea/configs/Vehicles_server/bri_jeep_willys_night/bri_jeep_willys_night.con",
+    "bytes": 3671,
+    "sha256": "2f06f63bf76b97740965bb7412adc125e6c780510ba5e4ee3e8b8bb60afeea27"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Vehicles_server.zip!bri_jeep_willys_night/bri_jeep_willys_night.tweak",
+    "path": "/root/bfh-work/rea/configs/Vehicles_server/bri_jeep_willys_night/bri_jeep_willys_night.tweak",
+    "bytes": 23340,
+    "sha256": "aa0040475b78021d99345dd2cdee4b7ee707b607e21d6859d872372992c4b68b"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Vehicles_server.zip!bri_plane_spitfire/bri_plane_spitfire.con",
+    "path": "/root/bfh-work/rea/configs/Vehicles_server/bri_plane_spitfire/bri_plane_spitfire.con",
+    "bytes": 4218,
+    "sha256": "3bec018afc9540b431e9ffc5f4dccb1f004bc06eb16d5f6f269d6ae0c768e4c5"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Vehicles_server.zip!bri_plane_spitfire/bri_plane_spitfire.tweak",
+    "path": "/root/bfh-work/rea/configs/Vehicles_server/bri_plane_spitfire/bri_plane_spitfire.tweak",
+    "bytes": 38199,
+    "sha256": "1bb1c02e635881f2187ed0a25cc5c216ba5bc0d981696e1074bcbbd1faf7667e"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Vehicles_server.zip!bri_plane_spitfire/bri_plane_spitfire_propeller/bri_plane_spitfire_propeller.con",
+    "path": "/root/bfh-work/rea/configs/Vehicles_server/bri_plane_spitfire/bri_plane_spitfire_propeller/bri_plane_spitfire_propeller.con",
+    "bytes": 303,
+    "sha256": "a0dbf3569c9b4854dd8f8d9f61cfd40ac516f120eae21b518e6962edea559589"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Vehicles_server.zip!bri_plane_spitfire/bri_plane_spitfire_propeller/bri_plane_spitfire_propeller.tweak",
+    "path": "/root/bfh-work/rea/configs/Vehicles_server/bri_plane_spitfire/bri_plane_spitfire_propeller/bri_plane_spitfire_propeller.tweak",
+    "bytes": 827,
+    "sha256": "9615ea2ad6b115c75b616afe90ae75e020fab9e5e03e8bc3fc27a25ba2f2c044"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Vehicles_server.zip!bri_tank_sherman/bri_tank_sherman.con",
+    "path": "/root/bfh-work/rea/configs/Vehicles_server/bri_tank_sherman/bri_tank_sherman.con",
+    "bytes": 9898,
+    "sha256": "54aa06f7241d82975642a65bbc186b5fb7fc2e476f1a0b9d4fde45fc0650b24f"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Vehicles_server.zip!bri_tank_sherman/bri_tank_sherman.tweak",
+    "path": "/root/bfh-work/rea/configs/Vehicles_server/bri_tank_sherman/bri_tank_sherman.tweak",
+    "bytes": 34838,
+    "sha256": "b66ab8dd420e76e5d4c8d82815c1be39a6e64f9212d2c76afa8a9b872522b735"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Vehicles_server.zip!bri_tank_sherman_TUT/bri_tank_sherman_TUT.con",
+    "path": "/root/bfh-work/rea/configs/Vehicles_server/bri_tank_sherman_TUT/bri_tank_sherman_TUT.con",
+    "bytes": 9379,
+    "sha256": "63b9dd5093daea502852d2ae12d87f5dd602e76daa855d9777dfce606c072225"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Vehicles_server.zip!bri_tank_sherman_TUT/bri_tank_sherman_TUT.tweak",
+    "path": "/root/bfh-work/rea/configs/Vehicles_server/bri_tank_sherman_TUT/bri_tank_sherman_TUT.tweak",
+    "bytes": 33533,
+    "sha256": "5d24adcfd24f4e0f049815b4a5db7f9e3238012f9758dc9fb5f5e054560ae583"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!DummyObjects.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/DummyObjects.con",
+    "bytes": 2128,
+    "sha256": "3438659870090cb7c8e45975ae477c49a03c98909824c455a4270139e7e38b32"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!flags/flagpole/flagpole.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/flags/flagpole/flagpole.con",
+    "bytes": 503,
+    "sha256": "2e12f79763a7e7f94ddf44389e25e9573f428f40db38f4c2d4f0225a7af1ea02"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!flags/flag_hoth_blue_lights/flag_hoth_blue_lights.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/flags/flag_hoth_blue_lights/flag_hoth_blue_lights.con",
+    "bytes": 322,
+    "sha256": "ed85eb2be4e1c257b967c59f2ebe50d0a6ced2983d7f7300fd35cf0b30841efb"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!flags/flag_hoth_red_lights/flag_hoth_red_lights.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/flags/flag_hoth_red_lights/flag_hoth_red_lights.con",
+    "bytes": 323,
+    "sha256": "0b01b94c32c0e0a12b603bf0e23a63bd5202b7584be550d1b267141fd4376a0d"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!flags/flag_na/flag_na.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/flags/flag_na/flag_na.con",
+    "bytes": 255,
+    "sha256": "7077bf4af3a8780d453269c184b711dd284c29f6b2889855090419b8c9e39e20"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!flags/flag_na_quiet/flag_na_quiet.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/flags/flag_na_quiet/flag_na_quiet.con",
+    "bytes": 273,
+    "sha256": "4eb71e05122ea4a0ecf0b1b4a8f96fb9ecc5081e2780c81876329cf771becb80"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!flags/flag_neutral/flag_neutral.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/flags/flag_neutral/flag_neutral.con",
+    "bytes": 292,
+    "sha256": "85f48682794360b50ee7c06f70881b5b4f1d576b0b393dd60c97dc44dcc6f593"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!flags/flag_neutral_quiet/flag_neutral_quiet.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/flags/flag_neutral_quiet/flag_neutral_quiet.con",
+    "bytes": 310,
+    "sha256": "bd2fb4ce9ee48663aea96274afa33d13dae1764046dfdabf1f050610d1e1da7a"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!flags/flag_ra/flag_ra.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/flags/flag_ra/flag_ra.con",
+    "bytes": 255,
+    "sha256": "a246afba06106dd0a204715aaf11d6ba1fba6ec500e3707e85842fdd2a4b2ef1"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!flags/flag_ra_quiet/flag_ra_quiet.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/flags/flag_ra_quiet/flag_ra_quiet.con",
+    "bytes": 273,
+    "sha256": "2d0b3ed0f20ec5103bf01f49219b142831218634556b96ce8bf1e1dd7cfa42a7"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!glow/glow.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/glow/glow.con",
+    "bytes": 386,
+    "sha256": "5c0074ddf06cb173bf0078ab937c3cf556d834a96477f910816e28b509db056e"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!glow/glow2.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/glow/glow2.con",
+    "bytes": 390,
+    "sha256": "72430d234e7666ece14eb238bdaad5706b2723b945020a8cf21f97402939d069"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!glow/glow3.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/glow/glow3.con",
+    "bytes": 390,
+    "sha256": "e38c97b7c05345caf27894212e55ea6da5ab1d482aae51146cae3105a19468ac"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!glow/glow4.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/glow/glow4.con",
+    "bytes": 390,
+    "sha256": "4a406dd722453361b6963a5580e34e2c26bbaeaa840e3afbc02628bb3319e94d"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!LightObject1/LightObject1.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/LightObject1/LightObject1.con",
+    "bytes": 107,
+    "sha256": "f8b85dc45a4e60942d8e4c61f99e655370e472c64013f699d8a6fddb13f525a1"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!LightObject2/LightObject2.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/LightObject2/LightObject2.con",
+    "bytes": 107,
+    "sha256": "20240e60d987aaa5db84bcdab8bc7e21c5a5e5be103c8a11afdfaef895afda47"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!lightsources/baselight/baselight.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/lightsources/baselight/baselight.con",
+    "bytes": 101,
+    "sha256": "cc677242b2f9c536e63f670335b0eb5a97a3717817f1a692f159d03acf7c8ae2"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!lightsources/houselight_big/houselight_big.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/lightsources/houselight_big/houselight_big.con",
+    "bytes": 111,
+    "sha256": "6747ddf81f112594dfdca1166aeab4e18a02be1a1e3584c9086f6cf70194cca4"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!lightsources/Streetlight/object.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/lightsources/Streetlight/object.con",
+    "bytes": 346,
+    "sha256": "5f6342358de8c0977b76762d9efa3b04b43728f93b2474152ee8ce7466e5586b"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!Networkables.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/Networkables.con",
+    "bytes": 1843,
+    "sha256": "5e85b707cf17600fd21b0ff9cce6b2ec12ac6e5967e35ed0601b6d912a06a3b4"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!ObjectiveSmoke/ObjectiveSmoke.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/ObjectiveSmoke/ObjectiveSmoke.con",
+    "bytes": 230,
+    "sha256": "77f08d7a8fe006743b9685838bfe92381fe132de82c694fa49cdd5c35eda6f68"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!OverheadCamera/Object.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/OverheadCamera/Object.con",
+    "bytes": 192,
+    "sha256": "8ad8d3378fca732d1d4b4c2fd27ee38033c6a0e2e6f8e1b0bb408d646a879807"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!texttrigger/texttrigger.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/texttrigger/texttrigger.con",
+    "bytes": 458,
+    "sha256": "f6cd690d56a436df82ff204648e70c3a29da3af224279db231e293226968277c"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!texttrigger/texttrigger01.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/texttrigger/texttrigger01.con",
+    "bytes": 305,
+    "sha256": "91232a4a666e2a85c35f58370d20209dbacca415640373b203db458ceae3d1cc"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!texttrigger/texttrigger02.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/texttrigger/texttrigger02.con",
+    "bytes": 305,
+    "sha256": "1f95896b9cd38bd45a8ffa80900cf12d350a68906d8a611d0beab58d02a5b08d"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!texttrigger/texttrigger03.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/texttrigger/texttrigger03.con",
+    "bytes": 305,
+    "sha256": "4974299b8fdb1bc5365ff800fdb0f7e5aae941864248d96c6ebee58152d07b01"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!texttrigger/texttrigger04.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/texttrigger/texttrigger04.con",
+    "bytes": 305,
+    "sha256": "b656be3bb29ae01f942f10ababafa282d088ab0741886edebb18ed4d5aee6887"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!texttrigger/texttrigger05.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/texttrigger/texttrigger05.con",
+    "bytes": 305,
+    "sha256": "335c4141dd17da801a2f4627f56e7584c6bc7e991deab14170d0bcc3c7446a7d"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!texttrigger/texttrigger06.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/texttrigger/texttrigger06.con",
+    "bytes": 305,
+    "sha256": "6cdc620b1e5ebb8f2fbc0c4518ce8637fdf7f5d44d920c370171c99b95a8c14c"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!texttrigger/texttrigger07.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/texttrigger/texttrigger07.con",
+    "bytes": 305,
+    "sha256": "05b5b032b065dc10b1fe8cef73f29096fb86b02cd06a02148de73bbfa13469a9"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!texttrigger/texttrigger08.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/texttrigger/texttrigger08.con",
+    "bytes": 305,
+    "sha256": "6946a560109797335316d0c8f7fdf1700420c19c163780a80b3cc2c8ea868b40"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!texttrigger/texttrigger09.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/texttrigger/texttrigger09.con",
+    "bytes": 305,
+    "sha256": "23041259f7544a4940352eed7d84bf26e190d3d908f06b39a53efe5b343d2a58"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!texttrigger/texttrigger10.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/texttrigger/texttrigger10.con",
+    "bytes": 305,
+    "sha256": "071fb590dfaf1b2e95e01da8c23c1dcff0077f6f1fa7faad2048596f6bf825d1"
+  },
+  {
+    "source": "mods/bfheroes/Objects/Common_server.zip!texttrigger/texttrigger11.con",
+    "path": "/root/bfh-work/rea/configs/Common_server/texttrigger/texttrigger11.con",
+    "bytes": 305,
+    "sha256": "d36dd18339981d9a4d073ecbdbaddc8ab96cfcb5abae6bded2661b7b2bf8d9ab"
+  },
+  {
+    "source": "mods/bfheroes/BandwidthOptimizationSettings.con",
+    "path": "/root/bfh-work/rea/configs/BandwidthOptimizationSettings.con",
+    "bytes": 999,
+    "sha256": "cf5f958fbe292d2b9562865077836bd4b99792a0664a59030dfe09fd4762227d"
+  },
+  {
+    "source": "mods/bfheroes/GameLogicInit.con",
+    "path": "/root/bfh-work/rea/configs/GameLogicInit.con",
+    "bytes": 1716,
+    "sha256": "28df06965dfde3a8d480bb3ea03bb6245e4a5527fa5099188388ba6f19e481d3"
+  },
+  {
+    "source": "mods/bfheroes/Settings/ServerSettings.con",
+    "path": "/root/bfh-work/rea/configs/ServerSettings.con",
+    "bytes": 751,
+    "sha256": "3c6dfe2fc56631f488c8b60780fc4e473ac6a01d54f93b7e27adb57708eb92cd"
+  }
+]

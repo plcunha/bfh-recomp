@@ -1,0 +1,8 @@
+GeometryTemplate.create BundledMesh bri_plane_spitfire_propeller
+
+ObjectTemplate.create Rotor bri_plane_spitfire_propeller
+ObjectTemplate.saveInSeparateFile 1
+ObjectTemplate.creator DICE-DMOD2:dmod
+ObjectTemplate.geometry bri_plane_spitfire_propeller
+
+include bri_plane_spitfire_propeller.tweak

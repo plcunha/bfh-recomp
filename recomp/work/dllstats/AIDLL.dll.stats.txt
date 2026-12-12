@@ -1,0 +1,145 @@
+module=AIDLL.dll
+imageBase=10000000
+lang=x86:LE:32:default
+section=Headers start=10000000 size=4096 perm=r--
+section=.text start=10001000 size=1105920 perm=r-x
+section=.rdata start=1010f000 size=126976 perm=r--
+section=.data start=1012e000 size=83532 perm=rw-
+section=.reloc start=10143000 size=102400 perm=r--
+section=tdb start=ffdff000 size=4096 perm=rw-
+functions=4621
+functionBytes=854188
+medianSize=81
+p90Size=430
+maxSize=15532
+importlib=MSVCR71.DLL count=25
+importlib=USER32.DLL count=1
+importlib=_Lockit count=2
+importlib=_Mutex count=2
+importlib=bad_cast count=3
+importlib=basic_istream<char,std::char_traits<char>_> count=6
+importlib=basic_istringstream<char,std::char_traits<char>,std::allocator<char>_> count=2
+importlib=basic_ostream<char,std::char_traits<char>_> count=10
+importlib=basic_ostringstream<char,std::char_traits<char>,std::allocator<char>_> count=3
+importlib=basic_streambuf<char,std::char_traits<char>_> count=3
+importlib=basic_string<char,std::char_traits<char>,std::allocator<char>_> count=17
+importlib=basic_stringstream<char,std::char_traits<char>,std::allocator<char>_> count=4
+importlib=ctype<char> count=2
+importlib=exception count=3
+importlib=facet count=2
+importlib=id count=1
+importlib=ios_base count=2
+importlib=locale count=2
+importlib=memory count=3
+importlib=std count=16
+importlib=type_info count=1
+import=MSVCR71.DLL!_CIacos
+import=MSVCR71.DLL!_CIasin
+import=MSVCR71.DLL!_CIpow
+import=MSVCR71.DLL!_CxxThrowException
+import=MSVCR71.DLL!__CppXcptFilter
+import=MSVCR71.DLL!__CxxFrameHandler
+import=MSVCR71.DLL!__dllonexit
+import=MSVCR71.DLL!_adjust_fdiv
+import=MSVCR71.DLL!_finite
+import=MSVCR71.DLL!_onexit
+import=MSVCR71.DLL!_stricmp
+import=MSVCR71.DLL!_vsnprintf
+import=MSVCR71.DLL!assert
+import=MSVCR71.DLL!ceil
+import=MSVCR71.DLL!except_handler3
+import=MSVCR71.DLL!floor
+import=MSVCR71.DLL!free
+import=MSVCR71.DLL!initterm
+import=MSVCR71.DLL!malloc
+import=MSVCR71.DLL!memmove
+import=MSVCR71.DLL!purecall
+import=MSVCR71.DLL!sprintf
+import=MSVCR71.DLL!strtok
+import=MSVCR71.DLL!terminate
+import=MSVCR71.DLL!tolower
+import=USER32.DLL!MessageBoxA
+import=_Lockit!_Lockit
+import=_Lockit!~_Lockit
+import=_Mutex!_Lock
+import=_Mutex!_Unlock
+import=bad_cast!bad_cast
+import=bad_cast!bad_cast
+import=bad_cast!~bad_cast
+import=basic_istream<char,std::char_traits<char>_>!_Ipfx
+import=basic_istream<char,std::char_traits<char>_>!operator>>
+import=basic_istream<char,std::char_traits<char>_>!operator>>
+import=basic_istream<char,std::char_traits<char>_>!operator>>
+import=basic_istream<char,std::char_traits<char>_>!operator>>
+import=basic_istream<char,std::char_traits<char>_>!operator>>
+import=basic_istringstream<char,std::char_traits<char>,std::allocator<char>_>!`vbase_destructor'
+import=basic_istringstream<char,std::char_traits<char>,std::allocator<char>_>!basic_istringstream<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_ostream<char,std::char_traits<char>_>!_Osfx
+import=basic_ostream<char,std::char_traits<char>_>!flush
+import=basic_ostream<char,std::char_traits<char>_>!operator<<
+import=basic_ostream<char,std::char_traits<char>_>!operator<<
+import=basic_ostream<char,std::char_traits<char>_>!operator<<
+import=basic_ostream<char,std::char_traits<char>_>!operator<<
+import=basic_ostream<char,std::char_traits<char>_>!operator<<
+import=basic_ostream<char,std::char_traits<char>_>!operator<<
+import=basic_ostream<char,std::char_traits<char>_>!operator<<
+import=basic_ostream<char,std::char_traits<char>_>!operator<<
+import=basic_ostringstream<char,std::char_traits<char>,std::allocator<char>_>!`vbase_destructor'
+import=basic_ostringstream<char,std::char_traits<char>,std::allocator<char>_>!basic_ostringstream<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_ostringstream<char,std::char_traits<char>,std::allocator<char>_>!str
+import=basic_streambuf<char,std::char_traits<char>_>!sgetc
+import=basic_streambuf<char,std::char_traits<char>_>!snextc
+import=basic_streambuf<char,std::char_traits<char>_>!sputc
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!append
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!append
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!append
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!basic_string<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!basic_string<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!basic_string<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!erase
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!max_size
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!npos
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!operator+=
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!operator+=
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!operator+=
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!operator=
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!operator=
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!rfind
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!substr
+import=basic_string<char,std::char_traits<char>,std::allocator<char>_>!~basic_string<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>!`vbase_destructor'
+import=basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>!basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>
+import=basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>!str
+import=basic_stringstream<char,std::char_traits<char>,std::allocator<char>_>!str
+import=ctype<char>!_Getcat
+import=ctype<char>!id
+import=exception!exception
+import=exception!exception
+import=exception!~exception
+import=facet!_Incref
+import=facet!_Register
+import=id!_Id_cnt
+import=ios_base!clear
+import=ios_base!getloc
+import=locale!_Getfacet
+import=locale!~locale
+import=memory!addMemoryName
+import=memory!bf_free
+import=memory!bf_malloc
+import=std!endl
+import=std!operator!=<char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator*<float>
+import=std!operator+<float>
+import=std!operator-<float>
+import=std!operator-<float>
+import=std!operator/<float>
+import=std!operator<<<std::char_traits<char>_>
+import=std!operator<<<std::char_traits<char>_>
+import=std!operator<<char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator==<char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator==<char,std::char_traits<char>,std::allocator<char>_>
+import=std!operator>><char,std::char_traits<char>_>
+import=std!pow<float>
+import=std!sqrt<float>
+import=std!uncaught_exception
+import=type_info!~type_info

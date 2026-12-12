@@ -1,0 +1,76 @@
+ObjectTemplate.activeSafe GenericFireArm HealArea_lvl2
+ObjectTemplate.saveInSeparateFile 1
+rem ---BeginComp:WeaponHud ---
+ObjectTemplate.createComponent WeaponHud
+ObjectTemplate.weaponHud.weaponIcon Ingame\Abilities\ability2075.tga
+ObjectTemplate.weaponHud.selectIcon Ingame\Abilities\ability2075.tga
+ObjectTemplate.weaponHud.notSelectedIcon Ingame\Abilities\ability2075n.tga
+ObjectTemplate.weaponHud.hudName "KILLMESSAGE_WEAPON_HealArea"
+ObjectTemplate.weaponHud.guiIndex 0
+ObjectTemplate.weaponHud.altGuiIndex 0
+ObjectTemplate.weaponHud.hasFireRate 0
+ObjectTemplate.weaponHud.disableOnSprint 1
+ObjectTemplate.weaponHud.descrString DESCRIPTION_WEAPON_HealArea
+ObjectTemplate.weaponHud.showBatteryIconInHud 1
+rem ---EndComp ---
+rem ---BeginComp:Ability ---
+ObjectTemplate.createComponent Ability
+ObjectTemplate.ability.addWeaponTemplate HealArea_lvl5
+rem radius, duration, heal amount, bonus amount from others
+ObjectTemplate.ability.addHealAreaItem 8 1 21 7
+ObjectTemplate.ability.userEffect EffectUnique_04 5
+ObjectTemplate.ability.victimEffect EffectCommon_09 3
+rem ---EndComp ---
+rem ---BeginComp:SingleFireComp ---
+ObjectTemplate.createComponent SingleFireComp
+ObjectTemplate.fire.fireInput PIAltFire
+ObjectTemplate.fire.fireOnEnable 1
+rem ---EndComp ---
+rem ---BeginComp:AbilityAmmoComp ---
+ObjectTemplate.createComponent AbilityAmmoComp
+ObjectTemplate.ammo.allowReloadWithFullMag 1
+ObjectTemplate.ammo.autoReload 1
+ObjectTemplate.ammo.instantReloadOnEnable 1
+ObjectTemplate.ammo.magSize 1
+ObjectTemplate.ammo.nrOfMags -1
+ObjectTemplate.ammo.reloadTime 0
+ObjectTemplate.ammo.timeToStayActive 1
+ObjectTemplate.ammo.usageInterval 18
+ObjectTemplate.ammo.canBeDisabled 0
+rem ---EndComp ---
+rem ---BeginComp:HelpHud ---
+ObjectTemplate.createComponent HelpHud
+ObjectTemplate.HelpHud.helpStringKey "HUD_HELP_WEAPON_HealArea"
+ObjectTemplate.HelpHud.helpSoundKey "HUD_HELP_WEAPON_HealArea"
+rem ---EndComp ---
+rem ---BeginComp:DefaultSoundComp ---
+ObjectTemplate.createComponent DefaultSoundComp
+ObjectTemplate.sound.noisy 0
+rem ---EndComp ---
+rem ---BeginComp:DefaultAnimationComp ---
+ObjectTemplate.createComponent DefaultAnimationComp
+ObjectTemplate.animation.loopingFire 1
+rem ---EndComp ---
+rem -------------------------------------
+ObjectTemplate.addTemplate S_HealArea_lvl2_Deploy3P
+rem -------------------------------------
+ObjectTemplate.itemIndex 1
+ObjectTemplate.altItemIndex 10
+ObjectTemplate.delayToUse 0.7
+ObjectTemplate.allowEmoteAnimation 1
+ObjectTemplate.disableInsideVehicle 1
+ObjectTemplate.allowInWater 1
+
+ObjectTemplate.activeSafe Sound S_HealArea_lvl2_Deploy3P
+ObjectTemplate.lowSamples 2147483647
+ObjectTemplate.mediumSamples 2147483647
+ObjectTemplate.soundFilename "Sound\West\Abilities\West_SFX_Ability_Sol_Heal_Activate_01.wav"
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 1
+ObjectTemplate.stopType 1
+ObjectTemplate.volume 1.0
+ObjectTemplate.pitch 1.0
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.minDistance 3
+ObjectTemplate.halfVolumeDistance 8
+ObjectTemplate.soundRadius 0.5

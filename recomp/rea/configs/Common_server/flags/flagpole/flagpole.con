@@ -1,0 +1,15 @@
+GeometryTemplate.create StaticMesh flagpole
+CollisionManager.createTemplate flagpole
+
+ObjectTemplate.create SimpleObject flagpole
+ObjectTemplate.saveInSeparateFile 1
+ObjectTemplate.creator DICE-MAKESSON1:makesson
+ObjectTemplate.collisionMesh flagpole
+ObjectTemplate.mapMaterial 0 Metal_solid 0
+ObjectTemplate.mapMaterial 1 Stone 0
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.geometry flagpole
+ObjectTemplate.anchor 0/-0.2811/0
+
+include flagpole.tweak

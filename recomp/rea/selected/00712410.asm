@@ -1,0 +1,3 @@
+00712410 INC dword ptr [ECX + 0x8]
+00712413 MOV EAX,dword ptr [ECX + 0x8]
+00712416 RET

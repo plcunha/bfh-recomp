@@ -1,0 +1,30 @@
+built /tmp/bfh-clk 595618248 bytes
+[linkholes] /tmp/bfh-clk: 104 símbolos indefinidos (chamada neles = slot .plt.sec zerado)
+[linkholes] ATENÇÃO: 27 símbolos de MÓDULO indefinidos (arquivo .c fora do build?):
+  - audio_device_changed
+  - autopilot_vehicle
+  - career_cmd
+  - career_is_cmd
+  - coop_fe_top
+  - gamepad_axis_by_name
+  - gamepad_button_by_name
+  - gamepad_synth_axis
+  - gamepad_synth_button
+  - gamepad_synth_connect
+  - headlights_set
+  - heap_api
+  - heap_report
+  - heap_totals
+  - lightkey_road_vector
+  - lightkey_script
+  - memstat_line
+  - photo_script
+  - photo_stands
+  - photo_weather
+  - plates_model
+  - res_report
+  - roam_cmd
+  - roam_game_shared_weather
+  - split_guest_addr
+  - split_rain_begin
+  - split_rain_end

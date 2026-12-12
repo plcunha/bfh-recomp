@@ -1,0 +1,14 @@
+00735f9d MOV EAX,dword ptr [ECX]
+00735f9f MOV EDX,dword ptr [ESP + 0x4]
+00735fa3 TEST dword ptr [EAX],EDX
+00735fa5 JZ 0x00735fbf
+00735fa7 PUSH dword ptr [ESP + 0x10]
+00735fab MOV ECX,dword ptr [ECX + 0x4]
+00735fae PUSH dword ptr [ESP + 0x10]
+00735fb2 PUSH dword ptr [ESP + 0x10]
+00735fb6 CALL 0x0058f57e
+  CALL 0058f57e
+00735fbb MOV AL,0x1
+00735fbd JMP 0x00735fc1
+00735fbf XOR AL,AL
+00735fc1 RET 0x10

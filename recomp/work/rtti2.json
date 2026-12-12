@@ -1,0 +1,371 @@
+{
+ "bfheroes.exe": {
+  "typeinfo_objects": 4567,
+  "complete_object_locators": 5114,
+  "vtables": 5117,
+  "unique_classes": 4557,
+  "vtable_slots_total": 143017,
+  "avg_slots": 27.95,
+  "vtables_with_zero_slots": 4,
+  "top_namespaces": [
+   [
+    "?A0x1a811a18::world::hfe::dice",
+    636
+   ],
+   [
+    "world::hfe::dice::",
+    538
+   ],
+   [
+    "?A0xdfe73007::hfe::dice::",
+    379
+   ],
+   [
+    "hfe::dice::::",
+    323
+   ],
+   [
+    "?A0x694e6c49::hud::hfe::dice",
+    279
+   ],
+   [
+    "?A0x0d8febed::world::hfe::dice",
+    263
+   ],
+   [
+    "?A0x94972178::world::hfe::dice",
+    241
+   ],
+   [
+    "meme::dice::::",
+    212
+   ],
+   [
+    "backend::hfe::dice::",
+    196
+   ],
+   [
+    "?A0x153e9714::world::hfe::dice",
+    166
+   ],
+   [
+    "?A0x96706043::world::hfe::dice",
+    165
+   ],
+   [
+    "?A0xf7a744e6::world::hfe::dice",
+    118
+   ],
+   [
+    "?A0xcb70ade0::animationTools::hfe::dice",
+    116
+   ],
+   [
+    "?A0xa34d0019::hfe::dice::",
+    112
+   ],
+   [
+    "io::hfe::dice::",
+    85
+   ]
+  ],
+  "sample": [
+   ".?AUCullerObject@world@hfe@dice@@",
+   ".?AUFilteringAgent@io@hfe@dice@@",
+   ".?AUIAbilityComponent@world@hfe@dice@@",
+   ".?AUIAbilityComponentTemplate@world@hfe@dice@@",
+   ".?AUIAbilityGLComp@world@hfe@dice@@",
+   ".?AUIAbilityGLCompTemplate@world@hfe@dice@@",
+   ".?AUIAbilityHudComp@world@hfe@dice@@",
+   ".?AUIAbilityHudCompTemplate@world@hfe@dice@@",
+   ".?AUIAdvancedInputDevice@io@hfe@dice@@",
+   ".?AUIAllocator@hfe@dice@@",
+   ".?AUIAnimatedBundle@world@hfe@dice@@",
+   ".?AUIArchive@io@hfe@dice@@",
+   ".?AUIArchiveHandler@io@hfe@dice@@",
+   ".?AUIArmorGLComp@world@hfe@dice@@",
+   ".?AUIArmorGLCompTemplate@world@hfe@dice@@",
+   ".?AUIAssetsManager@backend@hfe@dice@@",
+   ".?AUIAsyncCallback@backend@hfe@dice@@",
+   ".?AUIAsyncMultiStream@io@hfe@dice@@",
+   ".?AUIAsyncMultiStreamer@io@hfe@dice@@",
+   ".?AUIAsyncResult@io@hfe@dice@@",
+   ".?AUIAsyncStream@io@hfe@dice@@",
+   ".?AUIAudioSettings@hfe@dice@@",
+   ".?AUIBackend@backend@hfe@dice@@",
+   ".?AUIBase@hfe@dice@@",
+   ".?AUIBufferedStream@io@hfe@dice@@",
+   ".?AUIBundleTemplate@world@hfe@dice@@",
+   ".?AUICacheManager@io@hfe@dice@@",
+   ".?AUICameraObject@world@hfe@dice@@",
+   ".?AUIClassManager@hfe@dice@@",
+   ".?AUIClassServer@hfe@dice@@"
+  ]
+ },
+ "RendDX9.dll": {
+  "typeinfo_objects": 754,
+  "complete_object_locators": 811,
+  "vtables": 811,
+  "unique_classes": 745,
+  "vtable_slots_total": 22585,
+  "avg_slots": 27.85,
+  "vtables_with_zero_slots": 0,
+  "top_namespaces": [
+   [
+    "?A0x026fc72f::geom::hfe::dice",
+    334
+   ],
+   [
+    "geom::hfe::dice::",
+    200
+   ],
+   [
+    "?A0x98d96e45::dx9rend::hfe::dice",
+    72
+   ],
+   [
+    "dx9rend::hfe::dice::",
+    61
+   ],
+   [
+    "hfe::dice::::",
+    17
+   ],
+   [
+    "web::hfe::dice::",
+    11
+   ],
+   [
+    "world::hfe::dice::",
+    7
+   ],
+   [
+    "?",
+    6
+   ],
+   [
+    "StateManager::dx9rend::hfe::dice",
+    4
+   ],
+   [
+    "?A0xfeaac02a::dx9rend::hfe::dice",
+    3
+   ],
+   [
+    "io::hfe::dice::",
+    2
+   ],
+   [
+    "PAVRaLight::dx9rend::hfe::dice",
+    2
+   ],
+   [
+    "VVec3::hfe::dice::",
+    2
+   ],
+   [
+    "?A0xf4bbb143::web::hfe::dice",
+    2
+   ],
+   [
+    "Font::geom::hfe::dice",
+    2
+   ]
+  ],
+  "sample": [
+   ".?AUIAdClickManager@web@hfe@dice@@",
+   ".?AUIBase@hfe@dice@@",
+   ".?AUIBrowser@web@hfe@dice@@",
+   ".?AUIBrowserView@web@hfe@dice@@",
+   ".?AUIClassServer@hfe@dice@@",
+   ".?AUIConsoleSaveable@io@hfe@dice@@",
+   ".?AUICustomItemFilter@hfe@dice@@",
+   ".?AUIDebugBlockGraph@geom@hfe@dice@@",
+   ".?AUIDebugBoxMesh@geom@hfe@dice@@",
+   ".?AUIDebugBoxMeshTemplate@geom@hfe@dice@@",
+   ".?AUIDebugCircleDrawer@geom@hfe@dice@@",
+   ".?AUIDebugCylinderMesh@geom@hfe@dice@@",
+   ".?AUIDebugCylinderMeshTemplate@geom@hfe@dice@@",
+   ".?AUIDebugGraph@geom@hfe@dice@@",
+   ".?AUIDebugGraphRenderer@geom@hfe@dice@@",
+   ".?AUIDebugLineDrawer@geom@hfe@dice@@",
+   ".?AUIDebugLineGraph@geom@hfe@dice@@",
+   ".?AUIDebugPlaneMesh@geom@hfe@dice@@",
+   ".?AUIDebugPlaneMeshTemplate@geom@hfe@dice@@",
+   ".?AUIDebugPolygonMesh@geom@hfe@dice@@",
+   ".?AUIDebugPolygonMeshTemplate@geom@hfe@dice@@",
+   ".?AUIDebugRenderer@geom@hfe@dice@@",
+   ".?AUIDebugSphereMesh@geom@hfe@dice@@",
+   ".?AUIDebugSphereMeshTemplate@geom@hfe@dice@@",
+   ".?AUIDebugTextDrawer@geom@hfe@dice@@",
+   ".?AUIDebugTextWriter@geom@hfe@dice@@",
+   ".?AUIDebugTextWriterManager@geom@hfe@dice@@",
+   ".?AUIDebugTorusMesh@geom@hfe@dice@@",
+   ".?AUIDebugTorusMeshTemplate@geom@hfe@dice@@",
+   ".?AUIDebugXMesh@geom@hfe@dice@@"
+  ]
+ },
+ "AIDLL.dll": {
+  "typeinfo_objects": 6,
+  "complete_object_locators": 4,
+  "vtables": 1,
+  "unique_classes": 1,
+  "vtable_slots_total": 1,
+  "avg_slots": 1.0,
+  "vtables_with_zero_slots": 0,
+  "top_namespaces": [
+   [
+    "?",
+    1
+   ]
+  ],
+  "sample": [
+   ".?AVtype_info@@"
+  ]
+ },
+ "SoundEngine.dll": {
+  "typeinfo_objects": 35,
+  "complete_object_locators": 35,
+  "vtables": 35,
+  "unique_classes": 34,
+  "vtable_slots_total": 558,
+  "avg_slots": 15.94,
+  "vtables_with_zero_slots": 0,
+  "top_namespaces": [
+   [
+    "hfe::dice::::",
+    29
+   ],
+   [
+    "?",
+    5
+   ]
+  ],
+  "sample": [
+   ".?AUI3dProvider@hfe@dice@@",
+   ".?AUIBase@hfe@dice@@",
+   ".?AUIProfilerClient@hfe@dice@@",
+   ".?AVAmbientSound@hfe@dice@@",
+   ".?AVDefaultSoundFileIO@hfe@dice@@",
+   ".?AVDefaultSoundTrace@hfe@dice@@",
+   ".?AVISound@hfe@dice@@",
+   ".?AVISoundEngine@hfe@dice@@",
+   ".?AVISoundEvaluator@hfe@dice@@",
+   ".?AVISoundFileIO@hfe@dice@@",
+   ".?AVISoundNode@hfe@dice@@",
+   ".?AVISoundObstructionEvaluator@hfe@dice@@",
+   ".?AVISoundRefCounted@hfe@dice@@",
+   ".?AVISoundTemplate@hfe@dice@@",
+   ".?AVISoundTrace@hfe@dice@@",
+   ".?AVNullProfilerClient@hfe@dice@@",
+   ".?AVNullSound@hfe@dice@@",
+   ".?AVNullSoundTemplate@hfe@dice@@",
+   ".?AVOpenALProvider@hfe@dice@@",
+   ".?AVOpenALSample@hfe@dice@@",
+   ".?AVSample@hfe@dice@@",
+   ".?AVSound@hfe@dice@@",
+   ".?AVSoundEngine@hfe@dice@@",
+   ".?AVSoundEnvelope@hfe@dice@@",
+   ".?AVSoundFile@hfe@dice@@",
+   ".?AVSoundProxy@hfe@dice@@",
+   ".?AVSoundTemplate@hfe@dice@@",
+   ".?AVStaticSample@hfe@dice@@",
+   ".?AVStreamingSample@hfe@dice@@",
+   ".?AVbad_alloc@std@@"
+  ]
+ },
+ "dice_py.dll": {
+  "typeinfo_objects": 0,
+  "complete_object_locators": 0,
+  "vtables": 0,
+  "unique_classes": 0,
+  "vtable_slots_total": 0,
+  "avg_slots": 0.0,
+  "vtables_with_zero_slots": 0,
+  "top_namespaces": [],
+  "sample": []
+ },
+ "SwiffPlayer.dll": {
+  "typeinfo_objects": 146,
+  "complete_object_locators": 233,
+  "vtables": 233,
+  "unique_classes": 145,
+  "vtable_slots_total": 2125,
+  "avg_slots": 9.12,
+  "vtables_with_zero_slots": 0,
+  "top_namespaces": [
+   [
+    "?",
+    105
+   ],
+   [
+    "swiffplayer::hfe::dice::",
+    19
+   ],
+   [
+    "hfe::dice::::",
+    13
+   ],
+   [
+    "tesselate::gameswf::::",
+    2
+   ],
+   [
+    "dx9rend::hfe::dice::",
+    1
+   ],
+   [
+    "render::gameswf::::",
+    1
+   ],
+   [
+    "?1???0mesh_set::gameswf::::",
+    1
+   ],
+   [
+    "fontlib::gameswf::::",
+    1
+   ],
+   [
+    "PBUPersonaSearchResultStruct::IMagma::backend::hfe",
+    1
+   ],
+   [
+    "V?$Ref::VIFriend::backend::hfe",
+    1
+   ]
+  ],
+  "sample": [
+   ".?AUIBase@hfe@dice@@",
+   ".?AUIClassServer@hfe@dice@@",
+   ".?AUICustomItemFilter@hfe@dice@@",
+   ".?AUIEventListener@hfe@dice@@",
+   ".?AUIModule@hfe@dice@@",
+   ".?AUIScene@dx9rend@hfe@dice@@",
+   ".?AUISwiffPlayer@hfe@dice@@",
+   ".?AUas_as_function2@gameswf@@",
+   ".?AUas_as_function@gameswf@@",
+   ".?AUas_object@gameswf@@",
+   ".?AUas_object_interface@gameswf@@",
+   ".?AUbase_fill_style@gameswf@@",
+   ".?AUbase_line_style@gameswf@@",
+   ".?AUbitmap_character@gameswf@@",
+   ".?AUbitmap_character_def@gameswf@@",
+   ".?AUbitmap_info@gameswf@@",
+   ".?AUbitmap_info_file@gameswf@@",
+   ".?AUbogus_bi@render@gameswf@@",
+   ".?AUbutton_character_definition@gameswf@@",
+   ".?AUbutton_character_instance@gameswf@@",
+   ".?AUcharacter@gameswf@@",
+   ".?AUcharacter_def@gameswf@@",
+   ".?AUcollect_traps@?1???0mesh_set@gameswf@@",
+   ".?AUdo_action@gameswf@@",
+   ".?AUdraw_into_software_buffer@fontlib@gameswf@@",
+   ".?AUedit_text_character@gameswf@@",
+   ".?AUedit_text_character_def@gameswf@@",
+   ".?AUexecute_tag@gameswf@@",
+   ".?AUfill_style@gameswf@@",
+   ".?AUfont@gameswf@@"
+  ]
+ }
+}

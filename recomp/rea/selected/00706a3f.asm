@@ -1,0 +1,4 @@
+00706a3f AND dword ptr [ECX + 0x6c],0x0
+00706a43 JMP 0x00727936
+00727936 AND dword ptr [ECX + 0x28],0x0
+0072793a RET

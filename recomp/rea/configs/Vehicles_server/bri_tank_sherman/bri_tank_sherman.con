@@ -1,0 +1,265 @@
+GeometryTemplate.create BundledMesh bri_tank_sherman
+GeometryTemplate.nrOfAnimatedUVMatrix 6
+CollisionManager.createTemplate bri_tank_sherman
+
+ObjectTemplate.create PlayerControlObject bri_tank_sherman
+ObjectTemplate.saveInSeparateFile 1
+ObjectTemplate.creator DICE-DMOD2:dmod
+ObjectTemplate.collisionMesh bri_tank_sherman
+ObjectTemplate.mapMaterial 0 M_steel 4300
+ObjectTemplate.mapMaterial 1 TrackCollision 13
+ObjectTemplate.mapMaterial 2 wreckCollision 60
+ObjectTemplate.mapMaterial 3 wheelCol 4350
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometry bri_tank_sherman
+ObjectTemplate.addTemplate BRI_Tank_Sherman_Turret
+ObjectTemplate.setPosition 0.0013/1.1130/-0.2079
+ObjectTemplate.addTemplate BRI_Tank_Sherman_Engine
+ObjectTemplate.addTemplate BRI_Tank_Sherman_Track_Right
+ObjectTemplate.addTemplate BRI_Tank_Sherman_Track_Left
+
+ObjectTemplate.create RotationalBundle BRI_Tank_Sherman_Turret
+ObjectTemplate.collisionPart 1
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 1
+ObjectTemplate.addTemplate BRI_Tank_Sherman_Barrel_Base
+ObjectTemplate.setPosition -0.0013/-0.0351/0.6448
+ObjectTemplate.addTemplate BRI_TANK_Cupola
+ObjectTemplate.setPosition 0.18/0.3/0
+
+ObjectTemplate.create RotationalBundle BRI_Tank_Sherman_Barrel_Base
+ObjectTemplate.collisionPart 2
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 2
+ObjectTemplate.addTemplate BRI_Tank_Sherman_Barrel
+ObjectTemplate.setPosition 0/0.0093/0.6814
+
+ObjectTemplate.create GenericFireArm BRI_Tank_Sherman_Barrel
+ObjectTemplate.collisionPart 3
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 3
+
+ObjectTemplate.create PlayerControlObject BRI_Tank_Sherman_2ndPos
+ObjectTemplate.collisionPart 4
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 4
+ObjectTemplate.setPosition 0/0.1779/-0.0036
+
+ObjectTemplate.create RotationalBundle BRI_TANK_Cupola
+ObjectTemplate.collisionPart 4
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 4
+ObjectTemplate.addTemplate BRI_Tank_Sherman_2ndPos
+ObjectTemplate.setPosition 0/0/0
+
+ObjectTemplate.create Engine BRI_Tank_Sherman_Engine
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 4
+ObjectTemplate.addTemplate BRI_Tank_Sherman_R_Wheel_Front
+ObjectTemplate.setPosition 1.0870/-0.4323/1.6879
+ObjectTemplate.addTemplate BRI_Tank_Sherman_R_PhyWheel_01
+ObjectTemplate.setPosition 1.2166/-1.0324/2.2874
+ObjectTemplate.addTemplate BRI_Tank_Sherman_R_Wheel_01
+ObjectTemplate.setPosition 1.2166/-1.0324/1.2874
+ObjectTemplate.addTemplate BRI_Tank_Sherman_R_Wheel_02
+ObjectTemplate.setPosition 1.2166/-1.0324/0.6714
+ObjectTemplate.addTemplate BRI_Tank_Sherman_R_Wheel_03
+ObjectTemplate.setPosition 1.2166/-1.0324/0.2422
+ObjectTemplate.addTemplate BRI_Tank_Sherman_R_Wheel_04
+ObjectTemplate.setPosition 1.2166/-1.0324/-0.3738
+ObjectTemplate.addTemplate BRI_Tank_Sherman_R_Wheel_05
+ObjectTemplate.setPosition 1.2166/-1.0324/-0.7907
+ObjectTemplate.addTemplate BRI_Tank_Sherman_R_PhyWheel_06
+ObjectTemplate.setPosition 1.2166/-1.0324/-2.4066
+ObjectTemplate.addTemplate BRI_Tank_Sherman_R_Wheel_06
+ObjectTemplate.setPosition 1.2166/-1.0324/-1.4066
+ObjectTemplate.addTemplate BRI_Tank_Sherman_R_Wheel_Back
+ObjectTemplate.setPosition 1.0852/-0.4780/-1.7365
+ObjectTemplate.addTemplate BRI_Tank_Sherman_L_Wheel_Front
+ObjectTemplate.setPosition -1.0870/-0.4323/1.6879
+ObjectTemplate.addTemplate BRI_Tank_Sherman_L_PhyWheel_01
+ObjectTemplate.setPosition -1.2166/-1.0324/2.2874
+ObjectTemplate.addTemplate BRI_Tank_Sherman_L_Wheel_01
+ObjectTemplate.setPosition -1.2166/-1.0324/1.2874
+ObjectTemplate.addTemplate BRI_Tank_Sherman_L_Wheel_02
+ObjectTemplate.setPosition -1.2166/-1.0324/0.6714
+ObjectTemplate.addTemplate BRI_Tank_Sherman_L_Wheel_03
+ObjectTemplate.setPosition -1.2166/-1.0324/0.2422
+ObjectTemplate.addTemplate BRI_Tank_Sherman_L_Wheel_04
+ObjectTemplate.setPosition -1.2166/-1.0324/-0.3738
+ObjectTemplate.addTemplate BRI_Tank_Sherman_L_Wheel_05
+ObjectTemplate.setPosition -1.2166/-1.0324/-0.7907
+ObjectTemplate.addTemplate BRI_Tank_Sherman_L_PhyWheel_06
+ObjectTemplate.setPosition -1.2166/-1.0324/-2.4066
+ObjectTemplate.addTemplate BRI_Tank_Sherman_L_Wheel_06
+ObjectTemplate.setPosition -1.2166/-1.0324/-1.4066
+ObjectTemplate.addTemplate BRI_Tank_Sherman_L_Wheel_Back
+ObjectTemplate.setPosition -1.0852/-0.4780/-1.7365
+
+ObjectTemplate.create Spring BRI_Tank_Sherman_R_Wheel_Front
+ObjectTemplate.collisionPart 5
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 5
+
+ObjectTemplate.create Spring BRI_Tank_Sherman_R_PhyWheel_01
+ObjectTemplate.collisionPart 6
+ObjectTemplate.hasCollisionPhysics 0
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 0
+rem ObjectTemplate.geometryPart 5
+
+ObjectTemplate.create Spring BRI_Tank_Sherman_R_Wheel_01
+ObjectTemplate.collisionPart 7
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 6
+
+ObjectTemplate.create Spring BRI_Tank_Sherman_R_Wheel_02
+ObjectTemplate.collisionPart 7
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 7
+
+ObjectTemplate.create Spring BRI_Tank_Sherman_R_Wheel_03
+ObjectTemplate.collisionPart 8
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 8
+
+ObjectTemplate.create Spring BRI_Tank_Sherman_R_Wheel_04
+ObjectTemplate.collisionPart 9
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 9
+
+ObjectTemplate.create Spring BRI_Tank_Sherman_R_Wheel_05
+ObjectTemplate.collisionPart 10
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 10
+
+ObjectTemplate.create Spring BRI_Tank_Sherman_R_PhyWheel_06
+ObjectTemplate.collisionPart 11
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+rem ObjectTemplate.geometryPart 12
+
+ObjectTemplate.create Spring BRI_Tank_Sherman_R_Wheel_06
+ObjectTemplate.collisionPart 10
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 11
+
+ObjectTemplate.create Spring BRI_Tank_Sherman_R_Wheel_Back
+ObjectTemplate.collisionPart 12
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 12
+
+ObjectTemplate.create Spring BRI_Tank_Sherman_L_Wheel_Front
+ObjectTemplate.collisionPart 13
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 13
+
+ObjectTemplate.create Spring BRI_Tank_Sherman_L_PhyWheel_01
+ObjectTemplate.collisionPart 14
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+rem ObjectTemplate.geometryPart 13
+
+ObjectTemplate.create Spring BRI_Tank_Sherman_L_Wheel_01
+ObjectTemplate.collisionPart 15
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 14
+
+ObjectTemplate.create Spring BRI_Tank_Sherman_L_Wheel_02
+ObjectTemplate.collisionPart 15
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 15
+
+ObjectTemplate.create Spring BRI_Tank_Sherman_L_Wheel_03
+ObjectTemplate.collisionPart 16
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 16
+
+ObjectTemplate.create Spring BRI_Tank_Sherman_L_Wheel_04
+ObjectTemplate.collisionPart 17
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 17
+
+ObjectTemplate.create Spring BRI_Tank_Sherman_L_Wheel_05
+ObjectTemplate.collisionPart 18
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 18
+
+ObjectTemplate.create Spring BRI_Tank_Sherman_L_PhyWheel_06
+ObjectTemplate.collisionPart 19
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+rem ObjectTemplate.geometryPart 20
+
+ObjectTemplate.create Spring BRI_Tank_Sherman_L_Wheel_06
+ObjectTemplate.collisionPart 18
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 19
+
+ObjectTemplate.create Spring BRI_Tank_Sherman_L_Wheel_Back
+ObjectTemplate.collisionPart 20
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType 3
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 20
+
+ObjectTemplate.create SimpleObject BRI_Tank_Sherman_Track_Right
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 21
+
+ObjectTemplate.create SimpleObject BRI_Tank_Sherman_Track_Left
+ObjectTemplate.hasMobilePhysics 1
+ObjectTemplate.geometryPart 22
+
+rem ---BeginComp:HelpHud ---
+ObjectTemplate.createComponent HelpHud
+ObjectTemplate.HelpHud.helpStringKey "WEST_HUD_HELP_VEHICLE_tank"
+ObjectTemplate.HelpHud.helpSoundKey "WEST_HUD_HELP_VEHICLE_tank"
+rem ---EndComp ---
+
+include bri_tank_sherman.tweak

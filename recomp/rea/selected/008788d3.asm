@@ -1,0 +1,6 @@
+008788d3 CMP dword ptr [ECX + 0x30],0x0
+008788d7 JZ 0x008788e1
+008788d9 MOV ECX,dword ptr [ECX + 0x30]
+008788dc MOV EAX,dword ptr [ECX]
+008788de JMP dword ptr [EAX + 0x3c]
+008788e1 RET
