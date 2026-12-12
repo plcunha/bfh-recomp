@@ -1,0 +1,808 @@
+{
+ "cpu": {
+  "eip": 642082198,
+  "eipSym": ".\\swiffplayer.dll+0x76596 [deinitdll+0x70ce4]",
+  "regs": {
+   "eax": 0,
+   "ecx": 245492724,
+   "edx": 0,
+   "ebx": 0,
+   "esp": 68192300,
+   "ebp": 68192360,
+   "esi": 245492724,
+   "edi": 0
+  },
+  "eflags": 6,
+  "segments": {
+   "es": 16,
+   "cs": 8,
+   "ss": 16,
+   "ds": 16,
+   "fs": 24,
+   "gs": 16
+  },
+  "fsBase": 68193480
+ },
+ "lastThunk": "kernel32:Sleep",
+ "backtrace": [
+  {
+   "i": 0,
+   "ret": "0x26456fa5",
+   "sym": ".\\swiffplayer.dll+0x76fa5 [deinitdll+0x716f3]",
+   "isThunk": false
+  },
+  {
+   "i": 1,
+   "ret": "0x2646ec12",
+   "sym": ".\\swiffplayer.dll+0x8ec12 [deinitdll+0x89360]",
+   "isThunk": false
+  },
+  {
+   "i": 2,
+   "ret": "0x264b29fc",
+   "sym": ".\\swiffplayer.dll+0xd29fc [deinitdll+0xcd14a]",
+   "isThunk": false
+  },
+  {
+   "i": 3,
+   "ret": "0x2646fb31",
+   "sym": ".\\swiffplayer.dll+0x8fb31 [deinitdll+0x8a27f]",
+   "isThunk": false
+  },
+  {
+   "i": 4,
+   "ret": "0x264b2ae1",
+   "sym": ".\\swiffplayer.dll+0xd2ae1 [deinitdll+0xcd22f]",
+   "isThunk": false
+  },
+  {
+   "i": 5,
+   "ret": "0x2647d278",
+   "sym": ".\\swiffplayer.dll+0x9d278 [deinitdll+0x979c6]",
+   "isThunk": false
+  },
+  {
+   "i": 6,
+   "ret": "0x264b3cb6",
+   "sym": ".\\swiffplayer.dll+0xd3cb6 [deinitdll+0xce404]",
+   "isThunk": false
+  },
+  {
+   "i": 7,
+   "ret": "0x2646fb4c",
+   "sym": ".\\swiffplayer.dll+0x8fb4c [deinitdll+0x8a29a]",
+   "isThunk": false
+  },
+  {
+   "i": 8,
+   "ret": "0x264b2ae1",
+   "sym": ".\\swiffplayer.dll+0xd2ae1 [deinitdll+0xcd22f]",
+   "isThunk": false
+  },
+  {
+   "i": 9,
+   "ret": "0x2647d278",
+   "sym": ".\\swiffplayer.dll+0x9d278 [deinitdll+0x979c6]",
+   "isThunk": false
+  },
+  {
+   "i": 10,
+   "ret": "0x264b3cb6",
+   "sym": ".\\swiffplayer.dll+0xd3cb6 [deinitdll+0xce404]",
+   "isThunk": false
+  },
+  {
+   "i": 11,
+   "ret": "0x2646fb4c",
+   "sym": ".\\swiffplayer.dll+0x8fb4c [deinitdll+0x8a29a]",
+   "isThunk": false
+  },
+  {
+   "i": 12,
+   "ret": "0x264b2ae1",
+   "sym": ".\\swiffplayer.dll+0xd2ae1 [deinitdll+0xcd22f]",
+   "isThunk": false
+  },
+  {
+   "i": 13,
+   "ret": "0x2647d278",
+   "sym": ".\\swiffplayer.dll+0x9d278 [deinitdll+0x979c6]",
+   "isThunk": false
+  },
+  {
+   "i": 14,
+   "ret": "0x264b3cb6",
+   "sym": ".\\swiffplayer.dll+0xd3cb6 [deinitdll+0xce404]",
+   "isThunk": false
+  },
+  {
+   "i": 15,
+   "ret": "0x2646fb4c",
+   "sym": ".\\swiffplayer.dll+0x8fb4c [deinitdll+0x8a29a]",
+   "isThunk": false
+  },
+  {
+   "i": 16,
+   "ret": "0x264b2ae1",
+   "sym": ".\\swiffplayer.dll+0xd2ae1 [deinitdll+0xcd22f]",
+   "isThunk": false
+  },
+  {
+   "i": 17,
+   "ret": "0x26478e6f",
+   "sym": ".\\swiffplayer.dll+0x98e6f [deinitdll+0x935bd]",
+   "isThunk": false
+  },
+  {
+   "i": 18,
+   "ret": "0x264b39bd",
+   "sym": ".\\swiffplayer.dll+0xd39bd [deinitdll+0xce10b]",
+   "isThunk": false
+  },
+  {
+   "i": 19,
+   "ret": "0x263effde",
+   "sym": ".\\swiffplayer.dll+0xffde [deinitdll+0xa72c]",
+   "isThunk": false
+  },
+  {
+   "i": 20,
+   "ret": "0x4c5724",
+   "sym": "bfheroes.exe.dll+0xc5724",
+   "isThunk": false
+  },
+  {
+   "i": 21,
+   "ret": "0x406ef2",
+   "sym": "bfheroes.exe.dll+0x6ef2",
+   "isThunk": false
+  },
+  {
+   "i": 22,
+   "ret": "0x410275",
+   "sym": "bfheroes.exe.dll+0x10275",
+   "isThunk": false
+  },
+  {
+   "i": 23,
+   "ret": "0x24007348",
+   "sym": "msvcp90.dll+0x7348 [?compare@?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@qbehabv12@@z+0x25]",
+   "isThunk": false
+  },
+  {
+   "i": 24,
+   "ret": "0x24014ddc",
+   "sym": "msvcp90.dll+0x14ddc [??$?mdu?$char_traits@d@std@@v?$allocator@d@1@@std@@ya_nabv?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@0@0@z+0x10]",
+   "isThunk": false
+  },
+  {
+   "i": 25,
+   "ret": "0x811027",
+   "sym": "bfheroes.exe.dll+0x411027",
+   "isThunk": false
+  },
+  {
+   "i": 26,
+   "ret": "0xba266b",
+   "sym": "bfheroes.exe.dll+0x7a266b",
+   "isThunk": false
+  },
+  {
+   "i": 27,
+   "ret": "0xba0150",
+   "sym": "bfheroes.exe.dll+0x7a0150",
+   "isThunk": false
+  },
+  {
+   "i": 28,
+   "ret": "0x401445",
+   "sym": "bfheroes.exe.dll+0x1445",
+   "isThunk": false
+  },
+  {
+   "i": 29,
+   "ret": "0x402488",
+   "sym": "bfheroes.exe.dll+0x2488",
+   "isThunk": false
+  },
+  {
+   "i": 30,
+   "ret": "0x240cbb50",
+   "sym": "msvcr90.dll+0x3bb50 [strstr]",
+   "isThunk": false
+  },
+  {
+   "i": 31,
+   "ret": "0x100024be",
+   "sym": "memorydll.dll+0x24be [?get_accumulated_bytes_allocated@memory@hfe@dice@@ya_jxz+0x1022]",
+   "isThunk": false
+  },
+  {
+   "i": 32,
+   "ret": "0x10002827",
+   "sym": "memorydll.dll+0x2827 [?get_accumulated_bytes_allocated@memory@hfe@dice@@ya_jxz+0x138b]",
+   "isThunk": false
+  },
+  {
+   "i": 33,
+   "ret": "0x12b7974",
+   "sym": "bfheroes.exe.dll+0xeb7974",
+   "isThunk": false
+  },
+  {
+   "i": 34,
+   "ret": "0xd1ad9f",
+   "sym": "bfheroes.exe.dll+0x91ad9f",
+   "isThunk": false
+  },
+  {
+   "i": 35,
+   "ret": "0x240cbb50",
+   "sym": "msvcr90.dll+0x3bb50 [strstr]",
+   "isThunk": false
+  },
+  {
+   "i": 36,
+   "ret": "0xba04a5",
+   "sym": "bfheroes.exe.dll+0x7a04a5",
+   "isThunk": false
+  },
+  {
+   "i": 37,
+   "ret": "0x402720",
+   "sym": "bfheroes.exe.dll+0x2720",
+   "isThunk": false
+  },
+  {
+   "i": 38,
+   "ret": "0x400000",
+   "sym": "bfheroes.exe.dll+0x0",
+   "isThunk": false
+  },
+  {
+   "i": 39,
+   "ret": "0x12b7974",
+   "sym": "bfheroes.exe.dll+0xeb7974",
+   "isThunk": false
+  },
+  {
+   "i": 40,
+   "ret": "0x400000",
+   "sym": "bfheroes.exe.dll+0x0",
+   "isThunk": false
+  },
+  {
+   "i": 41,
+   "ret": "0x8ae169",
+   "sym": "bfheroes.exe.dll+0x4ae169",
+   "isThunk": false
+  },
+  {
+   "i": 42,
+   "ret": "0x1006f43c",
+   "sym": "memorydll.dll+0x6f43c [?get_accumulated_bytes_allocated@memory@hfe@dice@@ya_jxz+0x6dfa0]",
+   "isThunk": false
+  },
+  {
+   "i": 43,
+   "ret": "0x402772",
+   "sym": "bfheroes.exe.dll+0x2772",
+   "isThunk": false
+  },
+  {
+   "i": 44,
+   "ret": "0x8ae320",
+   "sym": "bfheroes.exe.dll+0x4ae320",
+   "isThunk": false
+  },
+  {
+   "i": 45,
+   "ret": "0x400000",
+   "sym": "bfheroes.exe.dll+0x0",
+   "isThunk": false
+  },
+  {
+   "i": 46,
+   "ret": "0x4e526e",
+   "sym": "bfheroes.exe.dll+0xe526e",
+   "isThunk": false
+  },
+  {
+   "i": 47,
+   "ret": "0x8ae169",
+   "sym": "bfheroes.exe.dll+0x4ae169",
+   "isThunk": false
+  }
+ ],
+ "lastThunks": [
+  "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+  "0x838:kernel32:LeaveCriticalSection(ESP=0x5b94f90) -> 0x0",
+  "0x23a1:d3d9:IDirect3DSwapChain9_Present(ESP=0x4108a14) -> 0x0",
+  "0x354:dinput:IDirectInputDevice8A_GetDeviceData(ESP=0x4108990) -> 0x0",
+  "0x107b:ws2_32:ord_16(ESP=0x41088d4) -> 0xffffffff",
+  "0x1094:ws2_32:ord_111(ESP=0x41088e4) -> 0x2733",
+  "0x107b:ws2_32:ord_16(ESP=0x41088b4) -> 0xffffffff",
+  "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+  "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+  "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+  "0x838:kernel32:LeaveCriticalSection(ESP=0x5b94f90) -> 0x0",
+  "0x1094:ws2_32:ord_111(ESP=0x41088c4) -> 0x2733",
+  "0x107b:ws2_32:ord_16(ESP=0x41088b0) -> 0xffffffff",
+  "0x1094:ws2_32:ord_111(ESP=0x41088c0) -> 0x2733",
+  "0x107b:ws2_32:ord_16(ESP=0x4108890) -> 0xffffffff",
+  "0x1094:ws2_32:ord_111(ESP=0x41088a0) -> 0x2733",
+  "0x107b:ws2_32:ord_16(ESP=0x41088cc) -> 0xffffffff",
+  "0x1094:ws2_32:ord_111(ESP=0x41088dc) -> 0x2733",
+  "0x107b:ws2_32:ord_16(ESP=0x41088a8) -> 0xffffffff",
+  "0x838:kernel32:LeaveCriticalSection(ESP=0xbba7fc4) -> 0x0",
+  "0x7e4:kernel32:Sleep(ESP=0xbba7ff0) -> (in flight)",
+  "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+  "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+  "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+  "0x838:kernel32:LeaveCriticalSection(ESP=0x5b94f90) -> 0x0",
+  "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+  "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+  "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+  "0x838:kernel32:LeaveCriticalSection(ESP=0x5b94f90) -> 0x0",
+  "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+  "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+  "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+  "0x838:kernel32:LeaveCriticalSection(ESP=0x5b94f90) -> 0x0",
+  "0x838:kernel32:LeaveCriticalSection(ESP=0xbba7fc4) -> 0x0",
+  "0x7e4:kernel32:Sleep(ESP=0xbba7ff0) -> (in flight)",
+  "0x1094:ws2_32:ord_111(ESP=0x41088b8) -> 0x2733",
+  "0xb9d:user32:GetFocus(ESP=0x4108adc) -> 0x10002",
+  "0x838:kernel32:LeaveCriticalSection(ESP=0x410892c) -> 0x0",
+  "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+  "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+  "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+  "0x838:kernel32:LeaveCriticalSection(ESP=0x5b94f90) -> 0x0",
+  "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+  "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+  "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+  "0x838:kernel32:LeaveCriticalSection(ESP=0x5b94f90) -> 0x0",
+  "0x838:kernel32:LeaveCriticalSection(ESP=0xbba7fc4) -> 0x0",
+  "0x7e4:kernel32:Sleep(ESP=0xbba7ff0) -> (in flight)"
+ ],
+ "gpuErrors": {
+  "total": 0,
+  "gpuTotal": 0,
+  "byKind": {
+   "uncaptured": 0,
+   "scope": 0,
+   "throw": 0,
+   "deviceLost": 0,
+   "callback": 0
+  },
+  "bySite": {},
+  "distinct": [],
+  "distinctTruncated": false
+ },
+ "wasmGrowth": {
+  "growths": 9,
+  "bytes": 1694498816,
+  "windowMs": 350121.7150001526,
+  "events": [
+   {
+    "eip": 607554176,
+    "atMs": 5030.965000152588,
+    "bytes": 1689583616,
+    "deltaBytes": 720896,
+    "by": "cpu-views"
+   },
+   {
+    "eip": 704648491,
+    "atMs": 5125.0650000572205,
+    "bytes": 1689911296,
+    "deltaBytes": 327680,
+    "by": "cpu-views"
+   },
+   {
+    "eip": 704652187,
+    "atMs": 5392.505000114441,
+    "bytes": 1691156480,
+    "deltaBytes": 1245184,
+    "by": "cpu-views"
+   },
+   {
+    "eip": 8753142,
+    "atMs": 5710.91500043869,
+    "bytes": 1691353088,
+    "deltaBytes": 196608,
+    "by": "cpu-views"
+   },
+   {
+    "eip": 704650379,
+    "atMs": 8689.22500038147,
+    "bytes": 1691680768,
+    "deltaBytes": 327680,
+    "by": "cpu-views"
+   },
+   {
+    "eip": 721430091,
+    "atMs": 16447.40500020981,
+    "bytes": 1692073984,
+    "deltaBytes": 393216,
+    "by": "cpu-views"
+   },
+   {
+    "eip": 553964939,
+    "atMs": 18499.885000228882,
+    "bytes": 1693057024,
+    "deltaBytes": 983040,
+    "by": "cpu-views"
+   },
+   {
+    "eip": 553964843,
+    "atMs": 19109.50500011444,
+    "bytes": 1694171136,
+    "deltaBytes": 1114112,
+    "by": "cpu-views"
+   },
+   {
+    "eip": 629442733,
+    "atMs": 104526.31000041962,
+    "bytes": 1694498816,
+    "deltaBytes": 327680,
+    "by": "cpu-views"
+   }
+  ],
+  "truncated": false
+ },
+ "gpuDevice": {
+  "status": "ok",
+  "generation": 0,
+  "losses": 0,
+  "recreations": 0,
+  "failedAttempts": 0,
+  "lastReason": null,
+  "lastMessage": null,
+  "lastRecoveryMs": null,
+  "lostForMs": null,
+  "observers": [
+   "ddraw-surfaces",
+   "ddraw-presenter",
+   "glide2x",
+   "ddraw-executor",
+   "gpu-resource-manager",
+   "ddraw-executor"
+  ],
+  "observerErrors": []
+ },
+ "quality": {
+  "backend": "d3d9",
+  "unsupported": []
+ },
+ "d3d9": {
+  "api": {
+   "setRenderState": 12659,
+   "setTransform": 0,
+   "setFVF": 0,
+   "setSamplerState": 50000,
+   "setTexture": 18944,
+   "setTextureStageState": 1336,
+   "setStreamSource": 18608,
+   "setIndices": 3,
+   "setVertexShader": 12712,
+   "setPixelShader": 12278,
+   "setVertexDeclaration": 6712,
+   "setVertexShaderConstantF": 16626,
+   "setPixelShaderConstantF": 732,
+   "setMaterial": 0,
+   "setLight": 0,
+   "lightEnable": 0,
+   "drawPrimitive": 19142,
+   "drawIndexedPrimitive": 286,
+   "drawPrimitiveUP": 1101,
+   "drawIndexedPrimitiveUP": 0,
+   "clear": 1258,
+   "present": 490
+  },
+  "skip": {
+   "setRenderState": 1825,
+   "setTransform": 0,
+   "setFVF": 0,
+   "setSamplerState": 12662,
+   "setTexture": 2909,
+   "setTextureStageState": 1196,
+   "setStreamSource": 0,
+   "setIndices": 0,
+   "setVertexShader": 1221,
+   "setPixelShader": 1029,
+   "setVertexDeclaration": 0,
+   "vsConstantUnchanged": 1425,
+   "psConstantUnchanged": 515
+  },
+  "backend": {
+   "pipelineCacheHits": 0,
+   "pipelineCacheMisses": 0,
+   "pipelineSets": 0,
+   "bindGroupSets": 0,
+   "bindGroupSetSkips": 0,
+   "bindGroupSetSameGroup": 0,
+   "bindGroupCacheHits": 0,
+   "bindGroupBuilds": 0,
+   "progConstWrites": 0,
+   "progConstReuseHits": 0,
+   "bindStateElided": 0,
+   "drawCalls": 0,
+   "clearCalls": 0,
+   "progPipelineCacheHits": 0,
+   "progPipelineCacheMisses": 0,
+   "captureMemoHits": 0,
+   "captureMemoMisses": 0,
+   "captureHashedWords": 0,
+   "captureBankHashMismatch": 0,
+   "batchRuns": 0,
+   "batchRunDraws": 0,
+   "batchRunsGe4": 0,
+   "captureConstOnly": 0,
+   "captureConstOnlyHits": 0,
+   "captureConstOnlyChecked": 0,
+   "captureConstOnlyMismatch": 0,
+   "stageWindowHits": 0,
+   "stageWindowMisses": 0,
+   "stageReuse": 0,
+   "stageResolve": 0,
+   "stageReuseMismatch": 0,
+   "drawIndexedCalls": 0,
+   "drawIndexedSkippedNoPipeline": 0,
+   "drawIndexedSkippedValidator": 0,
+   "drawIndexedFrameDiscarded": 0,
+   "arenaRunPairsFrameDiscarded": 0,
+   "renderBundleHits": 0,
+   "renderBundleMisses": 0,
+   "renderBundleBuilds": 0,
+   "renderBundleEvictions": 0,
+   "renderBundleExecutions": 0,
+   "renderBundleDraws": 0,
+   "renderBundleFailures": 0,
+   "renderBundleSignatureMismatches": 0,
+   "renderBundleFastHits": 0,
+   "renderBundleFastFallbacks": 0,
+   "renderBundleFastPlanBuilds": 0,
+   "renderBundleFastGuardMs": 0,
+   "renderBundleFastStageMs": 0,
+   "renderBundlePrepareMs": 0,
+   "renderBundleFastRejectNoPlan": 0,
+   "renderBundleFastRejectPlanShape": 0,
+   "renderBundleFastRejectAttachment": 0,
+   "renderBundleFastRejectCursor": 0,
+   "renderBundleFastRejectCacheEntry": 0,
+   "renderBundleFastRejectArenaMemory": 0,
+   "renderBundleFastRejectRawShape": 0,
+   "renderBundleFastRejectMaterial": 0,
+   "renderBundleFastRejectArenaLayout": 0,
+   "renderBundleFastRejectConstants": 0,
+   "renderBundleFastRejectConstantLength": 0,
+   "renderBundleFastRejectConstantVsOffset": 0,
+   "renderBundleFastRejectConstantPsOffset": 0,
+   "renderBundleFastRejectConstantEndCursor": 0,
+   "megaBatchPipelineBuilds": 0,
+   "megaBatchBatches": 0,
+   "megaBatchLogicalDraws": 0,
+   "megaBatchPhysicalDraws": 0,
+   "megaBatchPackedBytes": 0,
+   "megaBatchFallbacks": 0,
+   "megaBatchRejectShape": 0,
+   "megaBatchRejectLimits": 0,
+   "megaBatchRejectConstants": 0,
+   "megaBatchRejectVsLength": 0,
+   "megaBatchRejectPsLength": 0,
+   "megaBatchRejectPsValue": 0,
+   "megaBatchPrepareCalls": 0,
+   "megaBatchCandidateRuns": 0,
+   "megaBatchRunsWithoutPipeline": 0,
+   "megaBatchRejectDisabled": 0,
+   "megaBatchRejectNoRuns": 0,
+   "megaBatchRejectNoArenas": 0,
+   "megaBatchPrepareMs": 0,
+   "megaBatchFusionMs": 0,
+   "megaBatchSizingMs": 0,
+   "megaBatchPlanPackMs": 0,
+   "megaBatchUploadMs": 0,
+   "megaBatchNormalPipelineSkips": 0,
+   "megaBatchFusedOrdinaryDraws": 0,
+   "megaBatchFusionAdjacentBefore": 0,
+   "megaBatchFusionAdjacentAfter": 0,
+   "megaBatchFusionRejectBarrier": 0,
+   "megaBatchFusionRejectPipeline": 0,
+   "megaBatchFusionRejectIndex": 0,
+   "megaBatchFusionRejectVertex": 0,
+   "compactMegaRunsPlanned": 0,
+   "compactMegaRunFallbacks": 0,
+   "compactMegaRunDecodeFailures": 0,
+   "megaBatchRuntimeEnabled": 1,
+   "megaBatchPipelinesLive": 0,
+   "arenaRunCommands": 0,
+   "arenaRunExpectedPairs": 0,
+   "arenaRunExecutedPairs": 0,
+   "arenaRunExpectedLogicalDraws": 0,
+   "arenaRunEncodedLogicalDraws": 0,
+   "arenaRunInvariantFailures": 0,
+   "arenaRunDecodeFailures": 0,
+   "arenaRunValidatorSkips": 0,
+   "arenaRunCapacityFailures": 0,
+   "arenaRunCapacityDeclines": 0,
+   "arenaRunBudgetOverruns": 0,
+   "wbufRunAccepted": 0,
+   "wbufRunTryMs": 0,
+   "wbufRunRecordMs": 0,
+   "compactShadowDescriptors": 0,
+   "compactShadowParityFailures": 0,
+   "compactAuthoritativeRuns": 0,
+   "compactStorageRuns": 0,
+   "wbufRunPipelineMs": 0,
+   "wbufRunResourcesMs": 0,
+   "wbufRunCaptureMs": 0,
+   "wbufRunPublishMs": 0,
+   "ordinaryIndexedProfiled": 0,
+   "ordinaryIndexedHostMs": 0,
+   "ordinaryIndexedUploadMs": 0,
+   "ordinaryIndexedPipelineMs": 0,
+   "ordinaryIndexedCaptureMs": 0,
+   "ordinaryIndexedRecordMs": 0,
+   "compactCaptureReuseHits": 0,
+   "compactCaptureReuseMisses": 0,
+   "compactPipelineIdentityHits": 0,
+   "compactPipelineIdentityMisses": 0,
+   "drawIndexedRecorded": 0,
+   "indexedDrawThrows": 0
+  },
+  "stateTracker": {
+   "pipelineChanges": 0,
+   "bindGroupChanges": 0,
+   "stateUpdates": 9150,
+   "textureChanges": 14619,
+   "transformUpdates": 0
+  },
+  "droppedDraws": {},
+  "counterRejections": {},
+  "indexedDrawUnencoded": {},
+  "resetRefusals": {},
+  "ffpUnimplemented": {},
+  "ffpSamplerDims": {},
+  "textureBindOutcome": {
+   "unbound": 3715,
+   "bound": 13695,
+   "redundant": 118
+  },
+  "approximated": {},
+  "creationRefusals": {},
+  "formatSupport": {
+   "refusedFormat": {},
+   "refusedFourCC": {
+    "0x434f5441": 1
+   }
+  },
+  "ffpOps": {},
+  "materialEverSet": false,
+  "wbuf": null,
+  "stateBlocks": {
+   "creates": 2892,
+   "applies": 4198,
+   "captures": 5042,
+   "wasmApplies": 0,
+   "wasmCaptures": 0,
+   "coverableBlocks": 2652,
+   "fallbackBlocks": 240,
+   "coverableApplies": 3856,
+   "fallbackApplies": 342,
+   "coverableCaptures": 4695,
+   "fallbackCaptures": 347,
+   "maxEntries": 104,
+   "maxVsConstRanges": 1,
+   "maxPsConstRanges": 1,
+   "byBlockType": {
+    "0": 2892
+   },
+   "entryOps": {
+    "vertexDeclaration": 39,
+    "vertexShader": 873,
+    "pixelShader": 657,
+    "renderState": 1292,
+    "vertexShaderConstantF": 418,
+    "texture": 1291,
+    "samplerState": 10704,
+    "pixelShaderConstantF": 198,
+    "textureStageState": 44
+   },
+   "liveBlocks": 0
+  },
+  "buffers": {
+   "lockDiscard": 16228,
+   "lockNoOverwrite": 2761,
+   "lockPlain": 17,
+   "uploads": 0,
+   "overwriteRenamed": 0,
+   "overwriteNoOverwrite": 0,
+   "overwriteUnhandled": 0,
+   "maxUploadsPerBufferPerFrame": 0,
+   "indexedVertexRangeOOB": 0,
+   "indexedVertexRangeOOBMaxBytes": 0,
+   "lastVertexRangeReject": 0,
+   "indexRangeOOB": 0,
+   "indexRangeOOBMaxBytes": 0
+  },
+  "devices": 0,
+  "dropDraws": {},
+  "shaderBuildFailures": 0,
+  "gpuPipelineValidationFailures": 0,
+  "census": {
+   "complete": false,
+   "deviceCount": 1,
+   "snapshotFailures": 0,
+   "source": "api-front; use shaderOps for render-worker census",
+   "unsupportedOps": [],
+   "unsupportedCount": 0,
+   "shaderCount": 611,
+   "pairCount": 0,
+   "drawsIssued": 0,
+   "programmableDraws": 0,
+   "unattributedDraws": 0
+  }
+ },
+ "d3dxConstantTables": {
+  "built": 0,
+  "noTable": 0,
+  "constants": 0,
+  "unresolvedHandles": 0,
+  "vertexWrites": 0,
+  "pixelWrites": 0,
+  "live": 0
+ },
+ "pendingModals": [],
+ "stubs": [
+  {
+   "api": "iphlpapi:GetIfEntry",
+   "id": "0x1fd8",
+   "count": 1,
+   "firstCaller": "0x86a437",
+   "firstCallerSym": "bfheroes.exe.dll+0x46a437"
+  },
+  {
+   "api": "kernel32:FindFirstChangeNotificationA",
+   "id": "0xa46",
+   "count": 45,
+   "firstCaller": "0x837825",
+   "firstCallerSym": "bfheroes.exe.dll+0x437825"
+  },
+  {
+   "api": "gdiplus:GdipCreateFromHDC",
+   "id": "0x2035",
+   "count": 2,
+   "firstCaller": "0x6627dc",
+   "firstCallerSym": "bfheroes.exe.dll+0x2627dc"
+  },
+  {
+   "api": "gdi32:GetCharacterPlacementW",
+   "id": "0x21e2",
+   "count": 16,
+   "firstCaller": "0x2570db07",
+   "firstCallerSym": "d3dx9_29.dll+0x2db07 [d3dxdebugmute+0x2e5f]"
+  },
+  {
+   "api": "user32:SetWindowRgn",
+   "id": "0xc6b",
+   "count": 1,
+   "firstCaller": "0x662784",
+   "firstCallerSym": "bfheroes.exe.dll+0x262784"
+  },
+  {
+   "api": "ole32:CreateStreamOnHGlobal",
+   "id": "0xea3",
+   "count": 1,
+   "firstCaller": "0x6622eb",
+   "firstCallerSym": "bfheroes.exe.dll+0x2622eb"
+  },
+  {
+   "api": "shlwapi:SHGetValueA",
+   "id": "0x2047",
+   "count": 1,
+   "firstCaller": "0x2437034e",
+   "firstCallerSym": "easyweb.dll+0x2034e [??0?$iarray@v?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@@web@easy@@qae@abv012@@z+0x1763e]"
+  }
+ ],
+ "silentStubs": [
+  {
+   

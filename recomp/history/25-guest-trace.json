@@ -1,0 +1,8 @@
+{
+ "armed": true,
+ "requested": 3000,
+ "captured": 0,
+ "dropped": 0,
+ "lines": [],
+ "note": "3000 instruction(s) were armed but the wasm emitted nothing: the guest ran none of them, or this v86 build's dbg_on_instruction hook is not reaching console.error"
+}

@@ -1,0 +1,4719 @@
+{
+ "marks_ms": {
+  "navigate": 924,
+  "firstFrame": 66014,
+  "heroScreen": 91789,
+  "menu": 142078,
+  "checkbox": 208845,
+  "playnow": 214790,
+  "exit": 237019
+ },
+ "reached": "menu",
+ "conWrite": {
+  "path": "mods\\bfheroes\\Settings\\maplist.con",
+  "written": 83,
+  "source": "overlay"
+ },
+ "conRead": {
+  "path": "mods\\bfheroes\\Settings\\maplist.con",
+  "size": 83,
+  "read": 83,
+  "truncated": false,
+  "source": "overlay",
+  "encoding": "base64",
+  "content": "bWFwbGlzdC5hcHBlbmQgInNlYXNpZGVfc2tpcm1pc2giICJncG1fdHV0IiAxNg0KbWFwbGlzdC5tYXBjb3VudA0KbWFwbGlzdC5saXN0YWxsDQo="
+ },
+ "g_cvarHolder": {
+  "base": "0x11df15c",
+  "len": 8,
+  "hex": "14cac05fdc433d05"
+ },
+ "g_registry": {
+  "base": "0x11df160",
+  "len": 8,
+  "hex": "dc433d05e402c15f"
+ },
+ "capture": {
+  "armed": true,
+  "id": 1,
+  "addr": 4776285,
+  "note": "records to globalThis.__bpcap (JIT off, non-pausing)"
+ },
+ "step": {
+  "armed": 3000,
+  "jitDisabled": 1,
+  "stepRemaining": null,
+  "stepOnBp": null,
+  "note": "now arm breakOn(addr, {fast:true, pause:false}); the trace starts when it hits"
+ },
+ "bp": {
+  "ok": false,
+  "steps": [
+   {
+    "cmd": "breakOn",
+    "ok": false,
+    "error": {
+     "message": "timeout after 60000ms",
+     "code": "TIMEOUT"
+    },
+    "ms": 60047.389999866486
+   }
+  ],
+  "named": {},
+  "error": {
+   "message": "timeout after 60000ms",
+   "code": "TIMEOUT",
+   "atStep": 0,
+   "cmd": "breakOn"
+  },
+  "faultSnapshot": {
+   "cpu": {
+    "eip": 553910272,
+    "eipSym": null,
+    "regs": {
+     "eax": 0,
+     "ecx": 94944464,
+     "edx": 45175,
+     "ebx": 0,
+     "esp": 96030712,
+     "ebp": 0,
+     "esi": 0,
+     "edi": 0
+    },
+    "eflags": 514,
+    "segments": {
+     "es": 16,
+     "cs": 8,
+     "ss": 16,
+     "ds": 16,
+     "fs": 24,
+     "gs": 16
+    },
+    "fsBase": 85604600
+   },
+   "threads": {
+    "currentThreadId": 2,
+    "runQueue": [
+     1
+    ],
+    "count": 5,
+    "threads": [
+     {
+      "id": 1,
+      "handle": 196608,
+      "state": 1,
+      "stateName": "READY",
+      "waitReason": null,
+      "waitReasonName": null,
+      "waitHandles": [],
+      "waitAll": false,
+      "waitCsAddress": 0,
+      "waitTimeoutTimerId": 0,
+      "eip": 628850401,
+      "eipSym": "d3dx9_29.dll+0xd7ee1 [d3dxshprojectcubemap+0x161a8]",
+      "esp": 68189780,
+      "tebAddress": 68193480,
+      "suspendCount": 0,
+      "priority": 0,
+      "running": false,
+      "startAddress": 31821,
+      "retiredInsns": 15972370509,
+      "cpuMs": 175978.89
+     },
+     {
+      "id": 2,
+      "handle": 196760,
+      "state": 3,
+      "stateName": "WAITING",
+      "waitReason": 2,
+      "waitReasonName": "SINGLE_OBJECT",
+      "waitHandles": [
+       196756
+      ],
+      "waitAll": false,
+      "waitCsAddress": 0,
+      "waitTimeoutTimerId": 0,
+      "eip": 553910272,
+      "eipSym": null,
+      "esp": 96030712,
+      "tebAddress": 85604600,
+      "suspendCount": 0,
+      "priority": 0,
+      "running": true,
+      "startAddress": 553910272,
+      "retiredInsns": 391222719,
+      "cpuMs": 19862.17
+     },
+     {
+      "id": 3,
+      "handle": 196780,
+      "state": 3,
+      "stateName": "WAITING",
+      "waitReason": 4,
+      "waitReasonName": "MESSAGE",
+      "waitHandles": [],
+      "waitAll": false,
+      "waitCsAddress": 0,
+      "waitTimeoutTimerId": 0,
+      "eip": 607693572,
+      "eipSym": "easyweb.dll+0x3ab04 [??0?$iarray@v?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@@web@easy@@qae@abv012@@z+0x31df4]",
+      "esp": 104078644,
+      "tebAddress": 101846976,
+      "suspendCount": 0,
+      "priority": 0,
+      "running": false,
+      "startAddress": 607696480,
+      "retiredInsns": 1563962,
+      "cpuMs": 144.49
+     },
+     {
+      "id": 4,
+      "handle": 196856,
+      "state": 3,
+      "stateName": "WAITING",
+      "waitReason": 1,
+      "waitReasonName": "SLEEP",
+      "waitHandles": [],
+      "waitAll": false,
+      "waitCsAddress": 0,
+      "waitTimeoutTimerId": 1575,
+      "eip": 9091187,
+      "eipSym": "bfheroes.exe.dll+0x4ab873",
+      "esp": 196771832,
+      "tebAddress": 196771840,
+      "suspendCount": 0,
+      "priority": 2,
+      "running": false,
+      "startAddress": 9091162,
+      "retiredInsns": 449398,
+      "cpuMs": 1070.53
+     },
+     {
+      "id": 5,
+      "handle": 196864,
+      "state": 3,
+      "stateName": "WAITING",
+      "waitReason": 2,
+      "waitReasonName": "SINGLE_OBJECT",
+      "waitHandles": [
+       196860,
+       197016,
+       197012,
+       196868
+      ],
+      "waitAll": false,
+      "waitCsAddress": 0,
+      "waitTimeoutTimerId": 0,
+      "eip": 9093559,
+      "eipSym": "bfheroes.exe.dll+0x4ac1b7",
+      "esp": 197836508,
+      "tebAddress": 197836800,
+      "suspendCount": 0,
+      "priority": 2,
+      "running": false,
+      "startAddress": 9093264,
+      "retiredInsns": 5359,
+      "cpuMs": 95.97
+     }
+    ],
+    "suspendWait": {
+     "suspendOnWaiting": 0,
+     "suspendOnAsyncPark": 0,
+     "suspendRefused": 0,
+     "wakeWhileSuspended": 0,
+     "skippedSuspendedWaiter": 0,
+     "reevalOnResume": 0,
+     "reevalSatisfied": 0
+    },
+    "stacks": {
+     "reservedBytes": 7368704,
+     "pooledBytes": 3158016,
+     "liveBytes": 4210688,
+     "heldBytes": 0,
+     "pooledBlocks": 3,
+     "stats": {
+      "fresh": 7,
+      "reused": 6,
+      "pooled": 9,
+      "released": 0,
+      "heldCurrent": 0,
+      "heldAsyncInFlight": 0,
+      "heldSuspendedFrame": 0,
+      "heldForeignEsp": 0,
+      "heldLiveFsBase": 0
+     }
+    }
+   },
+   "memory": [
+    {
+     "id": 1,
+     "base": 0,
+     "baseHex": "0x0",
+     "size": 1048576,
+     "end": 1048576,
+     "perms": "rw",
+     "kind": "LOW_MEM",
+     "owner": "AddressSpace",
+     "tag": "reserved-low"
+    },
+    {
+     "id": 2,
+     "base": 67108864,
+     "baseHex": "0x4000000",
+     "size": 486539264,
+     "end": 553648128,
+     "perms": "rw",
+     "kind": "HEAP",
+     "owner": "Layout",
+     "tag": "heap"
+    },
+    {
+     "id": 3,
+     "base": 553648128,
+     "baseHex": "0x21000000",
+     "size": 16777216,
+     "end": 570425344,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "Layout",
+     "tag": "thunk-code-bucket"
+    },
+    {
+     "id": 4,
+     "base": 570425344,
+     "baseHex": "0x22000000",
+     "size": 16777216,
+     "end": 587202560,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "Layout",
+     "tag": "thunk-data-bucket"
+    },
+    {
+     "id": 5,
+     "base": 587202560,
+     "baseHex": "0x23000000",
+     "size": 16777216,
+     "end": 603979776,
+     "perms": "noaccess",
+     "kind": "RESERVED",
+     "owner": "Layout",
+     "tag": "thunk-module-guard"
+    },
+    {
+     "id": 6,
+     "base": 603979776,
+     "baseHex": "0x24000000",
+     "size": 134217728,
+     "end": 738197504,
+     "perms": "r",
+     "kind": "ROM",
+     "owner": "Layout",
+     "tag": "modules"
+    },
+    {
+     "id": 7,
+     "base": 738197504,
+     "baseHex": "0x2c000000",
+     "size": 335544320,
+     "end": 1073741824,
+     "perms": "rw",
+     "kind": "SURFACE",
+     "owner": "Layout",
+     "tag": "surface-pool"
+    },
+    {
+     "id": 8,
+     "base": 1073741824,
+     "baseHex": "0x40000000",
+     "size": 536870912,
+     "end": 1610612736,
+     "perms": "rw",
+     "kind": "HEAP_HIGH",
+     "owner": "Layout",
+     "tag": "heap-high"
+    },
+    {
+     "id": 9,
+     "base": 553648128,
+     "baseHex": "0x21000000",
+     "size": 262144,
+     "end": 553910272,
+     "perms": "rw",
+     "kind": "CALLBACK_STUB",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 10,
+     "base": 553910272,
+     "baseHex": "0x21040000",
+     "size": 4096,
+     "end": 553914368,
+     "perms": "rw",
+     "kind": "SPIN_LOOP",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 11,
+     "base": 553914368,
+     "baseHex": "0x21041000",
+     "size": 1048576,
+     "end": 554962944,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 12,
+     "base": 570425344,
+     "baseHex": "0x22000000",
+     "size": 524304,
+     "end": 570949648,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 13,
+     "base": 570949648,
+     "baseHex": "0x22080010",
+     "size": 256,
+     "end": 570949904,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 14,
+     "base": 570949904,
+     "baseHex": "0x22080110",
+     "size": 128,
+     "end": 570950032,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 15,
+     "base": 570950032,
+     "baseHex": "0x22080190",
+     "size": 16384,
+     "end": 570966416,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 16,
+     "base": 553916480,
+     "baseHex": "0x21041840",
+     "size": 1024,
+     "end": 553917504,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 17,
+     "base": 570966416,
+     "baseHex": "0x22084190",
+     "size": 256,
+     "end": 570966672,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 18,
+     "base": 553917552,
+     "baseHex": "0x21041c70",
+     "size": 352,
+     "end": 553917904,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 19,
+     "base": 570966672,
+     "baseHex": "0x22084290",
+     "size": 88,
+     "end": 570966760,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 20,
+     "base": 553917904,
+     "baseHex": "0x21041dd0",
+     "size": 208,
+     "end": 553918112,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 21,
+     "base": 570966760,
+     "baseHex": "0x220842e8",
+     "size": 56,
+     "end": 570966816,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 22,
+     "base": 570966816,
+     "baseHex": "0x22084320",
+     "size": 152,
+     "end": 570966968,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 23,
+     "base": 570966968,
+     "baseHex": "0x220843b8",
+     "size": 8,
+     "end": 570966976,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 24,
+     "base": 570966976,
+     "baseHex": "0x220843c0",
+     "size": 8,
+     "end": 570966984,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 25,
+     "base": 570966984,
+     "baseHex": "0x220843c8",
+     "size": 8,
+     "end": 570966992,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 26,
+     "base": 570966992,
+     "baseHex": "0x220843d0",
+     "size": 16,
+     "end": 570967008,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 27,
+     "base": 570967008,
+     "baseHex": "0x220843e0",
+     "size": 8,
+     "end": 570967016,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 28,
+     "base": 570967016,
+     "baseHex": "0x220843e8",
+     "size": 8,
+     "end": 570967024,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 29,
+     "base": 570967024,
+     "baseHex": "0x220843f0",
+     "size": 2048,
+     "end": 570969072,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 30,
+     "base": 570969072,
+     "baseHex": "0x22084bf0",
+     "size": 512,
+     "end": 570969584,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 31,
+     "base": 570969584,
+     "baseHex": "0x22084df0",
+     "size": 8,
+     "end": 570969592,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 32,
+     "base": 570969592,
+     "baseHex": "0x22084df8",
+     "size": 8,
+     "end": 570969600,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 33,
+     "base": 570969600,
+     "baseHex": "0x22084e00",
+     "size": 8,
+     "end": 570969608,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 34,
+     "base": 570969608,
+     "baseHex": "0x22084e08",
+     "size": 8,
+     "end": 570969616,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 35,
+     "base": 570969616,
+     "baseHex": "0x22084e10",
+     "size": 264,
+     "end": 570969880,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 36,
+     "base": 570969880,
+     "baseHex": "0x22084f18",
+     "size": 8,
+     "end": 570969888,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 37,
+     "base": 570969888,
+     "baseHex": "0x22084f20",
+     "size": 8,
+     "end": 570969896,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 38,
+     "base": 570969896,
+     "baseHex": "0x22084f28",
+     "size": 96,
+     "end": 570969992,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 39,
+     "base": 570969992,
+     "baseHex": "0x22084f88",
+     "size": 8,
+     "end": 570970000,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 40,
+     "base": 570970000,
+     "baseHex": "0x22084f90",
+     "size": 32,
+     "end": 570970032,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 41,
+     "base": 570970032,
+     "baseHex": "0x22084fb0",
+     "size": 512,
+     "end": 570970544,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 42,
+     "base": 570970544,
+     "baseHex": "0x220851b0",
+     "size": 8,
+     "end": 570970552,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 43,
+     "base": 570970552,
+     "baseHex": "0x220851b8",
+     "size": 256,
+     "end": 570970808,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 44,
+     "base": 570970808,
+     "baseHex": "0x220852b8",
+     "size": 256,
+     "end": 570971064,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 45,
+     "base": 570971064,
+     "baseHex": "0x220853b8",
+     "size": 8,
+     "end": 570971072,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 46,
+     "base": 570971072,
+     "baseHex": "0x220853c0",
+     "size": 8,
+     "end": 570971080,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 47,
+     "base": 570971080,
+     "baseHex": "0x220853c8",
+     "size": 8,
+     "end": 570971088,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 48,
+     "base": 554962944,
+     "baseHex": "0x21141000",
+     "size": 32,
+     "end": 554962976,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 49,
+     "base": 554962976,
+     "baseHex": "0x21141020",
+     "size": 176,
+     "end": 554963152,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 50,
+     "base": 554963152,
+     "baseHex": "0x211410d0",
+     "size": 128,
+     "end": 554963280,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 51,
+     "base": 570971088,
+     "baseHex": "0x220853d0",
+     "size": 8,
+     "end": 570971096,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 52,
+     "base": 570971096,
+     "baseHex": "0x220853d8",
+     "size": 8,
+     "end": 570971104,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 53,
+     "base": 570971104,
+     "baseHex": "0x220853e0",
+     "size": 8,
+     "end": 570971112,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 54,
+     "base": 554963280,
+     "baseHex": "0x21141150",
+     "size": 8,
+     "end": 554963288,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 55,
+     "base": 570971112,
+     "baseHex": "0x220853e8",
+     "size": 16,
+     "end": 570971128,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 56,
+     "base": 570971128,
+     "baseHex": "0x220853f8",
+     "size": 16,
+     "end": 570971144,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 57,
+     "base": 554963288,
+     "baseHex": "0x21141158",
+     "size": 8,
+     "end": 554963296,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 58,
+     "base": 570971144,
+     "baseHex": "0x22085408",
+     "size": 16,
+     "end": 570971160,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 59,
+     "base": 570971160,
+     "baseHex": "0x22085418",
+     "size": 24,
+     "end": 570971184,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 60,
+     "base": 570971184,
+     "baseHex": "0x22085430",
+     "size": 16,
+     "end": 570971200,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 61,
+     "base": 570971200,
+     "baseHex": "0x22085440",
+     "size": 16,
+     "end": 570971216,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 62,
+     "base": 570971216,
+     "baseHex": "0x22085450",
+     "size": 8,
+     "end": 570971224,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 63,
+     "base": 570971224,
+     "baseHex": "0x22085458",
+     "size": 8,
+     "end": 570971232,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 64,
+     "base": 570971232,
+     "baseHex": "0x22085460",
+     "size": 512,
+     "end": 570971744,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 65,
+     "base": 570971744,
+     "baseHex": "0x22085660",
+     "size": 8,
+     "end": 570971752,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 66,
+     "base": 570971752,
+     "baseHex": "0x22085668",
+     "size": 8,
+     "end": 570971760,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 67,
+     "base": 704643072,
+     "baseHex": "0x2a000000",
+     "size": 262144,
+     "end": 704905216,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "kernel32"
+    },
+    {
+     "id": 68,
+     "base": 704905216,
+     "baseHex": "0x2a040000",
+     "size": 262144,
+     "end": 705167360,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "user32"
+    },
+    {
+     "id": 69,
+     "base": 705167360,
+     "baseHex": "0x2a080000",
+     "size": 262144,
+     "end": 705429504,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "gdi32"
+    },
+    {
+     "id": 70,
+     "base": 705429504,
+     "baseHex": "0x2a0c0000",
+     "size": 262144,
+     "end": 705691648,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "advapi32"
+    },
+    {
+     "id": 71,
+     "base": 705691648,
+     "baseHex": "0x2a100000",
+     "size": 262144,
+     "end": 705953792,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "ntdll"
+    },
+    {
+     "id": 72,
+     "base": 705953792,
+     "baseHex": "0x2a140000",
+     "size": 262144,
+     "end": 706215936,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "ole32"
+    },
+    {
+     "id": 73,
+     "base": 706215936,
+     "baseHex": "0x2a180000",
+     "size": 262144,
+     "end": 706478080,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "ddraw"
+    },
+    {
+     "id": 74,
+     "base": 706478080,
+     "baseHex": "0x2a1c0000",
+     "size": 262144,
+     "end": 706740224,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "dsound"
+    },
+    {
+     "id": 75,
+     "base": 706740224,
+     "baseHex": "0x2a200000",
+     "size": 262144,
+     "end": 707002368,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "dinput"
+    },
+    {
+     "id": 76,
+     "base": 707002368,
+     "baseHex": "0x2a240000",
+     "size": 262144,
+     "end": 707264512,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "dinput8"
+    },
+    {
+     "id": 77,
+     "base": 707264512,
+     "baseHex": "0x2a280000",
+     "size": 262144,
+     "end": 707526656,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "winmm"
+    },
+    {
+     "id": 78,
+     "base": 707526656,
+     "baseHex": "0x2a2c0000",
+     "size": 262144,
+     "end": 707788800,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "shell32"
+    },
+    {
+     "id": 79,
+     "base": 707788800,
+     "baseHex": "0x2a300000",
+     "size": 262144,
+     "end": 708050944,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "comctl32"
+    },
+    {
+     "id": 80,
+     "base": 708050944,
+     "baseHex": "0x2a340000",
+     "size": 262144,
+     "end": 708313088,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "version"
+    },
+    {
+     "id": 81,
+     "base": 708313088,
+     "baseHex": "0x2a380000",
+     "size": 262144,
+     "end": 708575232,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "wsock32"
+    },
+    {
+     "id": 82,
+     "base": 708575232,
+     "baseHex": "0x2a3c0000",
+     "size": 262144,
+     "end": 708837376,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "ws2_32"
+    },
+    {
+     "id": 83,
+     "base": 708837376,
+     "baseHex": "0x2a400000",
+     "size": 262144,
+     "end": 709099520,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "mss32"
+    },
+    {
+     "id": 84,
+     "base": 709099520,
+     "baseHex": "0x2a440000",
+     "size": 262144,
+     "end": 709361664,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "dplayx"
+    },
+    {
+     "id": 85,
+     "base": 709361664,
+     "baseHex": "0x2a480000",
+     "size": 262144,
+     "end": 709623808,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "smackw32"
+    },
+    {
+     "id": 86,
+     "base": 709623808,
+     "baseHex": "0x2a4c0000",
+     "size": 262144,
+     "end": 709885952,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "binkw32"
+    },
+    {
+     "id": 87,
+     "base": 709885952,
+     "baseHex": "0x2a500000",
+     "size": 262144,
+     "end": 710148096,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "glide2x"
+    },
+    {
+     "id": 88,
+     "base": 710148096,
+     "baseHex": "0x2a540000",
+     "size": 262144,
+     "end": 710410240,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "quartz"
+    },
+    {
+     "id": 89,
+     "base": 710410240,
+     "baseHex": "0x2a580000",
+     "size": 262144,
+     "end": 710672384,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "opengl32"
+    },
+    {
+     "id": 90,
+     "base": 710672384,
+     "baseHex": "0x2a5c0000",
+     "size": 262144,
+     "end": 710934528,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "glu32"
+    },
+    {
+     "id": 91,
+     "base": 710934528,
+     "baseHex": "0x2a600000",
+     "size": 262144,
+     "end": 711196672,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "gdiplus"
+    },
+    {
+     "id": 92,
+     "base": 711196672,
+     "baseHex": "0x2a640000",
+     "size": 262144,
+     "end": 711458816,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "bass"
+    },
+    {
+     "id": 93,
+     "base": 711458816,
+     "baseHex": "0x2a680000",
+     "size": 262144,
+     "end": 711720960,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "d3d8"
+    },
+    {
+     "id": 94,
+     "base": 711720960,
+     "baseHex": "0x2a6c0000",
+     "size": 262144,
+     "end": 711983104,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "d3d9"
+    },
+    {
+     "id": 95,
+     "base": 711983104,
+     "baseHex": "0x2a700000",
+     "size": 262144,
+     "end": 712245248,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "d3dx9"
+    },
+    {
+     "id": 96,
+     "base": 712245248,
+     "baseHex": "0x2a740000",
+     "size": 262144,
+     "end": 712507392,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "dpnhpast"
+    },
+    {
+     "id": 97,
+     "base": 712507392,
+     "baseHex": "0x2a780000",
+     "size": 262144,
+     "end": 712769536,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "dpnhupnp"
+    },
+    {
+     "id": 98,
+     "base": 712769536,
+     "baseHex": "0x2a7c0000",
+     "size": 262144,
+     "end": 713031680,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "w32skrnl"
+    },
+    {
+     "id": 99,
+     "base": 713031680,
+     "baseHex": "0x2a800000",
+     "size": 262144,
+     "end": 713293824,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "riched32"
+    },
+    {
+     "id": 100,
+     "base": 713293824,
+     "baseHex": "0x2a840000",
+     "size": 262144,
+     "end": 713555968,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "wtsapi32"
+    },
+    {
+     "id": 101,
+     "base": 713555968,
+     "baseHex": "0x2a880000",
+     "size": 262144,
+     "end": 713818112,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "lgvid"
+    },
+    {
+     "id": 102,
+     "base": 713818112,
+     "baseHex": "0x2a8c0000",
+     "size": 262144,
+     "end": 714080256,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "msacm32"
+    },
+    {
+     "id": 103,
+     "base": 714080256,
+     "baseHex": "0x2a900000",
+     "size": 262144,
+     "end": 714342400,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "oledlg"
+    },
+    {
+     "id": 104,
+     "base": 714342400,
+     "baseHex": "0x2a940000",
+     "size": 262144,
+     "end": 714604544,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "dpnet"
+    },
+    {
+     "id": 105,
+     "base": 714604544,
+     "baseHex": "0x2a980000",
+     "size": 262144,
+     "end": 714866688,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "dpnlobby"
+    },
+    {
+     "id": 106,
+     "base": 714866688,
+     "baseHex": "0x2a9c0000",
+     "size": 262144,
+     "end": 715128832,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "a3d"
+    },
+    {
+     "id": 107,
+     "base": 715128832,
+     "baseHex": "0x2aa00000",
+     "size": 262144,
+     "end": 715390976,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "alut"
+    },
+    {
+     "id": 108,
+     "base": 715390976,
+     "baseHex": "0x2aa40000",
+     "size": 262144,
+     "end": 715653120,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "amstream"
+    },
+    {
+     "id": 109,
+     "base": 715653120,
+     "baseHex": "0x2aa80000",
+     "size": 262144,
+     "end": 715915264,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "avifil32"
+    },
+    {
+     "id": 110,
+     "base": 715915264,
+     "baseHex": "0x2aac0000",
+     "size": 262144,
+     "end": 716177408,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "bcrypt"
+    },
+    {
+     "id": 111,
+     "base": 716177408,
+     "baseHex": "0x2ab00000",
+     "size": 262144,
+     "end": 716439552,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "combase"
+    },
+    {
+     "id": 112,
+     "base": 716439552,
+     "baseHex": "0x2ab40000",
+     "size": 262144,
+     "end": 716701696,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "comdlg32"
+    },
+    {
+     "id": 113,
+     "base": 716701696,
+     "baseHex": "0x2ab80000",
+     "size": 262144,
+     "end": 716963840,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "crtdll"
+    },
+    {
+     "id": 114,
+     "base": 716963840,
+     "baseHex": "0x2abc0000",
+     "size": 262144,
+     "end": 717225984,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "crypt32"
+    },
+    {
+     "id": 115,
+     "base": 717225984,
+     "baseHex": "0x2ac00000",
+     "size": 262144,
+     "end": 717488128,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "d3dim700"
+    },
+    {
+     "id": 116,
+     "base": 717488128,
+     "baseHex": "0x2ac40000",
+     "size": 262144,
+     "end": 717750272,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "dbghelp"
+    },
+    {
+     "id": 117,
+     "base": 717750272,
+     "baseHex": "0x2ac80000",
+     "size": 262144,
+     "end": 718012416,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "dmusic"
+    },
+    {
+     "id": 118,
+     "base": 718012416,
+     "baseHex": "0x2acc0000",
+     "size": 262144,
+     "end": 718274560,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "dwmapi"
+    },
+    {
+     "id": 119,
+     "base": 718274560,
+     "baseHex": "0x2ad00000",
+     "size": 262144,
+     "end": 718536704,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "dxdiagn"
+    },
+    {
+     "id": 120,
+     "base": 718536704,
+     "baseHex": "0x2ad40000",
+     "size": 262144,
+     "end": 718798848,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "hid"
+    },
+    {
+     "id": 121,
+     "base": 718798848,
+     "baseHex": "0x2ad80000",
+     "size": 262144,
+     "end": 719060992,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "imagehlp"
+    },
+    {
+     "id": 122,
+     "base": 719060992,
+     "baseHex": "0x2adc0000",
+     "size": 262144,
+     "end": 719323136,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "imm32"
+    },
+    {
+     "id": 123,
+     "base": 719323136,
+     "baseHex": "0x2ae00000",
+     "size": 262144,
+     "end": 719585280,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "iphlpapi"
+    },
+    {
+     "id": 124,
+     "base": 719585280,
+     "baseHex": "0x2ae40000",
+     "size": 262144,
+     "end": 719847424,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "kernelbase"
+    },
+    {
+     "id": 125,
+     "base": 719847424,
+     "baseHex": "0x2ae80000",
+     "size": 262144,
+     "end": 720109568,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "msi"
+    },
+    {
+     "id": 126,
+     "base": 720109568,
+     "baseHex": "0x2aec0000",
+     "size": 262144,
+     "end": 720371712,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "msimg32"
+    },
+    {
+     "id": 127,
+     "base": 720371712,
+     "baseHex": "0x2af00000",
+     "size": 262144,
+     "end": 720633856,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "msvcp140"
+    },
+    {
+     "id": 128,
+     "base": 720633856,
+     "baseHex": "0x2af40000",
+     "size": 262144,
+     "end": 720896000,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "msvcp60"
+    },
+    {
+     "id": 129,
+     "base": 720896000,
+     "baseHex": "0x2af80000",
+     "size": 262144,
+     "end": 721158144,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "msvcp90"
+    },
+    {
+     "id": 130,
+     "base": 721158144,
+     "baseHex": "0x2afc0000",
+     "size": 262144,
+     "end": 721420288,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "msvcr90"
+    },
+    {
+     "id": 131,
+     "base": 721420288,
+     "baseHex": "0x2b000000",
+     "size": 262144,
+     "end": 721682432,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "msvcrt"
+    },
+    {
+     "id": 132,
+     "base": 721682432,
+     "baseHex": "0x2b040000",
+     "size": 262144,
+     "end": 721944576,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "msvfw32"
+    },
+    {
+     "id": 133,
+     "base": 721944576,
+     "baseHex": "0x2b080000",
+     "size": 262144,
+     "end": 722206720,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "netapi32"
+    },
+    {
+     "id": 134,
+     "base": 722206720,
+     "baseHex": "0x2b0c0000",
+     "size": 262144,
+     "end": 722468864,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "oleacc"
+    },
+    {
+     "id": 135,
+     "base": 722468864,
+     "baseHex": "0x2b100000",
+     "size": 262144,
+     "end": 722731008,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "oleaut32"
+    },
+    {
+     "id": 136,
+     "base": 722731008,
+     "baseHex": "0x2b140000",
+     "size": 262144,
+     "end": 722993152,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "psapi"
+    },
+    {
+     "id": 137,
+     "base": 722993152,
+     "baseHex": "0x2b180000",
+     "size": 262144,
+     "end": 723255296,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "rpcrt4"
+    },
+    {
+     "id": 138,
+     "base": 723255296,
+     "baseHex": "0x2b1c0000",
+     "size": 262144,
+     "end": 723517440,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "secur32"
+    },
+    {
+     "id": 139,
+     "base": 723517440,
+     "baseHex": "0x2b200000",
+     "size": 262144,
+     "end": 723779584,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "setupapi"
+    },
+    {
+     "id": 140,
+     "base": 723779584,
+     "baseHex": "0x2b240000",
+     "size": 262144,
+     "end": 724041728,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "shcore"
+    },
+    {
+     "id": 141,
+     "base": 724041728,
+     "baseHex": "0x2b280000",
+     "size": 262144,
+     "end": 724303872,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "shfolder"
+    },
+    {
+     "id": 142,
+     "base": 724303872,
+     "baseHex": "0x2b2c0000",
+     "size": 262144,
+     "end": 724566016,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "shlwapi"
+    },
+    {
+     "id": 143,
+     "base": 724566016,
+     "baseHex": "0x2b300000",
+     "size": 262144,
+     "end": 724828160,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "tapi32"
+    },
+    {
+     "id": 144,
+     "base": 724828160,
+     "baseHex": "0x2b340000",
+     "size": 262144,
+     "end": 725090304,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "uxtheme"
+    },
+    {
+     "id": 145,
+     "base": 725090304,
+     "baseHex": "0x2b380000",
+     "size": 262144,
+     "end": 725352448,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "wing32"
+    },
+    {
+     "id": 146,
+     "base": 725352448,
+     "baseHex": "0x2b3c0000",
+     "size": 262144,
+     "end": 725614592,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "winhttp"
+    },
+    {
+     "id": 147,
+     "base": 725614592,
+     "baseHex": "0x2b400000",
+     "size": 262144,
+     "end": 725876736,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "wininet"
+    },
+    {
+     "id": 148,
+     "base": 725876736,
+     "baseHex": "0x2b440000",
+     "size": 262144,
+     "end": 726138880,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "winspool.drv"
+    },
+    {
+     "id": 149,
+     "base": 726138880,
+     "baseHex": "0x2b480000",
+     "size": 262144,
+     "end": 726401024,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "wintrust"
+    },
+    {
+     "id": 150,
+     "base": 726401024,
+     "baseHex": "0x2b4c0000",
+     "size": 262144,
+     "end": 726663168,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "wrap_oal"
+    },
+    {
+     "id": 151,
+     "base": 726663168,
+     "baseHex": "0x2b500000",
+     "size": 262144,
+     "end": 726925312,
+     "perms": "rx",
+     "kind": "ROM",
+     "owner": "HleImages",
+     "tag": "xinput1_3"
+    },
+    {
+     "id": 152,
+     "base": 554963296,
+     "baseHex": "0x21141160",
+     "size": 224,
+     "end": 554963520,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 153,
+     "base": 554963520,
+     "baseHex": "0x21141240",
+     "size": 384,
+     "end": 554963904,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 154,
+     "base": 4194304,
+     "baseHex": "0x400000",
+     "size": 15478784,
+     "end": 19673088,
+     "perms": "rwx",
+     "kind": "ROM",
+     "owner": "PELoader",
+     "tag": "image"
+    },
+    {
+     "id": 155,
+     "base": 570971760,
+     "baseHex": "0x22085670",
+     "size": 131728,
+     "end": 571103488,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 156,
+     "base": 554963904,
+     "baseHex": "0x211413c0",
+     "size": 1536,
+     "end": 554965440,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 157,
+     "base": 553954656,
+     "baseHex": "0x2104ad60",
+     "size": 1536,
+     "end": 553956192,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 158,
+     "base": 553956192,
+     "baseHex": "0x2104b360",
+     "size": 912,
+     "end": 553957104,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 159,
+     "base": 553957104,
+     "baseHex": "0x2104b6f0",
+     "size": 64,
+     "end": 553957168,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 160,
+     "base": 268435456,
+     "baseHex": "0x10000000",
+     "size": 1449984,
+     "end": 269885440,
+     "perms": "rwx",
+     "kind": "ROM",
+     "owner": "PELoader",
+     "tag": "dll"
+    },
+    {
+     "id": 161,
+     "base": 603979776,
+     "baseHex": "0x24000000",
+     "size": 577536,
+     "end": 604557312,
+     "perms": "rwx",
+     "kind": "ROM",
+     "owner": "PELoader",
+     "tag": "dll"
+    },
+    {
+     "id": 162,
+     "base": 604569600,
+     "baseHex": "0x24090000",
+     "size": 667648,
+     "end": 605237248,
+     "perms": "rwx",
+     "kind": "ROM",
+     "owner": "PELoader",
+     "tag": "dll"
+    },
+    {
+     "id": 163,
+     "base": 554965440,
+     "baseHex": "0x211419c0",
+     "size": 512,
+     "end": 554965952,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 164,
+     "base": 571103488,
+     "baseHex": "0x220a5900",
+     "size": 18984,
+     "end": 571122472,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 165,
+     "base": 554965952,
+     "baseHex": "0x21141bc0",
+     "size": 512,
+     "end": 554966464,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 166,
+     "base": 553957168,
+     "baseHex": "0x2104b730",
+     "size": 1728,
+     "end": 553958896,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 167,
+     "base": 554966464,
+     "baseHex": "0x21141dc0",
+     "size": 224,
+     "end": 554966688,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 168,
+     "base": 554966688,
+     "baseHex": "0x21141ea0",
+     "size": 384,
+     "end": 554967072,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 169,
+     "base": 553958896,
+     "baseHex": "0x2104bdf0",
+     "size": 16,
+     "end": 553958912,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 170,
+     "base": 554967072,
+     "baseHex": "0x21142020",
+     "size": 224,
+     "end": 554967296,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 171,
+     "base": 554967296,
+     "baseHex": "0x21142100",
+     "size": 384,
+     "end": 554967680,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 172,
+     "base": 554967680,
+     "baseHex": "0x21142280",
+     "size": 224,
+     "end": 554967904,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 173,
+     "base": 554967904,
+     "baseHex": "0x21142360",
+     "size": 384,
+     "end": 554968288,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 174,
+     "base": 553958912,
+     "baseHex": "0x2104be00",
+     "size": 176,
+     "end": 553959088,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 175,
+     "base": 553959088,
+     "baseHex": "0x2104beb0",
+     "size": 48,
+     "end": 553959136,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 176,
+     "base": 553959136,
+     "baseHex": "0x2104bee0",
+     "size": 16,
+     "end": 553959152,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 177,
+     "base": 553959152,
+     "baseHex": "0x2104bef0",
+     "size": 608,
+     "end": 553959760,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 178,
+     "base": 553959760,
+     "baseHex": "0x2104c150",
+     "size": 32,
+     "end": 553959792,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 179,
+     "base": 605290496,
+     "baseHex": "0x24140000",
+     "size": 1585152,
+     "end": 606875648,
+     "perms": "rwx",
+     "kind": "ROM",
+     "owner": "PELoader",
+     "tag": "dll"
+    },
+    {
+     "id": 180,
+     "base": 553959792,
+     "baseHex": "0x2104c170",
+     "size": 512,
+     "end": 553960304,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 181,
+     "base": 606928896,
+     "baseHex": "0x242d0000",
+     "size": 102400,
+     "end": 607031296,
+     "perms": "rwx",
+     "kind": "ROM",
+     "owner": "PELoader",
+     "tag": "dll"
+    },
+    {
+     "id": 182,
+     "base": 553960304,
+     "baseHex": "0x2104c370",
+     "size": 16,
+     "end": 553960320,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 183,
+     "base": 554968288,
+     "baseHex": "0x211424e0",
+     "size": 224,
+     "end": 554968512,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 184,
+     "base": 554968512,
+     "baseHex": "0x211425c0",
+     "size": 384,
+     "end": 554968896,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 185,
+     "base": 607059968,
+     "baseHex": "0x242f0000",
+     "size": 352256,
+     "end": 607412224,
+     "perms": "rwx",
+     "kind": "ROM",
+     "owner": "PELoader",
+     "tag": "dll"
+    },
+    {
+     "id": 186,
+     "base": 553960320,
+     "baseHex": "0x2104c380",
+     "size": 32,
+     "end": 553960352,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 187,
+     "base": 554968896,
+     "baseHex": "0x21142740",
+     "size": 224,
+     "end": 554969120,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 188,
+     "base": 554969120,
+     "baseHex": "0x21142820",
+     "size": 384,
+     "end": 554969504,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 189,
+     "base": 553960352,
+     "baseHex": "0x2104c3a0",
+     "size": 64,
+     "end": 553960416,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 190,
+     "base": 554969504,
+     "baseHex": "0x211429a0",
+     "size": 224,
+     "end": 554969728,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 191,
+     "base": 554969728,
+     "baseHex": "0x21142a80",
+     "size": 384,
+     "end": 554970112,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 192,
+     "base": 553960416,
+     "baseHex": "0x2104c3e0",
+     "size": 16,
+     "end": 553960432,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 193,
+     "base": 553960432,
+     "baseHex": "0x2104c3f0",
+     "size": 208,
+     "end": 553960640,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 194,
+     "base": 553960640,
+     "baseHex": "0x2104c4c0",
+     "size": 32,
+     "end": 553960672,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 195,
+     "base": 553960672,
+     "baseHex": "0x2104c4e0",
+     "size": 176,
+     "end": 553960848,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 196,
+     "base": 553960848,
+     "baseHex": "0x2104c590",
+     "size": 16,
+     "end": 553960864,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 197,
+     "base": 607453184,
+     "baseHex": "0x24350000",
+     "size": 11563008,
+     "end": 619016192,
+     "perms": "rwx",
+     "kind": "ROM",
+     "owner": "PELoader",
+     "tag": "dll"
+    },
+    {
+     "id": 198,
+     "base": 553960864,
+     "baseHex": "0x2104c5a0",
+     "size": 48,
+     "end": 553960912,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 199,
+     "base": 553960912,
+     "baseHex": "0x2104c5d0",
+     "size": 16,
+     "end": 553960928,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 200,
+     "base": 553960928,
+     "baseHex": "0x2104c5e0",
+     "size": 144,
+     "end": 553961072,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 201,
+     "base": 553961072,
+     "baseHex": "0x2104c670",
+     "size": 16,
+     "end": 553961088,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 202,
+     "base": 553961088,
+     "baseHex": "0x2104c680",
+     "size": 64,
+     "end": 553961152,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 203,
+     "base": 553961152,
+     "baseHex": "0x2104c6c0",
+     "size": 960,
+     "end": 553962112,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 204,
+     "base": 553962112,
+     "baseHex": "0x2104ca80",
+     "size": 1008,
+     "end": 553963120,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 205,
+     "base": 553963120,
+     "baseHex": "0x2104ce70",
+     "size": 880,
+     "end": 553964000,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 206,
+     "base": 553964000,
+     "baseHex": "0x2104d1e0",
+     "size": 112,
+     "end": 553964112,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 207,
+     "base": 553964112,
+     "baseHex": "0x2104d250",
+     "size": 32,
+     "end": 553964144,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 208,
+     "base": 553964144,
+     "baseHex": "0x2104d270",
+     "size": 32,
+     "end": 553964176,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 209,
+     "base": 553964176,
+     "baseHex": "0x2104d290",
+     "size": 96,
+     "end": 553964272,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 210,
+     "base": 553964272,
+     "baseHex": "0x2104d2f0",
+     "size": 32,
+     "end": 553964304,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 211,
+     "base": 553964304,
+     "baseHex": "0x2104d310",
+     "size": 144,
+     "end": 553964448,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 212,
+     "base": 553964448,
+     "baseHex": "0x2104d3a0",
+     "size": 256,
+     "end": 553964704,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 213,
+     "base": 619053056,
+     "baseHex": "0x24e60000",
+     "size": 999424,
+     "end": 620052480,
+     "perms": "rwx",
+     "kind": "ROM",
+     "owner": "PELoader",
+     "tag": "dll"
+    },
+    {
+     "id": 214,
+     "base": 620101632,
+     "baseHex": "0x24f60000",
+     "size": 94208,
+     "end": 620195840,
+     "perms": "rwx",
+     "kind": "ROM",
+     "owner": "PELoader",
+     "tag": "dll"
+    },
+    {
+     "id": 215,
+     "base": 554970112,
+     "baseHex": "0x21142c00",
+     "size": 32,
+     "end": 554970144,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 216,
+     "base": 554970144,
+     "baseHex": "0x21142c20",
+     "size": 256,
+     "end": 554970400,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 217,
+     "base": 553964704,
+     "baseHex": "0x2104d4a0",
+     "size": 48,
+     "end": 553964752,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 218,
+     "base": 554970400,
+     "baseHex": "0x21142d20",
+     "size": 512,
+     "end": 554970912,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 219,
+     "base": 553964752,
+     "baseHex": "0x2104d4d0",
+     "size": 320,
+     "end": 553965072,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 220,
+     "base": 554970912,
+     "baseHex": "0x21142f20",
+     "size": 224,
+     "end": 554971136,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 221,
+     "base": 554971136,
+     "baseHex": "0x21143000",
+     "size": 384,
+     "end": 554971520,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 222,
+     "base": 553965072,
+     "baseHex": "0x2104d610",
+     "size": 80,
+     "end": 553965152,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 223,
+     "base": 553965152,
+     "baseHex": "0x2104d660",
+     "size": 16,
+     "end": 553965168,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 224,
+     "base": 553965168,
+     "baseHex": "0x2104d670",
+     "size": 416,
+     "end": 553965584,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 225,
+     "base": 553965584,
+     "baseHex": "0x2104d810",
+     "size": 32,
+     "end": 553965616,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 226,
+     "base": 554971520,
+     "baseHex": "0x21143180",
+     "size": 224,
+     "end": 554971744,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 227,
+     "base": 554971744,
+     "baseHex": "0x21143260",
+     "size": 384,
+     "end": 554972128,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 228,
+     "base": 620232704,
+     "baseHex": "0x24f80000",
+     "size": 114688,
+     "end": 620347392,
+     "perms": "rwx",
+     "kind": "ROM",
+     "owner": "PELoader",
+     "tag": "dll"
+    },
+    {
+     "id": 229,
+     "base": 553965616,
+     "baseHex": "0x2104d830",
+     "size": 176,
+     "end": 553965792,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 230,
+     "base": 554972128,
+     "baseHex": "0x211433e0",
+     "size": 224,
+     "end": 554972352,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 231,
+     "base": 554972352,
+     "baseHex": "0x211434c0",
+     "size": 384,
+     "end": 554972736,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 232,
+     "base": 553965792,
+     "baseHex": "0x2104d8e0",
+     "size": 48,
+     "end": 553965840,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 233,
+     "base": 553965840,
+     "baseHex": "0x2104d910",
+     "size": 144,
+     "end": 553965984,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 234,
+     "base": 554972736,
+     "baseHex": "0x21143640",
+     "size": 224,
+     "end": 554972960,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 235,
+     "base": 554972960,
+     "baseHex": "0x21143720",
+     "size": 384,
+     "end": 554973344,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 236,
+     "base": 553965984,
+     "baseHex": "0x2104d9a0",
+     "size": 16,
+     "end": 553966000,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 237,
+     "base": 554973344,
+     "baseHex": "0x211438a0",
+     "size": 224,
+     "end": 554973568,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 238,
+     "base": 554973568,
+     "baseHex": "0x21143980",
+     "size": 384,
+     "end": 554973952,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 239,
+     "base": 554973952,
+     "baseHex": "0x21143b00",
+     "size": 224,
+     "end": 554974176,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 240,
+     "base": 554974176,
+     "baseHex": "0x21143be0",
+     "size": 384,
+     "end": 554974560,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 241,
+     "base": 554974560,
+     "baseHex": "0x21143d60",
+     "size": 224,
+     "end": 554974784,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 242,
+     "base": 554974784,
+     "baseHex": "0x21143e40",
+     "size": 384,
+     "end": 554975168,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 243,
+     "base": 571122472,
+     "baseHex": "0x220aa328",
+     "size": 32,
+     "end": 571122504,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 244,
+     "base": 571122504,
+     "baseHex": "0x220aa348",
+     "size": 8,
+     "end": 571122512,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 245,
+     "base": 571122512,
+     "baseHex": "0x220aa350",
+     "size": 272,
+     "end": 571122784,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 246,
+     "base": 571122784,
+     "baseHex": "0x220aa460",
+     "size": 232,
+     "end": 571123016,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 247,
+     "base": 571123016,
+     "baseHex": "0x220aa548",
+     "size": 2048,
+     "end": 571125064,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 248,
+     "base": 571125064,
+     "baseHex": "0x220aad48",
+     "size": 4096,
+     "end": 571129160,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 249,
+     "base": 68288512,
+     "baseHex": "0x4120000",
+     "size": 131072,
+     "end": 68419584,
+     "perms": "rw",
+     "kind": "HEAP",
+     "owner": "VirtualAlloc",
+     "tag": null
+    },
+    {
+     "id": 250,
+     "base": 68419584,
+     "baseHex": "0x4140000",
+     "size": 131072,
+     "end": 68550656,
+     "perms": "rw",
+     "kind": "HEAP",
+     "owner": "VirtualAlloc",
+     "tag": null
+    },
+    {
+     "id": 251,
+     "base": 68550656,
+     "baseHex": "0x4160000",
+     "size": 131072,
+     "end": 68681728,
+     "perms": "rw",
+     "kind": "HEAP",
+     "owner": "VirtualAlloc",
+     "tag": null
+    },
+    {
+     "id": 253,
+     "base": 72876032,
+     "baseHex": "0x4580000",
+     "size": 131072,
+     "end": 73007104,
+     "perms": "rw",
+     "kind": "HEAP",
+     "owner": "VirtualAlloc",
+     "tag": null
+    },
+    {
+     "id": 255,
+     "base": 68681728,
+     "baseHex": "0x4180000",
+     "size": 4194304,
+     "end": 72876032,
+     "perms": "rw",
+     "kind": "HEAP",
+     "owner": "VirtualAlloc",
+     "tag": null
+    },
+    {
+     "id": 314,
+     "base": 620363776,
+     "baseHex": "0x24fa0000",
+     "size": 356352,
+     "end": 620720128,
+     "perms": "rwx",
+     "kind": "ROM",
+     "owner": "PELoader",
+     "tag": "dll"
+    },
+    {
+     "id": 315,
+     "base": 553966048,
+     "baseHex": "0x2104d9e0",
+     "size": 16,
+     "end": 553966064,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 316,
+     "base": 554975168,
+     "baseHex": "0x21143fc0",
+     "size": 224,
+     "end": 554975392,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 317,
+     "base": 554975392,
+     "baseHex": "0x211440a0",
+     "size": 384,
+     "end": 554975776,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 318,
+     "base": 620756992,
+     "baseHex": "0x25000000",
+     "size": 2228224,
+     "end": 622985216,
+     "perms": "rwx",
+     "kind": "ROM",
+     "owner": "PELoader",
+     "tag": "dll"
+    },
+    {
+     "id": 319,
+     "base": 553966064,
+     "baseHex": "0x2104d9f0",
+     "size": 16,
+     "end": 553966080,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 320,
+     "base": 553966080,
+     "baseHex": "0x2104da00",
+     "size": 352,
+     "end": 553966432,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 321,
+     "base": 553966432,
+     "baseHex": "0x2104db60",
+     "size": 48,
+     "end": 553966480,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 322,
+     "base": 553966480,
+     "baseHex": "0x2104db90",
+     "size": 32,
+     "end": 553966512,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 323,
+     "base": 554975776,
+     "baseHex": "0x21144220",
+     "size": 224,
+     "end": 554976000,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 324,
+     "base": 554976000,
+     "baseHex": "0x21144300",
+     "size": 384,
+     "end": 554976384,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 325,
+     "base": 571129160,
+     "baseHex": "0x220abd48",
+     "size": 32,
+     "end": 571129192,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 326,
+     "base": 622985216,
+     "baseHex": "0x25220000",
+     "size": 4947968,
+     "end": 627933184,
+     "perms": "rwx",
+     "kind": "ROM",
+     "owner": "PELoader",
+     "tag": "dll"
+    },
+    {
+     "id": 327,
+     "base": 553966512,
+     "baseHex": "0x2104dbb0",
+     "size": 128,
+     "end": 553966640,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 328,
+     "base": 627965952,
+     "baseHex": "0x256e0000",
+     "size": 2433024,
+     "end": 630398976,
+     "perms": "rwx",
+     "kind": "ROM",
+     "owner": "PELoader",
+     "tag": "dll"
+    },
+    {
+     "id": 329,
+     "base": 553966640,
+     "baseHex": "0x2104dc30",
+     "size": 688,
+     "end": 553967328,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 330,
+     "base": 553967328,
+     "baseHex": "0x2104dee0",
+     "size": 224,
+     "end": 553967552,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 331,
+     "base": 553967552,
+     "baseHex": "0x2104dfc0",
+     "size": 96,
+     "end": 553967648,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 332,
+     "base": 554976384,
+     "baseHex": "0x21144480",
+     "size": 224,
+     "end": 554976608,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 333,
+     "base": 554976608,
+     "baseHex": "0x21144560",
+     "size": 384,
+     "end": 554976992,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 334,
+     "base": 553967648,
+     "baseHex": "0x2104e020",
+     "size": 16,
+     "end": 553967664,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 335,
+     "base": 553967664,
+     "baseHex": "0x2104e030",
+     "size": 32,
+     "end": 553967696,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 336,
+     "base": 553967696,
+     "baseHex": "0x2104e050",
+     "size": 32,
+     "end": 553967728,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 337,
+     "base": 553967728,
+     "baseHex": "0x2104e070",
+     "size": 16,
+     "end": 553967744,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 338,
+     "base": 553967744,
+     "baseHex": "0x2104e080",
+     "size": 16,
+     "end": 553967760,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 339,
+     "base": 553967760,
+     "baseHex": "0x2104e090",
+     "size": 32,
+     "end": 553967792,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 340,
+     "base": 553967792,
+     "baseHex": "0x2104e0b0",
+     "size": 160,
+     "end": 553967952,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 341,
+     "base": 630456320,
+     "baseHex": "0x25940000",
+     "size": 102400,
+     "end": 630558720,
+     "perms": "rwx",
+     "kind": "ROM",
+     "owner": "PELoader",
+     "tag": "dll"
+    },
+    {
+     "id": 342,
+     "base": 554976992,
+     "baseHex": "0x211446e0",
+     "size": 224,
+     "end": 554977216,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 343,
+     "base": 554977216,
+     "baseHex": "0x211447c0",
+     "size": 384,
+     "end": 554977600,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 344,
+     "base": 554977600,
+     "baseHex": "0x21144940",
+     "size": 224,
+     "end": 554977824,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 345,
+     "base": 554977824,
+     "baseHex": "0x21144a20",
+     "size": 384,
+     "end": 554978208,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 346,
+     "base": 571129192,
+     "baseHex": "0x220abd68",
+     "size": 8,
+     "end": 571129200,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 347,
+     "base": 554978208,
+     "baseHex": "0x21144ba0",
+     "size": 96,
+     "end": 554978304,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 348,
+     "base": 571129200,
+     "baseHex": "0x220abd70",
+     "size": 8,
+     "end": 571129208,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 349,
+     "base": 554978304,
+     "baseHex": "0x21144c00",
+     "size": 96,
+     "end": 554978400,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 350,
+     "base": 571129208,
+     "baseHex": "0x220abd78",
+     "size": 1032,
+     "end": 571130240,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 351,
+     "base": 554978400,
+     "baseHex": "0x21144c60",
+     "size": 256,
+     "end": 554978656,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 352,
+     "base": 571130240,
+     "baseHex": "0x220ac180",
+     "size": 1032,
+     "end": 571131272,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 353,
+     "base": 554978656,
+     "baseHex": "0x21144d60",
+     "size": 256,
+     "end": 554978912,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 354,
+     "base": 554978912,
+     "baseHex": "0x21144e60",
+     "size": 128,
+     "end": 554979040,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 355,
+     "base": 554979040,
+     "baseHex": "0x21144ee0",
+     "size": 224,
+     "end": 554979264,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 356,
+     "base": 554979264,
+     "baseHex": "0x21144fc0",
+     "size": 224,
+     "end": 554979488,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 357,
+     "base": 554979488,
+     "baseHex": "0x211450a0",
+     "size": 224,
+     "end": 554979712,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 358,
+     "base": 554979712,
+     "baseHex": "0x21145180",
+     "size": 224,
+     "end": 554979936,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 359,
+     "base": 554979936,
+     "baseHex": "0x21145260",
+     "size": 224,
+     "end": 554980160,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 360,
+     "base": 554980160,
+     "baseHex": "0x21145340",
+     "size": 384,
+     "end": 554980544,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 361,
+     "base": 554980544,
+     "baseHex": "0x211454c0",
+     "size": 224,
+     "end": 554980768,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 362,
+     "base": 554980768,
+     "baseHex": "0x211455a0",
+     "size": 384,
+     "end": 554981152,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 363,
+     "base": 571131272,
+     "baseHex": "0x220ac588",
+     "size": 8,
+     "end": 571131280,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 7374,
+     "base": 630587392,
+     "baseHex": "0x25960000",
+     "size": 10948608,
+     "end": 641536000,
+     "perms": "rwx",
+     "kind": "ROM",
+     "owner": "PELoader",
+     "tag": "dll"
+    },
+    {
+     "id": 7685,
+     "base": 73007104,
+     "baseHex": "0x45a0000",
+     "size": 1048576,
+     "end": 74055680,
+     "perms": "rw",
+     "kind": "HEAP",
+     "owner": "VirtualAlloc",
+     "tag": null
+    },
+    {
+     "id": 7697,
+     "base": 641597440,
+     "baseHex": "0x263e0000",
+     "size": 1454080,
+     "end": 643051520,
+     "perms": "rwx",
+     "kind": "ROM",
+     "owner": "PELoader",
+     "tag": "dll"
+    },
+    {
+     "id": 7698,
+     "base": 553977296,
+     "baseHex": "0x210505d0",
+     "size": 48,
+     "end": 553977344,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 7699,
+     "base": 571131280,
+     "baseHex": "0x220ac590",
+     "size": 1032,
+     "end": 571132312,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 7700,
+     "base": 554981152,
+     "baseHex": "0x21145720",
+     "size": 256,
+     "end": 554981408,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 7701,
+     "base": 571132312,
+     "baseHex": "0x220ac998",
+     "size": 1032,
+     "end": 571133344,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 7702,
+     "base": 554981408,
+     "baseHex": "0x21145820",
+     "size": 256,
+     "end": 554981664,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 7703,
+     "base": 554981664,
+     "baseHex": "0x21145920",
+     "size": 128,
+     "end": 554981792,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 7704,
+     "base": 554981792,
+     "baseHex": "0x211459a0",
+     "size": 224,
+     "end": 554982016,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 7705,
+     "base": 554982016,
+     "baseHex": "0x21145a80",
+     "size": 224,
+     "end": 554982240,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 7706,
+     "base": 554982240,
+     "baseHex": "0x21145b60",
+     "size": 224,
+     "end": 554982464,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 7707,
+     "base": 554982464,
+     "baseHex": "0x21145c40",
+     "size": 224,
+     "end": 554982688,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 7708,
+     "base": 554982688,
+     "baseHex": "0x21145d20",
+     "size": 224,
+     "end": 554982912,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 7709,
+     "base": 554982912,
+     "baseHex": "0x21145e00",
+     "size": 384,
+     "end": 554983296,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 7710,
+     "base": 554983296,
+     "baseHex": "0x21145f80",
+     "size": 224,
+     "end": 554983520,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 7711,
+     "base": 554983520,
+     "baseHex": "0x21146060",
+     "size": 384,
+     "end": 554983904,
+     "perms": "rx",
+     "kind": "THUNK_CODE",
+     "owner": "MemoryManager",
+     "tag": null
+    },
+    {
+     "id": 7943,
+     "base": 571133344,
+     "baseHex": "0x220acda0",
+     "size": 4096,
+     "end": 571137440,
+     "perms": "rw",
+     "kind": "THUNK_DATA",
+     "owner": "MemoryManager",
+     "tag": null
+    }
+   ],
+   "rings": {
+    "winApiCalls": [
+     {
+      "id": 18,
+      "name": "dsound:idirectsoundbuffer8_getformat",
+      "esp": 96030604,
+      "retAddrBefore": 620953178,
+      "stackHash": 0
+     },
+     {
+      "id": 24,
+      "name": "dsound:idirectsoundbuffer8_lock",
+      "esp": 96030584,
+      "retAddrBefore": 620953342,
+      "stackHash": 0
+     },
+     {
+      "id": 32,
+      "name": "dsound:idirectsoundbuffer8_unlock",
+      "esp": 96030600,
+      "retAddrBefore": 620953609,
+      "stackHash": 0
+     },
+     {
+      "id": 2104,
+      "name": "kernel32:LeaveCriticalSection",
+      "esp": 96030608,
+      "retAddrBefore": 620949355,
+      "stackHash": 0
+     },
+     {
+      "id": 18,
+      "name": "dsound:idirectsoundbuffer8_getformat",
+      "esp": 96030604,
+      "retAddrBefore": 620953178,
+      "stackHash": 0
+     },
+     {
+      "id": 24,
+      "name": "dsound:idirectsoundbuffer8_lock",
+      "esp": 96030584,
+      "retAddrBefore": 620953342,
+      "stackHash": 0
+     },
+     {
+      "id": 32,
+      "name": "dsound:idirectsoundbuffer8_unlock",
+      "esp": 96030600,
+      "retAddrBefore": 620953609,
+      "stackHash": 0
+     },
+     {
+      "id": 2104,
+      "name": "kernel32:LeaveCriticalSection",
+      "esp": 96030608,
+      "retAddrBefore": 620949355,
+      "stackHash": 0
+     },
+     {
+      "id": 2104,
+      "name": "kernel32:LeaveCriticalSection",
+      "esp": 196771780,
+      "retAddrBefore": 9091537,
+      "stackHash": 0
+     },
+     {
+      "id": 2020,
+      "name": "kernel32:Sleep",
+      "esp": 196771824,
+      "retAddrBefore": 9091187,
+      "stackHash": 0
+     },
+     {
+      "id": 18,
+      "name": "dsound:idirectsoundbuffer8_getformat",
+      "esp": 96030604,
+      "retAddrBefore": 620953178,
+      "stackHash": 0
+     },
+     {
+      "id": 24,
+      "name": "dsound:idirectsoundbuffer8_lock",
+      "esp": 96030584,
+      "retAddrBefore": 620953342,
+      "stackHash": 0
+     },
+     {
+      "id": 32,
+      "name": "dsound:idirectsoundbuffer8_unlock",
+      "esp": 96030600,
+      "retAddrBefore": 620953609,
+      "stackHash": 0
+     },
+     {
+      "id": 2104,
+      "name": "kernel32:LeaveCriticalSection",
+      "esp": 96030608,
+      "retAddrBefore": 620949355,
+      "stackHash": 0
+     },
+     {
+      "id": 18,
+      "name": "dsound:idirectsoundbuffer8_getformat",
+      "esp": 96030604,
+      "retAddrBefore": 620953178,
+      "stackHash": 0
+     },
+     {
+      "id": 24,
+      "name": "dsound:idirectsoundbuffer8_lock",
+      "esp": 96030584,
+      "retAddrBefore": 620953342,
+      "stackHash": 0
+     },
+     {
+      "id": 32,
+      "name": "dsound:idirectsoundbuffer8_unlock",
+      "esp": 96030600,
+      "retAddrBefore": 620953609,
+      "stackHash": 0
+     },
+     {
+      "id": 2104,
+      "name": "kernel32:LeaveCriticalSection",
+      "esp": 96030608,
+      "retAddrBefore": 620949355,
+      "stackHash": 0
+     },
+     {
+      "id": 18,
+      "name": "dsound:idirectsoundbuffer8_getformat",
+      "esp": 96030604,
+      "retAddrBefore": 620953178,
+      "stackHash": 0
+     },
+     {
+      "id": 24,
+      "name": "dsound:idirectsoundbuffer8_lock",
+      "esp": 96030584,
+      "retAddrBefore": 620953342,
+      "stackHash": 0
+     },
+     {
+      "id": 32,
+      "name": "dsound:idirectsoundbuffer8_unlock",
+      "esp": 96030600,
+      "retAddrBefore": 620953609,
+      "stackHash": 0
+     },
+     {
+      "id": 2104,
+      "name": "kernel32:LeaveCriticalSection",
+      "esp": 96030608,
+      "retAddrBefore": 620949355,
+      "stackHash": 0
+     },
+     {
+      "id": 18,
+      "name": "dsound:idirectsoundbuffer8_getformat",
+      "esp": 96030604,
+      "retAddrBefore": 620953178,
+      "stackHash": 0
+     },
+     {
+      "id": 24,
+      "name": "dsound:idirectsoundbuffer8_lock",
+      "esp": 96030584,
+      "retAddrBefore": 620953342,
+      "stackHash": 0
+     },
+     {
+      "id": 32,
+      "name": "dsound:idirectsoundbuffer8_unlock",
+      "esp": 96030600,
+      "retAddrBefore": 620953609,
+      "stackHash": 0
+     },
+     {
+      "id": 2104,
+      "name": "kernel32:LeaveCriticalSection",
+      "esp": 96030608,
+      "retAddrBefore": 620949355,
+      "stackHash": 0
+     },
+     {
+      "id": 2104,
+      "name": "kernel32:LeaveCriticalSection",
+      "esp": 196771780,
+      "retAddrBefore": 9091537,
+      "stackHash": 0
+     },
+     {
+      "id": 2020,
+      "name": "kernel32:Sleep",
+      "esp": 196771824,
+      "retAddrBefore": 9091187,
+      "stackHash": 0
+     },
+     {
+      "id": 18,
+      "name": "dsound:idirectsoundbuffer8_getformat",
+      "esp": 96030604,
+      "retAddrBefore": 620953178,
+      "stackHash": 0
+     },
+     {
+      "id": 24,
+      "name": "dsound:idirectsoundbuffer8_lock",
+      "esp": 96030584,
+      "retAddrBefore": 620953342,
+      "stackHash": 0
+     },
+     {
+      "id": 32,
+      "name": "dsound:idirectsoundbuffer8_unlock",
+      "esp": 96030600,
+      "retAddrBefore": 620953609,
+      "stackHash": 0
+     },
+     {
+      "id": 2104,
+      "name": "kernel32:LeaveCriticalSection",
+      "esp": 96030608,
+      "retAddrBefore": 620949355,
+      "stackHash": 0
+     },
+     {
+      "id": 18,
+      "name": "dsound:idirectsoundbuffer8_getformat",
+      "esp": 96030604,
+      "retAddrBefore": 620953178,
+      "stackHash": 0
+     },
+     {
+      "id": 24,
+      "name": "dsound:idirectsoundbuffer8_lock",
+      "esp": 96030584,
+      "retAddrBefore": 620953342,
+      "stackHash": 0
+     },
+     {
+      "id": 32,
+      "name": "dsound:idirectsoundbuffer8_unlock",
+      "esp": 96030600,
+      "retAddrBefore": 620953609,
+      "stackHash": 0
+     },
+     {
+      "id": 2104,
+      "name": "kernel32:LeaveCriticalSection",
+      "esp": 96030608,
+      "retAddrBefore": 620949355,
+      "stackHash": 0
+     },
+     {
+      "id": 18,
+      "name": "dsound:idirectsoundbuffer8_getformat",
+      "esp": 96030604,
+      "retAddrBefore": 620953178,
+      "stackHash": 0
+     },
+     {
+      "id": 24,
+      "name": "dsound:idirectsoundbuffer8_lock",
+      "esp": 96030584,
+      "retAddrBefore": 620953342,
+      "stackHash": 0
+     },
+     {
+      "id": 32,
+      "name": "dsound:idirectsoundbuffer8_unlock",
+      "esp": 96030600,
+      "retAddrBefore": 620953609,
+      "stackHash": 0
+     },
+     {
+      "id": 2104,
+      "name": "kernel32:LeaveCriticalSection",
+      "esp": 96030608,
+      "retAddrBefore": 620949355,
+      "stackHash": 0
+     },
+     {
+      "id": 18,
+      "name": "dsound:idirectsoundbuffer8_getformat",
+      "esp": 96030604,
+      "retAddrBefore": 620953178,
+      "stackHash": 0
+     },
+     {
+      "id": 24,
+      "name": "dsound:idirectsoundbuffer8_lock",
+      "esp": 96030584,
+      "retAddrBefore": 620953342,
+      "stackHash": 0
+     },
+     {
+      "id": 32,
+      "name": "dsound:idirectsoundbuffer8_unlock",
+      "esp": 96030600,
+      "retAddrBefore": 620953609,
+      "stackHash": 0
+     },
+     {
+      "id": 2104,
+      "name": "kernel32:LeaveCriticalSection",
+      "esp": 96030608,
+      "retAddrBefore": 620949355,
+      "stackHash": 0
+     },
+     {
+      "id": 2104,
+      "name": "kernel32:LeaveCriticalSection",
+      "esp": 196771780,
+      "retAddrBefore": 9091537,
+      "stackHash": 0
+     },
+     {
+      "id": 2020,
+      "name": "kernel32:Sleep",
+      "esp": 196771824,
+      "retAddrBefore": 9091187,
+      "stackHash": 0
+     },
+     {
+      "id": 18,
+      "name": "dsound:idirectsoundbuffer8_getformat",
+      "esp": 96030604,
+      "retAddrBefore": 620953178,
+      "stackHash": 0
+     },
+     {
+      "id": 24,
+      "name": "dsound:idirectsoundbuffer8_lock",
+      "esp": 96030584,
+      "retAddrBefore": 620953342,
+      "stackHash": 0
+     },
+     {
+      "id": 32,
+      "name": "dsound:idirectsoundbuffer8_unlock",
+      "esp": 96030600,
+      "retAddrBefore": 620953609,
+      "stackHash": 0
+     },
+     {
+      "id": 2104,
+      "name": "kernel32:LeaveCriticalSection",
+      "esp": 96030608,
+      "retAddrBefore": 620949355,
+      "stackHash": 0
+     },
+     {
+      "id": 18,
+      "name": "dsound:idirectsoundbuffer8_getformat",
+      "esp": 96030604,
+      "retAddrBefore": 620953178,
+      "stackHash": 0
+     },
+     {
+      "id": 24,
+      "name": "dsound:idirectsoundbuffer8_lock",
+      "esp": 96030584,
+      "retAddrBefore": 620953342,
+      "stackHash": 0
+     },
+     {
+      "id": 32,
+      "name": "dsound:idirectsoundbuffer8_unlock",
+      "esp": 96030600,
+      "retAddrBefore": 620953609,
+      "stackHash": 0
+     },
+     {
+      "id": 2104,
+      "name": "kernel32:LeaveCriticalSection",
+      "esp": 96030608,
+      "retAddrBefore": 620949355,
+      "stackHash": 0
+     },
+     {
+      "id": 18,
+      "name": "dsound:idirectsoundbuffer8_getformat",
+      "esp": 96030604,
+      "retAddrBefore": 620953178,
+      "stackHash": 0
+     },
+     {
+      "id": 24,
+      "name": "dsound:idirectsoundbuffer8_lock",
+      "esp": 96030584,
+      "retAddrBefore": 620953342,
+      "stackHash": 0
+     },
+     {
+      "id": 32,
+      "name": "dsound:idirectsoundbuffer8_unlock",
+      "esp": 96030600,
+      "retAddrBefore": 620953609,
+      "stackHash": 0
+     },
+     {
+      "id": 2104,
+      "name": "kernel32:LeaveCriticalSection",
+      "esp": 96030608,
+      "retAddrBefore": 620949355,
+      "stackHash": 0
+     },
+     {
+      "id": 18,
+      "name": "dsound:idirectsoundbuffer8_getformat",
+      "esp": 96030604,
+      "retAddrBefore": 620953178,
+      "stackHash": 0
+     },
+     {
+      "id": 24,
+      "name": "dsound:idirectsoundbuffer8_lock",
+      "esp": 96030584,
+      "retAddrBefore": 620953342,
+      "stackHash": 0
+     },
+     {
+      "id": 32,
+      "name": "dsound:idirectsoundbuffer8_unlock",
+      "esp": 96030600,
+      "retAddrBefore": 620953609,
+      "stackHash": 0
+     },
+     {
+      "id": 2104,
+      "name": "kernel32:LeaveCriticalSection",
+      "esp": 96030608,
+      "retAddrBefore": 620949355,
+      "stackHash": 0
+     },
+     {
+      "id": 2104,
+      "name": "kernel32:LeaveCriticalSection",
+      "esp": 196771780,
+      "retAddrBefore": 9091537,
+      "stackHash": 0
+     },
+     {
+      "id": 2020,
+      "name": "kernel32:Sleep",
+      "esp": 196771824,
+      "retAddrBefore": 9091187,
+      "stackHash": 0
+     }
+    ],
+    "memoryEvents": [
+     {
+      "timestamp": 184981.15000009537,
+      "type": "free",
+      "address": 264105792,
+      "size": 11520,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 184981.1599998474,
+      "type": "free",
+      "address": 88968608,
+      "size": 8,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 184981.35500001907,
+      "type": "alloc",
+      "address": 264105792,
+      "size": 4096,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 184981.90000009537,
+      "type": "alloc",
+      "address": 134276848,
+      "size": 1456,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 184982.25,
+      "type": "alloc",
+      "address": 134000544,
+      "size": 1456,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 184995.64499998093,
+      "type": "free",
+      "address": 134000544,
+      "size": 1456,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 184995.69999980927,
+      "type": "free",
+      "address": 134276848,
+      "size": 1456,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 184996.02500009537,
+      "type": "alloc",
+      "address": 156375600,
+      "size": 1024,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 184996.0949997902,
+      "type": "alloc",
+      "address": 262868656,
+      "size": 544,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 184996.2800002098,
+      "type": "free",
+      "address": 262868656,
+      "size": 544,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 184996.30999994278,
+      "type": "free",
+      "address": 156375600,
+      "size": 1024,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 184996.39499998093,
+      "type": "alloc",
+      "address": 156375600,
+      "size": 1024,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 184996.42999982834,
+      "type": "alloc",
+      "address": 198971392,
+      "size": 256,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 184996.5450000763,
+      "type": "free",
+      "address": 198971392,
+      "size": 256,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 184996.57000017166,
+      "type": "free",
+      "address": 156375600,
+      "size": 1024,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 184996.6100001335,
+      "type": "alloc",
+      "address": 198971392,
+      "size": 256,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 184996.63500022888,
+      "type": "alloc",
+      "address": 160333968,
+      "size": 64,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 184996.7049999237,
+      "type": "free",
+      "address": 160333968,
+      "size": 64,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 184996.7199997902,
+      "type": "free",
+      "address": 198971392,
+      "size": 256,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 184996.75,
+      "type": "alloc",
+      "address": 160333968,
+      "size": 64,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 184996.7800002098,
+      "type": "alloc",
+      "address": 167301296,
+      "size": 16,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 184996.8299999237,
+      "type": "free",
+      "address": 167301296,
+      "size": 16,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 184996.8449997902,
+      "type": "free",
+      "address": 160333968,
+      "size": 64,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 184996.90000009537,
+      "type": "alloc",
+      "address": 167301296,
+      "size": 16,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 184996.93499994278,
+      "type": "alloc",
+      "address": 88968608,
+      "size": 8,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 184997.01000022888,
+      "type": "free",
+      "address": 88968608,
+      "size": 8,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 184997.02500009537,
+      "type": "free",
+      "address": 167301296,
+      "size": 16,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 184997.0450000763,
+      "type": "free",
+      "address": 215641584,
+      "size": 2304,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 184997.2150001526,
+      "type": "alloc",
+      "address": 264109888,
+      "size": 10616,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 185035.73000001907,
+      "type": "alloc",
+      "address": 264120504,
+      "size": 10616,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 185038.7199997902,
+      "type": "alloc",
+      "address": 264131120,
+      "size": 10616,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 185071.75500011444,
+      "type": "alloc",
+      "address": 264141736,
+      "size": 10616,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 185084.73000001907,
+      "type": "alloc",
+      "address": 264152352,
+      "size": 10616,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 185263.375,
+      "type": "alloc",
+      "address": 109318016,
+      "size": 100936,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 185263.41499996185,
+      "type": "alloc",
+      "address": 251682408,
+      "size": 13712,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 185286.27500009537,
+      "type": "alloc",
+      "address": 195535608,
+      "size": 4288,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 185305.01999998093,
+      "type": "alloc",
+      "address": 146351408,
+      "size": 100960,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 185312.38500022888,
+      "type": "free",
+      "address": 109318016,
+      "size": 100936,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 185312.5,
+      "type": "alloc",
+      "address": 167800816,
+      "size": 13728,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 185312.7350001335,
+      "type": "free",
+      "address": 251682408,
+      "size": 13712,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 185313.0799999237,
+      "type": "alloc",
+      "address": 216797184,
+      "size": 3145736,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 185328.44500017166,
+      "type": "alloc",
+      "address": 219942920,
+      "size": 548200,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 187763.52500009537,
+      "type": "free",
+      "address": 219942920,
+      "size": 548200,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 187763.7950000763,
+      "type": "alloc",
+      "address": 264162968,
+      "size": 18728,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 187837.9650001526,
+      "type": "free",
+      "address": 264162968,
+      "size": 18728,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 187838.19500017166,
+      "type": "alloc",
+      "address": 109321600,
+      "size": 97352,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 188236.7649998665,
+      "type": "free",
+      "address": 109321600,
+      "size": 97352,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 188237.41499996185,
+      "type": "alloc",
+      "address": 219942920,
+      "size": 1376264,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 193986.9850001335,
+      "type": "free",
+      "address": 219942920,
+      "size": 1376264,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 193989.0300002098,
+      "type": "alloc",
+      "address": 264162968,
+      "size": 363104,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 195396.46000003815,
+      "type": "free",
+      "address": 264162968,
+      "size": 363104,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 195396.61999988556,
+      "type": "alloc",
+      "address": 109323712,
+      "size": 95240,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 195767.8600001335,
+      "type": "free",
+      "address": 109323712,
+      "size": 95240,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 195771.7849998474,
+      "type": "alloc",
+      "address": 243606536,
+      "size": 25352,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 195788.5450000763,
+      "type": "free",
+      "address": 243606536,
+      "size": 25352,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 195788.80499982834,
+      "type": "alloc",
+      "address": 264162968,
+      "size": 153512,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 195889.83500003815,
+      "type": "free",
+      "address": 264162968,
+      "size": 153512,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 195890.17999982834,
+      "type": "alloc",
+      "address": 219942920,
+      "size": 3145728,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 195901.78999996185,
+      "type": "free",
+      "address": 216797184,
+      "size": 3145736,
+      "context": "MemoryManager.free"
+     },
+     {
+      "timestamp": 195901.94000005722,
+      "type": "alloc",
+      "address": 208357720,
+      "size": 524288,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 195903.1550002098,
+      "type": "alloc",
+      "address": 264162968,
+      "size": 16416,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 195903.55000019073,
+      "type": "alloc",
+      "address": 264179384,
+      "size": 16384,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 195905.28999996185,
+      "type": "alloc",
+      "address": 167798768,
+      "size": 2048,
+      "context": "MemoryManager.alloc"
+     },
+     {
+      "timestamp": 195905.34999990463,
+      "type": "alloc",
+      "address": 263265728,
+      "size": 65536,
+      "context": "MemoryManager.alloc"
+     }
+    ],
+    "leases": []
+   }
+  }
+ },
+ "exitSeen": true,
+ "guestTrace": {
+  "armed": true,
+  "requested": 3000,
+  "captured": 0,
+  "dropped": 0,
+  "lines": [],
+  "note": "3000 instruction(s) were armed but the wasm emitted nothing: the guest ran none of them, or this v86 build's dbg_on_instruction hook is not reaching console.error"
+ },
+ "bpcap": null,
+ "breaks": {
+  "api": [],
+  "eip": [
+   {
+    "id": 1,
+    "eip": 4776285,
+    "hits": 2,
+    "once": false
+   }
+  ],
+  "symbolMaps": []
+ },
+ "feslTail": "5:24   TX push fsys MemCheck\n00:15:29 RX fsys/MemCheck no=0 kind=0x80 {'result': ''}\n00:15:29   (client MemCheck answer, ignored)\n00:15:30 RX fsys/MemCheck no=0 kind=0x80 {'result': ''}\n00:15:30   (client MemCheck answer, ignored)\n00:15:31 RX fsys/MemCheck no=0 kind=0x80 {'result': ''}\n00:15:31   (client MemCheck answer, ignored)\n00:15:32 RX fsys/MemCheck no=0 kind=0x80 {'result': ''}\n00:15:32   (client MemCheck answer, ignored)\n00:15:32   TX push fsys MemCheck\n00:15:32 RX fsys/MemCheck no=0 kind=0x80 {'result': ''}\n00:15:32   (client MemCheck answer, ignored)\n00:15:33 RX fsys/MemCheck no=0 kind=0x80 {'result': ''}\n00:15:33   (client MemCheck answer, ignored)\n00:15:34 RX fsys/Ping no=0 kind=0x80 {}\n00:15:34   (client Ping, ignored)\n00:15:35 RX fsys/MemCheck no=0 kind=0x80 {'result': ''}\n00:15:35   (client MemCheck answer, ignored)\n00:15:36 RX fsys/MemCheck no=0 kind=0x80 {'result': ''}\n00:15:36   (client MemCheck answer, ignored)\n00:15:40   TX push fsys MemCheck\n00:15:48 RX fsys/MemCheck no=0 kind=0x80 {'result': ''}\n00:15:48   (client MemCheck answer, ignored)\n00:15:48 RX rank/UpdateStats no=12 kind=0xc0 {'u.0.o': '1', 'u.0.ot': '1', 'u.0.s.[]': '1', 'u.0.s.0.ut': '0', 'u.0.s.0.k': 'c_ltp', 'u.0.s.0.v': '13681.0000', 'u.0.s.0.t': '', 'u.0.s.0.pt': '0', 'u.[]': '1'}\n00:15:48   -> TX rank UpdateStats keys=10\n00:15:48   TX push fsys MemCheck\n00:15:53 RX fsys/MemCheck no=0 kind=0x80 {'result': ''}\n00:15:53   (client MemCheck answer, ignored)\n00:15:53 RX rank/UpdateStats no=13 kind=0xc0 {'u.0.o': '1', 'u.0.ot': '1', 'u.0.s.[]': '2', 'u.0.s.0.ut': '0', 'u.0.s.0.k': 'c_ltm', 'u.0.s.0.v': '13681.0000', 'u.0.s.0.t': '', 'u.0.s.0.pt': '0', 'u.0.s.1.ut': '0', 'u.0.s.1.k': 'c_slm', 'u.0.s.1.v': '2.0000', 'u.0.s.1.t': '', 'u.0.s.1.pt': '0', 'u.[]': '1'}\n00:15:53   -> TX rank UpdateStats keys=15\n00:15:56   TX push fsys MemCheck\n00:16:00 RX fsys/Goodbye no=14 kind=0xc0 {'reason': 'GOODBYE_CLIENT_NORMAL', 'message': 'n/a'}\n00:16:00   (Goodbye)\n00:16:00 !! client ('127.0.0.1', 42896) error: TLSAbruptCloseError: TLSAbruptCloseError()\n00:16:00 Traceback (most recent call last): |   File \"/root/bfh-work/poc/fesl_poc.py\", line 458, in serve_client |     conn.frame_loop() |     ~~~~~~~~~~~~~~~^^ |   File \"/root/bfh-work/poc/fesl_poc.py\", line 359, in frame_loop |     data = self.recv_some() |   File \"/root/bfh-work/poc/fesl_poc.py\", line 111, in recv_some |     return self.stream.recv(65536) |            ~~~~~~~~~~~~~~~~^^^^^^^ |   File \"/root/bfh-work/poc/venv/lib/python3.14/site-packages/tlslite/tlsrecordlayer.py\", line 618, in recv |     return self.read(bufsize) |            ~~~~~~~~~^^^^^^^^^ |   File \"/root/bfh-work/poc/venv/lib/python3.14/site-packages/tlslite/tlsrecordlayer.py\", line 313, in read |     for result in self.readAsync(max, min): |                   ~~~~~~~~~~~~~~^^^^^^^^^^ |   File \"/root/bfh-work/poc/venv/lib/python3.14/site-packages/tlslite/tlsrecordlayer.py\", line 380, in readAsync |     for result in self\n00:16:00 closed ('127.0.0.1', 42896)\n",
+ "present": 283,
+ "crash": null,
+ "seconds": {
+  "navigate": 0.9,
+  "firstFrame": 66,
+  "heroScreen": 91.8,
+  "menu": 142.1,
+  "checkbox": 208.8,
+  "playnow": 214.8,
+  "exit": 237
+ }
+}

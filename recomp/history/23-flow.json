@@ -1,0 +1,33 @@
+{
+  "reloads": [
+    {
+      "i": 1,
+      "heroMs": 70403,
+      "persona": true,
+      "menuShot": true,
+      "present": 406,
+      "crash": null
+    },
+    {
+      "i": 2,
+      "heroMs": 70738,
+      "persona": true,
+      "menuShot": true,
+      "present": 292,
+      "crash": null
+    },
+    {
+      "i": 3,
+      "heroMs": 88099,
+      "persona": true,
+      "menuShot": true,
+      "present": 346,
+      "crash": null
+    }
+  ],
+  "steps": [],
+  "pnow": {
+    "before": 24,
+    "after": 26
+  }
+}

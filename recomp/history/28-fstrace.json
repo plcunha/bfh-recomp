@@ -1,0 +1,954 @@
+{
+ "ok": true,
+ "tracing": true,
+ "entries": [
+  {
+   "t": 146326,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\Menu\\External\\FlashMenu\\images\\icons\\currency_ap_small.png",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 146331,
+   "op": "openSync",
+   "path": "Menu\\External\\FlashMenu\\images\\icons\\currency_ap_small.png",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 146332,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\Menu\\External\\FlashMenu\\images\\blank.png",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 146336,
+   "op": "openSync",
+   "path": "Menu\\External\\FlashMenu\\images\\blank.png",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 148209,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\Menu\\External\\FlashMenu\\images\\icons\\currency_ap_small.png",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 148212,
+   "op": "openSync",
+   "path": "Menu\\External\\FlashMenu\\images\\icons\\currency_ap_small.png",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 148213,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\Menu\\External\\FlashMenu\\images\\blank.png",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 148214,
+   "op": "openSync",
+   "path": "Menu\\External\\FlashMenu\\images\\blank.png",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 149733,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\Menu\\External\\FlashMenu\\images\\icons\\currency_ap_small.png",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 149735,
+   "op": "openSync",
+   "path": "Menu\\External\\FlashMenu\\images\\icons\\currency_ap_small.png",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 149736,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\Menu\\External\\FlashMenu\\images\\blank.png",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 149737,
+   "op": "openSync",
+   "path": "Menu\\External\\FlashMenu\\images\\blank.png",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 151359,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\Menu\\External\\FlashMenu\\images\\icons\\currency_ap_small.png",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 151362,
+   "op": "openSync",
+   "path": "Menu\\External\\FlashMenu\\images\\icons\\currency_ap_small.png",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 151364,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\Menu\\External\\FlashMenu\\images\\blank.png",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 151365,
+   "op": "openSync",
+   "path": "Menu\\External\\FlashMenu\\images\\blank.png",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 153017,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\Menu\\External\\FlashMenu\\images\\icons\\currency_ap_small.png",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 153020,
+   "op": "openSync",
+   "path": "Menu\\External\\FlashMenu\\images\\icons\\currency_ap_small.png",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 153026,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\Menu\\External\\FlashMenu\\images\\blank.png",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 153027,
+   "op": "openSync",
+   "path": "Menu\\External\\FlashMenu\\images\\blank.png",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 193971,
+   "op": "mkdir",
+   "path": "mods",
+   "ok": false
+  },
+  {
+   "t": 193983,
+   "op": "mkdir",
+   "path": "mods\\bfheroes",
+   "ok": false
+  },
+  {
+   "t": 193983,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\mugshot.png",
+   "disposition": 4,
+   "ok": true,
+   "source": "overlay"
+  },
+  {
+   "t": 194011,
+   "op": "openSync",
+   "path": "mods/bfheroes/mugshot.png",
+   "disposition": 2,
+   "ok": true,
+   "source": "overlay"
+  },
+  {
+   "t": 197528,
+   "op": "mkdir",
+   "path": "mods",
+   "ok": false
+  },
+  {
+   "t": 197528,
+   "op": "mkdir",
+   "path": "mods\\bfheroes",
+   "ok": false
+  },
+  {
+   "t": 197528,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\mugshot.png",
+   "disposition": 4,
+   "ok": true,
+   "source": "overlay"
+  },
+  {
+   "t": 197555,
+   "op": "openSync",
+   "path": "mods/bfheroes/mugshot.png",
+   "disposition": 2,
+   "ok": true,
+   "source": "overlay"
+  },
+  {
+   "t": 204767,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\mods\\bfheroes\\Settings\\serversettings.con",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 204767,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\Settings\\serversettings.con",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 204813,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\mods\\bfheroes\\settings\\ProfanityFilters\\Filter01.txt",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 204814,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\settings\\ProfanityFilters\\Filter01.txt",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 205394,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\mods\\bfheroes\\Settings\\maplist.con",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205395,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\Settings\\maplist.con",
+   "disposition": 3,
+   "ok": true,
+   "source": "overlay"
+  },
+  {
+   "t": 205448,
+   "op": "openSync",
+   "path": "pylib-2.3.4.zip\\warnings.pyd",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205448,
+   "op": "openSync",
+   "path": "pylib-2.3.4.zip\\warnings.dll",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205448,
+   "op": "openSync",
+   "path": "pylib-2.3.4.zip\\warnings.py",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205448,
+   "op": "openSync",
+   "path": "pylib-2.3.4.zip\\warnings.pyw",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205448,
+   "op": "openSync",
+   "path": "pylib-2.3.4.zip\\warnings.pyc",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205449,
+   "op": "openSync",
+   "path": "scripts\\warnings.pyd",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205449,
+   "op": "openSync",
+   "path": "scripts\\warnings.dll",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205449,
+   "op": "openSync",
+   "path": "scripts\\warnings.py",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205449,
+   "op": "openSync",
+   "path": "scripts\\warnings.pyw",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205449,
+   "op": "openSync",
+   "path": "scripts\\warnings.pyc",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205501,
+   "op": "openSync",
+   "path": "pylib-2.3.4.zip\\bf2.pyd",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205501,
+   "op": "openSync",
+   "path": "pylib-2.3.4.zip\\bf2.dll",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205501,
+   "op": "openSync",
+   "path": "pylib-2.3.4.zip\\bf2.py",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205501,
+   "op": "openSync",
+   "path": "pylib-2.3.4.zip\\bf2.pyw",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205501,
+   "op": "openSync",
+   "path": "pylib-2.3.4.zip\\bf2.pyc",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205504,
+   "op": "openSync",
+   "path": "python\\bf2\\__init__.pyd",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205504,
+   "op": "openSync",
+   "path": "python\\bf2\\__init__.dll",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205504,
+   "op": "openSync",
+   "path": "python\\bf2\\__init__.py",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 205675,
+   "op": "openSync",
+   "path": "python\\bf2\\host.pyd",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205675,
+   "op": "openSync",
+   "path": "python\\bf2\\host.dll",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205675,
+   "op": "openSync",
+   "path": "python\\bf2\\host.py",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205675,
+   "op": "openSync",
+   "path": "python\\bf2\\host.pyw",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205675,
+   "op": "openSync",
+   "path": "python\\bf2\\host.pyc",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205676,
+   "op": "openSync",
+   "path": "python\\bf2\\sys.pyd",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205676,
+   "op": "openSync",
+   "path": "python\\bf2\\sys.dll",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205676,
+   "op": "openSync",
+   "path": "python\\bf2\\sys.py",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205676,
+   "op": "openSync",
+   "path": "python\\bf2\\sys.pyw",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205676,
+   "op": "openSync",
+   "path": "python\\bf2\\sys.pyc",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205676,
+   "op": "openSync",
+   "path": "python\\bf2\\bf2.pyd",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205676,
+   "op": "openSync",
+   "path": "python\\bf2\\bf2.dll",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205676,
+   "op": "openSync",
+   "path": "python\\bf2\\bf2.py",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205676,
+   "op": "openSync",
+   "path": "python\\bf2\\bf2.pyw",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205676,
+   "op": "openSync",
+   "path": "python\\bf2\\bf2.pyc",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205678,
+   "op": "openSync",
+   "path": "python\\bf2\\Timer.pyd",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205678,
+   "op": "openSync",
+   "path": "python\\bf2\\Timer.dll",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205678,
+   "op": "openSync",
+   "path": "python\\bf2\\Timer.py",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 205717,
+   "op": "openSync",
+   "path": "python\\bf2\\PlayerManager.pyd",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205717,
+   "op": "openSync",
+   "path": "python\\bf2\\PlayerManager.dll",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 205717,
+   "op": "openSync",
+   "path": "python\\bf2\\PlayerManager.py",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 206254,
+   "op": "openSync",
+   "path": "python\\bf2\\random.pyd",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206254,
+   "op": "openSync",
+   "path": "python\\bf2\\random.dll",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206254,
+   "op": "openSync",
+   "path": "python\\bf2\\random.py",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206254,
+   "op": "openSync",
+   "path": "python\\bf2\\random.pyw",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206254,
+   "op": "openSync",
+   "path": "python\\bf2\\random.pyc",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206255,
+   "op": "openSync",
+   "path": "pylib-2.3.4.zip\\random.pyd",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206255,
+   "op": "openSync",
+   "path": "pylib-2.3.4.zip\\random.dll",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206255,
+   "op": "openSync",
+   "path": "pylib-2.3.4.zip\\random.py",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206255,
+   "op": "openSync",
+   "path": "pylib-2.3.4.zip\\random.pyw",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206255,
+   "op": "openSync",
+   "path": "pylib-2.3.4.zip\\random.pyc",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206256,
+   "op": "openSync",
+   "path": "python\\random.pyd",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206256,
+   "op": "openSync",
+   "path": "python\\random.dll",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206256,
+   "op": "openSync",
+   "path": "python\\random.py",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206256,
+   "op": "openSync",
+   "path": "python\\random.pyw",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206256,
+   "op": "openSync",
+   "path": "python\\random.pyc",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206256,
+   "op": "openSync",
+   "path": "mods/bfheroes/python\\random.pyd",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206257,
+   "op": "openSync",
+   "path": "mods/bfheroes/python\\random.dll",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206257,
+   "op": "openSync",
+   "path": "mods/bfheroes/python\\random.py",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206257,
+   "op": "openSync",
+   "path": "mods/bfheroes/python\\random.pyw",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206257,
+   "op": "openSync",
+   "path": "mods/bfheroes/python\\random.pyc",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206257,
+   "op": "openSync",
+   "path": "admin\\random.pyd",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206257,
+   "op": "openSync",
+   "path": "admin\\random.dll",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206257,
+   "op": "openSync",
+   "path": "admin\\random.py",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206257,
+   "op": "openSync",
+   "path": "admin\\random.pyw",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206258,
+   "op": "openSync",
+   "path": "admin\\random.pyc",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206261,
+   "op": "openSync",
+   "path": "pylib-2.3.4.zip\\default.pyd",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206261,
+   "op": "openSync",
+   "path": "pylib-2.3.4.zip\\default.dll",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206261,
+   "op": "openSync",
+   "path": "pylib-2.3.4.zip\\default.py",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206261,
+   "op": "openSync",
+   "path": "pylib-2.3.4.zip\\default.pyw",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206261,
+   "op": "openSync",
+   "path": "pylib-2.3.4.zip\\default.pyc",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206261,
+   "op": "openSync",
+   "path": "python\\default.pyd",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206261,
+   "op": "openSync",
+   "path": "python\\default.dll",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206262,
+   "op": "openSync",
+   "path": "python\\default.py",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206262,
+   "op": "openSync",
+   "path": "python\\default.pyw",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206262,
+   "op": "openSync",
+   "path": "python\\default.pyc",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206262,
+   "op": "openSync",
+   "path": "mods/bfheroes/python\\default.pyd",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206262,
+   "op": "openSync",
+   "path": "mods/bfheroes/python\\default.dll",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206262,
+   "op": "openSync",
+   "path": "mods/bfheroes/python\\default.py",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206262,
+   "op": "openSync",
+   "path": "mods/bfheroes/python\\default.pyw",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206262,
+   "op": "openSync",
+   "path": "mods/bfheroes/python\\default.pyc",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206262,
+   "op": "openSync",
+   "path": "admin\\default.pyd",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206262,
+   "op": "openSync",
+   "path": "admin\\default.dll",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206262,
+   "op": "openSync",
+   "path": "admin\\default.py",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206262,
+   "op": "openSync",
+   "path": "admin\\default.pyw",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206262,
+   "op": "openSync",
+   "path": "admin\\default.pyc",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206264,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\ClientArchives.con",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 206265,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\ServerArchives.con",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 206266,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\Init.con",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 206267,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\GameLogicInit.con",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 206280,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\mods\\bfheroes\\std_archive.md5",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206280,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\std_archive.md5",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 206952,
+   "op": "mkdir",
+   "path": "",
+   "ok": false
+  },
+  {
+   "t": 206952,
+   "op": "mkdir",
+   "path": "\\",
+   "ok": false
+  },
+  {
+   "t": 206952,
+   "op": "mkdir",
+   "path": "\\\\?",
+   "ok": false
+  },
+  {
+   "t": 206952,
+   "op": "mkdir",
+   "path": "\\\\?\\C:",
+   "ok": false
+  },
+  {
+   "t": 206952,
+   "op": "mkdir",
+   "path": "\\\\?\\C:\\My Documents",
+   "ok": false
+  },
+  {
+   "t": 206952,
+   "op": "mkdir",
+   "path": "\\\\?\\C:\\My Documents\\Battlefield Heroes",
+   "ok": false
+  },
+  {
+   "t": 206953,
+   "op": "openSync",
+   "path": "\\\\?\\C:\\My Documents\\Battlefield Heroes\\PersistentStorage.dat",
+   "disposition": 2,
+   "ok": true,
+   "source": "overlay"
+  },
+  {
+   "t": 206954,
+   "op": "mkdir",
+   "path": "mods",
+   "ok": false
+  },
+  {
+   "t": 206958,
+   "op": "mkdir",
+   "path": "mods\\bfheroes",
+   "ok": false
+  },
+  {
+   "t": 206958,
+   "op": "mkdir",
+   "path": "mods\\bfheroes\\Settings",
+   "ok": false
+  },
+  {
+   "t": 206959,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\Settings\\Usersettings.con",
+   "disposition": 2,
+   "ok": true,
+   "source": "overlay"
+  }
+ ]
+}

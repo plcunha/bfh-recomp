@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "active": true,
+  "entries": [
+    {
+      "t": 2069314,
+      "k": "buttons",
+      "buttons": 0
+    },
+    {
+      "t": 2071219,
+      "k": "buttons",
+      "buttons": 1
+    },
+    {
+      "t": 2071896,
+      "k": "buttons",
+      "buttons": 0
+    }
+  ],
+  "polls": []
+}

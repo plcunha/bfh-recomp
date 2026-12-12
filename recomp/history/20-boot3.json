@@ -1,0 +1,18 @@
+{
+ "marks_ms": {
+  "navigate": 1027,
+  "firstFrame": 58916,
+  "feslHello": 79946,
+  "heroScreen": 81454
+ },
+ "seconds": {
+  "navigate": 1,
+  "firstFrame": 58.9,
+  "feslHello": 79.9,
+  "heroScreen": 81.5
+ },
+ "present": 222,
+ "crash": null,
+ "gpuErrors": 0,
+ "reached": "hero"
+}

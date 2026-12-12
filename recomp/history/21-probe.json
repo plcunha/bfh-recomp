@@ -1,0 +1,239 @@
+[
+ {
+  "t": 11899,
+  "present": 0,
+  "draws": 0,
+  "win": null,
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "none"
+ },
+ {
+  "t": 22997,
+  "present": 0,
+  "draws": 0,
+  "win": null,
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "none"
+ },
+ {
+  "t": 33506,
+  "present": 0,
+  "draws": 0,
+  "win": null,
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "800 600 1 ((0, 128, 128), 480000)"
+ },
+ {
+  "t": 43098,
+  "present": 0,
+  "draws": 0,
+  "win": {
+   "windowed": true,
+   "client": null,
+   "desktop": {
+    "width": 800,
+    "height": 600
+   },
+   "present": {
+    "x": 0,
+    "y": 0,
+    "w": 800,
+    "h": 600,
+    "outW": 800,
+    "outH": 600,
+    "srcW": 800,
+    "srcH": 600
+   }
+  },
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "none"
+ },
+ {
+  "t": 52697,
+  "present": 0,
+  "draws": 0,
+  "win": {
+   "windowed": true,
+   "client": {
+    "width": 772,
+    "height": 534
+   },
+   "desktop": {
+    "width": 800,
+    "height": 600
+   },
+   "present": {
+    "x": 0,
+    "y": 0,
+    "w": 800,
+    "h": 600,
+    "outW": 800,
+    "outH": 600,
+    "srcW": 800,
+    "srcH": 600
+   }
+  },
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "none"
+ },
+ {
+  "t": 62991,
+  "present": 0,
+  "draws": 0,
+  "win": {
+   "windowed": true,
+   "client": {
+    "width": 772,
+    "height": 534
+   },
+   "desktop": {
+    "width": 800,
+    "height": 600
+   },
+   "present": {
+    "x": 0,
+    "y": 0,
+    "w": 800,
+    "h": 600,
+    "outW": 800,
+    "outH": 600,
+    "srcW": 800,
+    "srcH": 600
+   }
+  },
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "800 600 1 ((192, 192, 192), 480000)"
+ },
+ {
+  "t": 73294,
+  "present": 0,
+  "draws": 0,
+  "win": {
+   "windowed": true,
+   "client": {
+    "width": 772,
+    "height": 534
+   },
+   "desktop": {
+    "width": 800,
+    "height": 600
+   },
+   "present": {
+    "x": 0,
+    "y": 0,
+    "w": 800,
+    "h": 600,
+    "outW": 800,
+    "outH": 600,
+    "srcW": 800,
+    "srcH": 600
+   }
+  },
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "800 600 1 ((192, 192, 192), 480000)"
+ },
+ {
+  "t": 84203,
+  "present": 0,
+  "draws": 0,
+  "win": {
+   "windowed": true,
+   "client": {
+    "width": 772,
+    "height": 534
+   },
+   "desktop": {
+    "width": 800,
+    "height": 600
+   },
+   "present": {
+    "x": 0,
+    "y": 0,
+    "w": 800,
+    "h": 600,
+    "outW": 800,
+    "outH": 600,
+    "srcW": 800,
+    "srcH": 600
+   }
+  },
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "800 600 1 ((192, 192, 192), 480000)"
+ },
+ {
+  "t": 93599,
+  "present": 0,
+  "draws": 0,
+  "win": {
+   "windowed": true,
+   "client": {
+    "width": 772,
+    "height": 534
+   },
+   "desktop": {
+    "width": 800,
+    "height": 600
+   },
+   "present": {
+    "x": 0,
+    "y": 0,
+    "w": 800,
+    "h": 600,
+    "outW": 800,
+    "outH": 600,
+    "srcW": 800,
+    "srcH": 600
+   }
+  },
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "none"
+ },
+ {
+  "t": 104001,
+  "present": 0,
+  "draws": 0,
+  "win": {
+   "windowed": true,
+   "client": {
+    "width": 772,
+    "height": 534
+   },
+   "desktop": {
+    "width": 800,
+    "height": 600
+   },
+   "present": {
+    "x": 0,
+    "y": 0,
+    "w": 800,
+    "h": 600,
+    "outW": 800,
+    "outH": 600,
+    "srcW": 800,
+    "srcH": 600
+   }
+  },
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "800 600 1 ((192, 192, 192), 480000)"
+ }
+]

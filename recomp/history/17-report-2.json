@@ -1,0 +1,386 @@
+[harness] journal -> logs/harness/run-1328903-1.harness.ts (ok)
+{
+  "cpu": {
+    "eip": 1048560,
+    "eipSym": null,
+    "regs": {
+      "eax": 0,
+      "ecx": 0,
+      "edx": 0,
+      "ebx": 0,
+      "esp": 256,
+      "ebp": 0,
+      "esi": 0,
+      "edi": 0
+    },
+    "eflags": 2,
+    "segments": {
+      "es": 0,
+      "cs": 61440,
+      "ss": 48,
+      "ds": 0,
+      "fs": 0,
+      "gs": 0
+    },
+    "fsBase": 0
+  },
+  "lastThunk": "",
+  "backtrace": [],
+  "lastThunks": [],
+  "gpuErrors": {
+    "total": 0,
+    "gpuTotal": 0,
+    "byKind": {
+      "uncaptured": 0,
+      "scope": 0,
+      "throw": 0,
+      "deviceLost": 0,
+      "callback": 0
+    },
+    "bySite": {},
+    "distinct": [],
+    "distinctTruncated": false
+  },
+  "wasmGrowth": {
+    "growths": 0,
+    "bytes": 1688862720,
+    "windowMs": 270158.17500019073,
+    "events": [],
+    "truncated": false
+  },
+  "gpuDevice": {
+    "status": "ok",
+    "generation": 0,
+    "losses": 0,
+    "recreations": 0,
+    "failedAttempts": 0,
+    "lastReason": null,
+    "lastMessage": null,
+    "lastRecoveryMs": null,
+    "lostForMs": null,
+    "observers": [
+      "ddraw-surfaces",
+      "ddraw-presenter",
+      "glide2x",
+      "ddraw-executor",
+      "gpu-resource-manager",
+      "ddraw-executor"
+    ],
+    "observerErrors": []
+  },
+  "quality": {
+    "backend": "ddraw",
+    "unsupported": []
+  },
+  "d3d9": {
+    "api": {
+      "setRenderState": 0,
+      "setTransform": 0,
+      "setFVF": 0,
+      "setSamplerState": 0,
+      "setTexture": 0,
+      "setTextureStageState": 0,
+      "setStreamSource": 0,
+      "setIndices": 0,
+      "setVertexShader": 0,
+      "setPixelShader": 0,
+      "setVertexDeclaration": 0,
+      "setVertexShaderConstantF": 0,
+      "setPixelShaderConstantF": 0,
+      "setMaterial": 0,
+      "setLight": 0,
+      "lightEnable": 0,
+      "drawPrimitive": 0,
+      "drawIndexedPrimitive": 0,
+      "drawPrimitiveUP": 0,
+      "drawIndexedPrimitiveUP": 0,
+      "clear": 0,
+      "present": 0
+    },
+    "skip": {
+      "setRenderState": 0,
+      "setTransform": 0,
+      "setFVF": 0,
+      "setSamplerState": 0,
+      "setTexture": 0,
+      "setTextureStageState": 0,
+      "setStreamSource": 0,
+      "setIndices": 0,
+      "setVertexShader": 0,
+      "setPixelShader": 0,
+      "setVertexDeclaration": 0,
+      "vsConstantUnchanged": 0,
+      "psConstantUnchanged": 0
+    },
+    "backend": {
+      "pipelineCacheHits": 0,
+      "pipelineCacheMisses": 0,
+      "pipelineSets": 0,
+      "bindGroupSets": 0,
+      "bindGroupSetSkips": 0,
+      "bindGroupSetSameGroup": 0,
+      "bindGroupCacheHits": 0,
+      "bindGroupBuilds": 0,
+      "progConstWrites": 0,
+      "progConstReuseHits": 0,
+      "bindStateElided": 0,
+      "drawCalls": 0,
+      "clearCalls": 0,
+      "progPipelineCacheHits": 0,
+      "progPipelineCacheMisses": 0,
+      "captureMemoHits": 0,
+      "captureMemoMisses": 0,
+      "captureHashedWords": 0,
+      "captureBankHashMismatch": 0,
+      "batchRuns": 0,
+      "batchRunDraws": 0,
+      "batchRunsGe4": 0,
+      "captureConstOnly": 0,
+      "captureConstOnlyHits": 0,
+      "captureConstOnlyChecked": 0,
+      "captureConstOnlyMismatch": 0,
+      "stageWindowHits": 0,
+      "stageWindowMisses": 0,
+      "stageReuse": 0,
+      "stageResolve": 0,
+      "stageReuseMismatch": 0
+    },
+    "stateTracker": {},
+    "droppedDraws": {},
+    "counterRejections": {},
+    "indexedDrawUnencoded": {},
+    "resetRefusals": {},
+    "ffpUnimplemented": {},
+    "ffpSamplerDims": {},
+    "textureBindOutcome": {},
+    "approximated": {},
+    "creationRefusals": {},
+    "formatSupport": {
+      "refusedFormat": {},
+      "refusedFourCC": {}
+    },
+    "ffpOps": {},
+    "materialEverSet": false,
+    "wbuf": null,
+    "stateBlocks": {
+      "creates": 0,
+      "applies": 0,
+      "captures": 0,
+      "wasmApplies": 0,
+      "wasmCaptures": 0,
+      "coverableBlocks": 0,
+      "fallbackBlocks": 0,
+      "coverableApplies": 0,
+      "fallbackApplies": 0,
+      "coverableCaptures": 0,
+      "fallbackCaptures": 0,
+      "maxEntries": 0,
+      "maxVsConstRanges": 0,
+      "maxPsConstRanges": 0,
+      "byBlockType": {},
+      "entryOps": {},
+      "liveBlocks": 0
+    },
+    "buffers": {
+      "lockDiscard": 0,
+      "lockNoOverwrite": 0,
+      "lockPlain": 0,
+      "uploads": 0,
+      "overwriteRenamed": 0,
+      "overwriteNoOverwrite": 0,
+      "overwriteUnhandled": 0,
+      "maxUploadsPerBufferPerFrame": 0,
+      "indexedVertexRangeOOB": 0,
+      "indexedVertexRangeOOBMaxBytes": 0,
+      "lastVertexRangeReject": 0,
+      "indexRangeOOB": 0,
+      "indexRangeOOBMaxBytes": 0
+    },
+    "devices": 0,
+    "dropDraws": {},
+    "shaderBuildFailures": 0,
+    "gpuPipelineValidationFailures": 0,
+    "census": {
+      "complete": false,
+      "deviceCount": 0,
+      "snapshotFailures": 0,
+      "source": "emitter-dispatch",
+      "unsupportedOps": [],
+      "unsupportedCount": 0,
+      "shaderCount": 0,
+      "pairCount": 0,
+      "drawsIssued": 0,
+      "programmableDraws": 0,
+      "unattributedDraws": 0
+    }
+  },
+  "d3dxConstantTables": {
+    "built": 0,
+    "noTable": 0,
+    "constants": 0,
+    "unresolvedHandles": 0,
+    "vertexWrites": 0,
+    "pixelWrites": 0,
+    "live": 0
+  },
+  "pendingModals": [],
+  "stubs": [],
+  "silentStubs": [],
+  "apiFailures": [],
+  "getProcMisses": [],
+  "moduleHandleMisses": [],
+  "recentGetProc": [],
+  "getProcStubbed": [],
+  "faults": [],
+  "cxxExceptions": [],
+  "threads": {
+    "currentThreadId": null,
+    "runQueue": [],
+    "count": 0,
+    "threads": [],
+    "suspendWait": {
+      "suspendOnWaiting": 0,
+      "suspendOnAsyncPark": 0,
+      "suspendRefused": 0,
+      "wakeWhileSuspended": 0,
+      "skippedSuspendedWaiter": 0,
+      "reevalOnResume": 0,
+      "reevalSatisfied": 0
+    },
+    "stacks": {
+      "reservedBytes": 0,
+      "pooledBytes": 0,
+      "liveBytes": 0,
+      "heldBytes": 0,
+      "pooledBlocks": 0,
+      "stats": {
+        "fresh": 0,
+        "reused": 0,
+        "pooled": 0,
+        "released": 0,
+        "heldCurrent": 0,
+        "heldAsyncInFlight": 0,
+        "heldSuspendedFrame": 0,
+        "heldForeignEsp": 0,
+        "heldLiveFsBase": 0
+      }
+    }
+  },
+  "thunkTrace": [
+    "[0] id_0x0(arg0=0x0) -> 0x0"
+  ],
+  "lastHypercalls": [],
+  "stackAtEsp": [
+    "0x0",
+    "0x0",
+    "0x0",
+    "0x0"
+  ],
+  "eipHex": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+  "eipModule": null,
+  "slab": {
+    "allocs": 0,
+    "frees": 0,
+    "fallbacks": 0,
+    "used": 0,
+    "capacity": 0
+  },
+  "stackGuardViolations": [],
+  "callbacks": {
+    "pendingCount": 0,
+    "thunkContextDepth": 0,
+    "calleeSavedRepairs": 0,
+    "lastInvoke": null,
+    "lastReturn": null,
+    "suspendedFrames": []
+  },
+  "sehDispatchTrace": [],
+  "crash": {
+    "reason": "PE load failed: [ThunkGenerator] Stub requires argCount or stackCleanupBytes for stdcall: winhttp:WinHttpReadData. Add to API or reference (tools/reference/win32). Run: bun tools/generate-reference-argcounts.ts",
+    "eip": "0x0",
+    "faultAddr": "0x0",
+    "threadId": null,
+    "lastThunk": ""
+  },
+  "unknownArgCounts": [
+    {
+      "api": "winhttp:WinHttpReadData",
+      "aliasedFrom": null,
+      "count": 1
+    },
+    {
+      "api": "winhttp:WinHttpSetOption",
+      "aliasedFrom": null,
+      "count": 1
+    },
+    {
+      "api": "winhttp:WinHttpOpen",
+      "aliasedFrom": null,
+      "count": 1
+    },
+    {
+      "api": "winhttp:WinHttpConnect",
+      "aliasedFrom": null,
+      "count": 1
+    },
+    {
+      "api": "winhttp:WinHttpSetTimeouts",
+      "aliasedFrom": null,
+      "count": 1
+    },
+    {
+      "api": "winhttp:WinHttpOpenRequest",
+      "aliasedFrom": null,
+      "count": 1
+    },
+    {
+      "api": "winhttp:WinHttpSendRequest",
+      "aliasedFrom": null,
+      "count": 1
+    },
+    {
+      "api": "winhttp:WinHttpAddRequestHeaders",
+      "aliasedFrom": null,
+      "count": 1
+    },
+    {
+      "api": "winhttp:WinHttpReceiveResponse",
+      "aliasedFrom": null,
+      "count": 1
+    },
+    {
+      "api": "winhttp:WinHttpCloseHandle",
+      "aliasedFrom": null,
+      "count": 1
+    },
+    {
+      "api": "winhttp:WinHttpCrackUrl",
+      "aliasedFrom": null,
+      "count": 1
+    }
+  ],
+  "dllLoadFailures": [],
+  "mixedDllBindings": [],
+  "crtBinding": {
+    "mode": "auto",
+    "choices": {
+      "msvcr90": "native",
+      "msvcr71": "native",
+      "msvcrt": "hle",
+      "msvcp90": "native"
+    },
+    "importers": [
+      "bfheroes.exe",
+      "memorydll",
+      "dice_py",
+      "avcodec-52",
+      "avformat-52",
+      "avutil-50",
+      "msvcp90"
+    ],
+    "overridden": [
+      "memorydll: msvcr90 -> native"
+    ]
+  },
+  "hostModals": []
+}

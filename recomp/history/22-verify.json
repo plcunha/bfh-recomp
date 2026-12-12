@@ -1,0 +1,64 @@
+{
+  "url": "https://pls.software/bfh-poc-c967a6352558c694/app/?game=dev&load=%2Fbfh-poc-c967a6352558c694%2F__wgb%2F%3Fpath%3Dbfh.wgb&lanServer=https%3A%2F%2Fpls.software%2Fbfh-poc-c967a6352558c694%2Frelay&room=bfh&stats=1",
+  "reloads": [
+    {
+      "i": 1,
+      "heroMs": 70017,
+      "heroClicks": 5,
+      "persona": true,
+      "menu": true,
+      "menuDiff": {
+        "ratio": 0.512
+      },
+      "present": 409,
+      "crash": null
+    },
+    {
+      "i": 2,
+      "heroMs": 74075,
+      "heroClicks": 5,
+      "persona": true,
+      "menu": true,
+      "menuDiff": {
+        "ratio": 0.513
+      },
+      "present": 404,
+      "crash": null
+    },
+    {
+      "i": 3,
+      "heroMs": 74043,
+      "heroClicks": 5,
+      "persona": true,
+      "menu": true,
+      "menuDiff": {
+        "ratio": 0.511
+      },
+      "present": 386,
+      "crash": null
+    }
+  ],
+  "tabs": [
+    {
+      "gx": 240,
+      "gy": 40,
+      "diff": {
+        "ratio": 0.348
+      },
+      "magma": []
+    }
+  ],
+  "clicks": {
+    "tutorial": {
+      "beforeBox": 0.3,
+      "afterBox": 0.3,
+      "checked": false
+    },
+    "playnow": {
+      "pnowBefore": 20,
+      "pnowAfter": 22,
+      "tutorialPath": false
+    }
+  },
+  "allMenus": true
+}

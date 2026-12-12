@@ -1,0 +1,644 @@
+{
+ "posture": [
+  {
+   "tag": "P1",
+   "verb": {
+    "ok": true,
+    "x": 620,
+    "y": 300,
+    "relativeMouse": {
+     "relative": true,
+     "bufferSize": 128,
+     "produced": 78,
+     "stateReads": 0
+    }
+   },
+   "relativeMouse": {
+    "relative": true,
+    "bufferSize": 128,
+    "produced": 78,
+    "stateReads": 0
+   }
+  },
+  {
+   "tag": "P2",
+   "verb": {
+    "ok": true,
+    "x": 420,
+    "y": 300,
+    "relativeMouse": {
+     "relative": true,
+     "bufferSize": 128,
+     "produced": 80,
+     "stateReads": 0
+    }
+   },
+   "relativeMouse": {
+    "relative": true,
+    "bufferSize": 128,
+    "produced": 80,
+    "stateReads": 0
+   }
+  },
+  {
+   "tag": "P3",
+   "verb": {
+    "ok": true,
+    "x": 520,
+    "y": 420,
+    "relativeMouse": {
+     "relative": true,
+     "bufferSize": 128,
+     "produced": 83,
+     "stateReads": 0
+    }
+   },
+   "relativeMouse": {
+    "relative": true,
+    "bufferSize": 128,
+    "produced": 83,
+    "stateReads": 0
+   }
+  },
+  {
+   "tag": "P4",
+   "verb": {
+    "ok": true,
+    "x": 620,
+    "y": 300,
+    "relativeMouse": {
+     "relative": true,
+     "bufferSize": 128,
+     "produced": 86,
+     "stateReads": 0
+    }
+   },
+   "relativeMouse": {
+    "relative": true,
+    "bufferSize": 128,
+    "produced": 86,
+    "stateReads": 0
+   }
+  },
+  {
+   "tag": "P5",
+   "verb": {
+    "ok": true,
+    "dx": 40,
+    "dy": 0,
+    "relativeMouse": {
+     "relative": true,
+     "bufferSize": 128,
+     "produced": 94,
+     "stateReads": 0
+    }
+   },
+   "relativeMouse": {
+    "relative": true,
+    "bufferSize": 128,
+    "produced": 94,
+    "stateReads": 0
+   }
+  }
+ ],
+ "tests": [
+  {
+   "id": "P1-lookAbsolute-now",
+   "diff": 81.11,
+   "a": "logs/debug/s41-p1a.png",
+   "b": "logs/debug/s41-p1b.png"
+  },
+  {
+   "id": "P2-lookAbsolute-repeat",
+   "diff": 72.9,
+   "a": "logs/debug/s41-p2a.png",
+   "b": "logs/debug/s41-p2b.png"
+  },
+  {
+   "id": "P3-lookVertical",
+   "diff": 77.9,
+   "a": "logs/debug/s41-p3a.png",
+   "b": "logs/debug/s41-p3b.png"
+  },
+  {
+   "id": "P4-lookAfter60sIdle",
+   "diff": 77.64,
+   "a": "logs/debug/s41-p4a.png",
+   "b": "logs/debug/s41-p4b.png"
+  },
+  {
+   "id": "P5-moveRelative",
+   "diff": 78.91,
+   "a": "logs/debug/s41-p5a.png",
+   "b": "logs/debug/s41-p5b.png"
+  }
+ ],
+ "presentBefore": 1478,
+ "crash": null,
+ "inputTrace": {
+  "ok": true,
+  "active": true,
+  "entries": [
+   {
+    "t": 1006477,
+    "k": "buttons",
+    "buttons": 0
+   },
+   {
+    "t": 1020883,
+    "k": "drainKeyboard",
+    "evs": [
+     {
+      "ofs": 17,
+      "d": 128
+     }
+    ]
+   },
+   {
+    "t": 1030237,
+    "k": "drainKeyboard",
+    "evs": [
+     {
+      "ofs": 17,
+      "d": 0
+     }
+    ]
+   },
+   {
+    "t": 1034472,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": -324
+     },
+     {
+      "ofs": 4,
+      "d": 186
+     }
+    ]
+   },
+   {
+    "t": 1036777,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 220
+     }
+    ]
+   },
+   {
+    "t": 1044602,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 45
+     }
+    ]
+   },
+   {
+    "t": 1045377,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 45
+     }
+    ]
+   },
+   {
+    "t": 1046393,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 45
+     }
+    ]
+   },
+   {
+    "t": 1047496,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 45
+     }
+    ]
+   },
+   {
+    "t": 1049012,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 45
+     }
+    ]
+   },
+   {
+    "t": 1050056,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 45
+     }
+    ]
+   },
+   {
+    "t": 1058526,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": -399
+     }
+    ]
+   },
+   {
+    "t": 1060655,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 12,
+      "d": 128
+     },
+     {
+      "ofs": 12,
+      "d": 0
+     }
+    ]
+   },
+   {
+    "t": 1063675,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": -45
+     }
+    ]
+   },
+   {
+    "t": 1064866,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": -45
+     }
+    ]
+   },
+   {
+    "t": 1065997,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": -45
+     }
+    ]
+   },
+   {
+    "t": 1067187,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": -45
+     }
+    ]
+   },
+   {
+    "t": 1068522,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": -45
+     }
+    ]
+   },
+   {
+    "t": 1069531,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": -45
+     }
+    ]
+   },
+   {
+    "t": 1143102,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 270
+     }
+    ]
+   },
+   {
+    "t": 1144516,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 220
+     }
+    ]
+   },
+   {
+    "t": 1153446,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 20
+     }
+    ]
+   },
+   {
+    "t": 1154205,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": -220
+     }
+    ]
+   },
+   {
+    "t": 1161658,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 100
+     },
+     {
+      "ofs": 4,
+      "d": -100
+     }
+    ]
+   },
+   {
+    "t": 1163927,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 4,
+      "d": 220
+     }
+    ]
+   },
+   {
+    "t": 1231640,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": -120
+     },
+     {
+      "ofs": 4,
+      "d": -120
+     }
+    ]
+   },
+   {
+    "t": 1232957,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 220
+     }
+    ]
+   },
+   {
+    "t": 1240478,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 40
+     }
+    ]
+   },
+   {
+    "t": 1241169,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 40
+     }
+    ]
+   },
+   {
+    "t": 1241800,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 40
+     }
+    ]
+   },
+   {
+    "t": 1242964,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 40
+     }
+    ]
+   },
+   {
+    "t": 1243130,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 40
+     }
+    ]
+   },
+   {
+    "t": 1244745,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 40
+     }
+    ]
+   },
+   {
+    "t": 1244870,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 40
+     }
+    ]
+   },
+   {
+    "t": 1246487,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 40
+     }
+    ]
+   }
+  ],
+  "polls": []
+ },
+ "windows": {
+  "windows": [
+   {
+    "hwnd": 65537,
+    "title": "Battlefield - Heroes",
+    "cls": "BFHeroes.Frame",
+    "controlId": null,
+    "x": 0,
+    "y": 0,
+    "w": 800,
+    "h": 600,
+    "cx": 400,
+    "cy": 300,
+    "visible": true,
+    "active": false,
+    "focused": false,
+    "foreground": false,
+    "zIndex": 2,
+    "parent": null,
+    "childCount": 1,
+    "style": 2415919104,
+    "userData": 83758364,
+    "userDataHex": "0x4fe0d1c",
+    "createParam": 83758364,
+    "createParamHex": "0x4fe0d1c",
+    "extraBytes": [],
+    "wndProc": 6694275,
+    "wndProcHex": "0x662583",
+    "activationDelivered": false,
+    "createInProgress": false,
+    "createSyncVisibleDelivered": true,
+    "createSyncActivationDelivered": true,
+    "customPaint": false,
+    "subclassed": false,
+    "classCursor": 0,
+    "classKnown": true
+   },
+   {
+    "hwnd": 65538,
+    "title": "BFHeroes (v1.42.217478.0 , pid: 1234)",
+    "cls": "BFHeroes (v1.42.217478.0 , pid: 1234)",
+    "controlId": null,
+    "x": 14,
+    "y": 52,
+    "w": 800,
+    "h": 600,
+    "cx": 414,
+    "cy": 352,
+    "visible": true,
+    "active": true,
+    "focused": true,
+    "foreground": true,
+    "zIndex": 0,
+    "parent": 65537,
+    "childCount": 0,
+    "style": 2415919104,
+    "userData": 0,
+    "userDataHex": "0x0",
+    "createParam": 85650436,
+    "createParamHex": "0x51aec04",
+    "extraBytes": [],
+    "wndProc": 6689794,
+    "wndProcHex": "0x661402",
+    "activationDelivered": true,
+    "createInProgress": false,
+    "createSyncVisibleDelivered": true,
+    "createSyncActivationDelivered": false,
+    "customPaint": true,
+    "subclassed": false,
+    "classCursor": 262144,
+    "classKnown": true
+   },
+   {
+    "hwnd": 65539,
+    "title": "",
+    "cls": "Chrome_MessagePumpWindow",
+    "controlId": null,
+    "x": 0,
+    "y": 0,
+    "w": 800,
+    "h": 600,
+    "cx": 400,
+    "cy": 300,
+    "visible": false,
+    "active": false,
+    "focused": false,
+    "foreground": false,
+    "zIndex": 1,
+    "parent": 4294967293,
+    "childCount": 0,
+    "style": 0,
+    "userData": 0,
+    "userDataHex": "0x0",
+    "createParam": 0,
+    "createParamHex": "0x0",
+    "extraBytes": [],
+    "wndProc": 607693184,
+    "wndProcHex": "0x2438a980",
+    "activationDelivered": false,
+    "createInProgress": false,
+    "createSyncVisibleDelivered": false,
+    "createSyncActivationDelivered": false,
+    "customPaint": false,
+    "subclassed": false,
+    "classCursor": 0,
+    "classKnown": true
+   }
+  ],
+  "cpu": {
+   "eip": 623801634,
+   "eipSym": ".\\renddx9.dll+0xc7522",
+   "regs": {
+    "eax": 3,
+    "ecx": 68191876,
+    "edx": 58655551,
+    "ebx": 3,
+    "esp": 68191532,
+    "ebp": 68191532,
+    "esi": 68191876,
+    "edi": 68191924
+   },
+   "eflags": 2,
+   "segments": {
+    "es": 16,
+    "cs": 8,
+    "ss": 16,
+    "ds": 16,
+    "fs": 24,
+    "gs": 16
+   },
+   "fsBase": 68193480
+  }
+ },
+ "presentAfter": 1677,
+ "drawTotal": 56676,
+ "crashAfter": null,
+ "gpuErrors": 0,
+ "finalShot": "logs/debug/s41-final.png"
+}

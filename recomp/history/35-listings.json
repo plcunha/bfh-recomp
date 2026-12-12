@@ -1,0 +1,69 @@
+{
+ "armed": true,
+ "firstFrame": 67514,
+ "listings": [
+  {
+   "t": 7621,
+   "path": "C:\\WINDOWS\\Fonts",
+   "count": 0,
+   "names": []
+  },
+  {
+   "t": 14997,
+   "path": "\\\\?\\C:\\mods\\bfheroes\\mods",
+   "count": 0,
+   "names": []
+  },
+  {
+   "t": 14997,
+   "path": "\\\\?\\C:\\mods",
+   "count": 0,
+   "names": []
+  },
+  {
+   "t": 17760,
+   "path": "\\\\?\\C:\\My Documents\\Battlefield Heroes\\mods\\bfheroes\\mods\\bfheroes\\cache\\{03020100-0504-0706-0809-0A0B0C0D0E0F}_222034_3",
+   "count": 0,
+   "names": []
+  },
+  {
+   "t": 17761,
+   "path": "\\\\?\\C:\\My Documents\\Battlefield Heroes\\mods\\bfheroes\\cache\\{03020100-0504-0706-0809-0A0B0C0D0E0F}_222034_3",
+   "count": 1,
+   "names": [
+    "rashaderdefault.cfx"
+   ]
+  },
+  {
+   "t": 36235,
+   "path": ".",
+   "count": 48,
+   "names": [
+    "mods",
+    "TEMP",
+    "My Documents",
+    "?",
+    "zlib122.dll",
+    "d3dx9d_29.dll"
+   ]
+  },
+  {
+   "t": 61105,
+   "path": "\\\\?\\C:\\My Documents\\Battlefield Heroes\\mods\\bfheroes",
+   "count": 1,
+   "names": [
+    "cache"
+   ]
+  },
+  {
+   "t": 61105,
+   "path": "\\\\?\\C:\\My Documents\\Battlefield Heroes",
+   "count": 3,
+   "names": [
+    "mods",
+    "PersistentStorage.dat",
+    "Global.con"
+   ]
+  }
+ ]
+}

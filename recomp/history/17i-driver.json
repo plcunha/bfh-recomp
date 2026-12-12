@@ -1,0 +1,262 @@
+{
+ "marks": {
+  "hello": 118714,
+  "personasScreen": 124795,
+  "heroScreen": 124795
+ },
+ "failed": "hero-click-never-accepted",
+ "present": 223,
+ "polls": [],
+ "entries": [
+  {
+   "t": 403900,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 404486,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 416287,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 416875,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 422386,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 422980,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 428893,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 429479,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 434872,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 435384,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 441087,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 441676,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 447494,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 448094,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 455497,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 456078,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 461894,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 462475,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 467685,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 468276,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 473986,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 474582,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 479795,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 480376,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 485672,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 486372,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 494891,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 495798,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 501084,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 501800,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 508075,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 508774,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 514691,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 515277,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 521393,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 522281,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 527900,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 528479,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 537092,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 538072,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 543299,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 544173,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 550799,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 551379,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 557201,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 557876,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 563788,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 564672,
+   "k": "buttons",
+   "buttons": 0
+  },
+  {
+   "t": 569695,
+   "k": "buttons",
+   "buttons": 1
+  },
+  {
+   "t": 570275,
+   "k": "buttons",
+   "buttons": 0
+  }
+ ]
+}

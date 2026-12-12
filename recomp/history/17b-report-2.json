@@ -1,0 +1,1244 @@
+{
+  "cpu": {
+    "eip": 34432,
+    "eipSym": null,
+    "regs": {
+      "eax": 2147418114,
+      "ecx": 2873819007,
+      "edx": 45175,
+      "ebx": 68193460,
+      "esp": 68190132,
+      "ebp": 68190652,
+      "esi": 570950916,
+      "edi": 570950032
+    },
+    "eflags": 2,
+    "segments": {
+      "es": 16,
+      "cs": 8,
+      "ss": 16,
+      "ds": 16,
+      "fs": 24,
+      "gs": 16
+    },
+    "fsBase": 68193480
+  },
+  "lastThunk": "d3dx9:ID3DXEffect_GetParameterDesc",
+  "backtrace": [
+    {
+      "i": 0,
+      "ret": "0x240f6a93",
+      "sym": "msvcr90.dll+0x66a93 [realloc+0x9f7]",
+      "isThunk": false
+    },
+    {
+      "i": 1,
+      "ret": "0x240b46fc",
+      "sym": "msvcr90.dll+0x246fc [__threadhandle+0xc6e]",
+      "isThunk": false
+    },
+    {
+      "i": 2,
+      "ret": "0x240c6695",
+      "sym": "msvcr90.dll+0x36695 [memcpy_s+0x4a]",
+      "isThunk": false
+    },
+    {
+      "i": 3,
+      "ret": "0x24004d4a",
+      "sym": "msvcp90.dll+0x4d4a [?_copy_s@?$char_traits@d@std@@sapadpadipbdi@z+0x17]",
+      "isThunk": false
+    },
+    {
+      "i": 4,
+      "ret": "0x24006368",
+      "sym": "msvcp90.dll+0x6368 [?narrow@?$ctype@d@std@@qbepbdpbd0dpad@z+0x26]",
+      "isThunk": false
+    },
+    {
+      "i": 5,
+      "ret": "0x24006fcc",
+      "sym": "msvcp90.dll+0x6fcc [?_init@?$basic_streambuf@du?$char_traits@d@std@@@std@@iaexxz+0x61]",
+      "isThunk": false
+    },
+    {
+      "i": 6,
+      "ret": "0x240080b4",
+      "sym": "msvcp90.dll+0x80b4 [?assign@?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@qaeaav12@abv12@ii@z+0x80]",
+      "isThunk": false
+    },
+    {
+      "i": 7,
+      "ret": "0x240080bf",
+      "sym": "msvcp90.dll+0x80bf [?assign@?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@qaeaav12@abv12@ii@z+0x8b]",
+      "isThunk": false
+    },
+    {
+      "i": 8,
+      "ret": "0x24009155",
+      "sym": "msvcp90.dll+0x9155 [??0?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@qae@abv01@@z+0x24]",
+      "isThunk": false
+    },
+    {
+      "i": 9,
+      "ret": "0x252619a2",
+      "sym": ".\\renddx9.dll+0x419a2",
+      "isThunk": false
+    },
+    {
+      "i": 10,
+      "ret": "0x252621a3",
+      "sym": ".\\renddx9.dll+0x421a3",
+      "isThunk": false
+    },
+    {
+      "i": 11,
+      "ret": "0x25262498",
+      "sym": ".\\renddx9.dll+0x42498",
+      "isThunk": false
+    },
+    {
+      "i": 12,
+      "ret": "0x2526249f",
+      "sym": ".\\renddx9.dll+0x4249f",
+      "isThunk": false
+    },
+    {
+      "i": 13,
+      "ret": "0x2549795b",
+      "sym": ".\\renddx9.dll+0x27795b [??4_init_locks@std@@qaeaav01@abv01@@z+0x61b55]",
+      "isThunk": false
+    },
+    {
+      "i": 14,
+      "ret": "0x2526249f",
+      "sym": ".\\renddx9.dll+0x4249f",
+      "isThunk": false
+    },
+    {
+      "i": 15,
+      "ret": "0x252628b1",
+      "sym": ".\\renddx9.dll+0x428b1",
+      "isThunk": false
+    },
+    {
+      "i": 16,
+      "ret": "0x252629a5",
+      "sym": ".\\renddx9.dll+0x429a5",
+      "isThunk": false
+    },
+    {
+      "i": 17,
+      "ret": "0x240c6695",
+      "sym": "msvcr90.dll+0x36695 [memcpy_s+0x4a]",
+      "isThunk": false
+    },
+    {
+      "i": 18,
+      "ret": "0x24004d4a",
+      "sym": "msvcp90.dll+0x4d4a [?_copy_s@?$char_traits@d@std@@sapadpadipbdi@z+0x17]",
+      "isThunk": false
+    },
+    {
+      "i": 19,
+      "ret": "0x24008156",
+      "sym": "msvcp90.dll+0x8156 [?assign@?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@qaeaav12@pbd@z+0x10]",
+      "isThunk": false
+    },
+    {
+      "i": 20,
+      "ret": "0x25264568",
+      "sym": ".\\renddx9.dll+0x44568",
+      "isThunk": false
+    },
+    {
+      "i": 21,
+      "ret": "0x24014ddc",
+      "sym": "msvcp90.dll+0x14ddc [??$?mdu?$char_traits@d@std@@v?$allocator@d@1@@std@@ya_nabv?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@0@0@z+0x10]",
+      "isThunk": false
+    },
+    {
+      "i": 22,
+      "ret": "0x24007444",
+      "sym": "msvcp90.dll+0x7444 [?_tidy@?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@iaex_ni@z+0x48]",
+      "isThunk": false
+    },
+    {
+      "i": 23,
+      "ret": "0x2400770a",
+      "sym": "msvcp90.dll+0x770a [??1?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@qae@xz+0x9]",
+      "isThunk": false
+    },
+    {
+      "i": 24,
+      "ret": "0x25260f62",
+      "sym": ".\\renddx9.dll+0x40f62",
+      "isThunk": false
+    },
+    {
+      "i": 25,
+      "ret": "0x24004d4a",
+      "sym": "msvcp90.dll+0x4d4a [?_copy_s@?$char_traits@d@std@@sapadpadipbdi@z+0x17]",
+      "isThunk": false
+    },
+    {
+      "i": 26,
+      "ret": "0x24006368",
+      "sym": "msvcp90.dll+0x6368 [?narrow@?$ctype@d@std@@qbepbdpbd0dpad@z+0x26]",
+      "isThunk": false
+    },
+    {
+      "i": 27,
+      "ret": "0x25497bb5",
+      "sym": ".\\renddx9.dll+0x277bb5 [??4_init_locks@std@@qaeaav01@abv01@@z+0x61daf]",
+      "isThunk": false
+    },
+    {
+      "i": 28,
+      "ret": "0x240080b4",
+      "sym": "msvcp90.dll+0x80b4 [?assign@?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@qaeaav12@abv12@ii@z+0x80]",
+      "isThunk": false
+    },
+    {
+      "i": 29,
+      "ret": "0x252613b5",
+      "sym": ".\\renddx9.dll+0x413b5",
+      "isThunk": false
+    },
+    {
+      "i": 30,
+      "ret": "0x252613bc",
+      "sym": ".\\renddx9.dll+0x413bc",
+      "isThunk": false
+    },
+    {
+      "i": 31,
+      "ret": "0x2526130d",
+      "sym": ".\\renddx9.dll+0x4130d",
+      "isThunk": false
+    },
+    {
+      "i": 32,
+      "ret": "0x572a74",
+      "sym": "bfheroes.exe.dll+0x172a74",
+      "isThunk": false
+    },
+    {
+      "i": 33,
+      "ret": "0x2526564a",
+      "sym": ".\\renddx9.dll+0x4564a",
+      "isThunk": false
+    },
+    {
+      "i": 34,
+      "ret": "0x24018c1b",
+      "sym": "msvcp90.dll+0x18c1b [??$?hdu?$char_traits@d@std@@v?$allocator@d@1@@std@@ya?av?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@0@abv10@pbd@z]",
+      "isThunk": false
+    },
+    {
+      "i": 35,
+      "ret": "0x240fcbde",
+      "sym": "msvcr90.dll+0x6cbde [__dllonexit+0xa7]",
+      "isThunk": false
+    },
+    {
+      "i": 36,
+      "ret": "0x240f38da",
+      "sym": "msvcr90.dll+0x638da [free+0xec]",
+      "isThunk": false
+    },
+    {
+      "i": 37,
+      "ret": "0x24007444",
+      "sym": "msvcp90.dll+0x7444 [?_tidy@?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@iaex_ni@z+0x48]",
+      "isThunk": false
+    },
+    {
+      "i": 38,
+      "ret": "0x24018c59",
+      "sym": "msvcp90.dll+0x18c59 [??$?hdu?$char_traits@d@std@@v?$allocator@d@1@@std@@ya?av?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@0@abv10@pbd@z+0x3e]",
+      "isThunk": false
+    },
+    {
+      "i": 39,
+      "ret": "0x24018c61",
+      "sym": "msvcp90.dll+0x18c61 [??$?hdu?$char_traits@d@std@@v?$allocator@d@1@@std@@ya?av?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@0@abv10@pbd@z+0x46]",
+      "isThunk": false
+    },
+    {
+      "i": 40,
+      "ret": "0x24018c1b",
+      "sym": "msvcp90.dll+0x18c1b [??$?hdu?$char_traits@d@std@@v?$allocator@d@1@@std@@ya?av?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@0@abv10@pbd@z]",
+      "isThunk": false
+    },
+    {
+      "i": 41,
+      "ret": "0x4032ac",
+      "sym": "bfheroes.exe.dll+0x32ac",
+      "isThunk": false
+    },
+    {
+      "i": 42,
+      "ret": "0x25497e55",
+      "sym": ".\\renddx9.dll+0x277e55 [??4_init_locks@std@@qaeaav01@abv01@@z+0x6204f]",
+      "isThunk": false
+    },
+    {
+      "i": 43,
+      "ret": "0x25377c92",
+      "sym": ".\\renddx9.dll+0x157c92",
+      "isThunk": false
+    },
+    {
+      "i": 44,
+      "ret": "0x24004d4a",
+      "sym": "msvcp90.dll+0x4d4a [?_copy_s@?$char_traits@d@std@@sapadpadipbdi@z+0x17]",
+      "isThunk": false
+    },
+    {
+      "i": 45,
+      "ret": "0x254bbb68",
+      "sym": ".\\renddx9.dll+0x29bb68 [??4_init_locks@std@@qaeaav01@abv01@@z+0x85d62]",
+      "isThunk": false
+    },
+    {
+      "i": 46,
+      "ret": "0x252ea950",
+      "sym": ".\\renddx9.dll+0xca950",
+      "isThunk": false
+    },
+    {
+      "i": 47,
+      "ret": "0x254a3f59",
+      "sym": ".\\renddx9.dll+0x283f59 [??4_init_locks@std@@qaeaav01@abv01@@z+0x6e153]",
+      "isThunk": false
+    }
+  ],
+  "lastThunks": [
+    "0x2330:d3d9:IDirect3DTexture9_QueryInterface(ESP=0x41083b8) -> 0x0",
+    "0x2344:d3d9:IDirect3DTexture9_UnlockRect(ESP=0x41083bc) -> 0x0",
+    "0x222e:d3d9:IDirect3DDevice9_CreateTexture(ESP=0x4108310) -> 0x0",
+    "0x2330:d3d9:IDirect3DTexture9_QueryInterface(ESP=0x4108328) -> 0x0",
+    "0x2341:d3d9:IDirect3DTexture9_GetLevelDesc(ESP=0x4108328) -> 0x0",
+    "0x2330:d3d9:IDirect3DTexture9_QueryInterface(ESP=0x410839c) -> 0x0",
+    "0x2343:d3d9:IDirect3DTexture9_LockRect(ESP=0x4108394) -> 0x0",
+    "0x2330:d3d9:IDirect3DTexture9_QueryInterface(ESP=0x41083b8) -> 0x0",
+    "0x2344:d3d9:IDirect3DTexture9_UnlockRect(ESP=0x41083bc) -> 0x0",
+    "0x2230:d3d9:IDirect3DDevice9_CreateCubeTexture(ESP=0x4108360) -> 0x0",
+    "0x2346:d3d9:IDirect3DCubeTexture9_QueryInterface(ESP=0x4108374) -> 0x0",
+    "0x2330:d3d9:IDirect3DTexture9_QueryInterface(ESP=0x41083b8) -> 0x0",
+    "0x2346:d3d9:IDirect3DCubeTexture9_QueryInterface(ESP=0x41083b8) -> 0x0",
+    "0x2358:d3d9:IDirect3DCubeTexture9_GetCubeMapSurface(ESP=0x41083b4) -> 0x0",
+    "0x21b1:d3dx9_29:D3DXLoadSurfaceFromSurface>d3dx9(ESP=0x41083bc) -> 0x0",
+    "0x2346:d3d9:IDirect3DCubeTexture9_QueryInterface(ESP=0x41083b8) -> 0x0",
+    "0x2358:d3d9:IDirect3DCubeTexture9_GetCubeMapSurface(ESP=0x41083b4) -> 0x0",
+    "0x21b1:d3dx9_29:D3DXLoadSurfaceFromSurface>d3dx9(ESP=0x41083bc) -> 0x0",
+    "0x2346:d3d9:IDirect3DCubeTexture9_QueryInterface(ESP=0x41083b8) -> 0x0",
+    "0x2358:d3d9:IDirect3DCubeTexture9_GetCubeMapSurface(ESP=0x41083b4) -> 0x0",
+    "0x21b1:d3dx9_29:D3DXLoadSurfaceFromSurface>d3dx9(ESP=0x41083bc) -> 0x0",
+    "0x2346:d3d9:IDirect3DCubeTexture9_QueryInterface(ESP=0x41083b8) -> 0x0",
+    "0x2358:d3d9:IDirect3DCubeTexture9_GetCubeMapSurface(ESP=0x41083b4) -> 0x0",
+    "0x21b1:d3dx9_29:D3DXLoadSurfaceFromSurface>d3dx9(ESP=0x41083bc) -> 0x0",
+    "0x2346:d3d9:IDirect3DCubeTexture9_QueryInterface(ESP=0x41083b8) -> 0x0",
+    "0x2358:d3d9:IDirect3DCubeTexture9_GetCubeMapSurface(ESP=0x41083b4) -> 0x0",
+    "0x21b1:d3dx9_29:D3DXLoadSurfaceFromSurface>d3dx9(ESP=0x41083bc) -> 0x0",
+    "0x2346:d3d9:IDirect3DCubeTexture9_QueryInterface(ESP=0x41083b8) -> 0x0",
+    "0x2358:d3d9:IDirect3DCubeTexture9_GetCubeMapSurface(ESP=0x41083b4) -> 0x0",
+    "0x21b1:d3dx9_29:D3DXLoadSurfaceFromSurface>d3dx9(ESP=0x41083bc) -> 0x0",
+    "0x226d:d3d9:IDirect3DDevice9_CreateVertexDeclaration(ESP=0x41082f4) -> 0x0",
+    "0x239f:d3d9:IDirect3DVertexDeclaration9_AddRef(ESP=0x41082f0) -> 0x2",
+    "0x23a0:d3d9:IDirect3DVertexDeclaration9_Release(ESP=0x41082fc) -> 0x1",
+    "0x226d:d3d9:IDirect3DDevice9_CreateVertexDeclaration(ESP=0x41082f4) -> 0x0",
+    "0x239f:d3d9:IDirect3DVertexDeclaration9_AddRef(ESP=0x41082f0) -> 0x2",
+    "0x23a0:d3d9:IDirect3DVertexDeclaration9_Release(ESP=0x41082fc) -> 0x1",
+    "0x226d:d3d9:IDirect3DDevice9_CreateVertexDeclaration(ESP=0x41082f4) -> 0x0",
+    "0x239f:d3d9:IDirect3DVertexDeclaration9_AddRef(ESP=0x41082f0) -> 0x2",
+    "0x23a0:d3d9:IDirect3DVertexDeclaration9_Release(ESP=0x41082fc) -> 0x1",
+    "0x21d7:d3dx9_29:D3DXCreateEffect>d3dx9(ESP=0x4108228) -> 0x0",
+    "0x23bc:d3dx9:ID3DXEffect_AddRef(ESP=0x41082c0) -> 0x2",
+    "0x2402:d3dx9:ID3DXEffect_SetStateManager(ESP=0x41082bc) -> 0x0",
+    "0x23c3:d3dx9:ID3DXEffect_GetParameter(ESP=0x4108200) -> 0x1",
+    "0x23bf:d3dx9:ID3DXEffect_GetParameterDesc(ESP=0x4108200) -> 0x8876086c",
+    "0x23bf:d3dx9:ID3DXEffect_GetParameterDesc(ESP=0x4108188) -> 0x8876086c",
+    "0x23c3:d3dx9:ID3DXEffect_GetParameter(ESP=0x4108200) -> 0x1",
+    "0x23bf:d3dx9:ID3DXEffect_GetParameterDesc(ESP=0x4108200) -> 0x8876086c",
+    "0x23bf:d3dx9:ID3DXEffect_GetParameterDesc(ESP=0x41081b8) -> 0x8876086c"
+  ],
+  "gpuErrors": {
+    "total": 0,
+    "gpuTotal": 0,
+    "byKind": {
+      "uncaptured": 0,
+      "scope": 0,
+      "throw": 0,
+      "deviceLost": 0,
+      "callback": 0
+    },
+    "bySite": {},
+    "distinct": [],
+    "distinctTruncated": false
+  },
+  "wasmGrowth": {
+    "growths": 8,
+    "bytes": 1691615232,
+    "windowMs": 72052.81500005722,
+    "events": [
+      {
+        "eip": 607554176,
+        "atMs": 21127.664999961853,
+        "bytes": 1689583616,
+        "deltaBytes": 720896,
+        "by": "cpu-views"
+      },
+      {
+        "eip": 704652187,
+        "atMs": 21366.414999961853,
+        "bytes": 1689911296,
+        "deltaBytes": 327680,
+        "by": "cpu-views"
+      },
+      {
+        "eip": 8753142,
+        "atMs": 22366.335000038147,
+        "bytes": 1690042368,
+        "deltaBytes": 131072,
+        "by": "cpu-views"
+      },
+      {
+        "eip": 704647851,
+        "atMs": 24596.484999656677,
+        "bytes": 1690238976,
+        "deltaBytes": 196608,
+        "by": "cpu-views"
+      },
+      {
+        "eip": 553958043,
+        "atMs": 24752.335000038147,
+        "bytes": 1690304512,
+        "deltaBytes": 65536,
+        "by": "cpu-views"
+      },
+      {
+        "eip": 604977977,
+        "atMs": 25872.05499982834,
+        "bytes": 1690370048,
+        "deltaBytes": 65536,
+        "by": "cpu-views"
+      },
+      {
+        "eip": 704648683,
+        "atMs": 29145.81500005722,
+        "bytes": 1690501120,
+        "deltaBytes": 131072,
+        "by": "cpu-views"
+      },
+      {
+        "eip": 704650891,
+        "atMs": 31450.96499967575,
+        "bytes": 1691615232,
+        "deltaBytes": 1114112,
+        "by": "cpu-views"
+      }
+    ],
+    "truncated": false
+  },
+  "gpuDevice": {
+    "status": "ok",
+    "generation": 0,
+    "losses": 0,
+    "recreations": 0,
+    "failedAttempts": 0,
+    "lastReason": null,
+    "lastMessage": null,
+    "lastRecoveryMs": null,
+    "lostForMs": null,
+    "observers": [
+      "ddraw-surfaces",
+      "ddraw-presenter",
+      "glide2x",
+      "ddraw-executor",
+      "gpu-resource-manager",
+      "ddraw-executor",
+      "d3d9-device"
+    ],
+    "observerErrors": []
+  },
+  "quality": {
+    "backend": "d3d9",
+    "unsupported": []
+  },
+  "d3d9": {
+    "api": {
+      "setRenderState": 59,
+      "setTransform": 0,
+      "setFVF": 0,
+      "setSamplerState": 80,
+      "setTexture": 8,
+      "setTextureStageState": 8,
+      "setStreamSource": 0,
+      "setIndices": 0,
+      "setVertexShader": 0,
+      "setPixelShader": 0,
+      "setVertexDeclaration": 0,
+      "setVertexShaderConstantF": 0,
+      "setPixelShaderConstantF": 0,
+      "setMaterial": 0,
+      "setLight": 0,
+      "lightEnable": 0,
+      "drawPrimitive": 0,
+      "drawIndexedPrimitive": 0,
+      "drawPrimitiveUP": 0,
+      "drawIndexedPrimitiveUP": 0,
+      "clear": 0,
+      "present": 0
+    },
+    "skip": {
+      "setRenderState": 48,
+      "setTransform": 0,
+      "setFVF": 0,
+      "setSamplerState": 0,
+      "setTexture": 8,
+      "setTextureStageState": 0,
+      "setStreamSource": 0,
+      "setIndices": 0,
+      "setVertexShader": 0,
+      "setPixelShader": 0,
+      "setVertexDeclaration": 0,
+      "vsConstantUnchanged": 0,
+      "psConstantUnchanged": 0
+    },
+    "backend": {
+      "pipelineCacheHits": 0,
+      "pipelineCacheMisses": 0,
+      "pipelineSets": 0,
+      "bindGroupSets": 0,
+      "bindGroupSetSkips": 0,
+      "bindGroupSetSameGroup": 0,
+      "bindGroupCacheHits": 0,
+      "bindGroupBuilds": 0,
+      "progConstWrites": 0,
+      "progConstReuseHits": 0,
+      "bindStateElided": 0,
+      "drawCalls": 0,
+      "clearCalls": 0,
+      "progPipelineCacheHits": 0,
+      "progPipelineCacheMisses": 0,
+      "captureMemoHits": 0,
+      "captureMemoMisses": 0,
+      "captureHashedWords": 0,
+      "captureBankHashMismatch": 0,
+      "batchRuns": 0,
+      "batchRunDraws": 0,
+      "batchRunsGe4": 0,
+      "captureConstOnly": 0,
+      "captureConstOnlyHits": 0,
+      "captureConstOnlyChecked": 0,
+      "captureConstOnlyMismatch": 0,
+      "stageWindowHits": 0,
+      "stageWindowMisses": 0,
+      "stageReuse": 0,
+      "stageResolve": 0,
+      "stageReuseMismatch": 0,
+      "drawIndexedCalls": 0,
+      "drawIndexedSkippedNoPipeline": 0,
+      "drawIndexedSkippedValidator": 0,
+      "drawIndexedFrameDiscarded": 0,
+      "arenaRunPairsFrameDiscarded": 0,
+      "renderBundleHits": 0,
+      "renderBundleMisses": 0,
+      "renderBundleBuilds": 0,
+      "renderBundleEvictions": 0,
+      "renderBundleExecutions": 0,
+      "renderBundleDraws": 0,
+      "renderBundleFailures": 0,
+      "renderBundleSignatureMismatches": 0,
+      "renderBundleFastHits": 0,
+      "renderBundleFastFallbacks": 0,
+      "renderBundleFastPlanBuilds": 0,
+      "renderBundleFastGuardMs": 0,
+      "renderBundleFastStageMs": 0,
+      "renderBundlePrepareMs": 0,
+      "renderBundleFastRejectNoPlan": 0,
+      "renderBundleFastRejectPlanShape": 0,
+      "renderBundleFastRejectAttachment": 0,
+      "renderBundleFastRejectCursor": 0,
+      "renderBundleFastRejectCacheEntry": 0,
+      "renderBundleFastRejectArenaMemory": 0,
+      "renderBundleFastRejectRawShape": 0,
+      "renderBundleFastRejectMaterial": 0,
+      "renderBundleFastRejectArenaLayout": 0,
+      "renderBundleFastRejectConstants": 0,
+      "renderBundleFastRejectConstantLength": 0,
+      "renderBundleFastRejectConstantVsOffset": 0,
+      "renderBundleFastRejectConstantPsOffset": 0,
+      "renderBundleFastRejectConstantEndCursor": 0,
+      "megaBatchPipelineBuilds": 0,
+      "megaBatchBatches": 0,
+      "megaBatchLogicalDraws": 0,
+      "megaBatchPhysicalDraws": 0,
+      "megaBatchPackedBytes": 0,
+      "megaBatchFallbacks": 0,
+      "megaBatchRejectShape": 0,
+      "megaBatchRejectLimits": 0,
+      "megaBatchRejectConstants": 0,
+      "megaBatchRejectVsLength": 0,
+      "megaBatchRejectPsLength": 0,
+      "megaBatchRejectPsValue": 0,
+      "megaBatchPrepareCalls": 0,
+      "megaBatchCandidateRuns": 0,
+      "megaBatchRunsWithoutPipeline": 0,
+      "megaBatchRejectDisabled": 0,
+      "megaBatchRejectNoRuns": 0,
+      "megaBatchRejectNoArenas": 0,
+      "megaBatchPrepareMs": 0,
+      "megaBatchFusionMs": 0,
+      "megaBatchSizingMs": 0,
+      "megaBatchPlanPackMs": 0,
+      "megaBatchUploadMs": 0,
+      "megaBatchNormalPipelineSkips": 0,
+      "megaBatchFusedOrdinaryDraws": 0,
+      "megaBatchFusionAdjacentBefore": 0,
+      "megaBatchFusionAdjacentAfter": 0,
+      "megaBatchFusionRejectBarrier": 0,
+      "megaBatchFusionRejectPipeline": 0,
+      "megaBatchFusionRejectIndex": 0,
+      "megaBatchFusionRejectVertex": 0,
+      "compactMegaRunsPlanned": 0,
+      "compactMegaRunFallbacks": 0,
+      "compactMegaRunDecodeFailures": 0,
+      "megaBatchRuntimeEnabled": 1,
+      "megaBatchPipelinesLive": 0,
+      "arenaRunCommands": 0,
+      "arenaRunExpectedPairs": 0,
+      "arenaRunExecutedPairs": 0,
+      "arenaRunExpectedLogicalDraws": 0,
+      "arenaRunEncodedLogicalDraws": 0,
+      "arenaRunInvariantFailures": 0,
+      "arenaRunDecodeFailures": 0,
+      "arenaRunValidatorSkips": 0,
+      "arenaRunCapacityFailures": 0,
+      "arenaRunCapacityDeclines": 0,
+      "arenaRunBudgetOverruns": 0,
+      "wbufRunAccepted": 0,
+      "wbufRunTryMs": 0,
+      "wbufRunRecordMs": 0,
+      "compactShadowDescriptors": 0,
+      "compactShadowParityFailures": 0,
+      "compactAuthoritativeRuns": 0,
+      "compactStorageRuns": 0,
+      "wbufRunPipelineMs": 0,
+      "wbufRunResourcesMs": 0,
+      "wbufRunCaptureMs": 0,
+      "wbufRunPublishMs": 0,
+      "ordinaryIndexedProfiled": 0,
+      "ordinaryIndexedHostMs": 0,
+      "ordinaryIndexedUploadMs": 0,
+      "ordinaryIndexedPipelineMs": 0,
+      "ordinaryIndexedCaptureMs": 0,
+      "ordinaryIndexedRecordMs": 0,
+      "compactCaptureReuseHits": 0,
+      "compactCaptureReuseMisses": 0,
+      "compactPipelineIdentityHits": 0,
+      "compactPipelineIdentityMisses": 0,
+      "drawIndexedRecorded": 0,
+      "indexedDrawThrows": 0
+    },
+    "stateTracker": {
+      "pipelineChanges": 0,
+      "bindGroupChanges": 0,
+      "stateUpdates": 11,
+      "textureChanges": 0,
+      "transformUpdates": 0
+    },
+    "droppedDraws": {},
+    "counterRejections": {},
+    "indexedDrawUnencoded": {},
+    "resetRefusals": {},
+    "ffpUnimplemented": {},
+    "ffpSamplerDims": {},
+    "textureBindOutcome": {
+      "unbound": 8
+    },
+    "approximated": {},
+    "creationRefusals": {},
+    "formatSupport": {
+      "refusedFormat": {},
+      "refusedFourCC": {}
+    },
+    "ffpOps": {},
+    "materialEverSet": false,
+    "wbuf": null,
+    "stateBlocks": {
+      "creates": 0,
+      "applies": 0,
+      "captures": 0,
+      "wasmApplies": 0,
+      "wasmCaptures": 0,
+      "coverableBlocks": 0,
+      "fallbackBlocks": 0,
+      "coverableApplies": 0,
+      "fallbackApplies": 0,
+      "coverableCaptures": 0,
+      "fallbackCaptures": 0,
+      "maxEntries": 0,
+      "maxVsConstRanges": 0,
+      "maxPsConstRanges": 0,
+      "byBlockType": {},
+      "entryOps": {},
+      "liveBlocks": 0
+    },
+    "buffers": {
+      "lockDiscard": 0,
+      "lockNoOverwrite": 0,
+      "lockPlain": 0,
+      "uploads": 0,
+      "overwriteRenamed": 0,
+      "overwriteNoOverwrite": 0,
+      "overwriteUnhandled": 0,
+      "maxUploadsPerBufferPerFrame": 0,
+      "indexedVertexRangeOOB": 0,
+      "indexedVertexRangeOOBMaxBytes": 0,
+      "lastVertexRangeReject": 0,
+      "indexRangeOOB": 0,
+      "indexRangeOOBMaxBytes": 0
+    },
+    "devices": 0,
+    "dropDraws": {},
+    "shaderBuildFailures": 0,
+    "gpuPipelineValidationFailures": 0,
+    "census": {
+      "complete": true,
+      "deviceCount": 1,
+      "snapshotFailures": 0,
+      "source": "emitter-dispatch",
+      "unsupportedOps": [],
+      "unsupportedCount": 0,
+      "shaderCount": 0,
+      "pairCount": 0,
+      "drawsIssued": 0,
+      "programmableDraws": 0,
+      "unattributedDraws": 0
+    }
+  },
+  "d3dxConstantTables": {
+    "built": 0,
+    "noTable": 0,
+    "constants": 0,
+    "unresolvedHandles": 0,
+    "vertexWrites": 0,
+    "pixelWrites": 0,
+    "live": 0
+  },
+  "pendingModals": [],
+  "stubs": [
+    {
+      "api": "user32:SetWindowRgn",
+      "id": "0xc6b",
+      "count": 1,
+      "firstCaller": "0x662784",
+      "firstCallerSym": "bfheroes.exe.dll+0x262784"
+    },
+    {
+      "api": "ole32:CreateStreamOnHGlobal",
+      "id": "0xea3",
+      "count": 1,
+      "firstCaller": "0x6622eb",
+      "firstCallerSym": "bfheroes.exe.dll+0x2622eb"
+    },
+    {
+      "api": "shlwapi:SHGetValueA",
+      "id": "0x2047",
+      "count": 1,
+      "firstCaller": "0x2437034e",
+      "firstCallerSym": "easyweb.dll+0x2034e [??0?$iarray@v?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@@web@easy@@qae@abv012@@z+0x1763e]"
+    }
+  ],
+  "silentStubs": [
+    {
+      "api": "d3dx9_29:D3DXCreateEffectCompiler>d3dx9",
+      "count": 7,
+      "arity": 0,
+      "lastCaller": "0x2527acdd",
+      "lastCallerSym": ".\\renddx9.dll+0x5acdd"
+    },
+    {
+      "api": "unknown",
+      "count": 3,
+      "arity": 0,
+      "lastCaller": "0x25265063",
+      "lastCallerSym": ".\\renddx9.dll+0x45063"
+    },
+    {
+      "api": "d3dx9:ID3DXEffect_SetStateManager",
+      "count": 1,
+      "arity": 0,
+      "lastCaller": "0x25261306",
+      "lastCallerSym": ".\\renddx9.dll+0x41306"
+    }
+  ],
+  "apiFailures": [
+    {
+      "api": "d3dx9:ID3DXEffect_GetParameterDesc",
+      "hr": "0x8876086c",
+      "count": 4,
+      "lastCaller": "0x25264539",
+      "lastCallerSym": ".\\renddx9.dll+0x44539"
+    },
+    {
+      "api": "d3d9:IDirect3D9_CheckDeviceMultiSampleType",
+      "hr": "0x8876086a",
+      "count": 14,
+      "lastCaller": "0x2523ea62",
+      "lastCallerSym": ".\\renddx9.dll+0x1ea62"
+    }
+  ],
+  "getProcMisses": [
+    {
+      "module": "0x0",
+      "proc": "RtlCaptureStackBackTrace",
+      "count": 1,
+      "firstCaller": "0x24bab8d7",
+      "firstCallerSym": "easyweb.dll+0x85b8d7 [?tostring@variant@web@easy@@qbeabv?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@xz+0x6107]",
+      "lastCaller": "0x24bab8d7",
+      "lastCallerSym": "easyweb.dll+0x85b8d7 [?tostring@variant@web@easy@@qbeabv?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@xz+0x6107]"
+    }
+  ],
+  "moduleHandleMisses": [
+    {
+      "name": "ntdll.dll",
+      "api": "GetModuleHandleA",
+      "count": 1,
+      "firstCaller": "0x24bab8d0",
+      "firstCallerSym": "easyweb.dll+0x85b8d0 [?tostring@variant@web@easy@@qbeabv?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@xz+0x6100]",
+      "lastCaller": "0x24bab8d0",
+      "lastCallerSym": "easyweb.dll+0x85b8d0 [?tostring@variant@web@easy@@qbeabv?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@xz+0x6100]"
+    },
+    {
+      "name": "PGORT90.dll",
+      "api": "GetModuleHandleW",
+      "count": 1,
+      "firstCaller": "0x240b2833",
+      "firstCallerSym": "msvcr90.dll+0x22833 [__getmainargs+0xa0]",
+      "lastCaller": "0x240b2833",
+      "lastCallerSym": "msvcr90.dll+0x22833 [__getmainargs+0xa0]"
+    }
+  ],
+  "recentGetProc": [
+    {
+      "module": "0x25000000",
+      "proc": "alBufferData",
+      "addr": "0x25008700",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alGetBufferi",
+      "addr": "0x25009380",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alSourceUnqueueBuffers",
+      "addr": "0x2501a620",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alSourceQueueBuffers",
+      "addr": "0x2501cf60",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alDopplerFactor",
+      "addr": "0x2501f170",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alDistanceModel",
+      "addr": "0x2501f350",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alcCreateContext",
+      "addr": "0x250360c0",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alcMakeContextCurrent",
+      "addr": "0x2502f950",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alcDestroyContext",
+      "addr": "0x2502f840",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alcGetError",
+      "addr": "0x2502f6c0",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alcOpenDevice",
+      "addr": "0x25033490",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alcCloseDevice",
+      "addr": "0x2502f9e0",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alcIsExtensionPresent",
+      "addr": "0x2502f6e0",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alcGetString",
+      "addr": "0x250331e0",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alcGetIntegerv",
+      "addr": "0x25031010",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25220000",
+      "proc": "initDll",
+      "addr": "0x2542b3e7",
+      "kind": "guest",
+      "caller": "0x864e12",
+      "callerSym": "bfheroes.exe.dll+0x464e12"
+    }
+  ],
+  "getProcStubbed": [],
+  "faults": [
+    {
+      "ageMs": 30467,
+      "eip": "0x240cb66c",
+      "eipTrusted": true,
+      "previousEip": "0x8677",
+      "previousEipSym": null,
+      "faultAddr": "0x6",
+      "cr2Candidates": [
+        "EAX(0x1)+0x5",
+        "ECX(0x6)+0x0"
+      ],
+      "lastThunk": "d3dx9:ID3DXEffect_GetParameterDesc",
+      "threadId": 1,
+      "outcome": "dispatched to 16 guest SEH frame(s)",
+      "regs": {
+        "eax": "0x1",
+        "ecx": "0x6",
+        "edx": "0x5c",
+        "ebx": "0x5f572a74",
+        "esp": "0x4108198",
+        "ebp": "0x41081bc",
+        "esi": "0x53d44e0",
+        "edi": "0x41081d4"
+      },
+      "gameEsp": "0x41081b0",
+      "stackDump": [
+        "0x24008156",
+        "0x6",
+        "0x53d44cc",
+        "0x4108204",
+        "0x25264568",
+        "0x6",
+        "0x5f572ac8",
+        "0x5f572a74",
+        "0x1",
+        "0x4fe14e8",
+        "0x6",
+        "0x41081e8",
+        "0x24014ddc",
+        "0x4fe14e4",
+        "0x4108200",
+        "0x41081fc",
+        "0x24007444",
+        "0x0",
+        "0x1",
+        "0x4108258",
+        "0x2400770a",
+        "0x4108258",
+        "0x25260f62",
+        "0x1",
+        "0xbe7c2631",
+        "0x5f301e70",
+        "0x5f572a74",
+        "0x0",
+        "0x12",
+        "0x410823c",
+        "0x24004d4a",
+        "0x5f5713c0"
+      ],
+      "recentCalls": [
+        "  [38] d3d9:IDirect3DVertexDeclaration9_Release(arg0=0x5f301d50) esp=0x41082fc ret=0x2524edcf -> 0x1",
+        "  [39] d3dx9_29:D3DXCreateEffect>d3dx9(arg0=0x5f3007f0) esp=0x4108228 ret=0x25265063 -> 0x0",
+        "  [40] d3dx9:ID3DXEffect_AddRef(arg0=0x5f301e70) esp=0x41082c0 ret=0x252612e6 -> 0x2",
+        "  [41] d3dx9:ID3DXEffect_SetStateManager(arg0=0x5f301e70) esp=0x41082bc ret=0x25261306 -> 0x0",
+        "  [42] d3dx9:ID3DXEffect_GetParameter(arg0=0x5f301e70) esp=0x4108200 ret=0x25260f71 -> 0x1",
+        "  [43] d3dx9:ID3DXEffect_GetParameterDesc(arg0=0x5f301e70) esp=0x4108200 ret=0x25260ec0 -> 0x8876086c",
+        "  [44] d3dx9:ID3DXEffect_GetParameterDesc(arg0=0x5f301e70) esp=0x4108188 ret=0x25264539 -> 0x8876086c",
+        "  [45] d3dx9:ID3DXEffect_GetParameter(arg0=0x5f301e70) esp=0x4108200 ret=0x25260f71 -> 0x1",
+        "  [46] d3dx9:ID3DXEffect_GetParameterDesc(arg0=0x5f301e70) esp=0x4108200 ret=0x25260ec0 -> 0x8876086c",
+        "  [47] d3dx9:ID3DXEffect_GetParameterDesc(arg0=0x5f301e70) esp=0x41081b8 ret=0x25264539 -> 0x8876086c"
+      ]
+    }
+  ],
+  "cxxExceptions": [],
+  "threads": {
+    "currentThreadId": 1,
+    "runQueue": [],
+    "count": 2,
+    "threads": [
+      {
+        "id": 1,
+        "handle": 196608,
+        "state": 5,
+        "stateName": "TERMINATED",
+        "waitReason": null,
+        "waitReasonName": null,
+        "waitHandles": [],
+        "waitAll": false,
+        "waitCsAddress": 0,
+        "waitTimeoutTimerId": 0,
+        "eip": 34432,
+        "eipSym": null,
+        "esp": 68190132,
+        "tebAddress": 68193480,
+        "suspendCount": 0,
+        "priority": 0,
+        "running": true,
+        "startAddress": 31821,
+        "retiredInsns": 7691923,
+        "cpuMs": 31164.15
+      },
+      {
+        "id": 2,
+        "handle": 196760,
+        "state": 5,
+        "stateName": "TERMINATED",
+        "waitReason": null,
+        "waitReasonName": null,
+        "waitHandles": [],
+        "waitAll": false,
+        "waitCsAddress": 0,
+        "waitTimeoutTimerId": 0,
+        "eip": 0,
+        "eipSym": null,
+        "esp": 0,
+        "tebAddress": 85604600,
+        "suspendCount": 0,
+        "priority": 0,
+        "running": false,
+        "startAddress": 553910272,
+        "retiredInsns": 31435589,
+        "cpuMs": 11427.06
+      }
+    ],
+    "suspendWait": {
+      "suspendOnWaiting": 0,
+      "suspendOnAsyncPark": 0,
+      "suspendRefused": 0,
+      "wakeWhileSuspended": 0,
+      "skippedSuspendedWaiter": 0,
+      "reevalOnResume": 0,
+      "reevalSatisfied": 0
+    },
+    "stacks": {
+      "reservedBytes": 1052672,
+      "pooledBytes": 0,
+      "liveBytes": 1052672,
+      "heldBytes": 0,
+      "pooledBlocks": 0,
+      "stats": {
+        "fresh": 1,
+        "reused": 0,
+        "pooled": 0,
+        "released": 0,
+        "heldCurrent": 0,
+        "heldAsyncInFlight": 0,
+        "heldSuspendedFrame": 0,
+        "heldForeignEsp": 0,
+        "heldLiveFsBase": 0
+      }
+    }
+  },
+  "thunkTrace": [
+    "[0] d3d9:IDirect3DDevice9_CreateVertexDeclaration(arg0=0x5f3007f0) -> 0x0",
+    "[1] d3d9:IDirect3DVertexDeclaration9_AddRef(arg0=0x5f301d50) -> 0x2",
+    "[2] d3d9:IDirect3DVertexDeclaration9_Release(arg0=0x5f301d50) -> 0x1",
+    "[3] d3dx9_29:D3DXCreateEffect>d3dx9(arg0=0x5f3007f0) -> 0x0",
+    "[4] d3dx9:ID3DXEffect_AddRef(arg0=0x5f301e70) -> 0x2",
+    "[5] d3dx9:ID3DXEffect_SetStateManager(arg0=0x5f301e70) -> 0x0",
+    "[6] d3dx9:ID3DXEffect_GetParameter(arg0=0x5f301e70) -> 0x1",
+    "[7] d3dx9:ID3DXEffect_GetParameterDesc(arg0=0x5f301e70) -> 0x8876086c",
+    "[8] d3dx9:ID3DXEffect_GetParameterDesc(arg0=0x5f301e70) -> 0x8876086c",
+    "[9] d3dx9:ID3DXEffect_GetParameter(arg0=0x5f301e70) -> 0x1",
+    "[10] d3dx9:ID3DXEffect_GetParameterDesc(arg0=0x5f301e70) -> 0x8876086c",
+    "[11] d3dx9:ID3DXEffect_GetParameterDesc(arg0=0x5f301e70) -> 0x8876086c"
+  ],
+  "lastHypercalls": [],
+  "stackAtEsp": [
+    "0x5fef0ba0",
+    "0x200",
+    "0x1",
+    "0x0"
+  ],
+  "eipHex": "eb fe 00 00 b8 ee 02 ad de ba 77 b0 00 00 ef fa",
+  "eipModule": null,
+  "slab": {
+    "allocs": 53914,
+    "frees": 36997,
+    "fallbacks": 14,
+    "used": 1518320,
+    "capacity": 8388608
+  },
+  "stackGuardViolations": [],
+  "callbacks": {
+    "pendingCount": 0,
+    "thunkContextDepth": 0,
+    "calleeSavedRepairs": 0,
+    "lastInvoke": {
+      "phase": "invoke",
+      "ts": 54740.15499973297,
+      "callbackId": 2147483648,
+      "callbackAddress": 620953072,
+      "source": "winmm_timer",
+      "args": [
+        1,
+        0,
+        93762888,
+        0,
+        0
+      ],
+      "callerCleanup": 0,
+      "stubAddress": 553648128,
+      "esp": 96030684,
+      "espBeforeInvoke": 96030708,
+      "espAfterSetup": 96030684,
+      "stackTop": [
+        553648128,
+        1,
+        0,
+        93762888,
+        0,
+        0
+      ]
+    },
+    "lastReturn": {
+      "phase": "return",
+      "ts": 54740.66499996185,
+      "callbackId": 2147483648,
+      "callbackAddress": 620953072,
+      "source": "winmm_timer",
+      "args": [
+        1,
+        0,
+        93762888,
+        0,
+        0
+      ],
+      "callerCleanup": 0,
+      "stubAddress": 553648128,
+      "esp": 96030704,
+      "returnValue": 0,
+      "callerRet": 553910272,
+      "driftStdcall": 0,
+      "driftCdecl": 20,
+      "callingConvention": "stdcall (cleaned args)",
+      "stackTop": [
+        0,
+        553910272,
+        571129160,
+        0,
+        84550752,
+        0
+      ]
+    },
+    "suspendedFrames": []
+  },
+  "sehDispatchTrace": [],
+  "crash": {
+    "reason": "Unhandled access violation",
+    "eip": "0x8680",
+    "faultAddr": "0x6",
+    "threadId": 1,
+    "lastThunk": "d3dx9:ID3DXEffect_GetParameterDesc"
+  },
+  "unknownArgCounts": [
+    {
+      "api": "msvcrt:_setjmp",
+      "aliasedFrom": null,
+      "count": 1
+    }
+  ],
+  "dllLoadFailures": [],
+  "mixedDllBindings": [],
+  "crtBinding": {
+    "mode": "auto",
+    "choices": {
+      "msvcr90": "native",
+      "msvcr71": "native",
+      "msvcrt": "hle",
+      "msvcp90": "native"
+    },
+    "importers": [
+      "bfheroes.exe",
+      "memorydll",
+      "dice_py",
+      "avcodec-52",
+      "avformat-52",
+      "avutil-50",
+      "msvcp90"
+    ],
+    "overridden": [
+      "memorydll: msvcr90 -> native",
+      "soundengine: msvcr90 -> native"
+    ]
+  },
+  "hostModals": []
+}

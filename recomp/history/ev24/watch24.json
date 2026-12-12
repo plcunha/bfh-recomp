@@ -1,0 +1,76 @@
+{
+  "samples": [
+    {
+      "t": 0,
+      "present": 5202,
+      "crash": null,
+      "dialog": null
+    },
+    {
+      "t": 30,
+      "present": 5253,
+      "crash": null,
+      "dialog": null
+    },
+    {
+      "t": 60,
+      "present": 5274,
+      "crash": null,
+      "dialog": null
+    },
+    {
+      "t": 91,
+      "present": 5290,
+      "crash": null,
+      "dialog": null
+    },
+    {
+      "t": 121,
+      "present": 5324,
+      "crash": null,
+      "dialog": null
+    },
+    {
+      "t": 151,
+      "present": 5373,
+      "crash": null,
+      "dialog": null
+    },
+    {
+      "t": 181,
+      "present": 5427,
+      "crash": null,
+      "dialog": null
+    },
+    {
+      "t": 211,
+      "present": 5456,
+      "crash": null,
+      "dialog": null
+    },
+    {
+      "t": 242,
+      "present": 5459,
+      "crash": null,
+      "dialog": null
+    },
+    {
+      "t": 272,
+      "present": 5473,
+      "crash": null,
+      "dialog": null
+    },
+    {
+      "t": 302,
+      "present": 5524,
+      "crash": null,
+      "dialog": null
+    },
+    {
+      "t": 332,
+      "present": 5574,
+      "crash": null,
+      "dialog": null
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+ "marks_ms": {
+  "navigate": 825,
+  "firstFrame": 53928,
+  "heroScreen": 73537,
+  "menu": 129293,
+  "checkbox": 141361,
+  "playnow": 145850
+ },
+ "steps": [
+  {
+   "step": "checkbox",
+   "a": 1,
+   "before": "logs/debug/s36-chkA1.png",
+   "after": "logs/debug/s36-chkB1.png"
+  }
+ ],
+ "frames": [
+  {
+   "t": 15011,
+   "png": "logs/debug/s36-t15.png",
+   "present": 329
+  },
+  {
+   "t": 27458,
+   "png": "logs/debug/s36-t27.png",
+   "present": 329
+  },
+  {
+   "t": 40043,
+   "png": "logs/debug/s36-t40.png",
+   "present": 329
+  },
+  {
+   "t": 52533,
+   "png": "logs/debug/s36-t53.png",
+   "present": 331
+  },
+  {
+   "t": 67801,
+   "png": "logs/debug/s36-t68.png",
+   "present": 355
+  },
+  {
+   "t": 80210,
+   "png": "logs/debug/s36-t80.png",
+   "present": 377
+  },
+  {
+   "t": 92685,
+   "png": "logs/debug/s36-t93.png",
+   "present": 399
+  },
+  {
+   "t": 105095,
+   "png": "logs/debug/s36-t105.png",
+   "present": 422
+  },
+  {
+   "t": 117632,
+   "png": "logs/debug/s36-t118.png",
+   "present": 446
+  },
+  {
+   "t": 130066,
+   "png": "logs/debug/s36-t130.png",
+   "present": 469
+  },
+  {
+   "t": 142475,
+   "png": "logs/debug/s36-t142.png",
+   "present": 491
+  },
+  {
+   "t": 154922,
+   "png": "logs/debug/s36-t155.png",
+   "present": 509
+  },
+  {
+   "t": 167465,
+   "png": "logs/debug/s36-t167.png",
+   "present": 517
+  },
+  {
+   "t": 181260,
+   "png": "logs/debug/s36-t181.png",
+   "present": 527
+  },
+  {
+   "t": 193634,
+   "png": "logs/debug/s36-t194.png",
+   "present": 533
+  },
+  {
+   "t": 206012,
+   "png": "logs/debug/s36-t206.png",
+   "present": 556
+  }
+ ],
+ "menuShot": "logs/debug/s36-menu.png",
+ "pnowAfterClick": false,
+ "exited": false,
+ "windows": [
+  {
+   "label": "ingame-1",
+   "fps": 1.743548869184019,
+   "seconds": 20.074,
+   "from": 559,
+   "to": 594
+  },
+  {
+   "label": "ingame-2",
+   "fps": 1.1326701467546538,
+   "seconds": 20.306,
+   "from": 641,
+   "to": 664
+  }
+ ],
+ "before": "logs/debug/s36-before.png",
+ "after": "logs/debug/s36-after.png",
+ "inputTrace": {
+  "ok": true,
+  "active": true,
+  "entries": [
+   {
+    "t": 374709,
+    "k": "buttons",
+    "buttons": 0
+   },
+   {
+    "t": 375057,
+    "k": "keyPoll",
+    "vk": 17,
+    "pressed": false
+   },
+   {
+    "t": 375061,
+    "k": "keyPoll",
+    "vk": 13,
+    "pressed": false
+   }
+  ],
+  "polls": [
+   {
+    "vk": 17,
+    "reads": 208,
+    "pressed": 0
+   },
+   {
+    "vk": 13,
+    "reads": 22,
+    "pressed": 0
+   }
+  ]
+ },
+ "idleA": "logs/debug/s36-idleA.png",
+ "idleB": "logs/debug/s36-idleB.png",
+ "logs": [],
+ "seconds": {
+  "navigate": 0.8,
+  "firstFrame": 53.9,
+  "heroScreen": 73.5,
+  "menu": 129.3,
+  "checkbox": 141.4,
+  "playnow": 145.8
+ }
+}

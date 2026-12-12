@@ -1,0 +1,303 @@
+[harness] journal -> logs/harness/run-3336031-1.harness.ts (ok)
+[
+  {
+    "timestamp": 209580.77999973297,
+    "category": "USER32",
+    "level": 3,
+    "message": "PostMessageW(hwnd=0x10003, msg=0x401, wParam=0x45a5280, lParam=0x0)"
+  },
+  {
+    "timestamp": 209581.29599996185,
+    "category": "USER32",
+    "level": 3,
+    "message": "DestroyWindow(0x10003)"
+  },
+  {
+    "timestamp": 209581.9249997139,
+    "category": "THREAD",
+    "level": 3,
+    "message": "Thread 3 returned via exitStub, exitCode=0x0"
+  },
+  {
+    "timestamp": 209581.9249997139,
+    "category": "THREAD",
+    "level": 3,
+    "message": "terminateThread: T3 RUNNING -> TERMINATED"
+  },
+  {
+    "timestamp": 209583.0251397139,
+    "category": "KERNEL32",
+    "level": 3,
+    "message": "InitializeCriticalSection(lpCriticalSection=0x45a6320)"
+  },
+  {
+    "timestamp": 209619.251,
+    "category": "KERNEL32",
+    "level": 3,
+    "message": "Sleep: calls=15 lastMs=50 ms0=0 ms1=0 ms2=0 ms3+=15"
+  },
+  {
+    "timestamp": 209824.63099999996,
+    "category": "KERNEL32",
+    "level": 3,
+    "message": "FreeLibrary(0x25220000): unloaded \".\\renddx9\" (image left mapped; next LoadLibrary maps fresh)"
+  },
+  {
+    "timestamp": 210260.04275986648,
+    "category": "THREAD",
+    "level": 2,
+    "message": "PIN_STARVATION: T2 held the callback pin for 9.3ms over 3 deferred switches while 2 thread(s) were READY — forcing the switch"
+  },
+  {
+    "timestamp": 210422.19499969482,
+    "category": "THREAD",
+    "level": 2,
+    "message": "PIN_STARVATION: T2 held the callback pin for 8.3ms over 5 deferred switches while 2 thread(s) were READY — forcing the switch"
+  },
+  {
+    "timestamp": 210626.87199988557,
+    "category": "KERNEL32",
+    "level": 3,
+    "message": "Sleep: calls=18 lastMs=50 ms0=0 ms1=0 ms2=0 ms3+=18"
+  },
+  {
+    "timestamp": 211316.09999990463,
+    "category": "COM",
+    "level": 3,
+    "message": "CoUninitialize called"
+  },
+  {
+    "timestamp": 211323.49799988556,
+    "category": "KERNEL32",
+    "level": 3,
+    "message": "FreeLibrary(0x25000000): unloaded \"bf2openal\" (image left mapped; next LoadLibrary maps fresh)"
+  },
+  {
+    "timestamp": 211325.31999969482,
+    "category": "KERNEL32",
+    "level": 3,
+    "message": "FreeLibrary(0x24fa0000): unloaded \"soundengine\" (image left mapped; next LoadLibrary maps fresh)"
+  },
+  {
+    "timestamp": 211563.4999998664,
+    "category": "COM",
+    "level": 3,
+    "message": "Destroying COM object DirectInputDeviceObject handle=0x81004"
+  },
+  {
+    "timestamp": 211563.4999998664,
+    "category": "COM",
+    "level": 3,
+    "message": "Destroying COM object DirectInputObject handle=0x101008"
+  },
+  {
+    "timestamp": 211563.50199986642,
+    "category": "COM",
+    "level": 3,
+    "message": "Destroying COM object DirectInputDeviceObject handle=0x100c"
+  },
+  {
+    "timestamp": 211563.50199986642,
+    "category": "COM",
+    "level": 3,
+    "message": "Destroying COM object DirectInputObject handle=0x81000"
+  },
+  {
+    "timestamp": 211609.2109995411,
+    "category": "SYSTEM",
+    "level": 3,
+    "message": "[HEARTBEAT] v86=true, frames=0 (+0, ~0.0 FPS), threads=4(run=1,rdy=0,wait=3,susp=0,cre=0), switchIntent(active=0,age=0.0ms,def=0,reason=none,target=0), criticalRt(active=0,owner=0,gen=0,def=0), apc(total=0,cur=0,dispatchOnResume=0,target=0), hc=13784007, pendingAsync=0, pendingRestores=0"
+  },
+  {
+    "timestamp": 211640.37399988555,
+    "category": "KERNEL32",
+    "level": 3,
+    "message": "Sleep: calls=21 lastMs=50 ms0=0 ms1=0 ms2=0 ms3+=21"
+  },
+  {
+    "timestamp": 211827.68799996184,
+    "category": "SYSTEM",
+    "level": 3,
+    "message": "[GUEST STDOUT] 00:33:48 : [12:33:48 AM] ->O req fsys 0xc000000e {TXN=Goodbye, reason=GOODBYE_CLIENT_NORMAL, message=n/a}"
+  },
+  {
+    "timestamp": 211838.7719996567,
+    "category": "KERNEL32",
+    "level": 3,
+    "message": "GetExitCodeThread(hThread=0x30200) -> exitCode=0 state=5"
+  },
+  {
+    "timestamp": 211839.40499973297,
+    "category": "KERNEL32",
+    "level": 3,
+    "message": "GetExitCodeThread(hThread=0x301f8) -> exitCode=0 state=5"
+  },
+  {
+    "timestamp": 211839.50499973295,
+    "category": "KERNEL32",
+    "level": 3,
+    "message": "GetExitCodeThread(hThread=0x301fc) -> exitCode=0 state=5"
+  },
+  {
+    "timestamp": 211863.70299982833,
+    "category": "SYSTEM",
+    "level": 3,
+    "message": "[GUEST STDOUT] 00:33:48 : [12:33:48 AM] conn broken"
+  },
+  {
+    "timestamp": 211876.43999986644,
+    "category": "SYSTEM",
+    "level": 3,
+    "message": "[GUEST STDOUT] 00:33:48 : [12:33:48 AM] conn broken"
+  },
+  {
+    "timestamp": 211963.02899961852,
+    "category": "THREAD",
+    "level": 3,
+    "message": "Thread 5 returned via exitStub, exitCode=0x0"
+  },
+  {
+    "timestamp": 211963.02899961852,
+    "category": "THREAD",
+    "level": 3,
+    "message": "terminateThread: T5 RUNNING -> TERMINATED"
+  },
+  {
+    "timestamp": 211965.70849980926,
+    "category": "THREAD",
+    "level": 3,
+    "message": "Thread 4 returned via exitStub, exitCode=0x0"
+  },
+  {
+    "timestamp": 211965.70849980926,
+    "category": "THREAD",
+    "level": 3,
+    "message": "terminateThread: T4 RUNNING -> TERMINATED"
+  },
+  {
+    "timestamp": 212007.96499959944,
+    "category": "THUNK",
+    "level": 2,
+    "message": "[WASM MISS] kernel32:ReleaseMutex (funcId=2117) has WASM handler 80 but hit JS slow path"
+  },
+  {
+    "timestamp": 212007.96499959944,
+    "category": "KERNEL32",
+    "level": 2,
+    "message": "ReleaseMutex: T1 not owner (owner=none)"
+  },
+  {
+    "timestamp": 212008.65899973296,
+    "category": "USER32",
+    "level": 2,
+    "message": "SystemParametersInfoA: unimplemented action 0x3b -> FALSE (pvParam untouched)"
+  },
+  {
+    "timestamp": 212008.65999973295,
+    "category": "USER32",
+    "level": 2,
+    "message": "SystemParametersInfoA: unimplemented action 0x35 -> FALSE (pvParam untouched)"
+  },
+  {
+    "timestamp": 212008.65999973295,
+    "category": "USER32",
+    "level": 2,
+    "message": "SystemParametersInfoA: unimplemented action 0x33 -> FALSE (pvParam untouched)"
+  },
+  {
+    "timestamp": 212069.72099998093,
+    "category": "KERNEL32",
+    "level": 3,
+    "message": "ShutdownProcess code=0"
+  },
+  {
+    "timestamp": 212069.72099998093,
+    "category": "SYSTEM",
+    "level": 1,
+    "message": "[EXIT-TRACE] ExitProcess(code=0) lastThunk=kernel32:ExitProcess thunkCount=1260475 esp=0x4108be0"
+  },
+  {
+    "timestamp": 212069.72099998093,
+    "category": "SYSTEM",
+    "level": 1,
+    "message": "[EXIT-TRACE] recent WinAPI: 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108a48) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108a48) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108a48) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108a48) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108a48) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108a48) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108a48) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108a48) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108a48) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108a48) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108a48) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108a48) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b1c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108a48) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108a7c) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b80) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b58) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b58) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b58) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b58) -> 0x1 | 0x1f93:kernel32:HeapFree(ESP=0x4108b58) -> 0x1 | 0x7d8:kernel32:GetModuleHandleW(ESP=0x4108bd4) -> 0x0 | 0x7e0:kernel32:ExitProcess(ESP=0x4108be0) -> (in flight)"
+  },
+  {
+    "timestamp": 212069.72099998093,
+    "category": "SYSTEM",
+    "level": 1,
+    "message": "[EXIT-TRACE]   #0 [esp+0x0] 0x240b21cc (msvcr90+0x221cc)"
+  },
+  {
+    "timestamp": 212069.72099998093,
+    "category": "SYSTEM",
+    "level": 1,
+    "message": "[EXIT-TRACE]   #1 [esp+0xc] 0x240b2411 (msvcr90+0x22411)"
+  },
+  {
+    "timestamp": 212069.72099998093,
+    "category": "SYSTEM",
+    "level": 1,
+    "message": "[EXIT-TRACE]   #2 [esp+0x18] 0x12b7974 (bfheroes.exe+0xeb7974)"
+  },
+  {
+    "timestamp": 212069.72099998093,
+    "category": "SYSTEM",
+    "level": 1,
+    "message": "[EXIT-TRACE]   #3 [esp+0x40] 0x240fcbde (msvcr90+0x6cbde)"
+  },
+  {
+    "timestamp": 212069.72099998093,
+    "category": "SYSTEM",
+    "level": 1,
+    "message": "[EXIT-TRACE]   #4 [esp+0x50] 0x240b2466 (msvcr90+0x22466)"
+  },
+  {
+    "timestamp": 212069.72099998093,
+    "category": "SYSTEM",
+    "level": 1,
+    "message": "[EXIT-TRACE]   #5 [esp+0x64] 0x8ae335 (bfheroes.exe+0x4ae335)"
+  },
+  {
+    "timestamp": 212069.72099998093,
+    "category": "SYSTEM",
+    "level": 1,
+    "message": "[EXIT-TRACE]   #6 [esp+0xd0] 0x67bbe5 (bfheroes.exe+0x27bbe5)"
+  },
+  {
+    "timestamp": 212069.72099998093,
+    "category": "SYSTEM",
+    "level": 1,
+    "message": "[EXIT-TRACE]   #7 [esp+0xd8] 0x8ae169 (bfheroes.exe+0x4ae169)"
+  },
+  {
+    "timestamp": 212069.72099998093,
+    "category": "THREAD",
+    "level": 3,
+    "message": "terminateThread: T1 RUNNING -> TERMINATED"
+  },
+  {
+    "timestamp": 212069.72099998093,
+    "category": "THREAD",
+    "level": 3,
+    "message": "terminateThread: T2 WAITING -> TERMINATED"
+  },
+  {
+    "timestamp": 212069.72099998093,
+    "category": "THUNK",
+    "level": 3,
+    "message": "Thread/process terminated - handling context switch"
+  },
+  {
+    "timestamp": 212069.72099998093,
+    "category": "THUNK",
+    "level": 3,
+    "message": "Thread terminated: running=0, ready=0, waiting=0, terminated=3, total=3, hasOther=false"
+  },
+  {
+    "timestamp": 212069.72099998093,
+    "category": "THUNK",
+    "level": 3,
+    "message": "No runnable threads or process exiting - stopping v86 (isExiting=true)"
+  }
+]

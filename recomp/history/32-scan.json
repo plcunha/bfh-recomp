@@ -1,0 +1,86 @@
+{
+ "marks_ms": {
+  "navigate": 820,
+  "firstFrame": 60316,
+  "heroScreen": 81361,
+  "menu": 127245,
+  "checkbox": 141888,
+  "playnow": 146799,
+  "exit": 202489
+ },
+ "shots": [
+  {
+   "attempt": 1,
+   "before": "logs/debug/s32-pre.png",
+   "after": "logs/debug/s32-chk1.png"
+  }
+ ],
+ "scales": [],
+ "bpScan": {
+  "armed": true,
+  "id": 1,
+  "addr": 4912523,
+  "note": "records to globalThis.__bpcap (JIT off, non-pausing)"
+ },
+ "bpDesc": {
+  "armed": true,
+  "id": 2,
+  "addr": 4910475,
+  "note": "records to globalThis.__bpcap (JIT off, non-pausing)"
+ },
+ "bpMod": {
+  "armed": true,
+  "id": 3,
+  "addr": 4909309,
+  "note": "records to globalThis.__bpcap (JIT off, non-pausing)"
+ },
+ "bpVal": {
+  "armed": true,
+  "id": 4,
+  "addr": 4772176,
+  "note": "records to globalThis.__bpcap (JIT off, non-pausing)"
+ },
+ "breaks": {
+  "api": [],
+  "eip": [
+   {
+    "id": 1,
+    "eip": 4912523,
+    "hits": 0,
+    "once": false,
+    "note": "0 hits — an EIP bp only fires at a v86 BLOCK ENTRY, so this may mean 'not a block entry', not 'never executed'"
+   },
+   {
+    "id": 2,
+    "eip": 4910475,
+    "hits": 0,
+    "once": false,
+    "note": "0 hits — an EIP bp only fires at a v86 BLOCK ENTRY, so this may mean 'not a block entry', not 'never executed'"
+   },
+   {
+    "id": 3,
+    "eip": 4909309,
+    "hits": 0,
+    "once": false,
+    "note": "0 hits — an EIP bp only fires at a v86 BLOCK ENTRY, so this may mean 'not a block entry', not 'never executed'"
+   },
+   {
+    "id": 4,
+    "eip": 4772176,
+    "hits": 2,
+    "once": false
+   }
+  ],
+  "symbolMaps": []
+ },
+ "cap": null,
+ "seconds": {
+  "navigate": 0.8,
+  "firstFrame": 60.3,
+  "heroScreen": 81.4,
+  "menu": 127.2,
+  "checkbox": 141.9,
+  "playnow": 146.8,
+  "exit": 202.5
+ }
+}

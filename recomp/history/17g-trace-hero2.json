@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "active": true,
+  "entries": [
+    {
+      "t": 2143705,
+      "k": "buttons",
+      "buttons": 1
+    },
+    {
+      "t": 2144211,
+      "k": "buttons",
+      "buttons": 0
+    },
+    {
+      "t": 2147813,
+      "k": "drainKeyboard",
+      "evs": [
+        {
+          "ofs": 28,
+          "d": 128
+        },
+        {
+          "ofs": 28,
+          "d": 0
+        }
+      ]
+    },
+    {
+      "t": 2148112,
+      "k": "keyPoll",
+      "vk": 17,
+      "pressed": false
+    }
+  ],
+  "polls": [
+    {
+      "vk": 17,
+      "reads": 1,
+      "pressed": 0
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+ "marks_ms": {
+  "navigate": 827,
+  "firstFrame": 59620,
+  "heroScreen": 80822,
+  "menu": 131345,
+  "checkbox": 143190,
+  "playnow": 147589,
+  "map": 633137
+ },
+ "steps": [
+  {
+   "step": "checkbox",
+   "a": 1,
+   "before": "logs/debug/s39-chkA1.png",
+   "after": "logs/debug/s39-chkB1.png"
+  }
+ ],
+ "samples": [
+  {
+   "t": 24016,
+   "png": "logs/debug/s39-t24.png",
+   "loading": false,
+   "motion": null,
+   "text": ""
+  },
+  {
+   "t": 40899,
+   "png": "logs/debug/s39-t41.png",
+   "loading": true,
+   "motion": 76.32,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by soecside skirmish sa"
+  },
+  {
+   "t": 57606,
+   "png": "logs/debug/s39-t58.png",
+   "loading": true,
+   "motion": null,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by soecside skirmish sa"
+  },
+  {
+   "t": 75026,
+   "png": "logs/debug/s39-t75.png",
+   "loading": true,
+   "motion": 0.04,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by secside skirmish san"
+  },
+  {
+   "t": 91605,
+   "png": "logs/debug/s39-t92.png",
+   "loading": true,
+   "motion": 0.04,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by soecside skirmish sa"
+  },
+  {
+   "t": 108396,
+   "png": "logs/debug/s39-t108.png",
+   "loading": true,
+   "motion": null,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by soecside skirmish sa"
+  },
+  {
+   "t": 124768,
+   "png": "logs/debug/s39-t125.png",
+   "loading": true,
+   "motion": 0.02,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by secside skirmish san"
+  },
+  {
+   "t": 141847,
+   "png": "logs/debug/s39-t142.png",
+   "loading": true,
+   "motion": null,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by secside skirmish san"
+  },
+  {
+   "t": 158451,
+   "png": "logs/debug/s39-t158.png",
+   "loading": true,
+   "motion": 0.02,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by secside skirmish san"
+  },
+  {
+   "t": 179263,
+   "png": "logs/debug/s39-t179.png",
+   "loading": true,
+   "motion": null,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by secside skirmish san"
+  },
+  {
+   "t": 196145,
+   "png": "logs/debug/s39-t196.png",
+   "loading": true,
+   "motion": 0.02,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by secside skirmish san"
+  },
+  {
+   "t": 212484,
+   "png": "logs/debug/s39-t212.png",
+   "loading": true,
+   "motion": 0.09,
+   "text": "ws as as oe ll ns __ at oa the candy lof next up | sienvier hosted) by, secside "
+  },
+  {
+   "t": 229159,
+   "png": "logs/debug/s39-t229.png",
+   "loading": true,
+   "motion": 0.09,
+   "text": "ws as as oe ll ns __ at oa the candy lof next up | sienvier hosted) by, secside "
+  },
+  {
+   "t": 246136,
+   "png": "logs/debug/s39-t246.png",
+   "loading": true,
+   "motion": 0.22,
+   "text": "ws as as oe ll ns __ at oa the candy lof next up | sienvier hosted) by, secside "
+  },
+  {
+   "t": 262764,
+   "png": "logs/debug/s39-t263.png",
+   "loading": true,
+   "motion": 0.12,
+   "text": "ws as as oe ll ns __ at oa the candy lof next up | sienvier hosted) by, secside "
+  },
+  {
+   "t": 280605,
+   "png": "logs/debug/s39-t281.png",
+   "loading": true,
+   "motion": 2.83,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by soecside skirmish sa"
+  },
+  {
+   "t": 316048,
+   "png": "logs/debug/s39-t316.png",
+   "loading": true,
+   "motion": null,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by soecside skirmish sa"
+  },
+  {
+   "t": 332844,
+   "png": "logs/debug/s39-t333.png",
+   "loading": true,
+   "motion": 0.04,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by secside skirmish san"
+  },
+  {
+   "t": 349811,
+   "png": "logs/debug/s39-t350.png",
+   "loading": true,
+   "motion": 0.02,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by socside skirmish san"
+  },
+  {
+   "t": 366483,
+   "png": "logs/debug/s39-t366.png",
+   "loading": true,
+   "motion": 0.02,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by soecside skirmish sa"
+  },
+  {
+   "t": 383029,
+   "png": "logs/debug/s39-t383.png",
+   "loading": true,
+   "motion": 0.02,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by secside skirmish san"
+  },
+  {
+   "t": 399357,
+   "png": "logs/debug/s39-t399.png",
+   "loading": true,
+   "motion": null,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by secside skirmish san"
+  },
+  {
+   "t": 415932,
+   "png": "logs/debug/s39-t416.png",
+   "loading": true,
+   "motion": 0.11,
+   "text": "ws as as oe ll ns __ at oa the candy lof next up | sienvier hosted) by, secside "
+  },
+  {
+   "t": 432651,
+   "png": "logs/debug/s39-t433.png",
+   "loading": true,
+   "motion": 0.44,
+   "text": "ws as as oe ll ns __ at oa the candy lof next up | sienvier hosted) by, secside "
+  },
+  {
+   "t": 458733,
+   "png": "logs/debug/s39-t459.png",
+   "loading": false,
+   "motion": 99.66,
+   "text": "—, w~- eae = =. * xn ne ue s - ee a = ay ay * oy ss 3 daye > & ee rer te & ’ ie "
+  },
+  {
+   "t": 480889,
+   "png": "logs/debug/s39-t481.png",
+   "loading": false,
+   "motion": 4.31,
+   "text": "~*~ oe -— = 9 rey, se, ~ a y. >. ee ? s * an <r + ee i ot tv "
+  }
+ ],
+ "windows": [
+  {
+   "label": "map-1",
+   "from": 840,
+   "to": 863,
+   "seconds": 20.27,
+   "fps": 1.13,
+   "draws": 103,
+   "drawsPerSec": 5
+  },
+  {
+   "label": "map-2",
+   "from": 863,
+   "to": 884,
+   "seconds": 20.56,
+   "fps": 1.02,
+   "draws": 249,
+   "drawsPerSec": 12
+  }
+ ],
+ "shots": {
+  "menu": "logs/debug/s39-menu.png",
+  "idleA": "logs/debug/s39-idleA.png",
+  "idleB": "logs/debug/s39-idleB.png",
+  "walkA": "logs/debug/s39-walkA.png",
+  "walkB": "logs/debug/s39-walkB.png",
+  "lookA": "logs/debug/s39-lookA.png",
+  "lookB": "logs/debug/s39-lookB.png"
+ },
+ "reached": "menu",
+ "pnowAfterClick": false,
+ "inMap": true,
+ "inputTrace": {
+  "ok": true,
+  "active": true,
+  "entries": [
+   {
+    "t": 689301,
+    "k": "buttons",
+    "buttons": 0
+   },
+   {
+    "t": 689895,
+    "k": "drainKeyboard",
+    "evs": [
+     {
+      "ofs": 17,
+      "d": 128
+     }
+    ]
+   },
+   {
+    "t": 698869,
+    "k": "drainKeyboard",
+    "evs": [
+     {
+      "ofs": 17,
+      "d": 0
+     }
+    ]
+   }
+  ],
+  "polls": []
+ },
+ "presentTotal": 922,
+ "drawTotal": 33814,
+ "crash": null,
+ "gpuErrors": 0,
+ "threads": [
+  "RUNNING",
+  "WAITING",
+  "WAITING",
+  "WAITING",
+  "WAITING",
+  "WAITING",
+  "WAITING"
+ ],
+ "seconds": {
+  "navigate": 0.8,
+  "firstFrame": 59.6,
+  "heroScreen": 80.8,
+  "menu": 131.3,
+  "checkbox": 143.2,
+  "playnow": 147.6,
+  "map": 633.1
+ }
+}

@@ -1,0 +1,52 @@
+{
+  "url": "https://pls.software/bfh-poc-c967a6352558c694/",
+  "marks_ms": {
+    "firstFrame": "  55407",
+    "heroScreen": "  76595",
+    "menu": " 128780"
+  },
+  "menuCapture": "/root/bfh-poc/evidence-rerun/poc-menu-run.png",
+  "fps_map_or_menu": 3,
+  "present_from": 234,
+  "present_to": 294,
+  "crash": null,
+  "gpuErrors": {
+    "total": 0,
+    "gpuTotal": 0,
+    "byKind": {
+      "uncaptured": 0,
+      "scope": 0,
+      "throw": 0,
+      "deviceLost": 0,
+      "callback": 0
+    },
+    "bySite": {},
+    "distinct": [],
+    "distinctTruncated": false
+  },
+  "d3d9": {
+    "setRenderState": 9209,
+    "setTransform": 0,
+    "setFVF": 0,
+    "setSamplerState": 37768,
+    "setTexture": 10553,
+    "setTextureStageState": 736,
+    "setStreamSource": 6712,
+    "setIndices": 3,
+    "setVertexShader": 7557,
+    "setPixelShader": 7123,
+    "setVertexDeclaration": 3596,
+    "setVertexShaderConstantF": 6496,
+    "setPixelShaderConstantF": 582,
+    "setMaterial": 0,
+    "setLight": 0,
+    "lightEnable": 0,
+    "drawPrimitive": 6660,
+    "drawIndexedPrimitive": 136,
+    "drawPrimitiveUP": 501,
+    "drawIndexedPrimitiveUP": 0,
+    "clear": 718,
+    "present": 295
+  },
+  "net": null
+}

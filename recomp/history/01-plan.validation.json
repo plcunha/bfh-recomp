@@ -1,0 +1,14 @@
+{
+  "deliverable": "/root/bfh-work/out/01-plan.md",
+  "bytes": 46480,
+  "sha256": "2163a02012d49cbba1718eb2c5cdd8cad1a3874ac9fccfd5c370c1a9607a4a36",
+  "phaseCount": 11,
+  "fileLineCitationsChecked": 103,
+  "citationErrors": [],
+  "endsWithDONE": true,
+  "recoveryWorktreeClean": true,
+  "originalZipAvailableAtFinalCheck": false,
+  "writesScope": "/root/bfh-work/out/",
+  "gameplayTestsRerun": false,
+  "validation": "structural plan and citation ranges; factual review against local sources/snapshot/probes"
+}

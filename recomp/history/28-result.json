@@ -1,0 +1,66 @@
+{
+ "marks_ms": {
+  "navigate": 824,
+  "firstFrame": 63759,
+  "heroScreen": 89342,
+  "menu": 135359,
+  "checkbox": 143818,
+  "playnow": 149726,
+  "exit": 214661
+ },
+ "reached": "menu",
+ "descBp": {
+  "armed": true,
+  "id": 1,
+  "addr": 4910475,
+  "note": "records to globalThis.__bpcap (JIT off, non-pausing)"
+ },
+ "getLevelBp": {
+  "armed": true,
+  "id": 2,
+  "addr": 4910098,
+  "note": "records to globalThis.__bpcap (JIT off, non-pausing)"
+ },
+ "appendBp": {
+  "armed": true,
+  "id": 3,
+  "addr": 4776285,
+  "note": "records to globalThis.__bpcap (JIT off, non-pausing)"
+ },
+ "exitAt": 214661,
+ "breaks": {
+  "api": [],
+  "eip": [
+   {
+    "id": 1,
+    "eip": 4910475,
+    "hits": 0,
+    "once": false,
+    "note": "0 hits — an EIP bp only fires at a v86 BLOCK ENTRY, so this may mean 'not a block entry', not 'never executed'"
+   },
+   {
+    "id": 2,
+    "eip": 4910098,
+    "hits": 2,
+    "once": false
+   },
+   {
+    "id": 3,
+    "eip": 4776285,
+    "hits": 2,
+    "once": false
+   }
+  ],
+  "symbolMaps": []
+ },
+ "seconds": {
+  "navigate": 0.8,
+  "firstFrame": 63.8,
+  "heroScreen": 89.3,
+  "menu": 135.4,
+  "checkbox": 143.8,
+  "playnow": 149.7,
+  "exit": 214.7
+ },
+ "fesl": ".ot': '1', 'u.0.s.[]': '1', 'u.0.s.0.ut': '0', 'u.0.s.0.k': 'c_ltp', 'u.0.s.0.v': '13681.0000', 'u.0.s.0.t': '', 'u.0.s.0.pt': '0', 'u.[]': '1'}\n00:33:38   -> TX rank UpdateStats keys=10\n00:33:41   TX push fsys MemCheck\n00:33:41 RX fsys/Ping no=0 kind=0x80 {}\n00:33:41   (client Ping, ignored)\n00:33:43 RX fsys/MemCheck no=0 kind=0x80 {'result': ''}\n00:33:43   (client MemCheck answer, ignored)\n00:33:43 RX rank/UpdateStats no=13 kind=0xc0 {'u.0.o': '1', 'u.0.ot': '1', 'u.0.s.[]': '2', 'u.0.s.0.ut': '0', 'u.0.s.0.k': 'c_ltm', 'u.0.s.0.v': '13681.0000', 'u.0.s.0.t': '', 'u.0.s.0.pt': '0', 'u.0.s.1.ut': '0', 'u.0.s.1.k': 'c_slm', 'u.0.s.1.v': '2.0000', 'u.0.s.1.t': '', 'u.0.s.1.pt': '0', 'u.[]': '1'}\n00:33:43   -> TX rank UpdateStats keys=15\n00:33:43 RX fsys/MemCheck no=0 kind=0x80 {'result': ''}\n00:33:43   (client MemCheck answer, ignored)\n00:33:48 RX fsys/Goodbye no=14 kind=0xc0 {'reason': 'GOODBYE_CLIENT_NORMAL', 'message': 'n/a'}\n00:33:48   (Goodbye)\n00:33:48 !! client ('127.0.0.1', 57992) error: TLSAbruptCloseError: TLSAbruptCloseError()\n00:33:48 Traceback (most recent call last): |   File \"/root/bfh-work/poc/fesl_poc.py\", line 458, in serve_client |     conn.frame_loop() |     ~~~~~~~~~~~~~~~^^ |   File \"/root/bfh-work/poc/fesl_poc.py\", line 359, in frame_loop |     data = self.recv_some() |   File \"/root/bfh-work/poc/fesl_poc.py\", line 111, in recv_some |     return self.stream.recv(65536) |            ~~~~~~~~~~~~~~~~^^^^^^^ |   File \"/root/bfh-work/poc/venv/lib/python3.14/site-packages/tlslite/tlsrecordlayer.py\", line 618, in recv |     return self.read(bufsize) |            ~~~~~~~~~^^^^^^^^^ |   File \"/root/bfh-work/poc/venv/lib/python3.14/site-packages/tlslite/tlsrecordlayer.py\", line 313, in read |     for result in self.readAsync(max, min): |                   ~~~~~~~~~~~~~~^^^^^^^^^^ |   File \"/root/bfh-work/poc/venv/lib/python3.14/site-packages/tlslite/tlsrecordlayer.py\", line 380, in readAsync |     for result in self\n00:33:48 closed ('127.0.0.1', 57992)\n"
+}

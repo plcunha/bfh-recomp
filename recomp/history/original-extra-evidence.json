@@ -1,0 +1,241 @@
+{
+  "maps": {
+    "belfry": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "city": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "city2": [
+      "gpm_tdm",
+      "gpm_tut"
+    ],
+    "city_night": [
+      "gpm_tdm"
+    ],
+    "dependant_day": [
+      "gpm_tdm"
+    ],
+    "dependant_day_night": [
+      "gpm_tdm"
+    ],
+    "draks_treasure": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "event_hub": [
+      "gpm_ctf",
+      "gpm_hoth",
+      "gpm_sl",
+      "gpm_tdm",
+      "gpm_tut"
+    ],
+    "fork": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "greenscreen": [
+      "gpm_tdm",
+      "gpm_tut"
+    ],
+    "heat": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "heat_doom": [
+      "gpm_hoth",
+      "gpm_tdm",
+      "gpm_tut"
+    ],
+    "heat_night": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "heat_snow": [
+      "gpm_hoth",
+      "gpm_tdm",
+      "gpm_tut"
+    ],
+    "lake": [
+      "gpm_hoth",
+      "gpm_tdm",
+      "gpm_tut"
+    ],
+    "lake_night": [
+      "gpm_ctf",
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "lake_snow": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "lunar": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "mayhem": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "pirateland": [
+      "gpm_tdm",
+      "gpm_tut"
+    ],
+    "rail": [
+      "gpm_tdm"
+    ],
+    "river": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "river_night": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "rockets": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "royal_rumble": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "royal_rumble_day": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "royal_rumble_snow": [
+      "gpm_hoth",
+      "gpm_tdm",
+      "gpm_tut"
+    ],
+    "ruin": [
+      "gpm_cdm",
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "ruin_day": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "ruin_snow": [
+      "gpm_hoth"
+    ],
+    "seaside_skirmish": [
+      "gpm_ctf",
+      "gpm_hoth",
+      "gpm_sl",
+      "gpm_tdm",
+      "gpm_tut"
+    ],
+    "seaside_skirmish_night": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "shipwreck": [
+      "gpm_tdm",
+      "gpm_tut"
+    ],
+    "smack2": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "smack2_doom": [
+      "gpm_hoth",
+      "gpm_tdm",
+      "gpm_tut"
+    ],
+    "smack2_night": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "smack2_snow": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "village": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "village_doom": [
+      "gpm_hoth",
+      "gpm_tdm",
+      "gpm_tut"
+    ],
+    "village_night": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "village_snow": [
+      "gpm_ctf",
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "wicked_wake": [
+      "gpm_tdm"
+    ],
+    "woodlands": [
+      "gpm_hoth",
+      "gpm_tdm"
+    ],
+    "woodlands_doom": [
+      "gpm_hoth",
+      "gpm_tdm",
+      "gpm_tut"
+    ],
+    "woodlands_snow": [
+      "gpm_hoth",
+      "gpm_tdm",
+      "gpm_tut"
+    ]
+  },
+  "audio": {
+    "West/Abilities/West_SFX_Ability_Sol_Heal_Activate_01.wav": {
+      "bytes": 220266,
+      "header_hex": "52494646625c030057415645666d7420100000000100010044ac0000885801000200100064617461d65b03000000000000000000000000000000000000000000",
+      "header_ascii": "b'RIFFb\\\\\\x03\\x00WAVEfmt \\x10\\x00\\x00\\x00\\x01\\x00\\x01\\x00D\\xac\\x00\\x00\\x88X\\x01\\x00\\x02\\x00\\x10\\x00data\\xd6[\\x03\\x00\\x00\\x00\\x00\\x00'"
+    },
+    "West/Abilities/West_SFX_Ability_Com_Stealth_Activate_01.wav": {
+      "bytes": 151742,
+      "header_hex": "52494646b650020057415645666d7420100000000100010044ac0000885801000200100064617461005002000000000000000000000001000100020002000200",
+      "header_ascii": "b'RIFF\\xb6P\\x02\\x00WAVEfmt \\x10\\x00\\x00\\x00\\x01\\x00\\x01\\x00D\\xac\\x00\\x00\\x88X\\x01\\x00\\x02\\x00\\x10\\x00data\\x00P\\x02\\x00\\x00\\x00\\x00\\x00'"
+    }
+  },
+  "unpacked": {
+    "/root/bfh_assets/RisingHUB/game/mods/bfheroes/Levels/village/server/InitLogic.con": {
+      "bytes": 1395,
+      "lines": 46,
+      "text_equals_archive": true
+    },
+    "/root/bfh_assets/RisingHUB/game/mods/bfheroes/Levels/village/server/GameModes/gpm_tdm/16/GameLogicSettings.con": {
+      "bytes": 2960,
+      "lines": 75,
+      "text_equals_archive": true
+    }
+  },
+  "binary_headers": {
+    "Shaders_client.zip!RaShaderBMOutline.fx": {
+      "bytes": 1931,
+      "header32_hex": "235b0702636702582d27275e4e114e16a555534616a20a070f59a8a9384a5579"
+    },
+    "Shaders_client.zip!RaShaderBMActiveCammo.fx": {
+      "bytes": 1772,
+      "header32_hex": "235b0702636702582d2727eeb1ed40145b11a601a74105f6ff59a27b055f595b"
+    },
+    "Shaders_client.zip!TerrainShader.fx": {
+      "bytes": 5771,
+      "header32_hex": "235b0702636702582d27275e4914451d126314444050f0f608555449015b525b"
+    },
+    "Menu_server.zip!External/FlashMenu/mainMenu_west.dfm": {
+      "bytes": 1467146,
+      "header32_hex": "4dfaa30a01cee60d8badf28d0badf1ed0badcc8a0beef2949234cf017ae1f00d"
+    },
+    "Menu_server.zip!External/FlashMenu/endOfRound_west.dfm": {
+      "bytes": 450680,
+      "header32_hex": "4dfaa30a734df60d8badf28d0badf1ed0badcc230beef2949234cf0110e0f00d"
+    }
+  }
+}

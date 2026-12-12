@@ -1,0 +1,647 @@
+[harness] journal -> logs/harness/run-1350022-1.harness.ts (ok)
+{
+  "cpu": {
+    "eip": 553910272,
+    "eipSym": null,
+    "regs": {
+      "eax": 2789,
+      "ecx": 704909664,
+      "edx": 45175,
+      "ebx": 1754028423,
+      "esp": 68193312,
+      "ebp": 68193344,
+      "esi": 553965760,
+      "edi": 553965744
+    },
+    "eflags": 70,
+    "segments": {
+      "es": 16,
+      "cs": 8,
+      "ss": 16,
+      "ds": 16,
+      "fs": 24,
+      "gs": 16
+    },
+    "fsBase": 68193480
+  },
+  "lastThunk": "user32:MessageBoxA",
+  "backtrace": [
+    {
+      "i": 0,
+      "ret": "0x2412b710",
+      "sym": "msvcr90.dll+0x9b710 [_wpgmptr+0x10]",
+      "isThunk": false
+    },
+    {
+      "i": 1,
+      "ret": "0x2412b710",
+      "sym": "msvcr90.dll+0x9b710 [_wpgmptr+0x10]",
+      "isThunk": false
+    },
+    {
+      "i": 2,
+      "ret": "0x240b2675",
+      "sym": "msvcr90.dll+0x22675 [_c_exit+0x1d6]",
+      "isThunk": false
+    },
+    {
+      "i": 3,
+      "ret": "0x2412b710",
+      "sym": "msvcr90.dll+0x9b710 [_wpgmptr+0x10]",
+      "isThunk": false
+    },
+    {
+      "i": 4,
+      "ret": "0x24091870",
+      "sym": "msvcr90.dll+0x1870",
+      "isThunk": false
+    },
+    {
+      "i": 5,
+      "ret": "0x240b2c30",
+      "sym": "msvcr90.dll+0x22c30 [__p__tzname+0xa6]",
+      "isThunk": false
+    },
+    {
+      "i": 6,
+      "ret": "0x240fcf5e",
+      "sym": "msvcr90.dll+0x6cf5e [__dllonexit+0xa7]",
+      "isThunk": false
+    },
+    {
+      "i": 7,
+      "ret": "0x240b2d5e",
+      "sym": "msvcr90.dll+0x22d5e [__p__tzname+0x1d4]",
+      "isThunk": false
+    },
+    {
+      "i": 8,
+      "ret": "0x24090000",
+      "sym": "msvcr90.dll+0x0",
+      "isThunk": false
+    },
+    {
+      "i": 9,
+      "ret": "0x24090000",
+      "sym": "msvcr90.dll+0x0",
+      "isThunk": false
+    }
+  ],
+  "lastThunks": [
+    "0x822:kernel32:InitializeCriticalSectionAndSpinCount(ESP=0x4108c10) -> 0x1",
+    "0x822:kernel32:InitializeCriticalSectionAndSpinCount(ESP=0x4108c10) -> 0x1",
+    "0x7ca:kernel32:GetModuleHandleW(ESP=0x4108c4c) -> 0x2a000000",
+    "0x7cb:kernel32:GetProcAddress(ESP=0x4108c48) -> 0x2a002390",
+    "0x846:kernel32:FlsAlloc(ESP=0x4108c60) -> 0x1",
+    "0x7ca:kernel32:GetModuleHandleW(ESP=0x4108c48) -> 0x2a000000",
+    "0x7cb:kernel32:GetProcAddress(ESP=0x4108c44) -> 0x2a002390",
+    "0x848:kernel32:FlsSetValue(ESP=0x4108c5c) -> 0x1",
+    "0x7ca:kernel32:GetModuleHandleW(ESP=0x4108c24) -> 0x2a000000",
+    "0x7cb:kernel32:GetProcAddress(ESP=0x4108c20) -> 0x2a002380",
+    "0x7cb:kernel32:GetProcAddress(ESP=0x4108c20) -> 0x2a002390",
+    "0x7c7:kernel32:GetStartupInfoA(ESP=0x4108bf0) -> 0x0",
+    "0x88b:kernel32:GetStdHandle(ESP=0x4108bf0) -> 0x0",
+    "0x88b:kernel32:GetStdHandle(ESP=0x4108bf0) -> 0x1",
+    "0x876:kernel32:GetFileType(ESP=0x4108bf0) -> 0x2",
+    "0x822:kernel32:InitializeCriticalSectionAndSpinCount(ESP=0x4108bac) -> 0x1",
+    "0x88b:kernel32:GetStdHandle(ESP=0x4108bf0) -> 0x2",
+    "0x876:kernel32:GetFileType(ESP=0x4108bf0) -> 0x2",
+    "0x822:kernel32:InitializeCriticalSectionAndSpinCount(ESP=0x4108bac) -> 0x1",
+    "0x900:kernel32:SetHandleCount(ESP=0x4108bf0) -> 0x200",
+    "0x86f:kernel32:GetEnvironmentStringsW(ESP=0x4108c50) -> 0x410aff8",
+    "0x871:kernel32:FreeEnvironmentStringsW(ESP=0x4108c4c) -> 0x1",
+    "0x7e3:kernel32:GetCommandLineA(ESP=0x4108c70) -> 0x220aa548",
+    "0x7e4:kernel32:GetCommandLineW(ESP=0x4108c70) -> 0x220aad48",
+    "0x855:kernel32:GetACP(ESP=0x4108c10) -> 0x4e4",
+    "0x859:kernel32:IsValidCodePage(ESP=0x4108bec) -> 0x1",
+    "0x1edc:kernel32:WideCharToMultiByte(ESP=0x41081fc) -> 0x100",
+    "0x7cb:kernel32:GetProcAddress(ESP=0x4108c4c) -> 0x2a0011d0",
+    "0x7e2:kernel32:IsProcessorFeaturePresent(ESP=0x4108c50) -> 0x1",
+    "0x7c5:kernel32:GetSystemTimeAsFileTime(ESP=0x4108c38) -> 0x0",
+    "0x7ca:kernel32:GetModuleHandleW(ESP=0x4100ad8) -> 0x2a000000",
+    "0x7cb:kernel32:GetProcAddress(ESP=0x4100ad4) -> 0x2a0036f0",
+    "0x7ca:kernel32:GetModuleHandleW(ESP=0x4100ad8) -> 0x0",
+    "0x812:kernel32:GetModuleFileNameW(ESP=0x4100acc) -> 0xe",
+    "0xa61:kernel32:GetLongPathNameW(ESP=0x4100acc) -> 0xe",
+    "0x904:kernel32:GetSystemDirectoryW(ESP=0x4100ad0) -> 0x11",
+    "0xa34:kernel32:FindActCtxSectionStringW(ESP=0x4100ac4) -> 0x1",
+    "0xa80:kernel32:GetSystemWindowsDirectoryW(ESP=0x4100ad0) -> 0xa",
+    "0x8b0:kernel32:FindFirstFileW(ESP=0x4100860) -> 0xffffffff",
+    "0x811:kernel32:GetModuleFileNameA(ESP=0x4108c44) -> 0xf",
+    "0x80c:kernel32:LoadLibraryA(ESP=0x4108c18) -> 0x2a040000",
+    "0x7cb:kernel32:GetProcAddress(ESP=0x4108c14) -> 0x2a041160",
+    "0x7cb:kernel32:GetProcAddress(ESP=0x4108c14) -> 0x2a041590",
+    "0x7cb:kernel32:GetProcAddress(ESP=0x4108c14) -> 0x2a0415b0",
+    "0x7cb:kernel32:GetProcAddress(ESP=0x4108c14) -> 0x2104d8b0",
+    "0x7cb:kernel32:GetProcAddress(ESP=0x4108c14) -> 0x2104d8c0",
+    "0x2179:unknown(ESP=0x4108c1c) -> 0x0",
+    "0xae5:user32:MessageBoxA(ESP=0x4108c0c) -> (in flight)"
+  ],
+  "gpuErrors": {
+    "total": 0,
+    "gpuTotal": 0,
+    "byKind": {
+      "uncaptured": 0,
+      "scope": 0,
+      "throw": 0,
+      "deviceLost": 0,
+      "callback": 0
+    },
+    "bySite": {},
+    "distinct": [],
+    "distinctTruncated": false
+  },
+  "wasmGrowth": {
+    "growths": 0,
+    "bytes": 1688862720,
+    "windowMs": 113755.47499990463,
+    "events": [],
+    "truncated": false
+  },
+  "gpuDevice": {
+    "status": "ok",
+    "generation": 0,
+    "losses": 0,
+    "recreations": 0,
+    "failedAttempts": 0,
+    "lastReason": null,
+    "lastMessage": null,
+    "lastRecoveryMs": null,
+    "lostForMs": null,
+    "observers": [
+      "ddraw-surfaces",
+      "ddraw-presenter",
+      "glide2x",
+      "ddraw-executor",
+      "gpu-resource-manager",
+      "ddraw-executor"
+    ],
+    "observerErrors": []
+  },
+  "quality": {
+    "backend": "ddraw",
+    "unsupported": []
+  },
+  "d3d9": {
+    "api": {
+      "setRenderState": 0,
+      "setTransform": 0,
+      "setFVF": 0,
+      "setSamplerState": 0,
+      "setTexture": 0,
+      "setTextureStageState": 0,
+      "setStreamSource": 0,
+      "setIndices": 0,
+      "setVertexShader": 0,
+      "setPixelShader": 0,
+      "setVertexDeclaration": 0,
+      "setVertexShaderConstantF": 0,
+      "setPixelShaderConstantF": 0,
+      "setMaterial": 0,
+      "setLight": 0,
+      "lightEnable": 0,
+      "drawPrimitive": 0,
+      "drawIndexedPrimitive": 0,
+      "drawPrimitiveUP": 0,
+      "drawIndexedPrimitiveUP": 0,
+      "clear": 0,
+      "present": 0
+    },
+    "skip": {
+      "setRenderState": 0,
+      "setTransform": 0,
+      "setFVF": 0,
+      "setSamplerState": 0,
+      "setTexture": 0,
+      "setTextureStageState": 0,
+      "setStreamSource": 0,
+      "setIndices": 0,
+      "setVertexShader": 0,
+      "setPixelShader": 0,
+      "setVertexDeclaration": 0,
+      "vsConstantUnchanged": 0,
+      "psConstantUnchanged": 0
+    },
+    "backend": {
+      "pipelineCacheHits": 0,
+      "pipelineCacheMisses": 0,
+      "pipelineSets": 0,
+      "bindGroupSets": 0,
+      "bindGroupSetSkips": 0,
+      "bindGroupSetSameGroup": 0,
+      "bindGroupCacheHits": 0,
+      "bindGroupBuilds": 0,
+      "progConstWrites": 0,
+      "progConstReuseHits": 0,
+      "bindStateElided": 0,
+      "drawCalls": 0,
+      "clearCalls": 0,
+      "progPipelineCacheHits": 0,
+      "progPipelineCacheMisses": 0,
+      "captureMemoHits": 0,
+      "captureMemoMisses": 0,
+      "captureHashedWords": 0,
+      "captureBankHashMismatch": 0,
+      "batchRuns": 0,
+      "batchRunDraws": 0,
+      "batchRunsGe4": 0,
+      "captureConstOnly": 0,
+      "captureConstOnlyHits": 0,
+      "captureConstOnlyChecked": 0,
+      "captureConstOnlyMismatch": 0,
+      "stageWindowHits": 0,
+      "stageWindowMisses": 0,
+      "stageReuse": 0,
+      "stageResolve": 0,
+      "stageReuseMismatch": 0
+    },
+    "stateTracker": {},
+    "droppedDraws": {},
+    "counterRejections": {},
+    "indexedDrawUnencoded": {},
+    "resetRefusals": {},
+    "ffpUnimplemented": {},
+    "ffpSamplerDims": {},
+    "textureBindOutcome": {},
+    "approximated": {},
+    "creationRefusals": {},
+    "formatSupport": {
+      "refusedFormat": {},
+      "refusedFourCC": {}
+    },
+    "ffpOps": {},
+    "materialEverSet": false,
+    "wbuf": null,
+    "stateBlocks": {
+      "creates": 0,
+      "applies": 0,
+      "captures": 0,
+      "wasmApplies": 0,
+      "wasmCaptures": 0,
+      "coverableBlocks": 0,
+      "fallbackBlocks": 0,
+      "coverableApplies": 0,
+      "fallbackApplies": 0,
+      "coverableCaptures": 0,
+      "fallbackCaptures": 0,
+      "maxEntries": 0,
+      "maxVsConstRanges": 0,
+      "maxPsConstRanges": 0,
+      "byBlockType": {},
+      "entryOps": {},
+      "liveBlocks": 0
+    },
+    "buffers": {
+      "lockDiscard": 0,
+      "lockNoOverwrite": 0,
+      "lockPlain": 0,
+      "uploads": 0,
+      "overwriteRenamed": 0,
+      "overwriteNoOverwrite": 0,
+      "overwriteUnhandled": 0,
+      "maxUploadsPerBufferPerFrame": 0,
+      "indexedVertexRangeOOB": 0,
+      "indexedVertexRangeOOBMaxBytes": 0,
+      "lastVertexRangeReject": 0,
+      "indexRangeOOB": 0,
+      "indexRangeOOBMaxBytes": 0
+    },
+    "devices": 0,
+    "dropDraws": {},
+    "shaderBuildFailures": 0,
+    "gpuPipelineValidationFailures": 0,
+    "census": {
+      "complete": false,
+      "deviceCount": 0,
+      "snapshotFailures": 0,
+      "source": "emitter-dispatch",
+      "unsupportedOps": [],
+      "unsupportedCount": 0,
+      "shaderCount": 0,
+      "pairCount": 0,
+      "drawsIssued": 0,
+      "programmableDraws": 0,
+      "unattributedDraws": 0
+    }
+  },
+  "d3dxConstantTables": {
+    "built": 0,
+    "noTable": 0,
+    "constants": 0,
+    "unresolvedHandles": 0,
+    "vertexWrites": 0,
+    "pixelWrites": 0,
+    "live": 0
+  },
+  "pendingModals": [
+    {
+      "id": 1,
+      "text": "Runtime Error!\n\nProgram: C:\\bfheroes.exe\n\nR6034\r\nAn application has made an attempt to load the C runtime library incorrectly.\nPlease contact the application's support team for more information.\r\n",
+      "caption": "Microsoft Visual C++ Runtime Library",
+      "uType": 2170896,
+      "waitingMs": 110670,
+      "source": "guest"
+    }
+  ],
+  "stubs": [
+    {
+      "api": "user32:GetProcessWindowStation",
+      "id": "0x2179",
+      "count": 1,
+      "firstCaller": "0x240fda4b",
+      "firstCallerSym": "msvcr90.dll+0x6da4b [rand_s+0x401]"
+    }
+  ],
+  "silentStubs": [],
+  "apiFailures": [],
+  "getProcMisses": [],
+  "moduleHandleMisses": [
+    {
+      "name": "PGORT90.dll",
+      "api": "GetModuleHandleW",
+      "count": 1,
+      "firstCaller": "0x240b2833",
+      "firstCallerSym": "msvcr90.dll+0x22833 [__getmainargs+0xa0]",
+      "lastCaller": "0x240b2833",
+      "lastCallerSym": "msvcr90.dll+0x22833 [__getmainargs+0xa0]"
+    }
+  ],
+  "recentGetProc": [
+    {
+      "module": "0x2a000000",
+      "proc": "EncodePointer",
+      "addr": "0x2a002380",
+      "kind": "hle",
+      "caller": "0x240b35e2",
+      "callerSym": "msvcr90.dll+0x235e2 [_encode_pointer+0x60]"
+    },
+    {
+      "module": "0x2a000000",
+      "proc": "EncodePointer",
+      "addr": "0x2a002380",
+      "kind": "hle",
+      "caller": "0x240b35e2",
+      "callerSym": "msvcr90.dll+0x235e2 [_encode_pointer+0x60]"
+    },
+    {
+      "module": "0x2a000000",
+      "proc": "EncodePointer",
+      "addr": "0x2a002380",
+      "kind": "hle",
+      "caller": "0x240b35e2",
+      "callerSym": "msvcr90.dll+0x235e2 [_encode_pointer+0x60]"
+    },
+    {
+      "module": "0x2a000000",
+      "proc": "EncodePointer",
+      "addr": "0x2a002380",
+      "kind": "hle",
+      "caller": "0x240b35e2",
+      "callerSym": "msvcr90.dll+0x235e2 [_encode_pointer+0x60]"
+    },
+    {
+      "module": "0x2a000000",
+      "proc": "EncodePointer",
+      "addr": "0x2a002380",
+      "kind": "hle",
+      "caller": "0x240b35e2",
+      "callerSym": "msvcr90.dll+0x235e2 [_encode_pointer+0x60]"
+    },
+    {
+      "module": "0x2a000000",
+      "proc": "DecodePointer",
+      "addr": "0x2a002390",
+      "kind": "hle",
+      "caller": "0x240b3667",
+      "callerSym": "msvcr90.dll+0x23667 [_decode_pointer+0x60]"
+    },
+    {
+      "module": "0x2a000000",
+      "proc": "DecodePointer",
+      "addr": "0x2a002390",
+      "kind": "hle",
+      "caller": "0x240b3667",
+      "callerSym": "msvcr90.dll+0x23667 [_decode_pointer+0x60]"
+    },
+    {
+      "module": "0x2a000000",
+      "proc": "EncodePointer",
+      "addr": "0x2a002380",
+      "kind": "hle",
+      "caller": "0x240b379b",
+      "callerSym": "msvcr90.dll+0x2379b [_initptd+0x48]"
+    },
+    {
+      "module": "0x2a000000",
+      "proc": "DecodePointer",
+      "addr": "0x2a002390",
+      "kind": "hle",
+      "caller": "0x240b37ab",
+      "callerSym": "msvcr90.dll+0x237ab [_initptd+0x58]"
+    },
+    {
+      "module": "0x2a000000",
+      "proc": "IsProcessorFeaturePresent",
+      "addr": "0x2a0011d0",
+      "kind": "hle",
+      "caller": "0x2411386b",
+      "callerSym": "msvcr90.dll+0x8386b [modf+0x1ab]"
+    },
+    {
+      "module": "0x2a000000",
+      "proc": "FindActCtxSectionStringW",
+      "addr": "0x2a0036f0",
+      "kind": "hle",
+      "caller": "0x240b2822",
+      "callerSym": "msvcr90.dll+0x22822 [__getmainargs+0x8f]"
+    },
+    {
+      "module": "0x2a040000",
+      "proc": "MessageBoxA",
+      "addr": "0x2a041160",
+      "kind": "hle",
+      "caller": "0x240fd9ae",
+      "callerSym": "msvcr90.dll+0x6d9ae [rand_s+0x364]"
+    },
+    {
+      "module": "0x2a040000",
+      "proc": "GetActiveWindow",
+      "addr": "0x2a041590",
+      "kind": "hle",
+      "caller": "0x240fd9cb",
+      "callerSym": "msvcr90.dll+0x6d9cb [rand_s+0x381]"
+    },
+    {
+      "module": "0x2a040000",
+      "proc": "GetLastActivePopup",
+      "addr": "0x2a0415b0",
+      "kind": "hle",
+      "caller": "0x240fd9e0",
+      "callerSym": "msvcr90.dll+0x6d9e0 [rand_s+0x396]"
+    },
+    {
+      "module": "0x2a040000",
+      "proc": "GetUserObjectInformationA",
+      "addr": "0x2104d8b0",
+      "kind": "stub",
+      "caller": "0x240fd9f5",
+      "callerSym": "msvcr90.dll+0x6d9f5 [rand_s+0x3ab]"
+    },
+    {
+      "module": "0x2a040000",
+      "proc": "GetProcessWindowStation",
+      "addr": "0x2104d8c0",
+      "kind": "stub",
+      "caller": "0x240fda0d",
+      "callerSym": "msvcr90.dll+0x6da0d [rand_s+0x3c3]"
+    }
+  ],
+  "getProcStubbed": [
+    {
+      "module": "user32",
+      "proc": "GetUserObjectInformationA",
+      "kind": "stub",
+      "count": 1,
+      "lastCaller": "0x240fd9f5",
+      "lastCallerSym": "msvcr90.dll+0x6d9f5 [rand_s+0x3ab]"
+    },
+    {
+      "module": "user32",
+      "proc": "GetProcessWindowStation",
+      "kind": "stub",
+      "count": 1,
+      "lastCaller": "0x240fda0d",
+      "lastCallerSym": "msvcr90.dll+0x6da0d [rand_s+0x3c3]"
+    }
+  ],
+  "faults": [],
+  "cxxExceptions": [],
+  "threads": {
+    "currentThreadId": 1,
+    "runQueue": [],
+    "count": 1,
+    "threads": [
+      {
+        "id": 1,
+        "handle": 196608,
+        "state": 3,
+        "stateName": "WAITING",
+        "waitReason": 6,
+        "waitReasonName": "ASYNC_THUNK",
+        "waitHandles": [],
+        "waitAll": false,
+        "waitCsAddress": 0,
+        "waitTimeoutTimerId": 0,
+        "eip": 553910272,
+        "eipSym": null,
+        "esp": 68193312,
+        "tebAddress": 68193480,
+        "suspendCount": 0,
+        "priority": 0,
+        "running": true,
+        "startAddress": 31821,
+        "retiredInsns": 0,
+        "cpuMs": 0.14
+      }
+    ],
+    "suspendWait": {
+      "suspendOnWaiting": 0,
+      "suspendOnAsyncPark": 0,
+      "suspendRefused": 0,
+      "wakeWhileSuspended": 0,
+      "skippedSuspendedWaiter": 0,
+      "reevalOnResume": 0,
+      "reevalSatisfied": 0
+    },
+    "stacks": {
+      "reservedBytes": 0,
+      "pooledBytes": 0,
+      "liveBytes": 0,
+      "heldBytes": 0,
+      "pooledBlocks": 0,
+      "stats": {
+        "fresh": 0,
+        "reused": 0,
+        "pooled": 0,
+        "released": 0,
+        "heldCurrent": 0,
+        "heldAsyncInFlight": 0,
+        "heldSuspendedFrame": 0,
+        "heldForeignEsp": 0,
+        "heldLiveFsBase": 0
+      }
+    }
+  },
+  "thunkTrace": [
+    "[0] kernel32:FindActCtxSectionStringW(arg0=0x0) -> 0x1",
+    "[1] kernel32:GetSystemWindowsDirectoryW(arg0=0x4108a60) -> 0xa",
+    "[2] kernel32:FindFirstFileW(arg0=0x4104be0) -> 0xffffffff",
+    "[3] kernel32:GetModuleFileNameA(arg0=0x0) -> 0xf",
+    "[4] kernel32:LoadLibraryA(arg0=0x24092e98) -> 0x2a040000",
+    "[5] kernel32:GetProcAddress(arg0=0x2a040000) -> 0x2a041160",
+    "[6] kernel32:GetProcAddress(arg0=0x2a040000) -> 0x2a041590",
+    "[7] kernel32:GetProcAddress(arg0=0x2a040000) -> 0x2a0415b0",
+    "[8] kernel32:GetProcAddress(arg0=0x2a040000) -> 0x2104d8b0",
+    "[9] kernel32:GetProcAddress(arg0=0x2a040000) -> 0x2104d8c0",
+    "[10] id_0x2179(arg0=0x2412b710) -> 0x0",
+    "[11] user32:MessageBoxA(arg0=0x0) -> 0x0"
+  ],
+  "lastHypercalls": [],
+  "stackAtEsp": [
+    "0x2412b710",
+    "0x0",
+    "0x314",
+    "0x8701"
+  ],
+  "eipHex": "eb fe ff e0 8b a7 2c 03 00 00 8d b7 30 03 00 00",
+  "eipModule": null,
+  "slab": {
+    "allocs": 18,
+    "frees": 1,
+    "fallbacks": 0,
+    "used": 6592,
+    "capacity": 4194304
+  },
+  "stackGuardViolations": [],
+  "callbacks": {
+    "pendingCount": 0,
+    "thunkContextDepth": 0,
+    "calleeSavedRepairs": 0,
+    "lastInvoke": null,
+    "lastReturn": null,
+    "suspendedFrames": []
+  },
+  "sehDispatchTrace": [],
+  "crash": null,
+  "unknownArgCounts": [
+    {
+      "api": "msvcrt:_setjmp",
+      "aliasedFrom": null,
+      "count": 1
+    }
+  ],
+  "dllLoadFailures": [],
+  "mixedDllBindings": [],
+  "crtBinding": {
+    "mode": "auto",
+    "choices": {
+      "msvcr90": "native",
+      "msvcr71": "native",
+      "msvcrt": "hle",
+      "msvcp90": "native"
+    },
+    "importers": [
+      "bfheroes.exe",
+      "memorydll",
+      "dice_py",
+      "avcodec-52",
+      "avformat-52",
+      "avutil-50",
+      "msvcp90"
+    ],
+    "overridden": [
+      "memorydll: msvcr90 -> native"
+    ]
+  },
+  "hostModals": []
+}

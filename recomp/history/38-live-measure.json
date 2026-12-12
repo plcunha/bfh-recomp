@@ -1,0 +1,151 @@
+{
+ "windows": [
+  {
+   "label": "ingame-1",
+   "from": 1946,
+   "to": 1983,
+   "seconds": 20.21,
+   "fps": 1.83
+  },
+  {
+   "label": "ingame-2",
+   "from": 1983,
+   "to": 2004,
+   "seconds": 20.55,
+   "fps": 1.02
+  }
+ ],
+ "shots": {
+  "idleA": "logs/debug/s38live-idleA.png",
+  "idleB": "logs/debug/s38live-idleB.png",
+  "walkA": "logs/debug/s38live-walkA.png",
+  "walkB": "logs/debug/s38live-walkB.png",
+  "lookA": "logs/debug/s38live-lookA.png",
+  "lookB": "logs/debug/s38live-lookB.png"
+ },
+ "inputTrace": {
+  "ok": true,
+  "active": true,
+  "entries": [
+   {
+    "t": 374709,
+    "k": "buttons",
+    "buttons": 0
+   },
+   {
+    "t": 375057,
+    "k": "keyPoll",
+    "vk": 17,
+    "pressed": false
+   },
+   {
+    "t": 375061,
+    "k": "keyPoll",
+    "vk": 13,
+    "pressed": false
+   },
+   {
+    "t": 431345,
+    "k": "drainKeyboard",
+    "evs": [
+     {
+      "ofs": 17,
+      "d": 128
+     },
+     {
+      "ofs": 17,
+      "d": 0
+     }
+    ]
+   },
+   {
+    "t": 936395,
+    "k": "drainKeyboard",
+    "evs": [
+     {
+      "ofs": 17,
+      "d": 128
+     }
+    ]
+   },
+   {
+    "t": 945366,
+    "k": "drainKeyboard",
+    "evs": [
+     {
+      "ofs": 17,
+      "d": 0
+     }
+    ]
+   },
+   {
+    "t": 955390,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": -324
+     },
+     {
+      "ofs": 4,
+      "d": 186
+     }
+    ]
+   },
+   {
+    "t": 958658,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 220
+     }
+    ]
+   },
+   {
+    "t": 1494016,
+    "k": "drainKeyboard",
+    "evs": [
+     {
+      "ofs": 17,
+      "d": 128
+     }
+    ]
+   },
+   {
+    "t": 1502244,
+    "k": "drainKeyboard",
+    "evs": [
+     {
+      "ofs": 17,
+      "d": 0
+     }
+    ]
+   }
+  ],
+  "polls": [
+   {
+    "vk": 13,
+    "reads": 277,
+    "pressed": 0
+   },
+   {
+    "vk": 17,
+    "reads": 208,
+    "pressed": 0
+   }
+  ]
+ },
+ "presentTotal": 2052,
+ "draws": 45976,
+ "crash": null,
+ "threads": [
+  "RUNNING",
+  "WAITING",
+  "WAITING",
+  "WAITING",
+  "WAITING",
+  "WAITING",
+  "WAITING"
+ ]
+}

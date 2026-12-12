@@ -1,0 +1,8 @@
+{
+  "client": "6ac4c1d175ab659aa47b82b85ad35c6d736195eb",
+  "server": "50235980c20b623cc53ba19b4e04d104815f4da5",
+  "web": "/var/www/bfh-releases/pool-web-0.21.0-6ac4c1d1",
+  "authorityAssets": "/var/www/bfh-releases/authority-0.21.0-50235980",
+  "image": "sha256:005f7508a4f10baec2da75f0f37592586e77e5b88b7c89b499a6ae8e12fd51dd",
+  "pass": true
+}

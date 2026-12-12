@@ -1,0 +1,116 @@
+{
+  "ok": true,
+  "active": true,
+  "entries": [
+    {
+      "t": 2361108,
+      "hwnd": 65537,
+      "msg": 32,
+      "name": "WM_SETCURSOR",
+      "wParam": 65537,
+      "lParam": 33554433,
+      "x": 709,
+      "y": 40,
+      "seq": 26
+    },
+    {
+      "t": 2361108,
+      "hwnd": 65537,
+      "msg": 512,
+      "name": "WM_MOUSEMOVE",
+      "wParam": 0,
+      "lParam": 2622149,
+      "x": 709,
+      "y": 40,
+      "seq": 26
+    },
+    {
+      "t": 2362715,
+      "hwnd": 65537,
+      "msg": 513,
+      "name": "WM_LBUTTONDOWN",
+      "wParam": 1,
+      "lParam": 2622149,
+      "x": 709,
+      "y": 40,
+      "seq": 30
+    },
+    {
+      "t": 2363121,
+      "hwnd": 65537,
+      "msg": 514,
+      "name": "WM_LBUTTONUP",
+      "wParam": 0,
+      "lParam": 2622149,
+      "x": 709,
+      "y": 40,
+      "seq": 32
+    },
+    {
+      "t": 2363216,
+      "hwnd": 65537,
+      "msg": 134,
+      "name": "WM_NCACTIVATE",
+      "wParam": 0,
+      "lParam": 65538,
+      "x": 0,
+      "y": 0,
+      "seq": 32
+    },
+    {
+      "t": 2363216,
+      "hwnd": 65537,
+      "msg": 6,
+      "name": "WM_ACTIVATE",
+      "wParam": 0,
+      "lParam": 65538,
+      "x": 0,
+      "y": 0,
+      "seq": 32
+    },
+    {
+      "t": 2363216,
+      "hwnd": 65538,
+      "msg": 134,
+      "name": "WM_NCACTIVATE",
+      "wParam": 1,
+      "lParam": 65537,
+      "x": 0,
+      "y": 0,
+      "seq": 32
+    },
+    {
+      "t": 2363216,
+      "hwnd": 65538,
+      "msg": 6,
+      "name": "WM_ACTIVATE",
+      "wParam": 1,
+      "lParam": 65537,
+      "x": 0,
+      "y": 0,
+      "seq": 32
+    },
+    {
+      "t": 2363216,
+      "hwnd": 65537,
+      "msg": 8,
+      "name": "WM_KILLFOCUS",
+      "wParam": 65538,
+      "lParam": 0,
+      "x": 0,
+      "y": 0,
+      "seq": 32
+    },
+    {
+      "t": 2363216,
+      "hwnd": 65538,
+      "msg": 7,
+      "name": "WM_SETFOCUS",
+      "wParam": 65537,
+      "lParam": 0,
+      "x": 0,
+      "y": 0,
+      "seq": 32
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+[
+ {
+  "t": 9008,
+  "present": 0,
+  "draws": 0,
+  "clears": 0,
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "nostat"
+ },
+ {
+  "t": 18516,
+  "present": 0,
+  "draws": 0,
+  "clears": 0,
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "nostat"
+ },
+ {
+  "t": 28520,
+  "present": 0,
+  "draws": 0,
+  "clears": 0,
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "800 600 1 ((0, 128, 128), 480000) 1.0 bytes=11856"
+ },
+ {
+  "t": 37929,
+  "present": 0,
+  "draws": 0,
+  "clears": 0,
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "800 600 1 ((0, 128, 128), 480000) 1.0 bytes=11856"
+ },
+ {
+  "t": 48865,
+  "present": 0,
+  "draws": 0,
+  "clears": 0,
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "800 600 1 ((192, 192, 192), 480000) 1.0 bytes=11857"
+ },
+ {
+  "t": 58329,
+  "present": 0,
+  "draws": 0,
+  "clears": 0,
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "nostat"
+ },
+ {
+  "t": 68818,
+  "present": 0,
+  "draws": 0,
+  "clears": 0,
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "800 600 1 ((192, 192, 192), 480000) 1.0 bytes=11857"
+ },
+ {
+  "t": 77821,
+  "present": 0,
+  "draws": 0,
+  "clears": 0,
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "nostat"
+ },
+ {
+  "t": 88012,
+  "present": 0,
+  "draws": 0,
+  "clears": 0,
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "800 600 1 ((192, 192, 192), 480000) 1.0 bytes=11857"
+ },
+ {
+  "t": 96808,
+  "present": 0,
+  "draws": 0,
+  "clears": 0,
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "nostat"
+ },
+ {
+  "t": 105527,
+  "present": 0,
+  "draws": 0,
+  "clears": 0,
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "nostat"
+ },
+ {
+  "t": 114108,
+  "present": 0,
+  "draws": 0,
+  "clears": 0,
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "nostat"
+ },
+ {
+  "t": 123999,
+  "present": 0,
+  "draws": 0,
+  "clears": 0,
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "800 600 1 ((192, 192, 192), 480000) 1.0 bytes=11857"
+ },
+ {
+  "t": 132203,
+  "present": 0,
+  "draws": 0,
+  "clears": 0,
+  "hero": 0,
+  "persona": 0,
+  "crash": null,
+  "shot": "nostat"
+ }
+]

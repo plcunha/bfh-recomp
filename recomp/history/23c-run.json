@@ -1,0 +1,22 @@
+{
+ "argsUsed": "+sessionId 1 +fullscreen 1",
+ "marks_ms": {
+  "firstFrame": 59944,
+  "heroScreen": 79583,
+  "menu": 147452,
+  "checkbox": 155439,
+  "playnow": 161374,
+  "exit": 315445
+ },
+ "seconds": {
+  "firstFrame": 59.9,
+  "heroScreen": 79.6,
+  "menu": 147.5,
+  "checkbox": 155.4,
+  "playnow": 161.4,
+  "exit": 315.4
+ },
+ "present": 854,
+ "crash": null,
+ "reached": "menu"
+}

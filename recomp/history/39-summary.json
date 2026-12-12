@@ -1,0 +1,113 @@
+{
+ "session": "17 §19 (sessao 5)",
+ "goal": "PLAY NOW -> mapa -> fps + controle",
+ "root_cause_blocker": {
+  "symptom": "No maps in maplist. Please add atleast one map, or use +loadLevel command. -> ExitProcess(0)",
+  "cause": "VFS resolvePath nao tratava prefixo Win32 long-path/device (\\\\?\\). '\\\\?\\C:\\mods' virava 'C:\\?C:\\mods' -> listagem vazia -> ModInfo sem niveis -> Maplist::append rejeitado",
+  "evidence_before": {
+   "file": "out/35-listings.json",
+   "data": [
+    {
+     "path": "\\\\?\\C:\\mods",
+     "count": 0
+    },
+    {
+     "path": "\\\\?\\C:\\mods\\bfheroes\\mods",
+     "count": 0
+    }
+   ],
+   "artifact_in_guest": "listagem de '.' traz 48 entradas incluindo um diretorio literal '?' (C:\\? materializado pelo resolver)"
+  },
+  "fix": [
+   "src/worker/runtime/filesystem/vfs.ts: resolvePath descarta o prefixo \\\\?\\ / \\\\.\\ (e remonta UNC)",
+   "src/worker/harness/cmds/fs.ts: wrapper listDirectory no fsTrace (diagnostico)"
+  ],
+  "evidence_after": "out/39-run.log linha 'fsList \\\\?\\C:\\mods -> 1' (era 0)"
+ },
+ "marks_seconds": {
+  "navigate": 0.8,
+  "firstFrame": 59.6,
+  "heroScreen": 80.8,
+  "menu": 131.3,
+  "checkbox": 143.2,
+  "playnow": 147.6,
+  "map_after_playnow": 459,
+  "map_absolute_est": 606
+ },
+ "tutorial_host": {
+  "pnow_start_after_click": false,
+  "loading_screen": "Seaside Skirmish / Server hosted by Salty Pretzels (OCR t+433s)"
+ },
+ "fps_windows": [
+  {
+   "label": "map-1",
+   "seconds": 20.27,
+   "present": 23,
+   "fps": 1.13,
+   "draws": 103
+  },
+  {
+   "label": "map-2",
+   "seconds": 20.56,
+   "present": 21,
+   "fps": 1.02,
+   "draws": 249
+  },
+  {
+   "label": "map-3",
+   "seconds": 20.8,
+   "present": 33,
+   "fps": 1.59,
+   "draws": 297
+  },
+  {
+   "label": "map-4",
+   "seconds": 20.5,
+   "present": 25,
+   "fps": 1.22,
+   "draws": null,
+   "note": "draws não contabilizados nessa janela"
+  }
+ ],
+ "fps_mean": 1.24,
+ "fps_range": [
+  1.02,
+  1.59
+ ],
+ "pixel_metrics_pct": {
+  "idle_10s": 3.73,
+  "W_held_9s": 70.0,
+  "mouse_look": 80.83,
+  "loading_idle_for_contrast": 0.11
+ },
+ "host_cost_in_map": {
+  "gpu_swiftshader_pct_1core": 297.7,
+  "gpu_rss_mb": 867,
+  "renderer_pct": 40.9,
+  "renderer_rss_mb": 2988,
+  "browser_pct": 2.4,
+  "browser_rss_mb": 224,
+  "total_pct_1core": 342.2,
+  "total_rss_mb": 4143
+ },
+ "guest_in_map": {
+  "mips": 16,
+  "core_pct": 100,
+  "crash": null,
+  "gpuErrors": 0,
+  "shaderBuildFailures": 0,
+  "gpuPipelineValidationFailures": 0
+ },
+ "artifacts": [
+  "out/39-map.json",
+  "out/39-run.log",
+  "out/39-loading-seaside.png",
+  "out/39-map-entry.png",
+  "out/39-map-idle.png",
+  "out/39-map-after-W.png",
+  "out/39-map-after-look.png",
+  "out/39-menu.png",
+  "out/39-tutorial-box.png",
+  "out/38-live-measure.json"
+ ]
+}

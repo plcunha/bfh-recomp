@@ -1,0 +1,463 @@
+{
+ "window3": {
+  "from": 1740,
+  "to": 1773,
+  "seconds": 20.21,
+  "fps": 1.63,
+  "draws": 330
+ },
+ "shots": {
+  "walkA": "logs/debug/s42-walkA.png",
+  "walkB": "logs/debug/s42-walkB.png",
+  "lookA": "logs/debug/s42-lookA.png",
+  "lookB": "logs/debug/s42-lookB.png",
+  "map": "logs/debug/s42-map.png"
+ },
+ "walkLate": 76.63,
+ "lookLate": 60.87,
+ "present": 1814,
+ "draws": 58096,
+ "crash": null,
+ "gpuErrors": 0,
+ "unsupported": null,
+ "threads": [
+  "READY",
+  "RUNNING",
+  "WAITING",
+  "WAITING",
+  "WAITING",
+  "WAITING",
+  "WAITING"
+ ],
+ "retiredInsns": null,
+ "faults": [],
+ "dinput": {
+  "mouse": {
+   "bufferSize": 128,
+   "pending": 0,
+   "produced": 96,
+   "overflowed": false,
+   "prevAccumX": 932,
+   "prevAccumY": 300,
+   "prevButtons": 0,
+   "wheelAccum": 0
+  },
+  "keyboard": {
+   "bufferSize": 100,
+   "pending": 0,
+   "produced": 4,
+   "overflowed": false
+  },
+  "gamepad": {
+   "bufferSize": 0,
+   "pending": 0,
+   "produced": 0,
+   "overflowed": false
+  },
+  "cursor": {
+   "x": 700,
+   "y": 300,
+   "buttons": 0
+  },
+  "relativeMouse": {
+   "relative": true,
+   "bufferSize": 128,
+   "produced": 96,
+   "stateReads": 0
+  },
+  "immediateMouse": {
+   "reads": 0,
+   "deltaDelivered": 0,
+   "lastDelta": {
+    "dx": 0,
+    "dy": 0
+   }
+  },
+  "trail": [
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 58,
+    "seq": 37
+   },
+   {
+    "dev": "mouse",
+    "ofs": 4,
+    "data": -116,
+    "seq": 38
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 9,
+    "seq": 39
+   },
+   {
+    "dev": "mouse",
+    "ofs": 4,
+    "data": 5,
+    "seq": 40
+   },
+   {
+    "dev": "mouse",
+    "ofs": 12,
+    "data": 128,
+    "seq": 41
+   },
+   {
+    "dev": "mouse",
+    "ofs": 12,
+    "data": 0,
+    "seq": 42
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": -9,
+    "seq": 43
+   },
+   {
+    "dev": "mouse",
+    "ofs": 4,
+    "data": -5,
+    "seq": 44
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 10,
+    "seq": 45
+   },
+   {
+    "dev": "mouse",
+    "ofs": 4,
+    "data": 4,
+    "seq": 46
+   },
+   {
+    "dev": "mouse",
+    "ofs": 12,
+    "data": 128,
+    "seq": 47
+   },
+   {
+    "dev": "mouse",
+    "ofs": 12,
+    "data": 0,
+    "seq": 48
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": -10,
+    "seq": 49
+   },
+   {
+    "dev": "mouse",
+    "ofs": 4,
+    "data": -4,
+    "seq": 50
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 11,
+    "seq": 51
+   },
+   {
+    "dev": "mouse",
+    "ofs": 4,
+    "data": 5,
+    "seq": 52
+   },
+   {
+    "dev": "mouse",
+    "ofs": 12,
+    "data": 128,
+    "seq": 53
+   },
+   {
+    "dev": "mouse",
+    "ofs": 12,
+    "data": 0,
+    "seq": 54
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 41,
+    "seq": 55
+   },
+   {
+    "dev": "mouse",
+    "ofs": 4,
+    "data": -7,
+    "seq": 56
+   },
+   {
+    "dev": "mouse",
+    "ofs": 12,
+    "data": 128,
+    "seq": 57
+   },
+   {
+    "dev": "mouse",
+    "ofs": 12,
+    "data": 0,
+    "seq": 58
+   },
+   {
+    "dev": "keyboard",
+    "ofs": 17,
+    "data": 128,
+    "seq": 1
+   },
+   {
+    "dev": "keyboard",
+    "ofs": 17,
+    "data": 0,
+    "seq": 2
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": -324,
+    "seq": 59
+   },
+   {
+    "dev": "mouse",
+    "ofs": 4,
+    "data": 186,
+    "seq": 60
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 220,
+    "seq": 61
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 45,
+    "seq": 62
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 45,
+    "seq": 63
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 45,
+    "seq": 64
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 45,
+    "seq": 65
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 45,
+    "seq": 66
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 45,
+    "seq": 67
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": -399,
+    "seq": 68
+   },
+   {
+    "dev": "mouse",
+    "ofs": 12,
+    "data": 128,
+    "seq": 69
+   },
+   {
+    "dev": "mouse",
+    "ofs": 12,
+    "data": 0,
+    "seq": 70
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": -45,
+    "seq": 71
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": -45,
+    "seq": 72
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": -45,
+    "seq": 73
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": -45,
+    "seq": 74
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": -45,
+    "seq": 75
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": -45,
+    "seq": 76
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 270,
+    "seq": 77
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 220,
+    "seq": 78
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 20,
+    "seq": 79
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": -220,
+    "seq": 80
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 100,
+    "seq": 81
+   },
+   {
+    "dev": "mouse",
+    "ofs": 4,
+    "data": -100,
+    "seq": 82
+   },
+   {
+    "dev": "mouse",
+    "ofs": 4,
+    "data": 220,
+    "seq": 83
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": -120,
+    "seq": 84
+   },
+   {
+    "dev": "mouse",
+    "ofs": 4,
+    "data": -120,
+    "seq": 85
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 220,
+    "seq": 86
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 40,
+    "seq": 87
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 40,
+    "seq": 88
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 40,
+    "seq": 89
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 40,
+    "seq": 90
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 40,
+    "seq": 91
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 40,
+    "seq": 92
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 40,
+    "seq": 93
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 40,
+    "seq": 94
+   },
+   {
+    "dev": "keyboard",
+    "ofs": 17,
+    "data": 128,
+    "seq": 3
+   },
+   {
+    "dev": "keyboard",
+    "ofs": 17,
+    "data": 0,
+    "seq": 4
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": -299,
+    "seq": 95
+   },
+   {
+    "dev": "mouse",
+    "ofs": 0,
+    "data": 200,
+    "seq": 96
+   }
+  ]
+ }
+}

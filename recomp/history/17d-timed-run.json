@@ -1,0 +1,28 @@
+{
+ "marks_ms": {
+  "navigate": 857,
+  "firstFrame": 59818,
+  "feslHello": 88529,
+  "heroScreen": 90035
+ },
+ "seconds": {
+  "navigate": 0.9,
+  "firstFrame": 59.8,
+  "feslHello": 88.5,
+  "heroScreen": 90
+ },
+ "fps": {
+  "windowSec": 20.18,
+  "presents": 58,
+  "fps": 2.87,
+  "draws": 1777,
+  "drawsPerSec": 88
+ },
+ "cpu": {
+  "mips": 69.7,
+  "retiredMillions": 1406
+ },
+ "crash": null,
+ "gpuErrors": 0,
+ "presented_total": 147
+}

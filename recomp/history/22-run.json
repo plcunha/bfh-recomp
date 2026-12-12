@@ -1,0 +1,22 @@
+{
+ "marks_ms": {
+  "firstFrame": 69147,
+  "heroScreen": 87282,
+  "menu": 137636,
+  "checkbox": 145571,
+  "playnow": 151483,
+  "exit": 164477
+ },
+ "seconds": {
+  "firstFrame": 69.1,
+  "heroScreen": 87.3,
+  "menu": 137.6,
+  "checkbox": 145.6,
+  "playnow": 151.5,
+  "exit": 164.5
+ },
+ "present": 292,
+ "crash": null,
+ "exitLogBytes": 1052660,
+ "reached": "menu"
+}

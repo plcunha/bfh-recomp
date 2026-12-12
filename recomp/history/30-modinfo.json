@@ -1,0 +1,39 @@
+{
+ "marks_ms": {
+  "navigate": 822,
+  "firstFrame": 55550,
+  "heroScreen": 78125,
+  "menu": 124769,
+  "checkbox": 132226,
+  "playnow": 138173
+ },
+ "probes": [],
+ "cap": {
+  "armed": true,
+  "id": 1,
+  "addr": 4910098,
+  "note": "records to globalThis.__bpcap (JIT off, non-pausing)"
+ },
+ "breaks": {
+  "api": [],
+  "eip": [
+   {
+    "id": 1,
+    "eip": 4910098,
+    "hits": 0,
+    "once": false,
+    "note": "0 hits — an EIP bp only fires at a v86 BLOCK ENTRY, so this may mean 'not a block entry', not 'never executed'"
+   }
+  ],
+  "symbolMaps": []
+ },
+ "noHit": null,
+ "seconds": {
+  "navigate": 0.8,
+  "firstFrame": 55.5,
+  "heroScreen": 78.1,
+  "menu": 124.8,
+  "checkbox": 132.2,
+  "playnow": 138.2
+ }
+}

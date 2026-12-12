@@ -1,0 +1,80 @@
+{
+  "url": "https://pls.software/bfh-poc-c967a6352558c694/app/?game=dev&load=%2Fbfh-poc-c967a6352558c694%2F__wgb%2F%3Fpath%3Dbfh.wgb&lanServer=https%3A%2F%2Fpls.software%2Fbfh-poc-c967a6352558c694%2Frelay&room=bfh&stats=1",
+  "reloads": [
+    {
+      "i": 1,
+      "heroMs": 85471,
+      "token": "POC-TOKEN-0002",
+      "authTokenRequests": 1,
+      "persona": true,
+      "menuShot": true,
+      "present": 386,
+      "crash": null
+    },
+    {
+      "i": 2,
+      "heroMs": 79049,
+      "token": "POC-TOKEN-0002",
+      "authTokenRequests": 1,
+      "persona": true,
+      "menuShot": true,
+      "present": 245,
+      "crash": null
+    },
+    {
+      "i": 3,
+      "heroMs": 78813,
+      "token": "POC-TOKEN-0002",
+      "authTokenRequests": 1,
+      "persona": true,
+      "menuShot": true,
+      "present": 335,
+      "crash": null
+    }
+  ],
+  "clicks": {
+    "pnowBefore": 32,
+    "pnowAfterPlay": 34
+  },
+  "watch": {
+    "last": {
+      "tS": 241,
+      "present": 1306,
+      "crash": null
+    },
+    "pnowAfterWatch": 34,
+    "final": {
+      "present": 1315,
+      "crash": null
+    }
+  },
+  "windows": [
+    {
+      "hwnd": 65537,
+      "cls": "BFHeroes.Frame",
+      "x": 0,
+      "y": 0,
+      "w": 800,
+      "h": 600,
+      "active": false
+    },
+    {
+      "hwnd": 65538,
+      "cls": "BFHeroes (v1.42.217478.0",
+      "x": 14,
+      "y": 52,
+      "w": 800,
+      "h": 600,
+      "active": true
+    },
+    {
+      "hwnd": 65539,
+      "cls": "Chrome_MessagePumpWindow",
+      "x": 0,
+      "y": 0,
+      "w": 800,
+      "h": 600,
+      "active": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "url": "https://pls.software/bfh-poc-c967a6352558c694/app/?game=dev&load=%2Fbfh-poc-c967a6352558c694%2F__wgb%2F%3Fpath%3Dbfh.wgb&lanServer=https%3A%2F%2Fpls.software%2Fbfh-poc-c967a6352558c694%2Frelay&room=bfh&stats=1",
+  "heroMs": 99573,
+  "persona": true,
+  "rect": {
+    "l": 216.5,
+    "t": 141.25,
+    "w": 966,
+    "h": 724.5
+  },
+  "menuShot": true,
+  "present": 262,
+  "crash": null
+}

@@ -1,0 +1,711 @@
+[harness] journal -> logs/harness/run-1369859-1.harness.ts (ok)
+{
+  "cpu": {
+    "eip": 553910272,
+    "eipSym": null,
+    "regs": {
+      "eax": 0,
+      "ecx": 94963028,
+      "edx": 45175,
+      "ebx": 0,
+      "esp": 96030712,
+      "ebp": 0,
+      "esi": 0,
+      "edi": 0
+    },
+    "eflags": 514,
+    "segments": {
+      "es": 16,
+      "cs": 8,
+      "ss": 16,
+      "ds": 16,
+      "fs": 24,
+      "gs": 16
+    },
+    "fsBase": 85604600
+  },
+  "lastThunk": "dsound:idirectsoundbuffer8_unlock",
+  "backtrace": [],
+  "lastThunks": [
+    "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+    "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+    "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+    "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+    "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+    "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+    "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+    "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+    "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+    "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+    "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+    "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+    "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+    "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+    "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+    "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+    "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+    "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+    "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+    "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+    "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+    "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+    "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+    "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+    "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+    "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+    "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+    "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+    "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+    "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+    "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+    "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+    "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+    "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+    "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+    "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+    "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+    "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+    "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+    "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+    "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+    "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+    "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+    "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+    "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0",
+    "0x12:dsound:idirectsoundbuffer8_getformat(ESP=0x5b94f8c) -> 0x0",
+    "0x18:dsound:idirectsoundbuffer8_lock(ESP=0x5b94f78) -> 0x0",
+    "0x20:dsound:idirectsoundbuffer8_unlock(ESP=0x5b94f88) -> 0x0"
+  ],
+  "gpuErrors": {
+    "total": 0,
+    "gpuTotal": 0,
+    "byKind": {
+      "uncaptured": 0,
+      "scope": 0,
+      "throw": 0,
+      "deviceLost": 0,
+      "callback": 0
+    },
+    "bySite": {},
+    "distinct": [],
+    "distinctTruncated": false
+  },
+  "wasmGrowth": {
+    "growths": 4,
+    "bytes": 1691680768,
+    "windowMs": 124051.53499984741,
+    "events": [
+      {
+        "eip": 607554176,
+        "atMs": 15552.575000286102,
+        "bytes": 1689583616,
+        "deltaBytes": 720896,
+        "by": "cpu-views"
+      },
+      {
+        "eip": 704652187,
+        "atMs": 16124,
+        "bytes": 1689911296,
+        "deltaBytes": 327680,
+        "by": "cpu-views"
+      },
+      {
+        "eip": 704652187,
+        "atMs": 16275.97500038147,
+        "bytes": 1690697728,
+        "deltaBytes": 786432,
+        "by": "cpu-views"
+      },
+      {
+        "eip": 704650891,
+        "atMs": 23252.85000038147,
+        "bytes": 1691680768,
+        "deltaBytes": 983040,
+        "by": "cpu-views"
+      }
+    ],
+    "truncated": false
+  },
+  "gpuDevice": {
+    "status": "ok",
+    "generation": 0,
+    "losses": 0,
+    "recreations": 0,
+    "failedAttempts": 0,
+    "lastReason": null,
+    "lastMessage": null,
+    "lastRecoveryMs": null,
+    "lostForMs": null,
+    "observers": [
+      "ddraw-surfaces",
+      "ddraw-presenter",
+      "glide2x",
+      "ddraw-executor",
+      "gpu-resource-manager",
+      "ddraw-executor"
+    ],
+    "observerErrors": []
+  },
+  "quality": {
+    "backend": "ddraw",
+    "unsupported": []
+  },
+  "d3d9": {
+    "api": {
+      "setRenderState": 0,
+      "setTransform": 0,
+      "setFVF": 0,
+      "setSamplerState": 0,
+      "setTexture": 0,
+      "setTextureStageState": 0,
+      "setStreamSource": 0,
+      "setIndices": 0,
+      "setVertexShader": 0,
+      "setPixelShader": 0,
+      "setVertexDeclaration": 0,
+      "setVertexShaderConstantF": 0,
+      "setPixelShaderConstantF": 0,
+      "setMaterial": 0,
+      "setLight": 0,
+      "lightEnable": 0,
+      "drawPrimitive": 0,
+      "drawIndexedPrimitive": 0,
+      "drawPrimitiveUP": 0,
+      "drawIndexedPrimitiveUP": 0,
+      "clear": 0,
+      "present": 0
+    },
+    "skip": {
+      "setRenderState": 0,
+      "setTransform": 0,
+      "setFVF": 0,
+      "setSamplerState": 0,
+      "setTexture": 0,
+      "setTextureStageState": 0,
+      "setStreamSource": 0,
+      "setIndices": 0,
+      "setVertexShader": 0,
+      "setPixelShader": 0,
+      "setVertexDeclaration": 0,
+      "vsConstantUnchanged": 0,
+      "psConstantUnchanged": 0
+    },
+    "backend": {
+      "pipelineCacheHits": 0,
+      "pipelineCacheMisses": 0,
+      "pipelineSets": 0,
+      "bindGroupSets": 0,
+      "bindGroupSetSkips": 0,
+      "bindGroupSetSameGroup": 0,
+      "bindGroupCacheHits": 0,
+      "bindGroupBuilds": 0,
+      "progConstWrites": 0,
+      "progConstReuseHits": 0,
+      "bindStateElided": 0,
+      "drawCalls": 0,
+      "clearCalls": 0,
+      "progPipelineCacheHits": 0,
+      "progPipelineCacheMisses": 0,
+      "captureMemoHits": 0,
+      "captureMemoMisses": 0,
+      "captureHashedWords": 0,
+      "captureBankHashMismatch": 0,
+      "batchRuns": 0,
+      "batchRunDraws": 0,
+      "batchRunsGe4": 0,
+      "captureConstOnly": 0,
+      "captureConstOnlyHits": 0,
+      "captureConstOnlyChecked": 0,
+      "captureConstOnlyMismatch": 0,
+      "stageWindowHits": 0,
+      "stageWindowMisses": 0,
+      "stageReuse": 0,
+      "stageResolve": 0,
+      "stageReuseMismatch": 0
+    },
+    "stateTracker": {},
+    "droppedDraws": {},
+    "counterRejections": {},
+    "indexedDrawUnencoded": {},
+    "resetRefusals": {},
+    "ffpUnimplemented": {},
+    "ffpSamplerDims": {},
+    "textureBindOutcome": {},
+    "approximated": {},
+    "creationRefusals": {},
+    "formatSupport": {
+      "refusedFormat": {},
+      "refusedFourCC": {}
+    },
+    "ffpOps": {},
+    "materialEverSet": false,
+    "wbuf": null,
+    "stateBlocks": {
+      "creates": 0,
+      "applies": 0,
+      "captures": 0,
+      "wasmApplies": 0,
+      "wasmCaptures": 0,
+      "coverableBlocks": 0,
+      "fallbackBlocks": 0,
+      "coverableApplies": 0,
+      "fallbackApplies": 0,
+      "coverableCaptures": 0,
+      "fallbackCaptures": 0,
+      "maxEntries": 0,
+      "maxVsConstRanges": 0,
+      "maxPsConstRanges": 0,
+      "byBlockType": {},
+      "entryOps": {},
+      "liveBlocks": 0
+    },
+    "buffers": {
+      "lockDiscard": 0,
+      "lockNoOverwrite": 0,
+      "lockPlain": 0,
+      "uploads": 0,
+      "overwriteRenamed": 0,
+      "overwriteNoOverwrite": 0,
+      "overwriteUnhandled": 0,
+      "maxUploadsPerBufferPerFrame": 0,
+      "indexedVertexRangeOOB": 0,
+      "indexedVertexRangeOOBMaxBytes": 0,
+      "lastVertexRangeReject": 0,
+      "indexRangeOOB": 0,
+      "indexRangeOOBMaxBytes": 0
+    },
+    "devices": 0,
+    "dropDraws": {},
+    "shaderBuildFailures": 0,
+    "gpuPipelineValidationFailures": 0,
+    "census": {
+      "complete": false,
+      "deviceCount": 0,
+      "snapshotFailures": 0,
+      "source": "emitter-dispatch",
+      "unsupportedOps": [],
+      "unsupportedCount": 0,
+      "shaderCount": 0,
+      "pairCount": 0,
+      "drawsIssued": 0,
+      "programmableDraws": 0,
+      "unattributedDraws": 0
+    }
+  },
+  "d3dxConstantTables": {
+    "built": 0,
+    "noTable": 0,
+    "constants": 0,
+    "unresolvedHandles": 0,
+    "vertexWrites": 0,
+    "pixelWrites": 0,
+    "live": 0
+  },
+  "pendingModals": [
+    {
+      "id": 1,
+      "text": "DirectX version 9.0c or higher is required to run BF2. Please install DX9c and try again.",
+      "caption": "Error!",
+      "uType": 0,
+      "waitingMs": 92423,
+      "source": "guest"
+    }
+  ],
+  "stubs": [
+    {
+      "api": "user32:SetWindowRgn",
+      "id": "0xc5d",
+      "count": 1,
+      "firstCaller": "0x662784",
+      "firstCallerSym": "bfheroes.exe.dll+0x262784"
+    },
+    {
+      "api": "ole32:CreateStreamOnHGlobal",
+      "id": "0xe95",
+      "count": 1,
+      "firstCaller": "0x6622eb",
+      "firstCallerSym": "bfheroes.exe.dll+0x2622eb"
+    },
+    {
+      "api": "shlwapi:SHGetValueA",
+      "id": "0x2036",
+      "count": 1,
+      "firstCaller": "0x2437034e",
+      "firstCallerSym": "easyweb.dll+0x2034e [??0?$iarray@v?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@@web@easy@@qae@abv012@@z+0x1763e]"
+    }
+  ],
+  "silentStubs": [],
+  "apiFailures": [],
+  "getProcMisses": [
+    {
+      "module": "0x0",
+      "proc": "RtlCaptureStackBackTrace",
+      "count": 1,
+      "firstCaller": "0x24bab8d7",
+      "firstCallerSym": "easyweb.dll+0x85b8d7 [?tostring@variant@web@easy@@qbeabv?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@xz+0x6107]",
+      "lastCaller": "0x24bab8d7",
+      "lastCallerSym": "easyweb.dll+0x85b8d7 [?tostring@variant@web@easy@@qbeabv?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@xz+0x6107]"
+    }
+  ],
+  "moduleHandleMisses": [
+    {
+      "name": "ntdll.dll",
+      "api": "GetModuleHandleA",
+      "count": 1,
+      "firstCaller": "0x24bab8d0",
+      "firstCallerSym": "easyweb.dll+0x85b8d0 [?tostring@variant@web@easy@@qbeabv?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@xz+0x6100]",
+      "lastCaller": "0x24bab8d0",
+      "lastCallerSym": "easyweb.dll+0x85b8d0 [?tostring@variant@web@easy@@qbeabv?$basic_string@du?$char_traits@d@std@@v?$allocator@d@2@@std@@xz+0x6100]"
+    },
+    {
+      "name": "PGORT90.dll",
+      "api": "GetModuleHandleW",
+      "count": 1,
+      "firstCaller": "0x240b2833",
+      "firstCallerSym": "msvcr90.dll+0x22833 [__getmainargs+0xa0]",
+      "lastCaller": "0x240b2833",
+      "lastCallerSym": "msvcr90.dll+0x22833 [__getmainargs+0xa0]"
+    }
+  ],
+  "recentGetProc": [
+    {
+      "module": "0x25000000",
+      "proc": "alBufferData",
+      "addr": "0x25008700",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alGetBufferi",
+      "addr": "0x25009380",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alSourceUnqueueBuffers",
+      "addr": "0x2501a620",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alSourceQueueBuffers",
+      "addr": "0x2501cf60",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alDopplerFactor",
+      "addr": "0x2501f170",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alDistanceModel",
+      "addr": "0x2501f350",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alcCreateContext",
+      "addr": "0x250360c0",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alcMakeContextCurrent",
+      "addr": "0x2502f950",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alcDestroyContext",
+      "addr": "0x2502f840",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alcGetError",
+      "addr": "0x2502f6c0",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alcOpenDevice",
+      "addr": "0x25033490",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alcCloseDevice",
+      "addr": "0x2502f9e0",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alcIsExtensionPresent",
+      "addr": "0x2502f6e0",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alcGetString",
+      "addr": "0x250331e0",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25000000",
+      "proc": "alcGetIntegerv",
+      "addr": "0x25031010",
+      "kind": "guest",
+      "caller": "0x24fbecd5",
+      "callerSym": "soundengine.dll+0x1ecd5 [getsoundengine+0x1c2ae]"
+    },
+    {
+      "module": "0x25220000",
+      "proc": "initDll",
+      "addr": "0x2542b3e7",
+      "kind": "guest",
+      "caller": "0x864e12",
+      "callerSym": "bfheroes.exe.dll+0x464e12"
+    }
+  ],
+  "getProcStubbed": [],
+  "faults": [],
+  "cxxExceptions": [],
+  "threads": {
+    "currentThreadId": 2,
+    "runQueue": [],
+    "count": 2,
+    "threads": [
+      {
+        "id": 1,
+        "handle": 196608,
+        "state": 3,
+        "stateName": "WAITING",
+        "waitReason": 6,
+        "waitReasonName": "ASYNC_THUNK",
+        "waitHandles": [],
+        "waitAll": false,
+        "waitCsAddress": 0,
+        "waitTimeoutTimerId": 0,
+        "eip": 553910272,
+        "eipSym": null,
+        "esp": 68190948,
+        "tebAddress": 68193480,
+        "suspendCount": 0,
+        "priority": 0,
+        "running": false,
+        "startAddress": 31821,
+        "retiredInsns": 4404234,
+        "cpuMs": 415.52
+      },
+      {
+        "id": 2,
+        "handle": 196760,
+        "state": 3,
+        "stateName": "WAITING",
+        "waitReason": 2,
+        "waitReasonName": "SINGLE_OBJECT",
+        "waitHandles": [
+          196756
+        ],
+        "waitAll": false,
+        "waitCsAddress": 0,
+        "waitTimeoutTimerId": 0,
+        "eip": 553910272,
+        "eipSym": null,
+        "esp": 96030712,
+        "tebAddress": 85604600,
+        "suspendCount": 0,
+        "priority": 0,
+        "running": true,
+        "startAddress": 553910272,
+        "retiredInsns": 238864715,
+        "cpuMs": 93688.08
+      }
+    ],
+    "suspendWait": {
+      "suspendOnWaiting": 0,
+      "suspendOnAsyncPark": 0,
+      "suspendRefused": 0,
+      "wakeWhileSuspended": 0,
+      "skippedSuspendedWaiter": 0,
+      "reevalOnResume": 0,
+      "reevalSatisfied": 0
+    },
+    "stacks": {
+      "reservedBytes": 1052672,
+      "pooledBytes": 0,
+      "liveBytes": 1052672,
+      "heldBytes": 0,
+      "pooledBlocks": 0,
+      "stats": {
+        "fresh": 1,
+        "reused": 0,
+        "pooled": 0,
+        "released": 0,
+        "heldCurrent": 0,
+        "heldAsyncInFlight": 0,
+        "heldSuspendedFrame": 0,
+        "heldForeignEsp": 0,
+        "heldLiveFsBase": 0
+      }
+    }
+  },
+  "thunkTrace": [
+    "[0] dsound:idirectsoundbuffer8_getformat(arg0=0x5f300250) -> 0x0",
+    "[1] dsound:idirectsoundbuffer8_lock(arg0=0x5f300250) -> 0x0",
+    "[2] dsound:idirectsoundbuffer8_unlock(arg0=0x5f300250) -> 0x0",
+    "[3] dsound:idirectsoundbuffer8_getformat(arg0=0x5f300250) -> 0x0",
+    "[4] dsound:idirectsoundbuffer8_lock(arg0=0x5f300250) -> 0x0",
+    "[5] dsound:idirectsoundbuffer8_unlock(arg0=0x5f300250) -> 0x0",
+    "[6] dsound:idirectsoundbuffer8_getformat(arg0=0x5f300250) -> 0x0",
+    "[7] dsound:idirectsoundbuffer8_lock(arg0=0x5f300250) -> 0x0",
+    "[8] dsound:idirectsoundbuffer8_unlock(arg0=0x5f300250) -> 0x0",
+    "[9] dsound:idirectsoundbuffer8_getformat(arg0=0x5f300250) -> 0x0",
+    "[10] dsound:idirectsoundbuffer8_lock(arg0=0x5f300250) -> 0x0",
+    "[11] dsound:idirectsoundbuffer8_unlock(arg0=0x5f300250) -> 0x0"
+  ],
+  "lastHypercalls": [],
+  "stackAtEsp": [
+    "0x220abd48",
+    "0x0",
+    "0x50a2460",
+    "0x0"
+  ],
+  "eipHex": "eb fe ff e0 8b a7 2c 03 00 00 8d b7 30 03 00 00",
+  "eipModule": null,
+  "slab": {
+    "allocs": 53207,
+    "frees": 36475,
+    "fallbacks": 7,
+    "used": 1479392,
+    "capacity": 8388608
+  },
+  "stackGuardViolations": [],
+  "callbacks": {
+    "pendingCount": 0,
+    "thunkContextDepth": 0,
+    "calleeSavedRepairs": 0,
+    "lastInvoke": {
+      "phase": "invoke",
+      "ts": 133161.1100001335,
+      "callbackId": 2147483648,
+      "callbackAddress": 620953072,
+      "source": "winmm_timer",
+      "args": [
+        1,
+        0,
+        93762888,
+        0,
+        0
+      ],
+      "callerCleanup": 0,
+      "stubAddress": 553648128,
+      "esp": 96030684,
+      "espBeforeInvoke": 96030708,
+      "espAfterSetup": 96030684,
+      "stackTop": [
+        553648128,
+        1,
+        0,
+        93762888,
+        0,
+        0
+      ]
+    },
+    "lastReturn": {
+      "phase": "return",
+      "ts": 133161.60500001907,
+      "callbackId": 2147483648,
+      "callbackAddress": 620953072,
+      "source": "winmm_timer",
+      "args": [
+        1,
+        0,
+        93762888,
+        0,
+        0
+      ],
+      "callerCleanup": 0,
+      "stubAddress": 553648128,
+      "esp": 96030704,
+      "returnValue": 0,
+      "callerRet": 553910272,
+      "driftStdcall": 0,
+      "driftCdecl": 20,
+      "callingConvention": "stdcall (cleaned args)",
+      "stackTop": [
+        0,
+        553910272,
+        571129160,
+        0,
+        84550752,
+        0
+      ]
+    },
+    "suspendedFrames": []
+  },
+  "sehDispatchTrace": [],
+  "crash": null,
+  "unknownArgCounts": [
+    {
+      "api": "msvcrt:_setjmp",
+      "aliasedFrom": null,
+      "count": 1
+    }
+  ],
+  "dllLoadFailures": [],
+  "mixedDllBindings": [],
+  "crtBinding": {
+    "mode": "auto",
+    "choices": {
+      "msvcr90": "native",
+      "msvcr71": "native",
+      "msvcrt": "hle",
+      "msvcp90": "native"
+    },
+    "importers": [
+      "bfheroes.exe",
+      "memorydll",
+      "dice_py",
+      "avcodec-52",
+      "avformat-52",
+      "avutil-50",
+      "msvcp90"
+    ],
+    "overridden": [
+      "memorydll: msvcr90 -> native",
+      "soundengine: msvcr90 -> native"
+    ]
+  },
+  "hostModals": []
+}

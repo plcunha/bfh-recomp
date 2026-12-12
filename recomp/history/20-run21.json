@@ -1,0 +1,27 @@
+{
+ "marks_ms": {
+  "navigate": 930,
+  "firstFrame": 66611,
+  "heroScreen": 87658,
+  "menu": 133729,
+  "checkbox": 141734,
+  "playnow": 147687
+ },
+ "seconds": {
+  "navigate": 0.9,
+  "firstFrame": 66.6,
+  "heroScreen": 87.7,
+  "menu": 133.7,
+  "checkbox": 141.7,
+  "playnow": 147.7
+ },
+ "present": 252,
+ "crash": null,
+ "threads": [
+  "TERMINATED",
+  "TERMINATED",
+  "TERMINATED",
+  "TERMINATED"
+ ],
+ "reached": "menu"
+}

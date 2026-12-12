@@ -1,0 +1,460 @@
+{
+ "marks_ms": {
+  "navigate": 819,
+  "firstFrame": 57951,
+  "heroScreen": 80669,
+  "menu": 137152,
+  "checkbox": 165152,
+  "playnow": 169704,
+  "map": 958081
+ },
+ "steps": [
+  {
+   "step": "checkbox",
+   "a": 1,
+   "before": "logs/debug/s40-chkA1.png",
+   "after": "logs/debug/s40-chkB1.png",
+   "diff": 3.23
+  },
+  {
+   "step": "checkbox",
+   "a": 2,
+   "before": "logs/debug/s40-chkA2.png",
+   "after": "logs/debug/s40-chkB2.png",
+   "diff": 32.7
+  },
+  {
+   "step": "checkbox",
+   "a": 3,
+   "before": "logs/debug/s40-chkA3.png",
+   "after": "logs/debug/s40-chkB3.png",
+   "diff": 2.47
+  }
+ ],
+ "samples": [
+  {
+   "t": 24027,
+   "png": "logs/debug/s40-t24.png",
+   "loading": false,
+   "motion": null,
+   "text": "runkenness ) p prohibited. a) a * a> = > dgbb070700 "
+  },
+  {
+   "t": 63872,
+   "png": "logs/debug/s40-t64.png",
+   "loading": true,
+   "motion": 76.27,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by soecside skirmish sa"
+  },
+  {
+   "t": 103676,
+   "png": "logs/debug/s40-t104.png",
+   "loading": true,
+   "motion": 0.04,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by secside skirmish san"
+  },
+  {
+   "t": 133085,
+   "png": "logs/debug/s40-t133.png",
+   "loading": true,
+   "motion": 0.04,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by soecside skirmish sa"
+  },
+  {
+   "t": 180777,
+   "png": "logs/debug/s40-t181.png",
+   "loading": true,
+   "motion": 0.02,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by secside skirmish san"
+  },
+  {
+   "t": 216470,
+   "png": "logs/debug/s40-t216.png",
+   "loading": true,
+   "motion": 0,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by secside skirmish san"
+  },
+  {
+   "t": 277413,
+   "png": "logs/debug/s40-t277.png",
+   "loading": true,
+   "motion": 0.02,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by secside skirmish san"
+  },
+  {
+   "t": 311584,
+   "png": "logs/debug/s40-t312.png",
+   "loading": true,
+   "motion": 0.11,
+   "text": "ws as as oe ll ns __ at oa the candy lof next up | sienvier hosted) by, secside "
+  },
+  {
+   "t": 341191,
+   "png": "logs/debug/s40-t341.png",
+   "loading": true,
+   "motion": 0.09,
+   "text": "ws as as oe ll ns __ at oa the candy lof next up | sienvier hosted) by, secside "
+  },
+  {
+   "t": 400593,
+   "png": "logs/debug/s40-t401.png",
+   "loading": false,
+   "motion": 0.32,
+   "text": ""
+  },
+  {
+   "t": 478639,
+   "png": "logs/debug/s40-t479.png",
+   "loading": true,
+   "motion": 2.43,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by soecside skirmish sa"
+  },
+  {
+   "t": 512402,
+   "png": "logs/debug/s40-t512.png",
+   "loading": true,
+   "motion": 0.06,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by socside skirmish san"
+  },
+  {
+   "t": 536833,
+   "png": "logs/debug/s40-t537.png",
+   "loading": true,
+   "motion": 0.02,
+   "text": "ws as as oe a oa f the candy lof next up siervier hosted by soecside skirmish sa"
+  },
+  {
+   "t": 566830,
+   "png": "logs/debug/s40-t567.png",
+   "loading": false,
+   "motion": 0.02,
+   "text": ""
+  },
+  {
+   "t": 643554,
+   "png": "logs/debug/s40-t644.png",
+   "loading": false,
+   "motion": 0.13,
+   "text": ""
+  },
+  {
+   "t": 722423,
+   "png": "logs/debug/s40-t722.png",
+   "loading": false,
+   "motion": 99.66,
+   "text": ""
+  },
+  {
+   "t": 778965,
+   "png": "logs/debug/s40-t779.png",
+   "loading": false,
+   "motion": 96.32,
+   "text": "4% al je] if i i tei pn a, _ see a, selina oo sac iss a a 10 6. 00 =d ta 7. +} —"
+  }
+ ],
+ "windows": [
+  {
+   "label": "map-1",
+   "from": 1250,
+   "to": 1271,
+   "seconds": 20.57,
+   "fps": 1.02,
+   "draws": 252,
+   "drawsPerSec": 12
+  },
+  {
+   "label": "map-2",
+   "from": 1272,
+   "to": 1299,
+   "seconds": 21.01,
+   "fps": 1.28,
+   "draws": 336,
+   "drawsPerSec": 16
+  }
+ ],
+ "shots": {
+  "menu": "logs/debug/s40-menu.png",
+  "mapEntry": "logs/debug/s40-map-entry.png",
+  "idleA": "logs/debug/s40-idleA.png",
+  "idleB": "logs/debug/s40-idleB.png",
+  "walkA": "logs/debug/s40-walkA.png",
+  "walkB": "logs/debug/s40-walkB.png",
+  "lookA1": "logs/debug/s40-lookA1.png",
+  "lookA2": "logs/debug/s40-lookA2.png",
+  "lookB1": "logs/debug/s40-lookB1.png",
+  "lookB2": "logs/debug/s40-lookB2.png",
+  "lookC1": "logs/debug/s40-lookC1.png",
+  "lookC2": "logs/debug/s40-lookC2.png"
+ },
+ "controls": {
+  "idle": 2.07,
+  "walk": 68.32,
+  "lookAbsolute": 77.82,
+  "lookAbsolutePosture": {
+   "mvA1": {
+    "ok": true,
+    "x": 400,
+    "y": 300,
+    "relativeMouse": {
+     "relative": true,
+     "bufferSize": 128,
+     "produced": 60,
+     "stateReads": 0
+    }
+   },
+   "mvA2": {
+    "ok": true,
+    "x": 620,
+    "y": 300,
+    "relativeMouse": {
+     "relative": true,
+     "bufferSize": 128,
+     "produced": 61,
+     "stateReads": 0
+    }
+   }
+  },
+  "lookRelative": 62.98,
+  "lookAfterClick": 82.03,
+  "clickInstant": {
+   "ok": true,
+   "at": {
+    "x": 400,
+    "y": 300
+   },
+   "button": 0,
+   "relativeMouse": {
+    "relative": true,
+    "bufferSize": 128,
+    "produced": 70,
+    "stateReads": 0
+   }
+  }
+ },
+ "reached": "menu",
+ "pnowAfterClick": false,
+ "inMap": true,
+ "inputTrace": {
+  "ok": true,
+  "active": true,
+  "entries": [
+   {
+    "t": 1006477,
+    "k": "buttons",
+    "buttons": 0
+   },
+   {
+    "t": 1020883,
+    "k": "drainKeyboard",
+    "evs": [
+     {
+      "ofs": 17,
+      "d": 128
+     }
+    ]
+   },
+   {
+    "t": 1030237,
+    "k": "drainKeyboard",
+    "evs": [
+     {
+      "ofs": 17,
+      "d": 0
+     }
+    ]
+   },
+   {
+    "t": 1034472,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": -324
+     },
+     {
+      "ofs": 4,
+      "d": 186
+     }
+    ]
+   },
+   {
+    "t": 1036777,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 220
+     }
+    ]
+   },
+   {
+    "t": 1044602,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 45
+     }
+    ]
+   },
+   {
+    "t": 1045377,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 45
+     }
+    ]
+   },
+   {
+    "t": 1046393,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 45
+     }
+    ]
+   },
+   {
+    "t": 1047496,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 45
+     }
+    ]
+   },
+   {
+    "t": 1049012,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 45
+     }
+    ]
+   },
+   {
+    "t": 1050056,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": 45
+     }
+    ]
+   },
+   {
+    "t": 1058526,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": -399
+     }
+    ]
+   },
+   {
+    "t": 1060655,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 12,
+      "d": 128
+     },
+     {
+      "ofs": 12,
+      "d": 0
+     }
+    ]
+   },
+   {
+    "t": 1063675,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": -45
+     }
+    ]
+   },
+   {
+    "t": 1064866,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": -45
+     }
+    ]
+   },
+   {
+    "t": 1065997,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": -45
+     }
+    ]
+   },
+   {
+    "t": 1067187,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": -45
+     }
+    ]
+   },
+   {
+    "t": 1068522,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": -45
+     }
+    ]
+   },
+   {
+    "t": 1069531,
+    "k": "drainMouse",
+    "evs": [
+     {
+      "ofs": 0,
+      "d": -45
+     }
+    ]
+   }
+  ],
+  "polls": []
+ },
+ "presentTotal": 1401,
+ "drawTotal": 54142,
+ "crash": null,
+ "gpuErrors": 0,
+ "threads": [
+  "RUNNING",
+  "READY",
+  "WAITING",
+  "WAITING",
+  "WAITING",
+  "WAITING",
+  "WAITING"
+ ],
+ "finalShot": "logs/debug/s40-final.png",
+ "seconds": {
+  "navigate": 0.8,
+  "firstFrame": 58,
+  "heroScreen": 80.7,
+  "menu": 137.2,
+  "checkbox": 165.2,
+  "playnow": 169.7,
+  "map": 958.1
+ }
+}

@@ -1,0 +1,350 @@
+{
+  "calls": [
+    {
+      "api": "kernel32:LeaveCriticalSection",
+      "count": 282,
+      "fastPathCount": 282,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x2502ef6b",
+      "lastCallerSym": "bf2openal.dll+0x2ef6b [aldistancemodel+0xfc1b]"
+    },
+    {
+      "api": "user32:GetFocus",
+      "count": 15,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x40133b",
+      "lastCallerSym": "bfheroes.exe.dll+0x133b"
+    },
+    {
+      "api": "ws2_32:ord_111",
+      "count": 63,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 0,
+      "suspect": false,
+      "lastCaller": "0x8ac6f6",
+      "lastCallerSym": "bfheroes.exe.dll+0x4ac6f6"
+    },
+    {
+      "api": "ws2_32:ord_16",
+      "count": 62,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x8ac6ee",
+      "lastCallerSym": "bfheroes.exe.dll+0x4ac6ee"
+    },
+    {
+      "api": "kernel32:Sleep",
+      "count": 65,
+      "fastPathCount": 65,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x8ab873",
+      "lastCallerSym": "bfheroes.exe.dll+0x4ab873"
+    },
+    {
+      "api": "dsound:idirectsoundbuffer8_unlock",
+      "count": 267,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x25030009",
+      "lastCallerSym": "bf2openal.dll+0x30009 [alcclosedevice+0x629]"
+    },
+    {
+      "api": "dsound:idirectsoundbuffer8_lock",
+      "count": 267,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x2502fefe",
+      "lastCallerSym": "bf2openal.dll+0x2fefe [alcclosedevice+0x51e]"
+    },
+    {
+      "api": "dsound:idirectsoundbuffer8_getformat",
+      "count": 267,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x2502fe5a",
+      "lastCallerSym": "bf2openal.dll+0x2fe5a [alcclosedevice+0x47a]"
+    },
+    {
+      "api": "dinput:IDirectInputDevice8A_GetDeviceData",
+      "count": 15,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x81f921",
+      "lastCallerSym": "bfheroes.exe.dll+0x41f921"
+    },
+    {
+      "api": "d3d9:IDirect3DSwapChain9_Present",
+      "count": 15,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x2523e2fe",
+      "lastCallerSym": ".\\renddx9.dll+0x1e2fe"
+    },
+    {
+      "api": "d3d9:IDirect3DDevice9_EndScene",
+      "count": 15,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x2523e273",
+      "lastCallerSym": ".\\renddx9.dll+0x1e273"
+    },
+    {
+      "api": "d3d9:IDirect3DDevice9_Clear",
+      "count": 45,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x2523e3af",
+      "lastCallerSym": ".\\renddx9.dll+0x1e3af"
+    },
+    {
+      "api": "d3d9:IDirect3DDevice9_SetDepthStencilSurface",
+      "count": 30,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x252695ba",
+      "lastCallerSym": ".\\renddx9.dll+0x495ba"
+    },
+    {
+      "api": "d3d9:IDirect3DDevice9_SetRenderTarget",
+      "count": 30,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x25269580",
+      "lastCallerSym": ".\\renddx9.dll+0x49580"
+    },
+    {
+      "api": "d3d9:IDirect3DTexture9_GetType",
+      "count": 120,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x2526a6a1",
+      "lastCallerSym": ".\\renddx9.dll+0x4a6a1"
+    },
+    {
+      "api": "d3d9:IDirect3DDevice9_StretchRect",
+      "count": 15,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x2529c649",
+      "lastCallerSym": ".\\renddx9.dll+0x7c649"
+    },
+    {
+      "api": "d3d9:IDirect3DTexture9_QueryInterface",
+      "count": 45,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x252538bf",
+      "lastCallerSym": ".\\renddx9.dll+0x338bf"
+    },
+    {
+      "api": "d3d9:IDirect3DDevice9_GetViewport",
+      "count": 15,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x253aabb8",
+      "lastCallerSym": ".\\renddx9.dll+0x18abb8"
+    },
+    {
+      "api": "d3d9:IDirect3DDevice9_BeginScene",
+      "count": 15,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x2523e4ce",
+      "lastCallerSym": ".\\renddx9.dll+0x1e4ce"
+    },
+    {
+      "api": "user32:SetCursor",
+      "count": 15,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x4c5745",
+      "lastCallerSym": "bfheroes.exe.dll+0xc5745"
+    },
+    {
+      "api": "ws2_32:ord_19",
+      "count": 1,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x8ac64d",
+      "lastCallerSym": "bfheroes.exe.dll+0x4ac64d"
+    },
+    {
+      "api": "kernel32:WriteFile",
+      "count": 2,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x240f754e",
+      "lastCallerSym": "msvcr90.dll+0x6754e [_lseeki64+0x56b]"
+    },
+    {
+      "api": "kernel32:GetConsoleMode",
+      "count": 2,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x240f722e",
+      "lastCallerSym": "msvcr90.dll+0x6722e [_lseeki64+0x24b]"
+    },
+    {
+      "api": "kernel32:GetSystemTimeAsFileTime",
+      "count": 4,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x240ca162",
+      "lastCallerSym": "msvcr90.dll+0x3a162 [_time64+0x11]"
+    },
+    {
+      "api": "user32:DefWindowProcA",
+      "count": 3,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x66150e",
+      "lastCallerSym": "bfheroes.exe.dll+0x26150e"
+    },
+    {
+      "api": "user32:DispatchMessageA",
+      "count": 3,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x401300",
+      "lastCallerSym": "bfheroes.exe.dll+0x1300"
+    },
+    {
+      "api": "user32:TranslateMessage",
+      "count": 3,
+      "fastPathCount": 0,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x4012f6",
+      "lastCallerSym": "bfheroes.exe.dll+0x12f6"
+    },
+    {
+      "api": "user32:PeekMessageA",
+      "count": 1,
+      "fastPathCount": 4,
+      "wbufCount": null,
+      "arity": 3,
+      "suspect": false,
+      "lastCaller": "0x40130b",
+      "lastCallerSym": "bfheroes.exe.dll+0x130b"
+    },
+    {
+      "api": "d3d9:IDirect3DVertexBuffer9_Lock",
+      "count": 0,
+      "fastPathCount": 450,
+      "wbufCount": null,
+      "arity": -1,
+      "suspect": false,
+      "lastCaller": "0x0",
+      "lastCallerSym": null
+    },
+    {
+      "api": "d3d9:IDirect3DVertexBuffer9_Unlock",
+      "count": 0,
+      "fastPathCount": 450,
+      "wbufCount": null,
+      "arity": -1,
+      "suspect": false,
+      "lastCaller": "0x0",
+      "lastCallerSym": null
+    },
+    {
+      "api": "dsound:idirectsoundbuffer8_getcurrentposition",
+      "count": 0,
+      "fastPathCount": 267,
+      "wbufCount": null,
+      "arity": -1,
+      "suspect": false,
+      "lastCaller": "0x0",
+      "lastCallerSym": null
+    },
+    {
+      "api": "d3d9:IDirect3DSurface9_Release",
+      "count": 0,
+      "fastPathCount": 195,
+      "wbufCount": null,
+      "arity": -1,
+      "suspect": false,
+      "lastCaller": "0x0",
+      "lastCallerSym": null
+    },
+    {
+      "api": "d3d9:IDirect3DTexture9_GetSurfaceLevel",
+      "count": 0,
+      "fastPathCount": 105,
+      "wbufCount": null,
+      "arity": -1,
+      "suspect": false,
+      "lastCaller": "0x0",
+      "lastCallerSym": null
+    },
+    {
+      "api": "d3d9:IDirect3DSurface9_AddRef",
+      "count": 0,
+      "fastPathCount": 90,
+      "wbufCount": null,
+      "arity": -1,
+      "suspect": false,
+      "lastCaller": "0x0",
+      "lastCallerSym": null
+    }
+  ],
+  "total": 34,
+  "wbufSequence": null,
+  "tiersNotCovered": [
+    "wasm hypercall (io_port_write32 0xB077): time, sync, string/memory, FPU/math",
+    "write buffer (deferred ring): draws + render-state setters — a WBUF call never hits the OUT trap, so it is 0 on BOTH tiers above. Enable with apiCensus(null, {wbuf:true}), then re-read."
+  ]
+}

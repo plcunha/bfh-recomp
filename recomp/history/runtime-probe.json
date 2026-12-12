@@ -1,0 +1,399 @@
+{
+  "utc": "2026-11-12T08:43:55.570617+00:00",
+  "disk": "Filesystem        1B-blocks         Used   Available Use% Mounted on\n/dev/sda1      206900281344 191275204608 15608299520  93% /\n",
+  "uptime": " 05:43:55 up 26 days, 17:30,  1 user,  load average: 4.18, 2.73, 1.94\n",
+  "cpus": 4,
+  "authority": {
+    "Id": "9d9f55177cb9cb7202621f80db123bd761e484453b194a92ffb733000760f427",
+    "Image": "sha256:195bc971ed800826f6d2ba266f043a46453121dfff937253ba7efbe24bfdadac",
+    "Name": "/bfh-authority",
+    "Mounts": [
+      {
+        "Type": "bind",
+        "Source": "/var/www/bfh-releases/core8-hud-0.18.11-t9248cab3",
+        "Destination": "/assets",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      }
+    ],
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 2057236,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-11-05T11:04:30.026981859Z",
+      "FinishedAt": "0001-01-01T00:00:00Z",
+      "Health": {
+        "Status": "healthy",
+        "FailingStreak": 0,
+        "Log": [
+          {
+            "Start": "2026-11-12T05:42:47.499195785-03:00",
+            "End": "2026-11-12T05:42:47.670972081-03:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-12T05:43:02.67230857-03:00",
+            "End": "2026-11-12T05:43:02.929145168-03:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-12T05:43:17.9303455-03:00",
+            "End": "2026-11-12T05:43:18.157802353-03:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-12T05:43:33.158349297-03:00",
+            "End": "2026-11-12T05:43:33.359170051-03:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-12T05:43:48.361610896-03:00",
+            "End": "2026-11-12T05:43:48.569964378-03:00",
+            "ExitCode": 0,
+            "Output": ""
+          }
+        ]
+      }
+    },
+    "HostConfig": {
+      "Memory": 402653184,
+      "NanoCpus": 0,
+      "CpuQuota": 0,
+      "CpuPeriod": 0,
+      "PidsLimit": 64
+    }
+  },
+  "serverFiles": [
+    {
+      "path": "server/abilities-release-identity.mjs",
+      "bytes": 884,
+      "sha256": "cf35d46f8c9a7ba4d773b0812ff49bf7e9030b3d5a7048005258d7a7b46f2ab1",
+      "canonicalSame": false
+    },
+    {
+      "path": "server/bandage.mjs",
+      "bytes": 4782,
+      "sha256": "56f9975f465c2fcda1b29f41d46c115b2ef635f57ee4aa722b8828024c3f18f0",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/budget.mjs",
+      "bytes": 1070,
+      "sha256": "c2f4712ee92d995df2bb98198da99e43ccc381946b022aa8b8fd23584f3130af",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/buff-health-lab.mjs",
+      "bytes": 1736,
+      "sha256": "af48125862874fe9af3595fc152d2e2da24a7b493150b7655b8a7103a2dcde3b",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/buff-health-policy.mjs",
+      "bytes": 2601,
+      "sha256": "fb015fe248ef1498818226a487ea53b6f2216b4294d077fbabcca461f1b38e41",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/buff-health.mjs",
+      "bytes": 4635,
+      "sha256": "7c724ec2c10789ed9610b2554764c010b0cff669c9546c7372280e574e652506",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/camouflage-progress.mjs",
+      "bytes": 489,
+      "sha256": "f3b4ddcda70d240b309b1142e295f7681a1fc8d74d6943d5020b075087559745",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/capture-rules.mjs",
+      "bytes": 1733,
+      "sha256": "9e0a3a76bfe49bddccec7727f07d8fe7b51c45fc147b47f5dd08147f0ea27155",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/capture-score.mjs",
+      "bytes": 673,
+      "sha256": "5d1442638fa40f54d0b29d0145c1ffe7815bf0fe6a604eeea8cfedcfa24ed1ff",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/class-abilities-lab.mjs",
+      "bytes": 1760,
+      "sha256": "8e3729d7d1496148952064b9ef9aea19390f50095808e793689443b950d379d4",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/closed-support.mjs",
+      "bytes": 5477,
+      "sha256": "ec37e4f5e36324953291c28028e51fe96cecb1ab0bda802b366806578590fd38",
+      "canonicalSame": false
+    },
+    {
+      "path": "server/combat-lab.mjs",
+      "bytes": 1476,
+      "sha256": "bfd3d01d1d30aafbc9f6933584cbcfa738117017d143854e52df671dfd3590dd",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/combat-policy.mjs",
+      "bytes": 1936,
+      "sha256": "2acff90d844b2494fbd7d1847792054e12216c91d447f1783f421893306b80a4",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/equipment-lab.mjs",
+      "bytes": 3167,
+      "sha256": "3d0e80400a3db3d35418f09eb88a2efc6b61e1e11e1e8e0a68fea03b2ab5d087",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/equipment.mjs",
+      "bytes": 7235,
+      "sha256": "e86eb81084d31840a7817c355e7b4ad118e9e15c7ac0c6743c9bd1ebfb89cf61",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/experimental-release.mjs",
+      "bytes": 9670,
+      "sha256": "956931a0374cd587b30c1818e61ef087018a0b842a271d1bc5cdce9afa77a1fa",
+      "canonicalSame": false
+    },
+    {
+      "path": "server/heal-area-lab.mjs",
+      "bytes": 1736,
+      "sha256": "d4585798404d589aa8f6ddce8d00863bea14b23e9f3da26f3578b9fecbeb348b",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/heal-area-policy.mjs",
+      "bytes": 2351,
+      "sha256": "6dd6e514291eab6f8f900f90662707a57304d4f062802c1153acd61f24d842b6",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/heal-area.mjs",
+      "bytes": 4681,
+      "sha256": "2c569f6e51040346b265a4e5f53cc05eb5fc8984ada4f918a6ada289ffed2c4c",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/hoth-capture-score.mjs",
+      "bytes": 2742,
+      "sha256": "0b8d978cb1431f2bda53ce3546af938a8142f91bb708a09232ac49bb2ca28963",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/hoth-config.mjs",
+      "bytes": 2180,
+      "sha256": "39932c72fa05ae333c7f2561da989fefdbcecc865bba3fb9bef1cb65966ee689",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/hoth-lab.mjs",
+      "bytes": 1986,
+      "sha256": "5ff9761396a439c3ffe855211ba53117104d0ae1ecc593bc53b1e37c87b06298",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/hoth-round.mjs",
+      "bytes": 8941,
+      "sha256": "4188c4125f795c2e73fbbf74a0fa251f282ca115fa13387f9cf4c4e12217ff1d",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/hoth-rules.mjs",
+      "bytes": 5438,
+      "sha256": "f68ec2cf2c2a2ceecfa9de94cd44cf7f7e90871300a6e1061c9f2b93fe5f6be1",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/index.mjs",
+      "bytes": 17127,
+      "sha256": "09b4bfac3504d2eed2ed8e22a817ab81efa532a9b38ae084f47ff6ae8cca76cd",
+      "canonicalSame": false
+    },
+    {
+      "path": "server/integrated-config.mjs",
+      "bytes": 1340,
+      "sha256": "4071fcf4b17b48a21a8b391484c05a690a5b1a96573ad70e12747d4eb9c6ac77",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/integrated-lab.mjs",
+      "bytes": 2101,
+      "sha256": "5476fcdede8506c648ad73714d17cea04b1cde3117eea1b802bc7bbf5a027dd7",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/jeeps.mjs",
+      "bytes": 16307,
+      "sha256": "87423f1bdcc78b41163dc3037ec11f6bab1e9bb16d141d74527b2dfc847305e5",
+      "canonicalSame": false
+    },
+    {
+      "path": "server/knife-lab.mjs",
+      "bytes": 3088,
+      "sha256": "77bb78cc267363b15643eba61304dfbb92378929a023b1261065cadcf6d36de2",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/knife-policy.mjs",
+      "bytes": 754,
+      "sha256": "7ed81b66690266ee020d75545621465e4dcd65295ea00de0aa7bde5245a9e919",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/knife-projectiles.mjs",
+      "bytes": 3757,
+      "sha256": "4c81b1d4df825ae508b8c8b8eea450ed7745a31b8f38d6f9c452cf44595e7f70",
+      "canonicalSame": false
+    },
+    {
+      "path": "server/objectives.mjs",
+      "bytes": 7535,
+      "sha256": "7ceeb2a73b3d94f2ed234cbddd7e51d9bacca553272967240f9b4eeb5f5bde5f",
+      "canonicalSame": false
+    },
+    {
+      "path": "server/parachute.mjs",
+      "bytes": 2175,
+      "sha256": "337f791d839853e25e1fa8082cb87ab28447e49602fa5c071cc174f4b83ba51e",
+      "canonicalSame": false
+    },
+    {
+      "path": "server/remote-control-rules.mjs",
+      "bytes": 2858,
+      "sha256": "f3e67c9e571003105f7c64dd73c27724d4b45fb1da609738e32dce99fe1110ab",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/room.mjs",
+      "bytes": 34263,
+      "sha256": "870293efea9b708d961455c8a04ba983a7de19b2eef231b4db9fe0f2f43cd9d1",
+      "canonicalSame": false
+    },
+    {
+      "path": "server/shotgun-projectiles.mjs",
+      "bytes": 4238,
+      "sha256": "ae7223662f203a0d428571f85ddc95e796fc7c46a89c42403e468f88107c566b",
+      "canonicalSame": false
+    },
+    {
+      "path": "server/source-collision-lab.mjs",
+      "bytes": 1359,
+      "sha256": "94e3fca87079d6a4b387257825595315711d620fe0c5f95316750d497997a885",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/spawner-init-rules.mjs",
+      "bytes": 2069,
+      "sha256": "9ca86944c0c8d10d0c76498c02a588a1cc6e9e0091e7be252b980e79e48f647f",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/stealth-policy.mjs",
+      "bytes": 2796,
+      "sha256": "4e958fe79c3ab6bee3e2e5f85ef9460908730ff168808e9ddcf521b54f600319",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/stealth.mjs",
+      "bytes": 3142,
+      "sha256": "5872a877478d6400d97f6d0f47f74989a97ad312aaba2a00417582e90db6c5a4",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/territory-spawns.mjs",
+      "bytes": 1759,
+      "sha256": "cfba391899f0fab722850e3a816f5dd2eb4d2a1cb15dc86670bd07a8d6f54d31",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/tickets.mjs",
+      "bytes": 4472,
+      "sha256": "4baffc98ff2c7b124c769da2c78124293f3ad83f690545d3729eb3c3b0f101af",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/tnt-lab.mjs",
+      "bytes": 2151,
+      "sha256": "ea5fd6370356a811a7b38666fe7add68acfb5a5abb032836f60761e513db5ed1",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/tnt-policy.mjs",
+      "bytes": 1387,
+      "sha256": "e81c32d1bec2f2e104ea537ddc9c724321f1ec50548c77efea425c5a58504e0b",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/tnt-projectiles.mjs",
+      "bytes": 6579,
+      "sha256": "23ffcd84a8bc1aa702a1be1d76fb8ee62070fb5dbbabb0e33ff508463cf5da64",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/tnt-world.mjs",
+      "bytes": 2814,
+      "sha256": "d9828ce0e947570d09cfc18e52e6df5e86b4b1fbf1ae04cde0396f53f5218580",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/vehicle-seats.mjs",
+      "bytes": 4319,
+      "sha256": "5be3c07ea796170f8d7d29ae16356fa5643e993eb2d995568c7dab33502e8f9f",
+      "canonicalSame": false
+    },
+    {
+      "path": "server/world-cache.mjs",
+      "bytes": 1478,
+      "sha256": "f771d66fee9e516c099cd6f52faa1ea61e0ed81989b2f5a959716abfa8ddeb62",
+      "canonicalSame": true
+    },
+    {
+      "path": "server/world-entry.mjs",
+      "bytes": 1346,
+      "sha256": "6bfa0f3a615600e990b50816d50f318425f579e6bf0871a9a298ecc45aef3a13",
+      "canonicalSame": false
+    },
+    {
+      "path": "server/world.mjs",
+      "bytes": 10140,
+      "sha256": "c04c69ce7ceb2155246c01a2a226c7c68819e7be809c7223dc02ae081bba5c63",
+      "canonicalSame": false
+    }
+  ],
+  "public": [
+    {
+      "path": "STATUS.json",
+      "bytes": 12287,
+      "sha256": "a48761a65df0d116153e572f3ddb997b2bbcbaedaa9e2fddd9cb26d0627e27de",
+      "equalsRecovery": true
+    },
+    {
+      "path": "app.js",
+      "bytes": 78898,
+      "sha256": "b43e25676860539d29cfc20f6e3dc59247d3c6cf552ac6f941a24f5418540191",
+      "equalsRecovery": true
+    },
+    {
+      "path": "index.html",
+      "bytes": 8807,
+      "sha256": "204941e0a0080539dbf7c1ef1b8ce3bfdf8fd55368f167c9caf129d53b8f5945",
+      "equalsRecovery": true
+    }
+  ]
+}

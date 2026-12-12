@@ -1,0 +1,19 @@
+{
+  "url": "https://pls.software/bfh-poc-c967a6352558c694/app/?game=dev&load=%2Fbfh-poc-c967a6352558c694%2F__wgb%2F%3Fpath%3Dbfh.wgb&lanServer=https%3A%2F%2Fpls.software%2Fbfh-poc-c967a6352558c694%2Frelay&room=bfh&stats=1",
+  "reloads": [
+    {
+      "i": 1,
+      "heroMs": 1503,
+      "authTokenReq": 0,
+      "relayWs": [],
+      "heroClicks": 8,
+      "persona": false,
+      "menu": false,
+      "menuDiff": null,
+      "present": 40,
+      "crash": null,
+      "exit": null
+    }
+  ],
+  "allMenus": false
+}

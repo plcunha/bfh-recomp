@@ -1,0 +1,52 @@
+{
+ "marks_ms": {
+  "navigate": 826,
+  "firstFrame": 54810,
+  "heroScreen": 74337,
+  "menu": 125037,
+  "checkbox": 136578,
+  "playnow": 141019
+ },
+ "probes": [
+  {
+   "attempt": 1,
+   "a": "logs/debug/s34-pre1.png",
+   "b": "logs/debug/s34-post1.png"
+  }
+ ],
+ "breaks": {
+  "api": [],
+  "eip": [
+   {
+    "id": 1,
+    "eip": 4910098,
+    "hits": 0,
+    "once": false,
+    "note": "0 hits — an EIP bp only fires at a v86 BLOCK ENTRY, so this may mean 'not a block entry', not 'never executed'"
+   },
+   {
+    "id": 2,
+    "eip": 4912499,
+    "hits": 0,
+    "once": false,
+    "note": "0 hits — an EIP bp only fires at a v86 BLOCK ENTRY, so this may mean 'not a block entry', not 'never executed'"
+   },
+   {
+    "id": 3,
+    "eip": 4776285,
+    "hits": 0,
+    "once": false,
+    "note": "0 hits — an EIP bp only fires at a v86 BLOCK ENTRY, so this may mean 'not a block entry', not 'never executed'"
+   }
+  ],
+  "symbolMaps": []
+ },
+ "seconds": {
+  "navigate": 0.8,
+  "firstFrame": 54.8,
+  "heroScreen": 74.3,
+  "menu": 125,
+  "checkbox": 136.6,
+  "playnow": 141
+ }
+}

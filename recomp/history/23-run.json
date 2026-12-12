@@ -1,0 +1,22 @@
+{
+ "argsUsed": "+sessionId 1 +fullscreen 1 +loadLevel seaside_skirmish +gameMode gpm_tut",
+ "marks_ms": {
+  "firstFrame": 57459,
+  "heroScreen": 78664,
+  "menu": 124016,
+  "checkbox": 132007,
+  "playnow": 137939,
+  "exit": 153375
+ },
+ "seconds": {
+  "firstFrame": 57.5,
+  "heroScreen": 78.7,
+  "menu": 124,
+  "checkbox": 132,
+  "playnow": 137.9,
+  "exit": 153.4
+ },
+ "present": 223,
+ "crash": null,
+ "reached": "menu"
+}

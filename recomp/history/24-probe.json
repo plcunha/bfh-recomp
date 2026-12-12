@@ -1,0 +1,296 @@
+[
+ {
+  "t": 16384,
+  "present": 0,
+  "hero": false,
+  "persona": false,
+  "shot": "none"
+ },
+ {
+  "t": 31581,
+  "present": 0,
+  "hero": false,
+  "persona": false,
+  "shot": "800 600 1 ((0, 128, 128), 480000)"
+ },
+ {
+  "t": 43684,
+  "present": 0,
+  "hero": false,
+  "persona": false,
+  "shot": "800 600 1 ((0, 128, 128), 480000)"
+ },
+ {
+  "t": 54679,
+  "present": 0,
+  "hero": false,
+  "persona": false,
+  "shot": "800 600 1 ((0, 128, 128), 480000)"
+ },
+ {
+  "t": 65376,
+  "present": 0,
+  "hero": false,
+  "persona": false,
+  "shot": "800 600 1 ((192, 192, 192), 480000)"
+ },
+ {
+  "t": 76992,
+  "present": 0,
+  "hero": false,
+  "persona": false,
+  "shot": "800 600 1 ((192, 192, 192), 480000)"
+ },
+ {
+  "t": 87473,
+  "present": 0,
+  "hero": false,
+  "persona": false,
+  "shot": "none"
+ },
+ {
+  "t": 100194,
+  "present": 0,
+  "hero": false,
+  "persona": false,
+  "shot": "800 600 1 ((192, 192, 192), 480000)"
+ },
+ {
+  "t": 111774,
+  "present": 0,
+  "hero": false,
+  "persona": false,
+  "shot": "800 600 1 ((192, 192, 192), 480000)"
+ },
+ {
+  "t": 122088,
+  "present": 0,
+  "hero": false,
+  "persona": false,
+  "shot": "none"
+ },
+ {
+  "t": 133287,
+  "present": 0,
+  "hero": false,
+  "persona": false,
+  "shot": "800 600 1 ((192, 192, 192), 480000)"
+ },
+ {
+  "t": 144972,
+  "present": 0,
+  "hero": false,
+  "persona": false,
+  "shot": "800 600 1 ((192, 192, 192), 480000)"
+ },
+ {
+  "t": 157281,
+  "present": 0,
+  "hero": false,
+  "persona": false,
+  "shot": "800 600 1 ((192, 192, 192), 480000)"
+ },
+ {
+  "t": 168993,
+  "present": 0,
+  "hero": false,
+  "persona": false,
+  "shot": "800 600 1 ((192, 192, 192), 480000)"
+ },
+ {
+  "t": 179888,
+  "present": 0,
+  "hero": false,
+  "persona": false,
+  "shot": "800 600 1 ((192, 192, 192), 480000)"
+ },
+ {
+  "t": 190790,
+  "present": 0,
+  "hero": false,
+  "persona": false,
+  "shot": "800 600 1 ((192, 192, 192), 480000)"
+ },
+ {
+  "t": 201487,
+  "present": 0,
+  "hero": false,
+  "persona": false,
+  "shot": "800 600 1 ((192, 192, 192), 480000)"
+ },
+ {
+  "t": 212986,
+  "present": 0,
+  "hero": false,
+  "persona": false,
+  "shot": "800 600 1 ((192, 192, 192), 480000)"
+ },
+ {
+  "t": 225275,
+  "present": 1,
+  "hero": false,
+  "persona": false,
+  "shot": "800 600 1 ((0, 0, 0), 480000)"
+ },
+ {
+  "t": 235582,
+  "present": 1,
+  "hero": false,
+  "persona": false,
+  "shot": "none"
+ },
+ {
+  "t": 246094,
+  "present": 1,
+  "hero": false,
+  "persona": false,
+  "shot": "none"
+ },
+ {
+  "t": 259679,
+  "present": 1,
+  "hero": false,
+  "persona": false,
+  "shot": "800 600 1 ((0, 0, 0), 480000)"
+ },
+ {
+  "t": 272284,
+  "present": 1,
+  "hero": false,
+  "persona": false,
+  "shot": "800 600 1 ((0, 0, 0), 480000)"
+ },
+ {
+  "t": 284195,
+  "present": 1,
+  "hero": false,
+  "persona": false,
+  "shot": "800 600 1 ((0, 0, 0), 480000)"
+ },
+ {
+  "t": 294969,
+  "present": 1,
+  "hero": false,
+  "persona": false,
+  "shot": "none"
+ },
+ {
+  "t": 306881,
+  "present": 6,
+  "hero": false,
+  "persona": false,
+  "shot": "800 600 1 ((0, 0, 0), 480000)"
+ },
+ {
+  "t": 319182,
+  "present": 15,
+  "hero": true,
+  "persona": false,
+  "shot": "800 600 1 ((0, 0, 0), 480000)"
+ },
+ {
+  "t": 330687,
+  "present": 23,
+  "hero": true,
+  "persona": false,
+  "shot": "800 600 1 ((0, 0, 0), 480000)"
+ },
+ {
+  "t": 343284,
+  "present": 24,
+  "hero": true,
+  "persona": false,
+  "shot": "800 600 1 ((0, 0, 0), 480000)"
+ },
+ {
+  "t": 355071,
+  "present": 38,
+  "hero": true,
+  "persona": false,
+  "shot": "800 600 1 ((0, 0, 0), 480000)"
+ },
+ {
+  "t": 367886,
+  "present": 61,
+  "hero": true,
+  "persona": false,
+  "shot": "800 600 1 ((0, 0, 0), 480000)"
+ },
+ {
+  "t": 382083,
+  "present": 78,
+  "hero": true,
+  "persona": false,
+  "shot": "800 600 1 ((0, 0, 0), 480000)"
+ },
+ {
+  "t": 394792,
+  "present": 88,
+  "hero": true,
+  "persona": false,
+  "shot": "800 600 1 ((0, 0, 0), 480000)"
+ },
+ {
+  "t": 406668,
+  "present": 97,
+  "hero": true,
+  "persona": false,
+  "shot": "none"
+ },
+ {
+  "t": 417084,
+  "present": 110,
+  "hero": true,
+  "persona": false,
+  "shot": "none"
+ },
+ {
+  "t": 429175,
+  "present": 128,
+  "hero": true,
+  "persona": false,
+  "shot": "800 600 1 ((0, 0, 0), 480000)"
+ },
+ {
+  "t": 441886,
+  "present": 150,
+  "hero": true,
+  "persona": false,
+  "shot": "800 600 1 ((0, 0, 0), 480000)"
+ },
+ {
+  "t": 453771,
+  "present": 173,
+  "hero": true,
+  "persona": false,
+  "shot": "800 600 1 ((0, 0, 0), 480000)"
+ },
+ {
+  "t": 465983,
+  "present": 185,
+  "hero": true,
+  "persona": false,
+  "shot": "800 600 1 ((0, 0, 0), 480000)"
+ },
+ {
+  "t": 478395,
+  "present": 196,
+  "hero": true,
+  "persona": false,
+  "shot": "none"
+ },
+ {
+  "t": 491391,
+  "present": 208,
+  "hero": true,
+  "persona": false,
+  "shot": "800 600 1 ((0, 0, 0), 480000)"
+ },
+ {
+  "t": 504486,
+  "present": 222,
+  "hero": true,
+  "persona": false,
+  "shot": "800 600 1 ((0, 0, 0), 480000)"
+ }
+]

@@ -1,0 +1,369 @@
+{
+ "armed": 2902,
+ "firstFrame": 58027,
+ "present": 11,
+ "crash": null,
+ "kept": [
+  {
+   "t": 8566,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\ServerArchives.con",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 8595,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/common_server.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 8704,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/effects_server.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 9079,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/kits_server.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 9122,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/roads_server.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 9146,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/soldiers_server.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 9510,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/staticobjects_server.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 9659,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/water_server.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 9664,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/vegitation_server.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 9712,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/weapons_server.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 9894,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/vehicles_server.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 9932,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/items_server.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 10179,
+   "op": "openSync",
+   "path": "mods/bfheroes/menu_server.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 10228,
+   "op": "openSync",
+   "path": "mods/bfheroes/common_server.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 10235,
+   "op": "openSync",
+   "path": "mods/bfheroes/sound_server.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 10238,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\ClientArchives.con",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 10260,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/common_client.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 10265,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/effects_client.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 10328,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/kits_client.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 10330,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/roads_client.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 10334,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/soldiers_client.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 10357,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/staticobjects_client.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 10440,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/water_client.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 10442,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/vegitation_client.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 10520,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/weapons_client.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 10547,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/vehicles_client.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 10560,
+   "op": "openSync",
+   "path": "mods/bfheroes/objects/items_client.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 10760,
+   "op": "openSync",
+   "path": "mods/bfheroes/common_client.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 10769,
+   "op": "openSync",
+   "path": "mods/bfheroes/menu_client.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 11239,
+   "op": "openSync",
+   "path": "mods/bfheroes/fonts_client.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 11386,
+   "op": "openSync",
+   "path": "mods/bfheroes/shaders_client.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 11407,
+   "op": "openSync",
+   "path": "mods/bfheroes/sound_client.zip",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  },
+  {
+   "t": 12408,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\mods\\bfheroes\\Settings\\serversettings.con",
+   "disposition": 3,
+   "ok": false
+  },
+  {
+   "t": 12417,
+   "op": "openSync",
+   "path": "mods\\bfheroes\\Settings\\serversettings.con",
+   "disposition": 3,
+   "ok": true,
+   "source": "rom"
+  }
+ ],
+ "mem": {
+  "hits": [
+   {
+    "address": 1607464471,
+    "region": "HEAP_HIGH",
+    "contextAddress": 1607464447,
+    "hex": "0000000000000000000000000001414c536c6576656c732f736561736964655f736b69726d6973682e636f6e000000000000000000000000000000000004414c",
+    "ascii": "..............ALSlevels/seaside_skirmish.con..................AL"
+   },
+   {
+    "address": 1607464791,
+    "region": "HEAP_HIGH",
+    "contextAddress": 1607464767,
+    "hex": "0000000000000000000000000001414c536c6576656c732f736561736964655f736b69726d6973682e747765616b00000000000000000000000000000004414c",
+    "ascii": "..............ALSlevels/seaside_skirmish.tweak................AL"
+   },
+   {
+    "address": 1607465111,
+    "region": "HEAP_HIGH",
+    "contextAddress": 1607465087,
+    "hex": "0000000000000000000000000002414c536c6576656c732f736561736964655f736b69726d6973685f6e696768742f736561736964655f736b69726d6973685f",
+    "ascii": "..............ALSlevels/seaside_skirmish_night/seaside_skirmish_"
+   },
+   {
+    "address": 1607465134,
+    "region": "HEAP_HIGH",
+    "contextAddress": 1607465110,
+    "hex": "2f736561736964655f736b69726d6973685f6e696768742f736561736964655f736b69726d6973685f6e696768742e636f6e0000000000000000000000000000",
+    "ascii": "/seaside_skirmish_night/seaside_skirmish_night.con.............."
+   },
+   {
+    "address": 1607465463,
+    "region": "HEAP_HIGH",
+    "contextAddress": 1607465439,
+    "hex": "0000000000000000000000000002414c536c6576656c732f736561736964655f736b69726d6973685f6e696768742f736561736964655f736b69726d6973685f",
+    "ascii": "..............ALSlevels/seaside_skirmish_night/seaside_skirmish_"
+   },
+   {
+    "address": 1607465486,
+    "region": "HEAP_HIGH",
+    "contextAddress": 1607465462,
+    "hex": "2f736561736964655f736b69726d6973685f6e696768742f736561736964655f736b69726d6973685f6e696768742e747765616b000000000000000000000000",
+    "ascii": "/seaside_skirmish_night/seaside_skirmish_night.tweak............"
+   },
+   {
+    "address": 1608699278,
+    "region": "HEAP_HIGH",
+    "contextAddress": 1608699254,
+    "hex": "00000000000002414c536c6576656c732f6d65736865732f736561736964655f736b69726d6973682e7374617469636d65736800000000000000000000000000",
+    "ascii": ".......ALSlevels/meshes/seaside_skirmish.staticmesh............."
+   },
+   {
+    "address": 1608700679,
+    "region": "HEAP_HIGH",
+    "contextAddress": 1608700655,
+    "hex": "0000000000000000000000000002414c536c6576656c732f736561736964655f736b69726d6973682f6d65736865732f736561736964655f736b69726d697368",
+    "ascii": "..............ALSlevels/seaside_skirmish/meshes/seaside_skirmish"
+   },
+   {
+    "address": 1608700703,
+    "region": "HEAP_HIGH",
+    "contextAddress": 1608700679,
+    "hex": "736561736964655f736b69726d6973682f6d65736865732f736561736964655f736b69726d6973682e7374617469636d65736800000000000000000000000000",
+    "ascii": "seaside_skirmish/meshes/seaside_skirmish.staticmesh............."
+   },
+   {
+    "address": 1608701031,
+    "region": "HEAP_HIGH",
+    "contextAddress": 1608701007,
+    "hex": "0000000000000000000000000003414c536c6576656c732f736561736964655f736b69726d6973685f6e696768742f6d65736865732f736561736964655f736b",
+    "ascii": "..............ALSlevels/seaside_skirmish_night/meshes/seaside_sk"
+   },
+   {
+    "address": 1608701061,
+    "region": "HEAP_HIGH",
+    "contextAddress": 1608701037,
+    "hex": "655f736b69726d6973685f6e696768742f6d65736865732f736561736964655f736b69726d6973685f6e696768742e7374617469636d65736800000000000000",
+    "ascii": "e_skirmish_night/meshes/seaside_skirmish_night.staticmesh......."
+   },
+   {
+    "address": 1608743191,
+    "region": "HEAP_HIGH",
+    "contextAddress": 1608743167,
+    "hex": "0000000000000000000000000002414c536c6576656c732f736561736964655f736b69726d6973682f6c6f7764657461696c746578747572656c6f772e646473",
+    "ascii": "..............ALSlevels/seaside_skirmish/lowdetailtexturelow.dds"
+   }
+  ],
+  "searchedBytes": 1527775232,
+  "truncated": true
+ }
+}

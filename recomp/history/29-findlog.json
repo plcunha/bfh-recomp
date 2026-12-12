@@ -1,0 +1,559 @@
+{
+ "present": 89,
+ "uniq": 79,
+ "entries": [
+  {
+   "timestamp": 10399.955999713899,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"mods\\bfheroes\\Objects\\Soldiers_client.zip\")",
+   "seenAt": 11763
+  },
+  {
+   "timestamp": 10419.097999713898,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"mods\\bfheroes\\Objects\\StaticObjects_client.zip\")",
+   "seenAt": 11763
+  },
+  {
+   "timestamp": 10461.092999847413,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"mods\\bfheroes\\Objects\\Water_client.zip\")",
+   "seenAt": 11763
+  },
+  {
+   "timestamp": 10462.208999732971,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"mods\\bfheroes\\Objects\\Vegitation_client.zip\")",
+   "seenAt": 11763
+  },
+  {
+   "timestamp": 10536.138629711992,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"mods\\bfheroes\\Objects\\Weapons_client.zip\")",
+   "seenAt": 11763
+  },
+  {
+   "timestamp": 10592.905000019073,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"mods\\bfheroes\\Objects\\Vehicles_client.zip\")",
+   "seenAt": 11763
+  },
+  {
+   "timestamp": 10605.599999809265,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"mods\\bfheroes\\Objects\\Items_client.zip\")",
+   "seenAt": 11763
+  },
+  {
+   "timestamp": 15774.215999675751,
+   "category": "THUNK",
+   "level": 2,
+   "message": "UNIMPLEMENTED: kernel32:FindFirstChangeNotificationA (id=0xa46) ESP=0x4103b14 argCount=3 caller=0x837825 -> returning 0xffffffff",
+   "seenAt": 19125
+  },
+  {
+   "timestamp": 15774.215999675751,
+   "category": "THUNK",
+   "level": 1,
+   "message": "Unimplemented: kernel32!FindFirstChangeNotificationA",
+   "seenAt": 19125
+  },
+  {
+   "timestamp": 15795.897999675757,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(8x8, Levels=1, Usage=0x0, Format=21, Pool=1) -> 0x5f301570",
+   "seenAt": 19257
+  },
+  {
+   "timestamp": 15795.994999675757,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(8x8, Levels=1, Usage=0x0, Format=21, Pool=1) -> 0x5f3018d0",
+   "seenAt": 19257
+  },
+  {
+   "timestamp": 15796.024999675757,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(8x8, Levels=1, Usage=0x0, Format=21, Pool=1) -> 0x5f301b10",
+   "seenAt": 19257
+  },
+  {
+   "timestamp": 15796.054999675758,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateCubeTexture(edge=8, Levels=1, Usage=0x0, Format=22, Pool=1) -> 0x5f301d50",
+   "seenAt": 19257
+  },
+  {
+   "timestamp": 37755.06600009533,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"mods\\bfheroes\\BF1942.font\")",
+   "seenAt": 38976
+  },
+  {
+   "timestamp": 37755.89499998093,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"BF1942.font\")",
+   "seenAt": 38976
+  },
+  {
+   "timestamp": 37756.58999967575,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"mods\\bfheroes\\Fonts\\English\\BF1942.font\")",
+   "seenAt": 38976
+  },
+  {
+   "timestamp": 37756.67199967575,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"Fonts\\English\\BF1942.font\")",
+   "seenAt": 38976
+  },
+  {
+   "timestamp": 37763.65699996182,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"mods\\bfheroes\\.dds\")",
+   "seenAt": 38976
+  },
+  {
+   "timestamp": 37763.82699996182,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\".dds\")",
+   "seenAt": 38976
+  },
+  {
+   "timestamp": 37763.83999996182,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"mods\\bfheroes\\.tga\")",
+   "seenAt": 38976
+  },
+  {
+   "timestamp": 37763.87499996182,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\".tga\")",
+   "seenAt": 38976
+  },
+  {
+   "timestamp": 37763.88799996182,
+   "category": "THUNK",
+   "level": 2,
+   "message": "UNIMPLEMENTED: kernel32:FindFirstChangeNotificationA (id=0xa46) ESP=0x4107b34 argCount=3 caller=0x837825 -> returning 0xffffffff",
+   "seenAt": 38976
+  },
+  {
+   "timestamp": 55418.829999923706,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"mods\\bfheroes\\menu\\external\\flashmenu\\cursor\\cursor_arrow.ani\")",
+   "seenAt": 57435
+  },
+  {
+   "timestamp": 55418.8809999237,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"mods\\bfheroes\\menu\\external\\flashmenu\\cursor\\cursor_busy.ani\")",
+   "seenAt": 57436
+  },
+  {
+   "timestamp": 55418.9299999237,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"mods\\bfheroes\\menu\\external\\flashmenu\\cursor\\cursor_keybinding.ani\")",
+   "seenAt": 57436
+  },
+  {
+   "timestamp": 53752.89499998093,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(64x64, Levels=1, Usage=0x0, Format=21, Pool=1) -> 0x5f31aa70",
+   "seenAt": 57510
+  },
+  {
+   "timestamp": 53933.86499977112,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(64x64, Levels=1, Usage=0x0, Format=21, Pool=1) -> 0x5f31b370",
+   "seenAt": 57510
+  },
+  {
+   "timestamp": 54355.77332988556,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(64x64, Levels=1, Usage=0x0, Format=21, Pool=1) -> 0x5f31b7f0",
+   "seenAt": 57510
+  },
+  {
+   "timestamp": 56980.21300007629,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(1024x1024, Levels=11, Usage=0x0, Format=22, Pool=1) -> 0x5f31b490",
+   "seenAt": 61407
+  },
+  {
+   "timestamp": 59487.691999752045,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(512x256, Levels=10, Usage=0x0, Format=21, Pool=1) -> 0x5f31bc70",
+   "seenAt": 61407
+  },
+  {
+   "timestamp": 61844.07199967574,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"mods\\bfheroes\\Fonts\\English\\800\\westCounter_22.dif\")",
+   "seenAt": 65069
+  },
+  {
+   "timestamp": 61845.25500011444,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"Fonts\\English\\800\\westCounter_22.dif\")",
+   "seenAt": 65069
+  },
+  {
+   "timestamp": 61987.740999771115,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"mods\\bfheroes\\Fonts\\English\\800\\westLargeScore_16.dif\")",
+   "seenAt": 65069
+  },
+  {
+   "timestamp": 61991.295000076294,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"Fonts\\English\\800\\westLargeScore_16.dif\")",
+   "seenAt": 65069
+  },
+  {
+   "timestamp": 62367.46299980927,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"mods\\bfheroes\\Fonts\\English\\800\\ingameChatFontOutline_8.dif\")",
+   "seenAt": 65069
+  },
+  {
+   "timestamp": 62369.77999973297,
+   "category": "KERNEL32",
+   "level": 3,
+   "message": "FindFirstFileW(\"Fonts\\English\\800\\ingameChatFontOutline_8.dif\")",
+   "seenAt": 65069
+  },
+  {
+   "timestamp": 60343.12799984741,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(512x512, Levels=10, Usage=0x0, Format=22, Pool=1) -> 0x5f31d410",
+   "seenAt": 65135
+  },
+  {
+   "timestamp": 60775.112,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(1024x128, Levels=11, Usage=0x0, Format=22, Pool=1) -> 0x5f31d770",
+   "seenAt": 65135
+  },
+  {
+   "timestamp": 60996.71299986648,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(512x64, Levels=10, Usage=0x0, Format=21, Pool=1) -> 0x5f31ea90",
+   "seenAt": 65135
+  },
+  {
+   "timestamp": 61158.995999885556,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(256x128, Levels=9, Usage=0x0, Format=21, Pool=1) -> 0x5f31e730",
+   "seenAt": 65135
+  },
+  {
+   "timestamp": 61317.94099988556,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(512x512, Levels=10, Usage=0x0, Format=21, Pool=1) -> 0x5f31fc90",
+   "seenAt": 65135
+  },
+  {
+   "timestamp": 61799.91499996185,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(512x4, Levels=10, Usage=0x0, Format=21, Pool=1) -> 0x5f321430",
+   "seenAt": 65135
+  },
+  {
+   "timestamp": 61830.264999866486,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(64x64, Levels=7, Usage=0x0, Format=21, Pool=1) -> 0x5f321790",
+   "seenAt": 65135
+  },
+  {
+   "timestamp": 61947.36499977112,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(512x512, Levels=1, Usage=0x0, Format=21, Pool=1) -> 0x5f321c10",
+   "seenAt": 65135
+  },
+  {
+   "timestamp": 62067.92900001907,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(512x256, Levels=1, Usage=0x0, Format=21, Pool=1) -> 0x5f3222d0",
+   "seenAt": 65135
+  },
+  {
+   "timestamp": 62119.78545976922,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(512x64, Levels=10, Usage=0x0, Format=21, Pool=1) -> 0x5f322990",
+   "seenAt": 65135
+  },
+  {
+   "timestamp": 62198.91799988556,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(64x32, Levels=7, Usage=0x0, Format=21, Pool=1) -> 0x5f322cf0",
+   "seenAt": 65135
+  },
+  {
+   "timestamp": 62219.34099980926,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(32x16, Levels=6, Usage=0x0, Format=21, Pool=1) -> 0x5f324250",
+   "seenAt": 65135
+  },
+  {
+   "timestamp": 62249.47200005721,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(32x32, Levels=6, Usage=0x0, Format=21, Pool=1) -> 0x5f323dd0",
+   "seenAt": 65135
+  },
+  {
+   "timestamp": 62283.05800005722,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(32x32, Levels=6, Usage=0x0, Format=21, Pool=1) -> 0x5f324eb0",
+   "seenAt": 65135
+  },
+  {
+   "timestamp": 62336.257000095364,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(32x32, Levels=6, Usage=0x0, Format=21, Pool=1) -> 0x5f3258d0",
+   "seenAt": 65135
+  },
+  {
+   "timestamp": 62530.06987945258,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(512x256, Levels=1, Usage=0x0, Format=21, Pool=1) -> 0x5f326650",
+   "seenAt": 65135
+  },
+  {
+   "timestamp": 62695.38999998093,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(512x512, Levels=10, Usage=0x0, Format=21, Pool=1) -> 0x5f3262f0",
+   "seenAt": 65135
+  },
+  {
+   "timestamp": 63331.607999881744,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(512x512, Levels=10, Usage=0x0, Format=21, Pool=1) -> 0x5f327070",
+   "seenAt": 65135
+  },
+  {
+   "timestamp": 63767.16599994278,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(512x512, Levels=10, Usage=0x0, Format=21, Pool=1) -> 0x5f327610",
+   "seenAt": 65135
+  },
+  {
+   "timestamp": 64274.69570024414,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(512x512, Levels=10, Usage=0x0, Format=21, Pool=1) -> 0x5f328db0",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 64782.51099984741,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(16x32, Levels=6, Usage=0x0, Format=21, Pool=1) -> 0x5f329110",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 64799.78299996185,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(16x32, Levels=6, Usage=0x0, Format=21, Pool=1) -> 0x5f329fb0",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 64812.63799969481,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(16x32, Levels=6, Usage=0x0, Format=21, Pool=1) -> 0x5f32a9d0",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 64961.3859997139,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(16x32, Levels=6, Usage=0x0, Format=21, Pool=1) -> 0x5f32ac10",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 64975.8980000763,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(16x32, Levels=6, Usage=0x0, Format=21, Pool=1) -> 0x5f32ae50",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 64984.41799992371,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(16x32, Levels=6, Usage=0x0, Format=21, Pool=1) -> 0x5f32b870",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 65091.27099980354,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(8x8, Levels=4, Usage=0x0, Format=21, Pool=1) -> 0x5f32c4d0",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 65102.796999885555,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(8x8, Levels=4, Usage=0x0, Format=21, Pool=1) -> 0x5f32ccb0",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 65120.68899986649,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(8x8, Levels=4, Usage=0x0, Format=21, Pool=1) -> 0x5f32d010",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 65134.29899980163,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(8x8, Levels=4, Usage=0x0, Format=21, Pool=1) -> 0x5f32d7f0",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 65455.420000076294,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(32x32, Levels=6, Usage=0x0, Format=21, Pool=1) -> 0x5f32db50",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 65505.84899986648,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(32x32, Levels=6, Usage=0x0, Format=21, Pool=1) -> 0x5f32e7b0",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 65788.94000005722,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(64x64, Levels=7, Usage=0x0, Format=21, Pool=1) -> 0x5f32e9f0",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 65815.03899980926,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(64x64, Levels=7, Usage=0x0, Format=21, Pool=1) -> 0x5f32f890",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 65837.44599973297,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(64x64, Levels=7, Usage=0x0, Format=21, Pool=1) -> 0x5f32fd10",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 65916.76499967575,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(512x256, Levels=10, Usage=0x0, Format=21, Pool=1) -> 0x5f330190",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 66143.40123998093,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(1066x800, Levels=1, Usage=0x1, Format=21, Pool=0) -> 0x5f331270",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 66157.19816988557,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(533x400, Levels=1, Usage=0x1, Format=21, Pool=0) -> 0x5f331390",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 66184.05999973297,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(512x128, Levels=10, Usage=0x0, Format=21, Pool=1) -> 0x5f331810",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 66340.10499975205,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(512x64, Levels=10, Usage=0x0, Format=21, Pool=1) -> 0x5f342f10",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 66455.09699975204,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(512x512, Levels=10, Usage=0x0, Format=21, Pool=1) -> 0x5f343ff0",
+   "seenAt": 69480
+  },
+  {
+   "timestamp": 74111.82499975205,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(1024x1024, Levels=11, Usage=0x0, Format=22, Pool=1) -> 0x5f3448f0",
+   "seenAt": 77037
+  },
+  {
+   "timestamp": 75511.203,
+   "category": "D3D9",
+   "level": 3,
+   "message": "CreateTexture(512x256, Levels=10, Usage=0x0, Format=21, Pool=1) -> 0x5f33bb30",
+   "seenAt": 77037
+  }
+ ]
+}
